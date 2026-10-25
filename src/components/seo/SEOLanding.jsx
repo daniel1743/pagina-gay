@@ -229,11 +229,11 @@ const SEOLanding = ({
         <div className="cv-surface-elevated cv-hero relative overflow-hidden rounded-[2rem] px-5 py-12 shadow-2xl sm:px-10 sm:py-16 lg:px-16">
           <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" aria-hidden="true" />
           <div className="relative max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-sm font-medium text-cyan-100">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--cv-border-strong)] bg-[color:var(--cv-action-secondary)] px-3 py-1.5 text-sm font-medium text-[color:var(--cv-action-guidance)]">
               <HugeiconsIcon icon={Globe02Icon} size={16} color="currentColor" aria-hidden="true" />
               {heroBadge}
             </div>
-            <h1 className="cv-display text-4xl font-black tracking-tight text-white sm:text-6xl">{h1}</h1>
+            <h1 className="cv-display text-4xl font-black tracking-tight text-[color:var(--cv-content-primary)] sm:text-6xl">{h1}</h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-xl sm:leading-8">{subtitle}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <button
@@ -264,7 +264,7 @@ const SEOLanding = ({
 
         <section aria-labelledby="regional-content-title" className="cv-card mt-14 rounded-3xl p-6 sm:mt-16 sm:p-10">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">Antes de entrar</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[color:var(--cv-action-guidance)]">Antes de entrar</p>
             <h2 id="regional-content-title" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{contentHeading}</h2>
             <p className="mt-4 leading-7 text-muted-foreground">{contentParagraph}</p>
           </div>
@@ -289,7 +289,7 @@ const SEOLanding = ({
                 <h2 className="font-bold">Otras formas de participar</h2>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                   {secondaryLinks.map((link) => (
-                    <a key={link.href} href={link.href} className="font-medium text-cyan-300 underline-offset-4 hover:underline focus:outline-none focus:ring-2 focus:ring-cyan-200">{link.label}</a>
+                    <a key={link.href} href={link.href} className="font-medium text-[color:var(--cv-action-guidance)] underline-offset-4 hover:underline focus:outline-none focus:ring-2 focus:ring-cyan-200">{link.label}</a>
                   ))}
                 </div>
               </div>
@@ -300,7 +300,7 @@ const SEOLanding = ({
         <section className="cv-card mt-10 rounded-3xl p-7 text-center sm:p-10">
           <HugeiconsIcon icon={Shield01Icon} size={28} color="currentColor" className="mx-auto text-cyan-200" aria-hidden="true" />
           <h2 className="mt-4 text-2xl font-bold sm:text-3xl">Conversación con límites claros</h2>
-          <p className="mx-auto mt-3 max-w-2xl leading-7 text-muted-foreground">Revisa las <a href="/normas-comunidad" className="font-semibold text-cyan-300 underline-offset-4 hover:underline">normas de la comunidad</a> y la <a href="/faq" className="font-semibold text-cyan-300 underline-offset-4 hover:underline">FAQ</a> antes de continuar.</p>
+          <p className="mx-auto mt-3 max-w-2xl leading-7 text-muted-foreground">Revisa las <a href="/normas-comunidad" className="font-semibold text-[color:var(--cv-action-guidance)] underline-offset-4 hover:underline">normas de la comunidad</a> y la <a href="/faq" className="font-semibold text-[color:var(--cv-action-guidance)] underline-offset-4 hover:underline">FAQ</a> antes de continuar.</p>
           <button type="button" onClick={() => goToChat('bottom_cta')} className="cv-button-primary mt-6 inline-flex min-h-12 rounded-xl px-7 text-base font-bold focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-background">Entrar al chat<HugeiconsIcon icon={ArrowRight01Icon} size={19} color="currentColor" className="ml-2" aria-hidden="true" /></button>
         </section>
       </section>
