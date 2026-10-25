@@ -9,11 +9,11 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
     <AnimatePresence>
       {isOpen && (
         <Dialog open={isOpen} onOpenChange={onClose}>
-          <DialogContent className="bg-gradient-to-br from-[#2C2A4A] via-[#3d3a5c] to-[#2C2A4A] border-2 border-[#E4007C]/30 text-white max-w-md max-h-[90vh] my-4 rounded-3xl p-0 overflow-hidden flex flex-col">
+          <DialogContent className="bg-surface border border-line text-ink max-w-md max-h-[90vh] my-4 rounded-3xl p-0 overflow-hidden flex flex-col">
             {/* Fondo animado con burbujas */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <motion.div
-                className="absolute w-32 h-32 bg-[#E4007C]/20 rounded-full blur-3xl"
+                className="absolute w-32 h-32 bg-primary-soft rounded-full blur-3xl"
                 animate={{
                   x: [0, 100, 0],
                   y: [0, -50, 0],
@@ -22,7 +22,7 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
                 style={{ top: '10%', left: '10%' }}
               />
               <motion.div
-                className="absolute w-40 h-40 bg-cyan-400/10 rounded-full blur-3xl"
+                className="absolute w-40 h-40 bg-primary-soft rounded-full blur-3xl"
                 animate={{
                   x: [0, -80, 0],
                   y: [0, 60, 0],
@@ -35,7 +35,7 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
             {/* Botón cerrar */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 text-gray-400 hover:text-white transition-colors"
+              className="absolute top-4 right-4 z-10 text-ink-subtle hover:text-ink transition-colors"
               aria-label="Cerrar"
             >
               <X className="w-6 h-6" />
@@ -56,10 +56,10 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
                       rotate: 360,
                     }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 bg-gradient-to-r from-[#E4007C] via-cyan-400 to-[#E4007C] rounded-full blur-xl opacity-50"
+                    className="absolute inset-0  rounded-full blur-xl opacity-50"
                     style={{ width: '120px', height: '120px', margin: '-10px' }}
                   />
-                  <div className="relative w-24 h-24 bg-gradient-to-br from-[#E4007C] to-[#a3005a] rounded-full flex items-center justify-center shadow-2xl">
+                  <div className="relative w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-2xl">
                     <Rocket className="w-12 h-12 text-white" />
                   </div>
                 </div>
@@ -70,7 +70,7 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-3xl font-extrabold text-center mb-4 bg-gradient-to-r from-[#E4007C] via-cyan-400 to-[#E4007C] bg-clip-text text-transparent"
+                className="text-3xl font-extrabold text-center mb-4 text-primary  "
               >
                 ¡Próximamente!
               </motion.h2>
@@ -82,11 +82,11 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
                 transition={{ delay: 0.3 }}
                 className="text-center mb-6"
               >
-                <p className="text-gray-300 leading-relaxed mb-4">
-                  Estamos trabajando arduamente en <span className="font-bold text-white">{feature}</span>.
+                <p className="text-ink-muted leading-relaxed mb-4">
+                  Estamos trabajando arduamente en <span className="font-bold text-ink">{feature}</span>.
                 </p>
                 {description && (
-                  <p className="text-sm text-gray-400 italic">
+                  <p className="text-sm text-ink-subtle italic">
                     {description}
                   </p>
                 )}
@@ -99,17 +99,17 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
                 transition={{ delay: 0.4 }}
                 className="grid grid-cols-3 gap-4 mb-6"
               >
-                <div className="text-center p-3 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-                  <Sparkles className="w-6 h-6 text-amber-400 mx-auto mb-2" />
-                  <p className="text-xs text-gray-300">Innovadora</p>
+                <div className="text-center p-3 bg-canvas rounded-lg backdrop-blur-sm border border-line">
+                  <Sparkles className="w-6 h-6 text-primary mx-auto mb-2" />
+                  <p className="text-xs text-ink-muted">Innovadora</p>
                 </div>
-                <div className="text-center p-3 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-                  <Zap className="w-6 h-6 text-cyan-400 mx-auto mb-2" />
-                  <p className="text-xs text-gray-300">Potente</p>
+                <div className="text-center p-3 bg-canvas rounded-lg backdrop-blur-sm border border-line">
+                  <Zap className="w-6 h-6 text-primary mx-auto mb-2" />
+                  <p className="text-xs text-ink-muted">Potente</p>
                 </div>
-                <div className="text-center p-3 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-                  <Rocket className="w-6 h-6 text-[#E4007C] mx-auto mb-2" />
-                  <p className="text-xs text-gray-300">En camino</p>
+                <div className="text-center p-3 bg-canvas rounded-lg backdrop-blur-sm border border-line">
+                  <Rocket className="w-6 h-6 text-[#1560EF] mx-auto mb-2" />
+                  <p className="text-xs text-ink-muted">En camino</p>
                 </div>
               </motion.div>
 
@@ -118,17 +118,17 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="bg-white/5 rounded-xl p-4 backdrop-blur-sm border border-white/10 mb-6"
+                className="bg-canvas rounded-xl p-4 backdrop-blur-sm border border-line mb-6"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                  <p className="text-sm text-gray-300">
-                    <span className="font-bold text-white">En desarrollo activo</span>
+                  <div className="w-2 h-2 bg-active-dot rounded-full animate-pulse"></div>
+                  <p className="text-sm text-ink-muted">
+                    <span className="font-bold text-ink">En desarrollo activo</span>
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-cyan-400 rounded-full"></div>
-                  <p className="text-sm text-gray-300">
+                  <div className="w-2 h-2 bg-primary rounded-full"></div>
+                  <p className="text-sm text-ink-muted">
                     Nuestro equipo está dedicado a traerte la mejor experiencia
                   </p>
                 </div>
@@ -142,11 +142,11 @@ const ComingSoonModal = ({ isOpen, onClose, feature = "esta funcionalidad", desc
               >
                 <Button
                   onClick={onClose}
-                  className="w-full bg-gradient-to-r from-[#E4007C] to-[#a3005a] hover:from-[#ff0087] hover:to-[#c0006b] text-white font-bold py-3 rounded-xl shadow-lg transition-all hover:scale-105"
+                  className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 rounded-xl shadow-lg transition-all hover:scale-105"
                 >
                   ¡Entendido! 🚀
                 </Button>
-                <p className="text-center text-xs text-gray-400 mt-3">
+                <p className="text-center text-xs text-ink-subtle mt-3">
                   Te notificaremos cuando esté lista
                 </p>
               </motion.div>

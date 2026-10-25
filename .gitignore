@@ -85,3 +85,8 @@ src/nul
 nul
 
 qa-gay-page-firebase-adminsdk.json
+
+# Prototipo visual de referencia (Magic Patterns).
+# Es material de diseno, no codigo de la app: se mantiene local.
+# El original sigue versionado en el commit 6bedcb3d de main.
+nuevo estilo magic patterns/

@@ -11,8 +11,8 @@ const ENABLED_NOTIFICATION_ACTIONS = new Set([
   'private_group_chat_ready',
 ]);
 
-export const dispatchUserNotification = async (action, payload = {}) => {
-  if (isSupabaseAuthEnabled()) {
+export const dispatchUserNotification = async (action, payload = {}, { forceFirebase = false } = {}) => {
+  if (!forceFirebase && isSupabaseAuthEnabled()) {
     return { skipped: true, action, reason: 'supabase_notifications_are_server_side' };
   }
   if (!action) {

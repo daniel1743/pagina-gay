@@ -707,7 +707,7 @@ const ChatBottomNav = ({
           size="sm"
           disabled={isOpening}
           onClick={() => handleStartSuggestedConversation(candidate)}
-          className="h-9 rounded-full bg-[#1473E6] px-3 text-xs text-white hover:bg-[#0F67D8]"
+          className="h-9 rounded-full bg-[#1560EF] px-3 text-xs text-white hover:bg-[#0E50D0]"
         >
           {isOpening ? 'Abriendo...' : actionLabel}
         </Button>
@@ -844,7 +844,7 @@ const ChatBottomNav = ({
                               <button
                                 type="button"
                                 onClick={() => handleAcceptRequest(request)}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1473E6] text-white hover:bg-[#0F67D8]"
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1560EF] text-white hover:bg-[#0E50D0]"
                                 aria-label="Aceptar solicitud"
                               >
                                 <Check className="h-4 w-4" />
@@ -916,7 +916,7 @@ const ChatBottomNav = ({
                               <div className="flex flex-col items-end gap-1.5 pl-2">
                                 <span className="text-[11px] text-slate-400">{formatRelativeTime(chat.lastMessageAt)}</span>
                                 {unreadCount > 0 ? (
-                                  <span className="inline-flex min-w-[22px] items-center justify-center rounded-full bg-[#1473E6] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                  <span className="inline-flex min-w-[22px] items-center justify-center rounded-full bg-[#1560EF] px-1.5 py-0.5 text-[10px] font-bold text-white">
                                     {unreadCount > 99 ? '99+' : unreadCount}
                                   </span>
                                 ) : null}

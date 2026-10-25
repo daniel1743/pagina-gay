@@ -33,9 +33,9 @@ const ActivityDashboardModal = ({ isOpen, onClose, userId }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto scrollbar-hide bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white border border-purple-500/30">
+      <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto scrollbar-hide bg-[#EBF2FE] text-white border border-purple-500/30">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent flex items-center gap-2">
+          <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-[#0D47B8] via-[#1560EF] to-[#0E50D0] bg-clip-text text-transparent flex items-center gap-2">
             <BarChart3 className="w-6 h-6 text-purple-400" />
             Tu Actividad Hoy
           </DialogTitle>
@@ -133,7 +133,7 @@ const ActivityDashboardModal = ({ isOpen, onClose, userId }) => {
                   <span className="font-semibold text-slate-200">Conversación Más Activa</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white font-bold text-lg">
+                  <div className="w-12 h-12 rounded-full bg-[#B45309] flex items-center justify-center text-white font-bold text-lg">
                     {stats.topConversationPartner.username?.[0]?.toUpperCase() || '?'}
                   </div>
                   <div className="flex-1">

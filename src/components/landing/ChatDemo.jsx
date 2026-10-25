@@ -47,7 +47,7 @@ const ChatDemo = ({ onJoinClick, title = 'Actividad de la comunidad' }) => {
         <button
           type="button"
           onClick={onJoinClick}
-          className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 px-5 py-3 text-base font-bold text-slate-950 transition hover:from-fuchsia-400 hover:to-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1560EF] to-[#0E50D0] px-5 py-3 text-base font-bold text-slate-950 transition hover:from-[#1560EF] hover:to-[#0E50D0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Entrar y revisar la actividad
           <HugeiconsIcon icon={ArrowRight01Icon} size={20} color="currentColor" className="transition-transform group-hover:translate-x-1" aria-hidden="true" />

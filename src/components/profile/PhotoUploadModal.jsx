@@ -158,7 +158,7 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-gradient-to-br from-[#1a0d2e] via-[#2d1b4e] to-[#1a0d2e] border-2 border-[#E4007C]/30 text-white max-w-2xl rounded-2xl p-0 overflow-hidden">
+      <DialogContent className="bg-surface border border-line text-ink max-w-2xl rounded-2xl p-0 overflow-hidden">
         <DialogHeader className="p-6 pb-4 border-b border-border">
           <DialogTitle className="text-2xl font-extrabold text-foreground">
             Subir Foto de Perfil
@@ -175,9 +175,9 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
               htmlFor="profile-photo-input"
               onDragOver={handleDragOver}
               onDrop={handleDrop}
-              className="block cursor-pointer rounded-xl border-2 border-dashed border-[#E4007C]/50 bg-accent/20 p-12 text-center transition-colors hover:border-[#E4007C] focus-within:border-[#E4007C] focus-within:ring-2 focus-within:ring-[#E4007C]/60"
+              className="block cursor-pointer rounded-xl border-2 border-dashed border-[#1560EF]/50 bg-accent/20 p-12 text-center transition-colors hover:border-[#1560EF] focus-within:border-[#1560EF] focus-within:ring-2 focus-within:ring-[#1560EF]/60"
             >
-              <ImageIcon className="w-16 h-16 mx-auto mb-4 text-[#E4007C]" />
+              <ImageIcon className="w-16 h-16 mx-auto mb-4 text-[#1560EF]" />
               <p className="text-lg font-semibold mb-2">Arrastra una imagen aquí</p>
               <p className="text-sm text-muted-foreground mb-4">o haz clic para seleccionar</p>
               <p className="text-xs text-muted-foreground">
@@ -195,7 +195,7 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
           ) : (
             <div className="space-y-4">
               {/* Preview de la imagen */}
-              <div className="relative rounded-xl overflow-hidden border-2 border-[#E4007C]/30">
+              <div className="relative rounded-xl overflow-hidden border-2 border-[#1560EF]/30">
                 <img
                   src={preview}
                   alt="Preview"
@@ -206,7 +206,7 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
                   size="icon"
                   type="button"
                   onClick={handleRemove}
-                  className="absolute top-2 right-2 bg-black/50 hover:bg-black/70 text-white"
+                  className="absolute top-2 right-2 bg-ink/75 hover:bg-ink text-white"
                 >
                   <X className="w-5 h-5" />
                 </Button>
@@ -227,7 +227,7 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-muted-foreground">Tamaño después de compresión:</span>
-                    <span className="text-sm font-medium text-[#E4007C]">
+                    <span className="text-sm font-medium text-[#1560EF]">
                       hasta {PROFILE_IMAGE_TARGET_MAX_KB} KB
                     </span>
                   </div>
@@ -243,7 +243,7 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
                   </div>
                   <div className="w-full bg-background rounded-full h-2 overflow-hidden">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-[#E4007C] to-cyan-500"
+                      className="h-full bg-gradient-to-r from-[#1560EF] to-[#0E50D0]"
                       initial={{ width: 0 }}
                       animate={{ width: `${uploadProgress}%` }}
                       transition={{ duration: 0.3 }}
@@ -269,7 +269,7 @@ const PhotoUploadModal = ({ isOpen, onClose, onUploadSuccess }) => {
               <Button
                 type="button"
                 onClick={handleUpload}
-                className="flex-1 bg-gradient-to-r from-[#E4007C] to-cyan-500 hover:from-[#ff0087] hover:to-cyan-400 text-white font-bold"
+                className="flex-1 bg-gradient-to-r from-[#1560EF] to-[#0E50D0] hover:from-[#0E50D0] hover:to-[#0E50D0] text-white font-bold"
                 disabled={isUploading}
               >
                 {isUploading ? (

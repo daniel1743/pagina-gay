@@ -88,7 +88,7 @@ const ChatHeader = ({
         >
           <Menu className="h-[18px] w-[18px]" />
           {showMenuBadge && (
-            <span className="pointer-events-none absolute right-0.5 top-0.5 inline-flex h-2.5 w-2.5 rounded-full border border-[var(--chat-header-surface)] bg-[#1473E6] shadow-[0_0_0_3px_rgba(20,115,230,0.12)]">
+            <span className="pointer-events-none absolute right-0.5 top-0.5 inline-flex h-2.5 w-2.5 rounded-full border border-[var(--chat-header-surface)] bg-[#1560EF] shadow-[0_0_0_3px_rgba(20,115,230,0.12)]">
             </span>
           )}
         </Button>
@@ -122,7 +122,7 @@ const ChatHeader = ({
               onClick={onRandomConnect}
               className={`cv-icon-button h-[34px] min-h-[34px] w-[34px] min-w-[34px] rounded-[14px] p-0 ${
                 isRandomConnectActive
-                  ? 'border border-[#1473E6]/20 bg-[#1473E6]/8 text-[#1473E6] hover:text-[#0F67D8]'
+                  ? 'border border-[#1560EF]/20 bg-[#1560EF]/8 text-[#1560EF] hover:text-[#0E50D0]'
                   : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
               }`}
               aria-label={isRandomConnectActive ? 'Detener conexión al azar' : 'Conectar al azar'}
@@ -164,7 +164,7 @@ const ChatHeader = ({
             className={`cv-icon-button min-h-[40px] min-w-[40px] rounded-[14px] sm:min-h-0 sm:min-w-0 ${
               isMuted
                 ? 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
-                : 'border border-[#1473E6]/16 bg-[#1473E6]/8 text-[#1473E6] hover:text-[#0F67D8]'
+                : 'border border-[#1560EF]/16 bg-[#1560EF]/8 text-[#1560EF] hover:text-[#0E50D0]'
             }`}
             aria-label={isMuted ? 'Activar sonidos' : 'Silenciar sonidos'}
             title={isMuted ? 'Activar sonidos de notificación' : 'Silenciar sonidos'}

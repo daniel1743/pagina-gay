@@ -299,7 +299,7 @@ const AdminTicketsPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-2 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-2 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
             Sistema de Tickets
           </h1>
           <p className="text-muted-foreground">
@@ -314,7 +314,7 @@ const AdminTicketsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <Card className="bg-gradient-to-br from-gray-500/10 to-gray-600/10 border-gray-500/30">
+            <Card className="bg-gradient-to-br from-[#EBF2FE]/10 to-[#EBF2FE]/10 border-gray-500/30">
               <CardContent className="p-4">
                 <div className="text-2xl font-bold text-gray-300">{stats.total}</div>
                 <div className="text-xs text-muted-foreground">Total</div>
@@ -327,7 +327,7 @@ const AdminTicketsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
           >
-            <Card className="bg-gradient-to-br from-blue-500/10 to-blue-600/10 border-blue-500/30">
+            <Card className="bg-gradient-to-br from-[#0E50D0]/10 to-[#0E50D0]/10 border-blue-500/30">
               <CardContent className="p-4">
                 <div className="text-2xl font-bold text-blue-400">{stats.open}</div>
                 <div className="text-xs text-muted-foreground">Abiertos</div>
@@ -340,7 +340,7 @@ const AdminTicketsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <Card className="bg-gradient-to-br from-yellow-500/10 to-yellow-600/10 border-yellow-500/30">
+            <Card className="bg-gradient-to-br from-[#B45309]/10 to-[#B45309]/10 border-yellow-500/30">
               <CardContent className="p-4">
                 <div className="text-2xl font-bold text-yellow-400">{stats.in_progress}</div>
                 <div className="text-xs text-muted-foreground">En Progreso</div>
@@ -353,7 +353,7 @@ const AdminTicketsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
           >
-            <Card className="bg-gradient-to-br from-orange-500/10 to-orange-600/10 border-orange-500/30">
+            <Card className="bg-gradient-to-br from-[#B45309]/10 to-[#B45309]/10 border-orange-500/30">
               <CardContent className="p-4">
                 <div className="text-2xl font-bold text-orange-400">{stats.waiting_user}</div>
                 <div className="text-xs text-muted-foreground">Esperando</div>
@@ -366,7 +366,7 @@ const AdminTicketsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <Card className="bg-gradient-to-br from-green-500/10 to-green-600/10 border-green-500/30">
+            <Card className="bg-gradient-to-br from-[#15803D]/10 to-[#15803D]/10 border-green-500/30">
               <CardContent className="p-4">
                 <div className="text-2xl font-bold text-green-400">{stats.resolved}</div>
                 <div className="text-xs text-muted-foreground">Resueltos</div>
@@ -379,7 +379,7 @@ const AdminTicketsPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-            <Card className="bg-gradient-to-br from-gray-500/10 to-gray-600/10 border-gray-500/30">
+            <Card className="bg-gradient-to-br from-[#EBF2FE]/10 to-[#EBF2FE]/10 border-gray-500/30">
               <CardContent className="p-4">
                 <div className="text-2xl font-bold text-gray-400">{stats.closed}</div>
                 <div className="text-xs text-muted-foreground">Cerrados</div>

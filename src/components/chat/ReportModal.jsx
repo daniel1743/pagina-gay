@@ -96,22 +96,22 @@ const ReportModal = ({ target, onClose, isGuest }) => {
 
   return (
     <Dialog open={true} onOpenChange={onClose}>
-      <DialogContent className="bg-[#22203a] border-[#413e62] text-white max-w-md rounded-2xl">
+      <DialogContent className="bg-surface border border-line text-ink max-w-md rounded-2xl">
         <DialogHeader>
           <DialogTitle className="text-gray-100">Reportar {target.type === 'message' ? 'Mensaje' : 'Usuario'}</DialogTitle>
-          <DialogDescription className="text-gray-400">
+          <DialogDescription className="text-ink-subtle">
             Tu reporte es anónimo y nos ayuda a mantener la comunidad segura.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 py-4">
           <div>
-            <Label className="text-gray-300 mb-3 block">Motivo del reporte</Label>
+            <Label className="text-ink-muted mb-3 block">Motivo del reporte</Label>
             <div className="space-y-2">
               {reasons.map((r) => (
                 <label
                   key={r}
-                  className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-[#413e62] transition-colors border ${reason === r ? 'border-[#E4007C]' : 'border-transparent'}`}
+                  className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-canvas transition-colors border ${reason === r ? 'border-primary' : 'border-transparent'}`}
                 >
                   <input
                     type="radio"
@@ -119,7 +119,7 @@ const ReportModal = ({ target, onClose, isGuest }) => {
                     value={r}
                     checked={reason === r}
                     onChange={(e) => setReason(e.target.value)}
-                    className="w-4 h-4 accent-[#E4007C] bg-gray-700 border-gray-600"
+                    className="w-4 h-4 accent-[#1560EF] bg-gray-700 border-gray-600"
                   />
                   <span className="text-gray-200">{r}</span>
                 </label>
@@ -132,13 +132,13 @@ const ReportModal = ({ target, onClose, isGuest }) => {
               type="button"
               variant="outline"
               onClick={onClose}
-              className="flex-1 border-[#413e62] text-gray-300 hover:bg-[#413e62] hover:text-white"
+              className="flex-1 border-line text-ink-muted hover:bg-canvas hover:text-ink"
             >
               Cancelar
             </Button>
             <Button
               type="submit"
-              className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+              className="flex-1 bg-danger hover:bg-danger-hover text-white"
             >
               Enviar Reporte
             </Button>

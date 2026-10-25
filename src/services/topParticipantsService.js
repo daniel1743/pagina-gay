@@ -14,6 +14,7 @@ import {
 } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import { getSafeTopParticipants, getSafeViewerId, subscribeSafePolling } from '@/services/r25SafeReadService';
 
 const TOP_PARTICIPANTS_COLLECTION = 'featured_participants';
 const PUBLIC_USER_PROFILES_COLLECTION = 'public_user_profiles';
@@ -22,6 +23,8 @@ const FALLBACK_MESSAGES_LIMIT = 120;
 const ROOM_ACTIVE_THRESHOLD_MS = 2 * 60 * 1000;
 const RECENT_MESSAGE_WINDOW_MS = 30 * 60 * 1000;
 const STALE_HISTORY_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+// R7 will replace this safe polling with a certified safe realtime stream.
+const SUPABASE_TOP_PARTICIPANTS_POLL_MS = 30 * 1000;
 
 const toNumber = (value, fallback = 0) => {
   const parsed = Number(value);
@@ -52,24 +55,73 @@ const normalizeParticipant = (docSnap) => {
   };
 };
 
-const fetchSupabaseTopParticipants = async (roomId = 'principal') => {
-  const cutoff = new Date(Date.now() - RECENT_MESSAGE_WINDOW_MS).toISOString();
-  const [profilesResult, messagesResult, presenceResult] = await Promise.all([
-    supabase.from('profiles').select('id,username,avatar_url,is_premium,verified').eq('profile_visible', true).eq('is_guest', false).limit(200),
-    supabase.from('messages').select('author_id,created_at').eq('room_id', roomId).is('deleted_at', null).gte('created_at', cutoff).limit(FALLBACK_MESSAGES_LIMIT),
-    supabase.from('room_presence').select('user_id,is_online,last_seen_at').eq('room_id', roomId).eq('is_online', true).gte('last_seen_at', new Date(Date.now() - ROOM_ACTIVE_THRESHOLD_MS).toISOString()).limit(200),
-  ]);
-  const error = profilesResult.error || messagesResult.error || presenceResult.error;
-  if (error) throw error;
-  const profiles = new Map((profilesResult.data || []).map((profile) => [profile.id, profile]));
-  const counts = new Map();
-  (messagesResult.data || []).forEach((message) => counts.set(message.author_id, (counts.get(message.author_id) || 0) + 1));
-  const active = new Set((presenceResult.data || []).map((row) => row.user_id));
-  return sortLiveParticipantsForDisplay([...new Set([...counts.keys(), ...active])].map((userId) => {
-    const profile = profiles.get(userId); if (!profile) return null;
-    const messagesCount = counts.get(userId) || 0;
-    return { id: userId, userId, username: profile.username || 'Usuario', avatar: profile.avatar_url || '', isActive: active.has(userId), sortOrder: 9999, pinnedRank: null, blurEnabled: null, messagesCount, threadsCount: 0, repliesCount: 0, totalActiveTime: 0, activityScore: messagesCount, source: 'supabase_room_activity', lastMessageAtMs: null, lastPresenceAtMs: null, isPremium: Boolean(profile.is_premium), verified: Boolean(profile.verified), updatedAt: new Date().toISOString() };
-  }).filter(Boolean)).slice(0, AUTO_TOP_LIMIT);
+/**
+ * Server-side safe ranking. The browser never sees raw presence columns.
+ * The RPC is authoritative for inclusion, the two-minute threshold and order;
+ * this mapper only assigns the display-only rank/blur fields in RPC order.
+ */
+const mapSafeTopParticipant = (row, index) => ({
+  id: row.userId || row.id,
+  userId: row.userId || row.id,
+  username: row.username || 'Usuario',
+  avatar: row.avatar || '',
+  isActive: row.isActive === true,
+  sortOrder: 9999,
+  pinnedRank: null,
+  blurEnabled: null,
+  messagesCount: toNumber(row.messagesCount, 0),
+  threadsCount: 0,
+  repliesCount: 0,
+  totalActiveTime: 0,
+  activityScore: toNumber(row.activityScore, 0),
+  source: 'r25_safe_top_participants',
+  updatedAt: new Date().toISOString(),
+  isPremium: false,
+  verified: false,
+  displayRank: index + 1,
+  effectiveBlur: (index + 1) > 3,
+});
+
+const fetchSupabaseTopParticipants = async (viewerId, roomId = 'principal') => {
+  if (!viewerId) return [];
+  const rows = await getSafeTopParticipants(supabase, viewerId, roomId, AUTO_TOP_LIMIT);
+  return rows.map(mapSafeTopParticipant).slice(0, AUTO_TOP_LIMIT);
+};
+
+/**
+ * Safe polling subscription. One shared timer per viewer+room, 30 s cadence,
+ * no raw `room_presence` channel, no raw profile reads and fail-closed errors.
+ */
+const subscribeSafeSupabaseTopParticipants = (roomId, onUpdate, onError) => {
+  let active = true;
+  let stopPolling = null;
+  void (async () => {
+    const viewerId = await getSafeViewerId(supabase);
+    if (!active) return;
+    if (!viewerId) {
+      onUpdate([]);
+      onError?.(new Error('NOT_AUTHENTICATED'));
+      return;
+    }
+    stopPolling = subscribeSafePolling(
+      `r25-top-participants:${viewerId}:${roomId}`,
+      () => fetchSupabaseTopParticipants(viewerId, roomId),
+      (rows) => { if (active) onUpdate(rows); },
+      {
+        intervalMs: SUPABASE_TOP_PARTICIPANTS_POLL_MS,
+        onError: (error) => {
+          if (!active) return;
+          onError?.(error);
+          onUpdate([]);
+        },
+      }
+    );
+  })();
+  return () => {
+    active = false;
+    stopPolling?.();
+    stopPolling = null;
+  };
 };
 
 const sortForDisplay = (participants) => {
@@ -459,11 +511,7 @@ export const subscribeTopParticipantsPublic = (onUpdate, onError) => {
   }
 
   if (isSupabaseAuthEnabled()) {
-    let active = true;
-    const load = async () => { try { const ranking = await fetchSupabaseTopParticipants('principal'); if (active) onUpdate(ranking); } catch (error) { onError?.(error); if (active) onUpdate([]); } };
-    void load();
-    const channel = supabase.channel('top-participants-public').on('postgres_changes', { event: '*', schema: 'public', table: 'messages', filter: 'room_id=eq.principal' }, () => { void load(); }).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: 'room_id=eq.principal' }, () => { void load(); }).subscribe();
-    return () => { active = false; void supabase.removeChannel(channel); };
+    return subscribeSafeSupabaseTopParticipants('principal', onUpdate, onError);
   }
 
   const participantsRef = collection(db, TOP_PARTICIPANTS_COLLECTION);
@@ -506,12 +554,8 @@ export const subscribeRealtimeTopParticipants = (
   }
 
   if (isSupabaseAuthEnabled()) {
-    let active = true;
     const effectiveRoom = options?.isSecondaryRoom ? 'principal' : roomId || 'principal';
-    const load = async () => { try { const ranking = await fetchSupabaseTopParticipants(effectiveRoom); if (active) onUpdate(ranking); } catch (error) { onError?.(error); if (active) onUpdate([]); } };
-    void load();
-    const channel = supabase.channel(`top-participants:${effectiveRoom}`).on('postgres_changes', { event: '*', schema: 'public', table: 'messages', filter: `room_id=eq.${effectiveRoom}` }, () => { void load(); }).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${effectiveRoom}` }, () => { void load(); }).subscribe();
-    return () => { active = false; void supabase.removeChannel(channel); };
+    return subscribeSafeSupabaseTopParticipants(effectiveRoom, onUpdate, onError);
   }
 
   const fallbackRoomId = options?.isSecondaryRoom ? 'principal' : roomId || 'principal';

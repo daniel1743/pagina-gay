@@ -20,6 +20,7 @@ import {
   where,
   orderBy,
   limit,
+  startAfter,
   setDoc,
   deleteDoc,
   updateDoc,
@@ -35,11 +36,11 @@ import { isBlockedBetween } from '@/services/blockService';
 import { validateOpinPublicText } from '@/services/opinSafetyService';
 import { recordBlockedContactAttempt } from '@/services/contactSafetyTelemetryService';
 import { getPublicProfilesByIds } from '@/services/userService';
-import { isSupabaseAuthEnabled } from '@/config/supabase';
+import { isSupabaseOpinEnabled } from '@/config/supabase';
 import * as supabaseOpinService from '@/services/supabaseOpinService';
 import { dispatchUserNotification } from '@/services/userNotificationDispatchService';
 
-const useSupabaseOpin = () => isSupabaseAuthEnabled();
+const useSupabaseOpin = () => isSupabaseOpinEnabled();
 
 const assertCanInteractWithUser = async (targetUserId) => {
   if (!auth?.currentUser || !targetUserId) return;
@@ -52,12 +53,12 @@ const assertCanInteractWithUser = async (targetUserId) => {
 // 🎨 Colores disponibles para posts OPIN
 export const OPIN_COLORS = {
   // Las claves son parte del contrato de posts existentes; solo cambia la expresión visual.
-  purple: { name: 'Cyan profundo', gradient: 'from-cyan-400 to-blue-600', bg: 'bg-cyan-400/10', border: 'border-cyan-300/40' },
-  pink: { name: 'Fucsia', gradient: 'from-fuchsia-400 to-rose-500', bg: 'bg-fuchsia-400/10', border: 'border-fuchsia-300/40' },
-  cyan: { name: 'Turquesa', gradient: 'from-teal-300 to-cyan-600', bg: 'bg-teal-300/10', border: 'border-teal-300/40' },
-  orange: { name: 'Ámbar', gradient: 'from-amber-300 to-orange-600', bg: 'bg-amber-300/10', border: 'border-amber-300/40' },
-  green: { name: 'Esmeralda', gradient: 'from-emerald-300 to-teal-600', bg: 'bg-emerald-300/10', border: 'border-emerald-300/40' },
-  blue: { name: 'Índigo', gradient: 'from-indigo-300 to-violet-600', bg: 'bg-indigo-300/10', border: 'border-indigo-300/40' },
+  purple: { name: 'Cyan profundo', gradient: 'from-[#0E50D0] to-[#0E50D0]', bg: 'bg-cyan-400/10', border: 'border-cyan-300/40' },
+  pink: { name: 'Fucsia', gradient: 'from-[#1560EF] to-[#1560EF]', bg: 'bg-fuchsia-400/10', border: 'border-fuchsia-300/40' },
+  cyan: { name: 'Turquesa', gradient: 'from-[#15803D] to-[#0E50D0]', bg: 'bg-teal-300/10', border: 'border-teal-300/40' },
+  orange: { name: 'Ámbar', gradient: 'from-[#B45309] to-[#B45309]', bg: 'bg-amber-300/10', border: 'border-amber-300/40' },
+  green: { name: 'Esmeralda', gradient: 'from-[#15803D] to-[#15803D]', bg: 'bg-emerald-300/10', border: 'border-emerald-300/40' },
+  blue: { name: 'Índigo', gradient: 'from-[#0D47B8] to-[#0D47B8]', bg: 'bg-indigo-300/10', border: 'border-indigo-300/40' },
 };
 
 export const OPIN_STATUS_OPTIONS = [
@@ -103,6 +104,11 @@ const OPEN_OPIN_STATUSES = new Set(['buscando', 'hablando', 'quiero_mas']);
 const OPIN_ACTIVE_WINDOW_MS = 60 * 24 * 60 * 60 * 1000;
 const OPIN_FEED_QUERY_CAP = 100;
 const OPIN_FEED_DEFAULT_LIMIT = 36;
+// Feed histórico completo (Firebase = SOLO LECTURA).
+// El corpus histórico tiene ~261 posts; antes solo se leían 100 y se ocultaban por ventana de 60 días.
+const OPIN_FEED_MAX_LIMIT = 500;
+const OPIN_FEED_PAGE_SIZE = 300;
+const OPIN_FEED_MAX_PAGES = 12;
 
 export const isValidOpinStatus = (status) => OPIN_STATUS_OPTIONS.some((item) => item.value === status);
 export const isOpenOpinIntentStatus = (status) => OPEN_OPIN_STATUSES.has(status || DEFAULT_OPIN_STATUS);
@@ -133,6 +139,8 @@ export const getReactionTotalFromCounts = (reactionCounts = {}) => (
 
 export const normalizeOpinPost = (post) => ({
   ...post,
+  // Categoría original del documento (null si nunca se definió). No se fuerza a 'crush'.
+  rawType: post?.type ?? null,
   status: isValidOpinStatus(post?.status) ? post.status : DEFAULT_OPIN_STATUS,
   likeCount: Number(post?.likeCount || 0),
   commentCount: Number(post?.commentCount || 0),
@@ -192,7 +200,7 @@ const hydrateOpinPostsWithProfiles = async (posts = []) => {
 
   let publicProfiles = [];
   try {
-    publicProfiles = await getPublicProfilesByIds(userIdsToHydrate);
+    publicProfiles = await getPublicProfilesByIds(userIdsToHydrate, { forceFirebase: true });
   } catch (error) {
     console.warn('[OPIN] No se pudo hidratar perfiles publicos para OPIN:', error?.message || error);
   }
@@ -450,64 +458,44 @@ export const createOpinPost = async (params) => {
 export const getOpinFeed = async (limitCount = OPIN_FEED_DEFAULT_LIMIT) => {
   if (useSupabaseOpin()) return supabaseOpinService.getOpinFeed(limitCount);
   if (!isFirebaseConfigured || !db) return [];
-  const postsRef = collection(db, 'opin_posts');
-  const now = Timestamp.now();
-  const nowMs = now.toMillis();
-  const safeLimit = Math.min(Math.max(limitCount || OPIN_FEED_DEFAULT_LIMIT, 12), OPIN_FEED_DEFAULT_LIMIT);
-  const queryCap = Math.min(Math.max(safeLimit * 3, 36), OPIN_FEED_QUERY_CAP);
 
-  const q = query(
-    postsRef,
-    orderBy('createdAt', 'desc'),
-    limit(queryCap)
+  const safeLimit = Math.min(
+    Math.max(Number(limitCount) || OPIN_FEED_DEFAULT_LIMIT, 12),
+    OPIN_FEED_MAX_LIMIT
   );
 
-  const snapshot = await getDocs(q);
+  // 🔓 Lectura histórica COMPLETA (Firebase = solo lectura).
+  // Antes: orderBy(createdAt) + limit(100) + ventana de 60 días => solo ~16 de ~261 posts visibles.
+  // Ahora: paginación por cursor sobre createdAt desc, sin ventana de caducidad.
+  const postsRef = collection(db, 'opin_posts');
+  const all = [];
+  let cursor = null;
 
-  const all = snapshot.docs.map(d => normalizeOpinPost({ id: d.id, ...d.data() }));
+  for (let page = 0; page < OPIN_FEED_MAX_PAGES; page += 1) {
+    const constraints = [orderBy('createdAt', 'desc'), limit(OPIN_FEED_PAGE_SIZE)];
+    if (cursor) constraints.push(startAfter(cursor));
+    const snapshot = await getDocs(query(postsRef, ...constraints));
+    snapshot.docs.forEach((docSnap) => {
+      all.push(normalizeOpinPost({ id: docSnap.id, ...docSnap.data() }));
+    });
+    if (snapshot.size < OPIN_FEED_PAGE_SIZE) break;
+    cursor = snapshot.docs[snapshot.docs.length - 1];
+  }
 
-  // Estables: isStable === true, isActive, no expiran
-  const stables = all.filter((p) => {
-    if (!p.isActive) return false;
-    if (p.isStable !== true) return false;
-    return true;
+  // Visibilidad: solo se excluye lo desactivado explícitamente (isActive === false).
+  // Los documentos históricos sin campo isActive se conservan.
+  const visibles = all.filter((post) => post.isActive !== false);
+
+  // Orden cronológico real (createdAt desc), estable ante empates.
+  const ordenados = [...visibles].sort((a, b) => {
+    const diff = getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt);
+    if (diff !== 0) return diff;
+    return String(b.id).localeCompare(String(a.id));
   });
 
-  // Todos los posts normales activos (sin aplicar 24h todavía)
-  const normalsAll = all.filter((p) => {
-    if (!p.isActive) return false;
-    if (p.isStable === true) return false;
-    return true;
-  });
+  const posts = await hydrateOpinPostsWithProfiles(ordenados.slice(0, safeLimit));
 
-  // Filtrar posts con más de 60 días de antigüedad (basado en createdAt, no expiresAt)
-  // Esto permite que posts antiguos con expiresAt de 24h (versión anterior) sigan visibles
-  const EXPIRACION_MS = OPIN_ACTIVE_WINDOW_MS;
-  const vigentes = normalsAll.filter((p) => {
-    const createdMs = p.createdAt?.toMillis ? p.createdAt.toMillis() : nowMs;
-    return (nowMs - createdMs) < EXPIRACION_MS;
-  });
-
-  const rankedNormals = [...vigentes].sort((a, b) => {
-    const aOpen = isOpenOpinIntentStatus(a.status) ? 1 : 0;
-    const bOpen = isOpenOpinIntentStatus(b.status) ? 1 : 0;
-    if (aOpen !== bOpen) return bOpen - aOpen;
-
-    const activityDiff = getOpinPostActivityMs(b) - getOpinPostActivityMs(a);
-    if (activityDiff !== 0) return activityDiff;
-
-    const engagementA = Number(a.commentCount || 0) + Number(a.likeCount || 0);
-    const engagementB = Number(b.commentCount || 0) + Number(b.likeCount || 0);
-    if (engagementA !== engagementB) return engagementB - engagementA;
-
-    return Number(b.viewCount || 0) - Number(a.viewCount || 0);
-  });
-
-  const rankedStables = [...stables].sort((a, b) => getOpinPostActivityMs(b) - getOpinPostActivityMs(a));
-  const diversifiedNormals = diversifyOpinPosts(rankedNormals, safeLimit);
-  const posts = await hydrateOpinPostsWithProfiles([...diversifiedNormals, ...rankedStables].slice(0, safeLimit));
-
-  console.log(`📥 [OPIN] Feed priorizado y diverso: ${rankedNormals.length} reales, ${rankedStables.length} estables, ${posts.length} total`);
+  console.log(`📥 [OPIN] Historial completo: ${all.length} leídos, ${visibles.length} visibles, ${posts.length} entregados`);
 
   return posts;
 };
@@ -1222,7 +1210,7 @@ export const addComment = async (postId, commentText) => {
     await dispatchUserNotification('opin_reply', {
       postId,
       commentId: docRef.id,
-    });
+    }, { forceFirebase: true });
   }
 
   track('opin_comment', { post_id: postId, author_id: postData?.userId }, { user: { id: auth.currentUser.uid } }).catch(() => {});
@@ -1638,7 +1626,7 @@ export const addAdminReply = async (postId, text, authorName) => {
     await dispatchUserNotification('opin_reply', {
       postId,
       commentId: docRef.id,
-    });
+    }, { forceFirebase: true });
   }
 
   console.log('🛡️ [OPIN] Respuesta editorial agregada:', docRef.id, 'como Equipo Chactivo');

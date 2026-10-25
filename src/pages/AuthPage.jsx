@@ -192,10 +192,10 @@ const AuthPage = () => {
 
             <Tabs defaultValue="login" className="w-full">
               <TabsList className="grid w-full grid-cols-2 mb-6 bg-gray-800/30">
-                <TabsTrigger value="login" className="data-[state=active]:bg-gray-700 text-gray-400 data-[state=active]:text-white">
+                <TabsTrigger value="login" className="data-[state=active]:bg-primary text-ink-subtle data-[state=active]:text-white">
                   Iniciar Sesión
                 </TabsTrigger>
-                <TabsTrigger value="register" className="data-[state=active]:bg-gray-700 text-gray-400 data-[state=active]:text-white">
+                <TabsTrigger value="register" className="data-[state=active]:bg-primary text-ink-subtle data-[state=active]:text-white">
                   Registrarse
                 </TabsTrigger>
               </TabsList>

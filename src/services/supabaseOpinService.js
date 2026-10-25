@@ -1,4 +1,6 @@
 import { supabase } from '@/config/supabase';
+import { refreshSignedMediaUrl, SUPABASE_MEDIA_BUCKETS } from '@/services/supabaseMediaService';
+import { getSafeProfileMap, getSafeViewerId } from '@/services/r25SafeReadService';
 
 const MAX_POST_LENGTH = 3000;
 const MAX_COMMENT_LENGTH = 1200;
@@ -28,13 +30,18 @@ const normalize = (row = {}, profile = {}) => {
     postId: row.id,
     userId: row.author_id,
     profileId: row.author_id,
-    username: profile.username || 'Usuario',
-    avatar: profile.avatar_url || '',
+    username: profile.username || profile.displayName || 'Usuario',
+    avatar: profile.avatarUrl || profile.avatar_url || '',
+    // La superficie segura entrega comuna, pero no la edad exacta (solo
+    // `age_range`): `age` queda nulo y la tarjeta lo omite.
+    age: profile.age ?? null,
+    comuna: profile.city || profile.comuna || '',
     title: row.title || '',
     text: row.content || '',
     content: row.content || '',
     color: row.color || 'purple',
     status: row.status || 'buscando',
+    rawType: row.type ?? null,
     type: row.type || 'crush',
     contactMethod: row.contact_method || 'chactivo',
     contactValue: row.contact_value || '',
@@ -59,13 +66,36 @@ const normalize = (row = {}, profile = {}) => {
   };
 };
 
+/**
+ * La foto de OPIN se guarda como RUTA de objeto (`<uid>/opin/<archivo>`), no
+ * como URL: las URLs firmadas caducan en 1 hora. Aquí se vuelve a firmar al
+ * leer, igual que hace el Baúl con `refreshSignedMediaUrl`.
+ *
+ * Si el valor guardado ya es una URL absoluta (datos antiguos o de otro
+ * origen), se devuelve tal cual. Si la firma falla —por ejemplo porque la
+ * migración 202608270036 todavía no se ejecutó— se devuelve '' y la tarjeta
+ * cae en su placeholder en vez de mostrar una imagen rota.
+ */
+const hydrateOpinMedia = async (post) => {
+  const raw = String(post?.imageUrl || '').trim();
+  if (!raw) return post;
+  if (/^https?:\/\//i.test(raw)) return post;
+  try {
+    const url = await refreshSignedMediaUrl(SUPABASE_MEDIA_BUCKETS.card, raw);
+    return { ...post, imageUrl: url, imagePath: raw };
+  } catch {
+    return { ...post, imageUrl: '' };
+  }
+};
+
+/** Cross-user identity through the safe surface only; fail-closed per id. */
 const fetchProfiles = async (ids = []) => {
   const client = ensureClient();
   const unique = [...new Set(ids.filter(Boolean))];
   if (!unique.length) return new Map();
-  const { data, error } = await client.from('profiles').select('id, username, avatar_url, age, comuna, profile_role').in('id', unique);
-  if (error) throw error;
-  return new Map((data || []).map((profile) => [profile.id, profile]));
+  const viewerId = await getSafeViewerId(client);
+  if (!viewerId) return new Map();
+  return getSafeProfileMap(client, viewerId, unique);
 };
 
 const fetchPostRows = async (query) => {
@@ -100,12 +130,14 @@ const fetchPostRows = async (query) => {
     reactionMap.set(reaction.post_id, counts);
   });
 
-  return rows.map((row) => normalize({
+  const posts = rows.map((row) => normalize({
     ...row,
     _likedBy: likedIds.has(row.id) && currentUserId ? [currentUserId] : [],
     _reactions: reactionMap.get(row.id) || {},
     reaction_counts: reactionMap.get(row.id) || row.reaction_counts || {},
   }, profiles.get(row.author_id)));
+  // La foto se firma al leer: la ruta guardada no es una URL utilizable.
+  return Promise.all(posts.map(hydrateOpinMedia));
 };
 
 const validatePublicText = (text) => {

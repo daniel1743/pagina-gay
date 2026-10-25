@@ -69,7 +69,7 @@ const FilaPersona = ({ userId, username, avatar, subtitle, icono, iconColor, onV
           {avatar ? (
             <img src={avatar} alt={username} className="w-10 h-10 rounded-full object-cover ring-2 ring-white/10 flex-shrink-0" />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0D47B8] to-[#1560EF] flex items-center justify-center text-white font-bold flex-shrink-0">
               {username?.charAt(0)?.toUpperCase() || '?'}
             </div>
           )}
@@ -138,7 +138,7 @@ const MetricasTarjetaPanel = ({ isOpen, onClose, onRefresh }) => {
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-gray-700 text-gray-400 hover:text-white"
+              className="p-2 rounded-full hover:bg-canvas text-ink-subtle hover:text-ink"
             >
               <X className="w-5 h-5" />
             </button>
@@ -159,7 +159,7 @@ const MetricasTarjetaPanel = ({ isOpen, onClose, onRefresh }) => {
                     <Sparkles className="w-4 h-4" />
                     Tu popularidad
                   </h3>
-                  <div className="rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 p-4">
+                  <div className="rounded-xl bg-gradient-to-r from-[#0E50D0]/20 to-[#0D47B8]/20 border border-cyan-500/30 p-4">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-2xl font-bold text-white">{popularidad?.nivel}</p>

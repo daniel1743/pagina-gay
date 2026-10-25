@@ -369,7 +369,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                   placeholder="Buscar conversaciones..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="border-slate-200 bg-white pl-9 focus-visible:ring-[#1473E6]"
+                  className="border-slate-200 bg-white pl-9 focus-visible:ring-[#1560EF]"
                 />
               </div>
 
@@ -381,7 +381,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                       {sortedAndFilteredNotifications.length} conversaciones
                     </p>
                     {unreadNotifications.length > 0 && (
-                      <span className="rounded-full border border-white/10 bg-[#1473E6] px-2 py-0.5 text-xs font-bold text-white">
+                      <span className="rounded-full border border-line bg-[#1560EF] px-2 py-0.5 text-xs font-bold text-white">
                         {unreadNotifications.length > 99 ? '99+' : unreadNotifications.length}
                       </span>
                     )}
@@ -442,9 +442,9 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                       transition={{ delay: index * 0.05 }}
                       className={`relative rounded-[20px] border p-4 pr-28 transition-colors ${
                         isUnread
-                          ? 'border-[#1473E6]/18 bg-blue-50'
+                          ? 'border-primary/20 bg-primary-soft'
                           : 'border-slate-200 bg-white'
-                      } ${isPinned ? 'shadow-[0_0_0_1px_rgba(20,115,230,0.08)]' : ''} hover:bg-slate-50`}
+                      } ${isPinned ? 'shadow-[0_0_0_1px_rgba(21,96,239,0.08)]' : ''} hover:bg-slate-50`}
                     >
                       {/* 📌 Botón de Pin + Badge No Leído */}
                       <div className="absolute top-2 right-2 z-10 flex items-center gap-1">
@@ -452,7 +452,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                           <motion.span
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="min-w-[20px] rounded-full bg-[#1473E6] px-2 py-1 text-center text-xs font-bold text-white"
+                            className="min-w-[20px] rounded-full bg-[#1560EF] px-2 py-1 text-center text-xs font-bold text-white"
                             style={{ fontSize: '11px' }}
                           >
                             1
@@ -470,7 +470,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                             }}
                             title="Marcar como leída"
                           >
-                            <Check className="h-3.5 w-3.5 text-[#1473E6]" />
+                            <Check className="h-3.5 w-3.5 text-[#1560EF]" />
                           </Button>
                         )}
                         <Button
@@ -483,7 +483,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                           }}
                           title={isPinned ? 'Desfijar' : 'Fijar conversación'}
                         >
-                          <Pin className={`w-3 h-3 ${isPinned ? 'fill-[#1473E6] text-[#1473E6]' : 'text-muted-foreground'}`} />
+                          <Pin className={`w-3 h-3 ${isPinned ? 'fill-[#1560EF] text-[#1560EF]' : 'text-muted-foreground'}`} />
                         </Button>
                         <Button
                           variant="ghost"
@@ -511,7 +511,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                             }
                           }}
                         >
-                          <MessageSquare className="mt-1 h-5 w-5 flex-shrink-0 text-[#1473E6]" />
+                          <MessageSquare className="mt-1 h-5 w-5 flex-shrink-0 text-[#1560EF]" />
                           <div className="flex-1 min-w-0">
                             <p className="font-semibold text-sm text-foreground">
                               Mensaje de {notification.fromUsername || 'un usuario'}
@@ -523,7 +523,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                               {getContextualTimestamp(notification.timestamp)}
                             </p>
                             {notification.chatId && (
-                              <p className="mt-1 flex items-center gap-1 text-xs text-[#1473E6]">
+                              <p className="mt-1 flex items-center gap-1 text-xs text-[#1560EF]">
                                 <ExternalLink className="w-3 h-3" />
                                 Abrir chat privado
                               </p>
@@ -556,14 +556,14 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                               <p className="font-semibold text-sm text-foreground flex items-center gap-1">
                                 {notification.fromUsername}
                                 {(notification.fromIsPremium || notification.fromRole === 'admin') && (
-                                  <CheckCircle className="w-3 h-3 text-[#FFD700]" />
+                                  <CheckCircle className="w-3 h-3 text-primary" />
                                 )}
                                 {notification.fromVerified && !notification.fromIsPremium && notification.fromRole !== 'admin' && (
-                                  <CheckCircle className="w-3 h-3 text-[#1DA1F2]" />
+                                  <CheckCircle className="w-3 h-3 text-primary" />
                                 )}
                               </p>
                               <div className="flex items-center gap-1.5 mt-0.5">
-                                <Video className="w-4 h-4 text-[#1473E6]" />
+                                <Video className="w-4 h-4 text-[#1560EF]" />
                                 <p className="text-sm text-muted-foreground">
                                   quiere conectar en chat privado
                                 </p>
@@ -599,7 +599,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                                 <Button
                                   onClick={() => handleAcceptPrivateChat(notification)}
                                   size="sm"
-                                  className="w-full border-0 bg-[#1473E6] text-white hover:bg-[#0F67D8]"
+                                  className="w-full border-0 bg-[#1560EF] text-white hover:bg-[#0E50D0]"
                                 >
                                   <Check className="w-4 h-4 mr-1" />
                                   Aceptar
@@ -609,7 +609,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                           )}
 
                           {notification.status === 'accepted' && (
-                            <div className="flex items-center gap-2 text-sm text-green-500">
+                            <div className="flex items-center gap-2 text-sm text-active">
                               <Check className="w-4 h-4" />
                               <span>Aceptada - Chat activo</span>
                             </div>
@@ -635,7 +635,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                             onClose();
                           }}
                         >
-                          <MessageCircle className="mt-1 h-5 w-5 flex-shrink-0 text-[#1473E6]" />
+                          <MessageCircle className="mt-1 h-5 w-5 flex-shrink-0 text-[#1560EF]" />
                           <div className="flex-1 min-w-0">
                             <p className="font-semibold text-sm text-foreground">
                               {notification.title || `${notification.fromUsername || 'Alguien'} respondió tu OPIN`}
@@ -651,7 +651,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                             <p className="text-xs font-medium text-muted-foreground mt-2">
                               {getContextualTimestamp(notification.timestamp || notification.createdAt)}
                             </p>
-                            <p className="mt-1 flex items-center gap-1 text-xs text-[#1473E6]">
+                            <p className="mt-1 flex items-center gap-1 text-xs text-[#1560EF]">
                               <ExternalLink className="w-3 h-3" />
                               Ver conversación en OPIN
                             </p>
@@ -672,9 +672,9 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                           }}
                         >
                           {notification.type === 'ticket_resolved' ? (
-                            <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
+                            <CheckCircle2 className="w-5 h-5 text-active flex-shrink-0 mt-1" />
                           ) : (
-                            <Ticket className="w-5 h-5 text-[#1473E6] flex-shrink-0 mt-1" />
+                            <Ticket className="w-5 h-5 text-[#1560EF] flex-shrink-0 mt-1" />
                           )}
                           <div className="flex-1 min-w-0">
                             <p className="font-semibold text-sm text-foreground">
@@ -687,7 +687,7 @@ const NotificationsPanel = ({ isOpen, onClose, notifications, onOpenPrivateChat 
                               {getContextualTimestamp(notification.timestamp || notification.createdAt)}
                             </p>
                             {notification.ticketId && (
-                              <p className="mt-1 flex items-center gap-1 text-xs text-[#1473E6]">
+                              <p className="mt-1 flex items-center gap-1 text-xs text-[#1560EF]">
                                 <ExternalLink className="w-3 h-3" />
                                 Ver ticket
                               </p>

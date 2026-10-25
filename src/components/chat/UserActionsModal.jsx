@@ -536,7 +536,7 @@ const UserActionsModal = ({
                   <CheckCircle className="w-5 h-5 text-[#FFD700]" />
                 )}
                 {targetUser.verified && !targetUser.isPremium && targetUser.role !== 'admin' && (
-                  <CheckCircle className="w-5 h-5 text-[#1DA1F2]" />
+                  <CheckCircle className="w-5 h-5 text-primary" />
                 )}
               </DialogTitle>
               <p className="text-sm text-muted-foreground">
@@ -558,7 +558,7 @@ const UserActionsModal = ({
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                   <Button
                     onClick={handlePrivateChatRequest}
-                    className="h-auto w-full justify-start border-0 bg-[#1473E6] py-3 text-left text-white shadow-[0_8px_20px_rgba(20,115,230,0.22)] hover:bg-[#0F67D8]"
+                    className="h-auto w-full justify-start border-0 bg-[#1560EF] py-3 text-left text-white shadow-[0_8px_20px_rgba(20,115,230,0.22)] hover:bg-[#0E50D0]"
                   >
                     <MessageCircle className="w-5 h-5 mr-3 text-white" />
                     <div className="flex-1">
@@ -584,7 +584,7 @@ const UserActionsModal = ({
                     variant="outline"
                     className="h-auto w-full justify-start rounded-[18px] border border-slate-200 bg-white py-3 text-left hover:bg-slate-50"
                   >
-                    <MessageSquare className="w-5 h-5 mr-3 text-[#1473E6]" />
+                    <MessageSquare className="w-5 h-5 mr-3 text-[#1560EF]" />
                     <div className="flex-1">
                       <p className="font-semibold">Mensaje directo</p>
                       <p className="text-xs text-muted-foreground">
@@ -608,7 +608,7 @@ const UserActionsModal = ({
                     variant="outline"
                     className="h-auto w-full justify-start rounded-[18px] border border-slate-200 bg-white py-3 text-left hover:bg-slate-50"
                   >
-                    <User className="w-5 h-5 mr-3 text-[#1473E6]" />
+                    <User className="w-5 h-5 mr-3 text-[#1560EF]" />
                     <div>
                       <p className="font-semibold">Ver perfil</p>
                       <p className="text-xs text-muted-foreground">
@@ -625,12 +625,12 @@ const UserActionsModal = ({
                     variant="outline"
                     className={`h-auto w-full justify-start rounded-[18px] py-3 text-left ${
                       isFavorite
-                        ? 'border-[#1473E6]/20 bg-[#1473E6]/8'
+                        ? 'border-[#1560EF]/20 bg-[#1560EF]/8'
                         : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}
                   >
                     <Heart
-                      className={`w-5 h-5 mr-3 ${isFavorite ? 'fill-[#1473E6] text-[#1473E6]' : 'text-[#1473E6]'}`}
+                      className={`w-5 h-5 mr-3 ${isFavorite ? 'fill-[#1560EF] text-[#1560EF]' : 'text-[#1560EF]'}`}
                     />
                     <div>
                       <p className="font-semibold">
@@ -652,7 +652,7 @@ const UserActionsModal = ({
                     variant="outline"
                     className="h-auto w-full justify-start rounded-[18px] border border-slate-200 bg-white py-3 text-left hover:bg-slate-50"
                   >
-                    <MessageSquare className="w-5 h-5 mr-3 text-[#1473E6]" />
+                    <MessageSquare className="w-5 h-5 mr-3 text-[#1560EF]" />
                     <div>
                       <p className="font-semibold">Dejar comentario</p>
                       <p className="text-xs text-muted-foreground">
@@ -726,7 +726,7 @@ const UserActionsModal = ({
                         onClick={handleAdminDeleteRoomMessages}
                         variant="outline"
                         disabled={isAdminProcessing}
-                        className="h-auto w-full justify-start border border-blue-200 bg-white py-2.5 text-left text-[#1473E6] hover:bg-blue-50"
+                        className="h-auto w-full justify-start border border-blue-200 bg-white py-2.5 text-left text-[#1560EF] hover:bg-blue-50"
                       >
                         <Trash2 className="w-4 h-4 mr-2" />
                         Vaciar sala actual
@@ -787,7 +787,7 @@ const UserActionsModal = ({
                       ? `Escribe un comentario para ${targetUser.username}...`
                       : `Escribe un mensaje para ${targetUser.username}...`
                   }
-                  className="min-h-[120px] resize-none rounded-[18px] border-slate-200 bg-white focus:border-[#1473E6]"
+                  className="min-h-[120px] resize-none rounded-[18px] border-slate-200 bg-white focus:border-[#1560EF]"
                   maxLength={500}
                 />
 
@@ -812,7 +812,7 @@ const UserActionsModal = ({
                     <Button
                       onClick={handleSendMessage}
                       disabled={!message.trim() || isSending}
-                      className="w-full border-0 bg-[#1473E6] text-white hover:bg-[#0F67D8]"
+                      className="w-full border-0 bg-[#1560EF] text-white hover:bg-[#0E50D0]"
                     >
                       <Send className="w-4 h-4 mr-2" />
                       {isSending ? 'Enviando...' : composeMode === 'comment' ? 'Enviar Comentario' : 'Enviar Mensaje'}

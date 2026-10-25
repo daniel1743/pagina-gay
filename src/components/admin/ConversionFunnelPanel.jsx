@@ -53,7 +53,7 @@ const ConversionFunnelPanel = ({ funnelMetrics }) => {
                 </div>
                 <div className="h-2 rounded-full bg-white/10 overflow-hidden">
                   <div
-                    className="h-2 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500"
+                    className="h-2 rounded-full bg-[#0E50D0]"
                     style={{ width: barWidth }}
                   />
                 </div>

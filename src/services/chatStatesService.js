@@ -13,6 +13,8 @@ import {
 import { db, auth } from '@/config/firebase';
 import { resolveProfileRole } from '@/config/profileRoles';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import { getSafeProfileMap, getSafeViewerId } from '@/services/r25SafeReadService';
+import { getSupabaseProfile } from '@/services/supabaseProfileService';
 
 const STATE_TTL_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_FETCH_LIMIT = 60;
@@ -91,10 +93,10 @@ export const fetchRoomStates = async (roomId, maxItems = DEFAULT_FETCH_LIMIT) =>
     const { data: rows, error } = await supabase.from('room_states').select('*').eq('room_id', roomId).gt('expires_at', new Date().toISOString()).order('updated_at', { ascending: false }).limit(safeLimit);
     if (error) throw error;
     const ids = [...new Set((rows || []).map((row) => row.author_id).filter(Boolean))];
-    const { data: profiles, error: profileError } = ids.length ? await supabase.from('profiles').select('id, username, avatar_url, profile_role').in('id', ids) : { data: [], error: null };
-    if (profileError) throw profileError;
-    const profilesById = new Map((profiles || []).map((profile) => [profile.id, profile]));
-    return (rows || []).map((row) => normalizeState({ id: row.id, data: () => ({ userId: row.author_id, username: profilesById.get(row.author_id)?.username, avatar: profilesById.get(row.author_id)?.avatar_url, roleBadge: row.role_badge || profilesById.get(row.author_id)?.profile_role, message: row.message, createdAt: row.created_at, updatedAt: row.updated_at, expiresAt: row.expires_at }) })).filter(isActiveState);
+    // Historical state authors resolve through the safe surface only.
+    const viewerId = await getSafeViewerId(supabase);
+    const profilesById = viewerId ? await getSafeProfileMap(supabase, viewerId, ids) : new Map();
+    return (rows || []).map((row) => normalizeState({ id: row.id, data: () => ({ userId: row.author_id, username: profilesById.get(row.author_id)?.username, avatar: profilesById.get(row.author_id)?.avatarUrl, roleBadge: row.role_badge || null, message: row.message, createdAt: row.created_at, updatedAt: row.updated_at, expiresAt: row.expires_at }) })).filter(isActiveState);
   }
 
   const statesRef = getStatesCollectionRef(roomId);
@@ -158,8 +160,8 @@ export const publishRoomState = async (roomId, stateData) => {
     const text = String(stateData?.message || '').trim();
     if (!text) throw new Error('state/empty-message');
     if (text.length > 160) throw new Error('state/message-too-long');
-    const { data: profile, error: profileError } = await supabase.from('profiles').select('avatar_url, profile_role, username, is_guest').eq('id', activeUser.id).single();
-    if (profileError) throw profileError;
+    // Self-only profile read (`profile_getOwn`); never a cross-user raw read.
+    const profile = await getSupabaseProfile(activeUser.id);
     const hasRealPhoto = hasRealProfilePhoto(profile?.avatar_url || stateData?.avatar);
     const { count, error: countError } = await supabase.from('room_states').select('id', { count: 'exact', head: true }).eq('author_id', activeUser.id).gte('created_at', new Date(Date.now() - STATE_TTL_MS).toISOString());
     if (countError) throw countError;
@@ -258,10 +260,9 @@ export const fetchStateReactions = async (roomId, stateUserId) => {
     const { data: rows, error } = await supabase.from('room_state_reactions').select('user_id, reaction, updated_at').eq('room_state_id', state.id).order('updated_at', { ascending: false }).limit(200);
     if (error) throw error;
     const ids = [...new Set((rows || []).map((row) => row.user_id).filter(Boolean))];
-    const { data: profiles, error: profileError } = ids.length ? await supabase.from('profiles').select('id, username, avatar_url').in('id', ids) : { data: [], error: null };
-    if (profileError) throw profileError;
-    const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile]));
-    return (rows || []).map((row) => ({ id: row.user_id, userId: row.user_id, username: profileMap.get(row.user_id)?.username || 'Usuario', avatar: profileMap.get(row.user_id)?.avatar_url || '/avatar_por_defecto.jpeg', reaction: row.reaction, updatedAtMs: toMillisSafe(row.updated_at) }));
+    const viewerId = await getSafeViewerId(supabase);
+    const profileMap = viewerId ? await getSafeProfileMap(supabase, viewerId, ids) : new Map();
+    return (rows || []).map((row) => ({ id: row.user_id, userId: row.user_id, username: profileMap.get(row.user_id)?.username || 'Usuario', avatar: profileMap.get(row.user_id)?.avatarUrl || '/avatar_por_defecto.jpeg', reaction: row.reaction, updatedAtMs: toMillisSafe(row.updated_at) }));
   }
   const reactionsRef = getStateReactionsCollectionRef(roomId, stateUserId);
   const q = query(reactionsRef, orderBy('updatedAt', 'desc'), limit(200));

@@ -33,7 +33,7 @@ const PrivateChatRequestModal = ({ request, currentUser, onResponse, onClose }) 
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20"
+            className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink-muted hover:bg-line"
             aria-label="Cerrar aviso"
           >
             <X className="h-4 w-4" />
@@ -80,7 +80,7 @@ const PrivateChatRequestModal = ({ request, currentUser, onResponse, onClose }) 
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20"
+            className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink-muted hover:bg-line"
             aria-label="Cerrar aviso"
           >
             <X className="h-4 w-4" />
@@ -98,12 +98,12 @@ const PrivateChatRequestModal = ({ request, currentUser, onResponse, onClose }) 
             <DialogDescription className="text-muted-foreground">
               {isGroupInvite ? (
                 <>
-                  <span className="font-bold text-cyan-400">{request.from.username}</span> quiere sumar a{' '}
-                  <span className="font-bold text-cyan-400">{requestedUsername}</span> al chat privado actual.
+                  <span className="font-bold text-primary">{request.from.username}</span> quiere sumar a{' '}
+                  <span className="font-bold text-primary">{requestedUsername}</span> al chat privado actual.
                 </>
               ) : (
                 <>
-                  <span className="font-bold text-cyan-400">{request.from.username}</span> te ha invitado a un chat privado.
+                  <span className="font-bold text-primary">{request.from.username}</span> te ha invitado a un chat privado.
                 </>
               )}
             </DialogDescription>

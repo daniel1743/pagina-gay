@@ -31,7 +31,7 @@ const ProCongratsModal = ({ isOpen, onClose, username }) => {
             {/* Botón cerrar */}
             <button
               onClick={onClose}
-              className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-800 text-gray-400 hover:text-white transition-colors"
+              className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-800 text-gray-400 hover:text-ink transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -41,7 +41,7 @@ const ProCongratsModal = ({ isOpen, onClose, username }) => {
               <motion.div
                 animate={{ rotate: [0, -10, 10, -10, 0], scale: [1, 1.1, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
-                className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-[0_0_30px_rgba(251,191,36,0.4)]"
+                className="w-20 h-20 rounded-full bg-[#B45309] flex items-center justify-center shadow-[0_0_30px_rgba(251,191,36,0.4)]"
               >
                 <Zap className="w-10 h-10 text-white" />
               </motion.div>
@@ -49,14 +49,14 @@ const ProCongratsModal = ({ isOpen, onClose, username }) => {
 
             {/* Título */}
             <h2 className="text-2xl font-extrabold text-center mb-1">
-              <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-400 bg-clip-text text-transparent">
+              <span className="bg-[#B45309] bg-clip-text text-transparent">
                 ¡Felicidades, {username}!
               </span>
             </h2>
 
             <p className="text-center text-gray-300 text-sm mb-5">
               Tu participación activa te ha convertido en usuario
-              <span className="inline-flex items-center gap-0.5 mx-1 bg-gradient-to-r from-amber-500 to-orange-500 text-[10px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
+              <span className="inline-flex items-center gap-0.5 mx-1 bg-[#B45309] text-[10px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
                 <Zap className="w-2.5 h-2.5" />PRO
               </span>
             </p>
@@ -99,7 +99,7 @@ const ProCongratsModal = ({ isOpen, onClose, username }) => {
             <motion.button
               whileTap={{ scale: 0.97 }}
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-sm hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg shadow-amber-500/20"
+              className="w-full py-3 rounded-xl bg-[#B45309] text-white font-bold text-sm hover:from-[#B45309] hover:to-[#B45309] transition-all shadow-lg shadow-amber-500/20"
             >
               ¡Genial, gracias!
             </motion.button>

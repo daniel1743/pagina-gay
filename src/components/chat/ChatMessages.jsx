@@ -11,6 +11,7 @@ import { traceEvent, TRACE_EVENTS, isMessageTraceEnabled } from '@/utils/message
 import { getBadgeConfig } from '@/services/badgeService';
 import { getProfileRoleBadgeMeta } from '@/config/profileRoles';
 import { getSafeAvatarSrc, handleAvatarImageError } from '@/utils/avatar';
+import { DotsLoader } from '@/components/brand/DotsLoader';
 import './ChatMessages.css';
 
 const isSeededUserId = (userId = '') => String(userId || '').startsWith('seed_user_');
@@ -764,29 +765,31 @@ const ChatMessages = ({
             {isLoadingMessages ? (
               <div className="space-y-5">
                 <div className="text-center">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-purple-500 mx-auto mb-2"></div>
-                  <p className="text-sm text-gray-500">{loadingCopy.title}</p>
-                  <p className="text-xs text-gray-400 mt-1">{loadingCopy.hint}</p>
+                  <div className="mb-2 flex justify-center text-primary">
+                    <DotsLoader size="md" label="Cargando mensajes" />
+                  </div>
+                  <p className="text-sm text-ink-muted">{loadingCopy.title}</p>
+                  <p className="text-xs text-ink-subtle mt-1">{loadingCopy.hint}</p>
                 </div>
 
                 <div className="space-y-3 opacity-80">
                   <div className="flex items-end gap-2">
-                    <div className="h-8 w-8 rounded-full bg-white/10 animate-pulse"></div>
-                    <div className="h-14 w-[68%] rounded-2xl rounded-bl-md bg-white/10 animate-pulse"></div>
+                    <div className="h-8 w-8 rounded-full bg-line animate-pulse"></div>
+                    <div className="h-14 w-[68%] rounded-2xl rounded-bl-md bg-line animate-pulse"></div>
                   </div>
                   <div className="flex justify-end">
-                    <div className="h-12 w-[48%] rounded-2xl rounded-br-md bg-cyan-500/10 animate-pulse"></div>
+                    <div className="h-12 w-[48%] rounded-2xl rounded-br-md bg-primary-soft animate-pulse"></div>
                   </div>
                   <div className="flex items-end gap-2">
-                    <div className="h-8 w-8 rounded-full bg-white/10 animate-pulse"></div>
-                    <div className="h-16 w-[74%] rounded-2xl rounded-bl-md bg-white/10 animate-pulse"></div>
+                    <div className="h-8 w-8 rounded-full bg-line animate-pulse"></div>
+                    <div className="h-16 w-[74%] rounded-2xl rounded-bl-md bg-line animate-pulse"></div>
                   </div>
                 </div>
               </div>
             ) : (
               <div className="text-center">
-                <p className="text-sm text-gray-500">Aún no hay mensajes en esta sala.</p>
-                <p className="text-xs text-gray-400 mt-1">Sé el primero en escribir.</p>
+                <p className="text-sm text-ink-muted">Aún no hay mensajes en esta sala.</p>
+                <p className="text-xs text-ink-subtle mt-1">Sé el primero en escribir.</p>
               </div>
             )}
           </div>
@@ -966,7 +969,7 @@ const ChatMessages = ({
                             decoding="async"
                             fetchPriority="low"
                           />
-                          <AvatarFallback className="bg-gradient-to-br from-purple-500 to-pink-500 text-white text-xs">
+                          <AvatarFallback className="bg-gradient-to-br from-[#0D47B8] to-[#1560EF] text-white text-xs">
                             {group.username?.[0]?.toUpperCase() || '?'}
                           </AvatarFallback>
                         </Avatar>

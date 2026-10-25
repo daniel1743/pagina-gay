@@ -380,7 +380,7 @@ export const GuestUsernameModal = ({
             width: '100%', 
             maxHeight: '90vh', 
             overflowY: 'auto',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
             fontFamily: 'Arial, sans-serif',
             padding: '40px',
             boxSizing: 'border-box'
@@ -398,7 +398,7 @@ export const GuestUsernameModal = ({
               textAlign: 'center'
             }}
           >
-            <h1 style={{ fontSize: '38px', fontWeight: 'bold', color: '#667eea', marginBottom: '8px' }}>
+            <h1 style={{ fontSize: '38px', fontWeight: 'bold', color: '#0D47B8', marginBottom: '8px' }}>
               Chatea YA
             </h1>
             <p style={{ fontSize: '18px', color: '#555', marginBottom: '8px', fontWeight: '600' }}>
@@ -430,7 +430,7 @@ export const GuestUsernameModal = ({
                     width: '100%',
                     padding: '16px',
                     fontSize: '18px',
-                    border: '2px solid #667eea',
+                    border: '2px solid #0D47B8',
                     borderRadius: '12px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -463,7 +463,7 @@ export const GuestUsernameModal = ({
                     width: '100%',
                     padding: '14px',
                     fontSize: '16px',
-                    border: '2px solid #667eea',
+                    border: '2px solid #0D47B8',
                     borderRadius: '12px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -494,7 +494,7 @@ export const GuestUsernameModal = ({
                         width: '100%',
                         padding: '14px',
                         fontSize: '16px',
-                        border: '2px solid #667eea',
+                        border: '2px solid #0D47B8',
                         borderRadius: '12px',
                         outline: 'none',
                         boxSizing: 'border-box',
@@ -534,7 +534,7 @@ export const GuestUsernameModal = ({
                         width: '100%',
                         padding: '14px',
                         fontSize: '16px',
-                        border: '2px solid #667eea',
+                        border: '2px solid #0D47B8',
                         borderRadius: '12px',
                         outline: 'none',
                         boxSizing: 'border-box',
@@ -572,7 +572,7 @@ export const GuestUsernameModal = ({
                     width: '100%',
                     padding: '14px',
                     fontSize: '16px',
-                    border: '2px solid #667eea',
+                    border: '2px solid #0D47B8',
                     borderRadius: '12px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -635,7 +635,7 @@ export const GuestUsernameModal = ({
                     color: 'white',
                     background: isLoading || !canSubmit
                       ? 'linear-gradient(135deg, #999 0%, #888 100%)'
-                      : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                      : 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
                     border: 'none',
                     borderRadius: '12px',
                     cursor: isLoading || !canSubmit ? 'not-allowed' : 'pointer',

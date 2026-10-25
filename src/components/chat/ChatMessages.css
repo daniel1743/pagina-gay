@@ -190,7 +190,7 @@
 
 .message-context-pill.other {
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   border: 1px solid rgba(20, 115, 230, 0.14) !important;
 }
 
@@ -215,7 +215,7 @@
 
   .message-context-pill.other {
     background: rgba(20, 115, 230, 0.14) !important;
-    color: #b8d4ff !important;
+    color: #EBF2FE !important;
     border-color: rgba(20, 115, 230, 0.22) !important;
   }
 
@@ -240,7 +240,7 @@
 
 .dark .message-context-pill.other {
   background: rgba(20, 115, 230, 0.14) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
   border-color: rgba(20, 115, 230, 0.22) !important;
 }
 
@@ -360,7 +360,7 @@
 
 .message-intent-chip.intent {
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   border: 1px solid rgba(20, 115, 230, 0.12) !important;
 }
 
@@ -378,7 +378,7 @@
 
 .dark .message-intent-chip.intent {
   background: rgba(20, 115, 230, 0.16) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
   border-color: rgba(20, 115, 230, 0.24) !important;
 }
 
@@ -444,7 +444,7 @@
 }
 
 .message-bubble-meta-label.intent {
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
 }
 
 .message-bubble-meta-label.available {
@@ -476,7 +476,7 @@
 }
 
 .dark .message-bubble-meta-label.intent {
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 .dark .message-bubble-meta-label.available {
@@ -498,7 +498,7 @@
 .message-group:hover .message-private-trigger,
 .message-private-trigger:focus-visible {
   opacity: 0.72 !important;
-  color: #1473e6 !important;
+  color: #1560EF !important;
   background: rgba(20, 115, 230, 0.06) !important;
   transform: translateY(-1px) !important;
 }
@@ -511,7 +511,7 @@
 .dark .message-group:hover .message-private-trigger,
 .dark .message-private-trigger:focus-visible {
   background: rgba(20, 115, 230, 0.1) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 .message-discovery-hint {
@@ -525,7 +525,7 @@
   border-radius: 999px !important;
   border: 1px solid rgba(20, 115, 230, 0.12) !important;
   background: rgba(255, 255, 255, 0.94) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
@@ -549,7 +549,7 @@
 
 .dark .message-discovery-hint {
   background: rgba(23, 27, 34, 0.92) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
   border-color: rgba(20, 115, 230, 0.18) !important;
 }
 
@@ -580,7 +580,7 @@
   font-size: 12px !important;
   font-weight: 800 !important;
   letter-spacing: 0.01em !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
 }
 
 .message-usage-guide-close {
@@ -613,7 +613,7 @@
 }
 
 .dark .message-usage-guide-title {
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 .dark .message-usage-guide-copy {
@@ -647,7 +647,7 @@
   padding: 3px 8px !important;
   border-radius: 999px !important;
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.04em !important;
@@ -674,7 +674,7 @@
   border-radius: 999px !important;
   border: 1px solid rgba(20, 115, 230, 0.14) !important;
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   transition: transform 0.16s ease, background 0.16s ease !important;
@@ -695,7 +695,7 @@
 
 .dark .message-opportunity-banner-kicker {
   background: rgba(20, 115, 230, 0.16) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 .dark .message-opportunity-banner-subtitle {
@@ -704,7 +704,7 @@
 
 .dark .message-opportunity-banner-action {
   background: rgba(20, 115, 230, 0.16) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
   border-color: rgba(20, 115, 230, 0.22) !important;
 }
 
@@ -715,7 +715,7 @@
   border-radius: 999px !important;
   border: 1px solid rgba(20, 115, 230, 0.14) !important;
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   font-size: 10px !important;
   font-weight: 600 !important;
 }
@@ -723,7 +723,7 @@
 .dark .message-comuna-chip {
   border-color: rgba(20, 115, 230, 0.22) !important;
   background: rgba(20, 115, 230, 0.14) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -863,7 +863,7 @@
   border-radius: 999px !important;
   border: 1px solid rgba(20, 115, 230, 0.14) !important;
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   line-height: 1.1 !important;
@@ -879,7 +879,7 @@
 .message-own-seeking-option.selected {
   border-color: rgba(20, 115, 230, 0.22) !important;
   background: rgba(20, 115, 230, 0.16) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
 }
 
 .message-own-seeking-option:disabled {
@@ -900,7 +900,7 @@
 .dark .message-own-seeking-option {
   border-color: rgba(20, 115, 230, 0.2) !important;
   background: rgba(20, 115, 230, 0.14) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 .dark .message-own-seeking-option:hover:not(:disabled) {
@@ -1019,7 +1019,7 @@
   font-size: 11px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
   background: rgba(20, 115, 230, 0.07) !important;
   border: 1px solid rgba(20, 115, 230, 0.16) !important;
   backdrop-filter: blur(8px) !important;
@@ -1102,7 +1102,7 @@
 
 .message-quick-action.primary {
   background: rgba(20, 115, 230, 0.08) !important;
-  color: #0f67d8 !important;
+  color: #0E50D0 !important;
 }
 
 .dark .message-quick-action {
@@ -1118,7 +1118,7 @@
 
 .dark .message-quick-action.primary {
   background: rgba(20, 115, 230, 0.16) !important;
-  color: #b8d4ff !important;
+  color: #EBF2FE !important;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -388,7 +388,7 @@ export default function ModerationAlerts() {
               </div>
               <div>
                 <div className="text-sm text-slate-400">Mensaje</div>
-                <div className="bg-slate-900/50 rounded p-3 text-white font-mono text-sm">
+                <div className="bg-slate-900/50 rounded p-3 text-ink font-mono text-sm">
                   {selectedAlert.message}
                 </div>
               </div>

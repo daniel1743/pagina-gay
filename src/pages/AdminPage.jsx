@@ -990,7 +990,7 @@ const AdminPage = () => {
             {!user?._isUsingGenericIdentity && (
               <Button
                 onClick={switchToGenericIdentity}
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold"
+                className="bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white font-semibold"
               >
                 <User className="w-4 h-4 mr-2" />
                 Cambiar a Usuario Genérico
@@ -1013,7 +1013,7 @@ const AdminPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
             Panel de Administración
           </h1>
           <p className="text-muted-foreground">
@@ -1374,7 +1374,7 @@ const AdminPage = () => {
                 <div className="flex gap-2">
                   <Button
                     onClick={() => navigate('/admin/tickets')}
-                    className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold"
+                    className="bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white font-bold"
                   >
                     <Ticket className="w-4 h-4 mr-2" />
                     Ir al Sistema Completo de Tickets
@@ -1524,7 +1524,7 @@ const AdminPage = () => {
               )}
 
               {/* Buscador de Usuarios para Sancionar */}
-              <div className="mb-6 glass-effect p-6 rounded-xl border border-red-500/30 bg-gradient-to-br from-red-500/10 to-orange-500/10">
+              <div className="mb-6 glass-effect p-6 rounded-xl border border-red-500/30 bg-gradient-to-br from-[#D92D20]/10 to-[#B45309]/10">
                 <h3 className="text-xl font-bold mb-4">
                   Buscar Usuario para Sancionar
                 </h3>
@@ -1741,7 +1741,7 @@ const AdminPage = () => {
               </div>
 
               {/* Buscador de Usuarios para Recompensar */}
-              <div className="mb-6 glass-effect p-6 rounded-xl border border-green-500/30 bg-gradient-to-br from-green-500/10 to-emerald-500/10">
+              <div className="mb-6 glass-effect p-6 rounded-xl border border-green-500/30 bg-gradient-to-br from-[#15803D]/10 to-[#15803D]/10">
                 <h3 className="text-xl font-bold mb-4">
                   Buscar Usuario para Recompensar
                 </h3>
@@ -1804,7 +1804,7 @@ const AdminPage = () => {
                         <Button
                           size="sm"
                           onClick={() => handleSelectUserForReward(foundUser)}
-                          className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white"
+                          className="bg-[#15803D] hover:from-[#15803D] hover:to-[#15803D] text-white"
                         >
                           <Gift className="w-4 h-4 mr-1" />
                           Premiar
@@ -1865,7 +1865,7 @@ const AdminPage = () => {
                             className="border-b border-border hover:bg-muted/50 transition-colors"
                           >
                             <td className="py-4 px-4">
-                              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 text-black font-bold text-sm">
+                              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#B45309] text-black font-bold text-sm">
                                 {index + 1}
                               </div>
                             </td>
@@ -1899,7 +1899,7 @@ const AdminPage = () => {
                               <Button
                                 size="sm"
                                 onClick={() => handleSelectUserForReward(topUser)}
-                                className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white"
+                                className="bg-[#15803D] hover:from-[#15803D] hover:to-[#15803D] text-white"
                               >
                                 <Gift className="w-4 h-4 mr-1" />
                                 Premiar
@@ -2572,7 +2572,7 @@ const AdminPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="glass-effect rounded-2xl border border-pink-500/30 p-6 bg-gradient-to-br from-pink-500/10 to-purple-500/10"
+              className="glass-effect rounded-2xl border border-pink-500/30 p-6 bg-gradient-to-br from-[#1560EF]/10 to-[#0D47B8]/10"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -2612,7 +2612,7 @@ const AdminPage = () => {
                     }
                   }}
                   disabled={isSendingWelcome}
-                  className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-bold px-6 py-3"
+                  className="bg-gradient-to-r from-[#1560EF] to-[#0D47B8] hover:from-[#1560EF] hover:to-[#0D47B8] text-white font-bold px-6 py-3"
                 >
                   {isSendingWelcome ? (
                     <>

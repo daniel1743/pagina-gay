@@ -18,6 +18,7 @@ import {
   deleteOpinPost,
 } from '@/services/opinService';
 import { actualizarTarjeta } from '@/services/tarjetaService';
+import { uploadOpinPhotoToSupabase } from '@/services/supabaseMediaService';
 import { ENABLE_BAUL } from '@/config/featureFlags';
 import { toast } from '@/components/ui/use-toast';
 import { sanitizeOpinPublicText } from '@/services/opinSafetyService';
@@ -42,6 +43,11 @@ const OpinComposerPage = () => {
   const [activeIntentToReplace, setActiveIntentToReplace] = useState(null);
   const [replacingIntent, setReplacingIntent] = useState(false);
   const [publishToBaul, setPublishToBaul] = useState(false);
+  // Foto de la publicación: se guarda la RUTA del objeto, no una URL.
+  const [imagePath, setImagePath] = useState('');
+  const [imagePreview, setImagePreview] = useState('');
+  const [imageError, setImageError] = useState('');
+  const [loadingPhoto, setLoadingPhoto] = useState(false);
   const isEditing = Boolean(editingPostId);
 
   const charCount = text.length;
@@ -119,12 +125,50 @@ const OpinComposerPage = () => {
       setType(post.type || 'crush');
       setContactMethod(post.contactMethod || 'chactivo');
       setContactValue(post.contactValue || '');
+      // La foto viene ya firmada por el feed; se conserva la ruta para no
+      // perderla al guardar, y la URL solo sirve como vista previa.
+      setImagePath(post.imagePath || '');
+      setImagePreview(post.imageUrl || '');
     } catch (error) {
       toast({ description: error?.message || 'No se pudo cargar la intención.', variant: 'destructive' });
       navigate('/opin');
     } finally {
       setLoadingExisting(false);
     }
+  };
+
+  /**
+   * Sube la foto elegida y guarda la RUTA devuelta.
+   * Se sube en el momento de elegirla (no al enviar) para que el usuario vea
+   * de inmediato si su archivo sirve, y para no bloquear el envío.
+   */
+  const handlePhotoChange = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ''; // permite volver a elegir el mismo archivo
+    if (!file) return;
+
+    setImageError('');
+    setLoadingPhoto(true);
+    try {
+      const uploaded = await uploadOpinPhotoToSupabase(file);
+      setImagePath(uploaded.path);
+      // Vista previa local: no gastamos otra firma para mostrarla.
+      setImagePreview(URL.createObjectURL(file));
+    } catch (error) {
+      const message = error?.message === 'SUPABASE_NOT_CONFIGURED'
+        ? 'El servidor de imágenes no está configurado.'
+        : 'No se pudo subir la foto. Usa JPG, PNG o WebP de hasta 10 MB.';
+      setImageError(message);
+    } finally {
+      setLoadingPhoto(false);
+    }
+  };
+
+  const handlePhotoRemove = () => {
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImagePreview('');
+    setImagePath('');
+    setImageError('');
   };
 
   const handleSubmit = async (e) => {
@@ -141,6 +185,7 @@ const OpinComposerPage = () => {
           type,
           contactMethod,
           contactValue,
+          imageUrl: imagePath,
         });
         toast({ description: 'Intención actualizada' });
       } else {
@@ -151,6 +196,7 @@ const OpinComposerPage = () => {
           type,
           contactMethod,
           contactValue,
+          imageUrl: imagePath,
           userProfile: {
             username: userProfile?.username || user?.displayName || 'Anónimo',
             avatar: userProfile?.avatar || user?.photoURL || '',
@@ -340,6 +386,51 @@ const OpinComposerPage = () => {
               </span>
             </label>
           )}
+
+          {/* Foto de la publicación (opcional). Sin foto, la tarjeta muestra
+              el avatar del perfil y la leyenda "Sin foto de perfil". */}
+          <div className="px-4 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Foto <span className="font-normal normal-case">(opcional)</span>
+            </p>
+
+            {imagePreview ? (
+              <div className="relative overflow-hidden rounded-2xl border border-line">
+                <img
+                  src={imagePreview}
+                  alt="Vista previa de tu foto"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={handlePhotoRemove}
+                  className="absolute right-2 top-2 rounded-full bg-surface/95 px-3 py-1.5 text-xs font-semibold text-danger shadow-card transition-colors hover:bg-danger-soft"
+                >
+                  Quitar
+                </button>
+              </div>
+            ) : (
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-line-strong bg-canvas px-4 py-6 text-sm font-medium text-ink-muted transition-colors hover:bg-surface">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handlePhotoChange}
+                  disabled={loadingPhoto}
+                  className="sr-only"
+                />
+                {loadingPhoto ? 'Subiendo…' : 'Elegir una foto'}
+              </label>
+            )}
+
+            {imageError && (
+              <p className="text-[11px] font-medium text-danger">{imageError}</p>
+            )}
+            {!imageError && !imagePath && !loadingPhoto && (
+              <p className="text-[11px] text-muted-foreground">
+                Se muestra arriba de tu nota en la tarjeta. JPG, PNG o WebP, hasta 10 MB.
+              </p>
+            )}
+          </div>
 
           {/* Selector de Categoría / Tipo */}
           <div className="px-4 space-y-2">

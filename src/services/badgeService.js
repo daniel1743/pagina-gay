@@ -60,13 +60,10 @@ const badgeCache = new Map();
 export async function getUserBadge(userId) {
   if (!userId) return 'Nuevo';
   if (isSupabaseAuthEnabled()) {
-    const cached = badgeCache.get(userId);
-    if (cached && (Date.now() - cached._at) < 300_000) return cached.badge;
-    try {
-      const { data, error } = await supabase.from('profiles').select('badge').eq('id', userId).maybeSingle();
-      if (error) throw error;
-      const badge = data?.badge || 'Nuevo'; badgeCache.set(userId, { badge, _at: Date.now() }); return badge;
-    } catch (err) { console.warn('[BADGE] Error leyendo badge Supabase:', err.message); return 'Nuevo'; }
+    // The legacy raw `profiles.badge` read is retired: `badge` is not part of
+    // the safe surface and this helper has no callers. Until a safe badge
+    // surface exists (R7) the neutral value is returned.
+    return 'Nuevo';
   }
 
   // Cache local

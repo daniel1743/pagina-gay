@@ -476,7 +476,7 @@ const ChatSidebar = ({
                   onError={handleLogoError}
                 />
               ) : (
-                <div className="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg">
+                <div className="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-[#0D47B8] to-[#1560EF] rounded-lg">
                   <span className="text-white font-bold text-lg">C</span>
                 </div>
               )}
@@ -669,7 +669,7 @@ const ChatSidebar = ({
                 <p className="text-sm font-semibold text-foreground truncate flex items-center gap-1">
                   {user.username}
                   {hasProVisual && (
-                    <span className="inline-flex items-center gap-0.5 bg-gradient-to-r from-amber-500 to-orange-500 text-[8px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-0.5 bg-[#B45309] text-[8px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
                       PRO
                     </span>
                   )}
@@ -677,7 +677,7 @@ const ChatSidebar = ({
                     <CheckCircle className="w-3 h-3 text-[#FFD700] flex-shrink-0" />
                   )}
                   {user.verified && !user.isPremium && user.role !== 'admin' && (
-                    <CheckCircle className="w-3 h-3 text-[#1DA1F2] flex-shrink-0" />
+                    <CheckCircle className="w-3 h-3 text-primary flex-shrink-0" />
                   )}
                 </p>
                 <motion.p
@@ -745,7 +745,7 @@ const ChatSidebar = ({
                   onError={handleLogoError}
                 />
               ) : (
-                <div className="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg">
+                <div className="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-[#0D47B8] to-[#1560EF] rounded-lg">
                   <span className="text-white font-bold text-lg">C</span>
                 </div>
               )}
@@ -1104,7 +1104,7 @@ const ChatSidebar = ({
                 <p className="text-sm font-semibold text-foreground truncate flex items-center gap-1">
                   {user.username}
                   {hasProVisual && (
-                    <span className="inline-flex items-center gap-0.5 bg-gradient-to-r from-amber-500 to-orange-500 text-[8px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-0.5 bg-[#B45309] text-[8px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
                       PRO
                     </span>
                   )}
@@ -1112,7 +1112,7 @@ const ChatSidebar = ({
                     <CheckCircle className="w-3 h-3 text-[#FFD700] flex-shrink-0" />
                   )}
                   {user.verified && !user.isPremium && user.role !== 'admin' && (
-                    <CheckCircle className="w-3 h-3 text-[#1DA1F2] flex-shrink-0" />
+                    <CheckCircle className="w-3 h-3 text-primary flex-shrink-0" />
                   )}
                 </p>
                 <motion.p

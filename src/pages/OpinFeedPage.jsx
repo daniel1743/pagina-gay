@@ -1,4 +1,3 @@
-import { HugeiconsIcon } from '@hugeicons/react';
 /**
  * OpinFeedPage - OPIN con señales de retorno
  */
@@ -6,8 +5,9 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Plus, Sparkles, RefreshCw, Eye, UserPlus, ArrowLeft, MessageCircle, PencilLine, PauseCircle, Clock3 } from 'lucide-react';
+import { Plus, Sparkles, Eye, UserPlus, MessageCircle, PencilLine, PauseCircle, Clock3 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useOpinFilters } from '@/contexts/OpinFiltersContext';
 import {
   getOpinFeed,
   canCreatePost,
@@ -25,39 +25,14 @@ import {
 import { requestNotificationPermission, canRequestPush, isPushEnabled } from '@/services/pushNotificationService';
 import { sendPrivateChatRequestFromOpin } from '@/services/socialService';
 import OpinCard from '@/components/opin/OpinCard';
+import OpinCardSkeleton from '@/components/opin/OpinCardSkeleton';
 import OpinCommentsModal from '@/components/opin/OpinCommentsModal';
 import { toast } from '@/components/ui/use-toast';
 import { trackPageView, trackPageExit, track } from '@/services/eventTrackingService';
 import { sanitizeOpinPublicText } from '@/services/opinSafetyService';
 import { getSafeAvatarSrc, handleAvatarImageError } from '@/utils/avatar';
 
-import {
-  EarthIcon,
-  CrownIcon,
-  FireIcon,
-  UserGroupIcon,
-  BubbleChatIcon,
-  Calendar01Icon,
-  City01Icon,
-  CircleQuestionMarkIcon,
-  HeartIcon,
-  FlashIcon
-} from '@hugeicons/core-free-icons';
-
-const CATEGORY_FILTERS = [
-  { id: 'all', label: 'Todos', icon: EarthIcon, activeClass: 'bg-cyan-300/10 text-cyan-100 border border-cyan-300/40 shadow-[0_0_16px_rgba(34,211,238,0.14)]' },
-  { id: 'crush', label: 'Busco conocer', icon: CrownIcon, activeClass: 'bg-fuchsia-300/10 text-fuchsia-100 border border-fuchsia-300/40 shadow-[0_0_16px_rgba(217,70,239,0.14)]' },
-  { id: 'conversar', label: 'Conversar', icon: BubbleChatIcon, activeClass: 'bg-blue-300/10 text-blue-100 border border-blue-300/40 shadow-[0_0_16px_rgba(96,165,250,0.14)]' },
-  { id: 'encuentro', label: 'Encuentro', icon: FireIcon, activeClass: 'bg-amber-300/10 text-amber-100 border border-amber-300/40 shadow-[0_0_16px_rgba(245,158,11,0.14)]' },
-  { id: 'evento', label: 'Evento', icon: Calendar01Icon, activeClass: 'bg-emerald-300/10 text-emerald-100 border border-emerald-300/40 shadow-[0_0_16px_rgba(16,185,129,0.14)]' },
-  { id: 'comunidad', label: 'Comunidad', icon: City01Icon, activeClass: 'bg-indigo-300/10 text-indigo-100 border border-indigo-300/40 shadow-[0_0_16px_rgba(129,140,248,0.14)]' },
-  { id: 'pregunta', label: 'Pregunta', icon: CircleQuestionMarkIcon, activeClass: 'bg-yellow-300/10 text-yellow-100 border border-yellow-300/40 shadow-[0_0_16px_rgba(234,179,8,0.14)]' },
-  { id: 'relacion', label: 'Relación', icon: HeartIcon, activeClass: 'bg-rose-300/10 text-rose-100 border border-rose-300/40 shadow-[0_0_16px_rgba(244,63,94,0.14)]' },
-  { id: 'casual', label: 'Casual', icon: FlashIcon, activeClass: 'bg-violet-300/10 text-violet-100 border border-violet-300/40 shadow-[0_0_16px_rgba(139,92,246,0.14)]' },
-  { id: 'amistad', label: 'Amistad', icon: UserGroupIcon, activeClass: 'bg-teal-300/10 text-teal-100 border border-teal-300/40 shadow-[0_0_16px_rgba(20,184,166,0.14)]' }
-];
-
-const OPIN_FEED_LIMIT = 36;
+const OPIN_FEED_LIMIT = 500; // feed histórico completo (Firebase solo lectura)
 const FOLLOWED_STORAGE_PREFIX = 'opin:followed_posts:';
 const LAST_VISIT_STORAGE_PREFIX = 'opin:last_visit_at:';
 const SNAPSHOT_STORAGE_PREFIX = 'opin:own_snapshot:';
@@ -188,8 +163,13 @@ const OpinFeedPage = () => {
   const [pushEnabled, setPushEnabled] = useState(isPushEnabled());
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [activatingPush, setActivatingPush] = useState(false);
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedTypeFilter, setSelectedTypeFilter] = useState('all'); // 'all' | 'crush' | 'encuentro' | 'amistad'
+  const {
+    activeFilter,
+    selectedTypeFilter,
+    publishMeta,
+    registerViewChangeHandler,
+    registerOpenIntentHandler,
+  } = useOpinFilters();
   const [followedPostIds, setFollowedPostIds] = useState([]);
   const [previousVisitAt, setPreviousVisitAt] = useState(0);
   const [activitySummary, setActivitySummary] = useState(null);
@@ -461,7 +441,7 @@ const OpinFeedPage = () => {
     let timeoutId;
     try {
       const timeout = new Promise((_, reject) => {
-        timeoutId = setTimeout(() => reject(new Error('OPIN está tardando demasiado en responder.')), 12000);
+        timeoutId = setTimeout(() => reject(new Error('OPIN está tardando demasiado en responder.')), 25000);
       });
       const feedPosts = await Promise.race([getOpinFeed(OPIN_FEED_LIMIT), timeout]);
       setPosts(feedPosts);
@@ -748,10 +728,14 @@ const OpinFeedPage = () => {
     navigate(`/opin/new?edit=${myActiveIntent.id}`);
   };
 
-  const handleFilterChange = (nextFilter) => {
-    setActiveFilter(nextFilter);
+  // El estado de vista vive en OpinFiltersContext (fuente unica de verdad).
+  // Aqui solo queda el tracking, registrado como handler del contexto.
+  const handleFilterChange = useCallback((nextFilter) => {
     track('opin_filter_change', { filter: nextFilter }, { user }).catch(() => {});
-  };
+  }, [user]);
+
+  useEffect(() => registerViewChangeHandler(handleFilterChange), [registerViewChangeHandler, handleFilterChange]);
+  useEffect(() => registerOpenIntentHandler(handleCreatePost), [registerOpenIntentHandler, handleCreatePost]);
 
   const handleToggleFollow = async (post) => {
     if (isReadOnlyMode) {
@@ -806,13 +790,14 @@ const OpinFeedPage = () => {
     [...posts].sort((a, b) => getTimestampMs(b.createdAt) - getTimestampMs(a.createdAt))
   ), [posts]);
 
-  const filters = [
-    { id: 'all', label: 'Para ti', count: posts.length },
-    { id: 'recent', label: 'Más recientes', count: posts.length },
-    { id: 'new_activity', label: 'Actividad nueva', count: newActivityPosts.length },
-    { id: 'followed', label: 'Seguidos', count: followedPosts.length },
-    ...(currentUserId ? [{ id: 'mine', label: 'Mis intenciones', count: ownPosts.length }] : []),
-  ];
+  // Contadores que pinta el navbar; el feed sigue siendo el dueno de los datos.
+  const viewCounts = useMemo(() => ({
+    all: posts.length,
+    recent: posts.length,
+    new_activity: newActivityPosts.length,
+    followed: followedPosts.length,
+    mine: ownPosts.length,
+  }), [posts.length, newActivityPosts.length, followedPosts.length, ownPosts.length]);
 
   const filteredPosts = useMemo(() => {
     let base = [];
@@ -835,10 +820,33 @@ const OpinFeedPage = () => {
     }
 
     if (selectedTypeFilter !== 'all') {
-      return base.filter((p) => p.type === selectedTypeFilter);
+      // Categorías basadas en el `type` ORIGINAL del documento (rawType),
+      // para que los posts históricos sin categoría no desaparezcan bajo 'crush'.
+      if (selectedTypeFilter === 'none') {
+        return base.filter((p) => p.rawType == null);
+      }
+      return base.filter((p) => p.rawType === selectedTypeFilter);
     }
     return base;
   }, [activeFilter, selectedTypeFilter, posts, recentPosts, newActivityPosts, followedPosts, ownPosts]);
+
+  // Publica los contadores al navbar sin duplicar estado.
+  useEffect(() => {
+    publishMeta({
+      viewCounts,
+      noteCount: filteredPosts.length,
+      canUseMineFilter: Boolean(currentUserId),
+      canOpenIntent: !isReadOnlyMode,
+      intentCtaLabel: myActiveIntent ? 'Editar intención' : 'Abrir intención',
+    });
+  }, [
+    publishMeta,
+    viewCounts,
+    filteredPosts.length,
+    currentUserId,
+    isReadOnlyMode,
+    myActiveIntent,
+  ]);
 
   const activeIntentMetrics = useMemo(() => {
     if (!myActiveIntent) return null;
@@ -883,7 +891,7 @@ const OpinFeedPage = () => {
       case 'recent':
         return {
           title: 'No hay notas recientes',
-          description: 'Esta vista muestra hasta 36 intenciones dentro de la ventana activa de 60 días.',
+          description: 'Esta vista muestra el historial completo de intenciones, de la más reciente a la más antigua.',
         };
       case 'new_activity':
         return {
@@ -910,115 +918,6 @@ const OpinFeedPage = () => {
 
   return (
     <div className="cv-page cv-shell flex flex-col">
-      <div className="cv-header sticky top-0 z-20 border-b border-cyan-300/15 shadow-[0_12px_32px_rgba(2,8,23,0.35)]">
-        <div className="max-w-7xl mx-auto px-4 py-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => navigate(-1)}
-                aria-label="Volver"
-                className="cv-icon-button -ml-1"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <div className="flex items-center gap-2.5">
-                <span className="cv-brand-mark h-9 w-9">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200/75">Tablón de intención</p>
-                  <h1 className="text-xl font-black tracking-tight text-white">OPIN</h1>
-                </div>
-              </div>
-              {isReadOnlyMode && (
-                <span className="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">
-                  Solo lectura
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={loadFeed}
-                disabled={loading}
-                aria-label="Actualizar oportunidades"
-                className="cv-icon-button"
-                title="Actualizar oportunidades"
-              >
-                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-              </button>
-
-              {!isReadOnlyMode && (
-                <button
-                  onClick={handleCreatePost}
-                  className="cv-button-primary px-3 py-1.5 text-sm"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span className="hidden sm:inline">{myActiveIntent ? 'Editar intención' : 'Abrir intención'}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
-            Publica lo que buscas ahora, encuentra respuestas reales y vuelve cuando tu intención cambie.
-          </p>
-          <p className="text-xs text-slate-400 mt-1">
-            {filteredPosts.length > 0 ? `${filteredPosts.length} notas en esta vista` : 'Notas de la comunidad'} · Sin actividad simulada
-          </p>
-
-          <div className="flex flex-wrap gap-2 mt-3">
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  onClick={() => handleFilterChange(filter.id)}
-                  aria-pressed={isActive}
-                  className={`cv-chip px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
-                    isActive
-                      ? 'border-cyan-200/60 bg-cyan-200 text-slate-950 shadow-[0_6px_18px_rgba(103,232,249,0.18)]'
-                      : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-cyan-200/30 hover:bg-white/[0.08]'
-                  }`}
-                >
-                  {filter.label}
-                  <span className={`ml-1 ${isActive ? 'text-black/70' : 'text-muted-foreground'}`}>
-                    {filter.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Filtros secundarios por Intención */}
-          <div className="flex flex-nowrap overflow-x-auto gap-2 mt-2.5 pt-2.5 border-t border-white/5 pb-2 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-            {CATEGORY_FILTERS.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedTypeFilter(cat.id)}
-                  aria-pressed={selectedTypeFilter === cat.id}
-                  className={`cv-chip shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-semibold transition-all ${
-                    selectedTypeFilter === cat.id
-                      ? `${cat.activeClass} shadow-[0_6px_18px_rgba(34,211,238,0.10)]`
-                      : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:bg-white/[0.08] hover:text-slate-100'
-                  }`}
-                >
-                  <HugeiconsIcon icon={Icon} size={14} color="currentColor" />
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-2 text-[11px] text-slate-400">
-            {activeFilter === 'recent'
-              ? 'Orden actual: publicaciones más recientes primero.'
-              : 'Para ti prioriza intenciones abiertas y actividad real; usa Más recientes para ver el historial cronológico.'}
-          </p>
-        </div>
-      </div>
-
       {isReadOnlyMode && (
         <div className="cv-status-warning px-4 py-2">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
@@ -1040,7 +939,7 @@ const OpinFeedPage = () => {
       <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_8%_0%,rgba(34,211,238,0.08),transparent_28%),radial-gradient(circle_at_92%_12%,rgba(217,70,239,0.08),transparent_26%)]">
         <div className="max-w-7xl mx-auto p-4 md:p-6">
           {!isReadOnlyMode && myActiveIntent && (
-            <div className="mb-3 rounded-3xl border border-fuchsia-500/25 bg-gradient-to-br from-fuchsia-500/10 via-white/[0.03] to-cyan-500/10 p-4">
+            <div className="mb-3 rounded-3xl border border-fuchsia-500/25 bg-gradient-to-br from-[#1560EF]/10 via-white/[0.03] to-[#0E50D0]/10 p-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -1336,7 +1235,7 @@ const OpinFeedPage = () => {
                             className="w-8 h-8 rounded-full object-cover ring-1 ring-cyan-300/25"
                           />
                         ) : (
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-300 to-blue-600 flex items-center justify-center text-xs font-semibold text-slate-950 ring-1 ring-cyan-300/30">
+                            <div className="w-8 h-8 rounded-full bg-[#0E50D0] flex items-center justify-center text-xs font-semibold text-slate-950 ring-1 ring-cyan-300/30">
                             {authorInitial}
                           </div>
                         )}
@@ -1449,8 +1348,12 @@ const OpinFeedPage = () => {
           )}
 
           {loading ? (
-            <div className="flex items-center justify-center py-20">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-purple-500 border-t-transparent" />
+            /* Seis tarjetas fantasma en la misma rejilla que el feed real, como
+               el prototipo: al llegar los datos no hay salto de maquetación. */
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 min-[1400px]:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <OpinCardSkeleton key={i} />
+              ))}
             </div>
           ) : filteredPosts.length === 0 ? (
             <div className="text-center py-16 px-4">
@@ -1469,14 +1372,14 @@ const OpinFeedPage = () => {
               ) : !isReadOnlyMode && canCreate && activeFilter !== 'followed' ? (
                 <button
                   onClick={handleCreatePost}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-300 to-blue-600 text-slate-950 font-semibold"
+                  className="px-6 py-2.5 rounded-xl bg-[#0E50D0] text-slate-950 font-semibold"
                 >
                   {myActiveIntent ? 'Editar intención' : 'Abrir mi intención'}
                 </button>
               ) : null}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 min-[1400px]:grid-cols-3">
               {filteredPosts.map((post) => (
                 <OpinCard
                   key={post.id}

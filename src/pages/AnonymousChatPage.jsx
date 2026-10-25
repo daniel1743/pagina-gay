@@ -208,7 +208,7 @@ const AnonymousChatPage = () => {
             <Button
               onClick={handleRegister}
               size="lg"
-              className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white font-bold text-xl px-12 py-6 rounded-xl shadow-lg hover:scale-105 transition-transform"
+              className="bg-gradient-to-r from-[#0E50D0] to-[#0D47B8] hover:from-[#0E50D0] hover:to-[#0D47B8] text-white font-bold text-xl px-12 py-6 rounded-xl shadow-lg hover:scale-105 transition-transform"
             >
               <Shield className="w-6 h-6 mr-3" />
               Entrar al Chat Principal

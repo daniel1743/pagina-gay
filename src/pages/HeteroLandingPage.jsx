@@ -387,7 +387,7 @@ const HeteroLandingPage = ({ variant = 'home' }) => {
                     key={link.href}
                     href={link.href}
                     className={`rounded-full px-4 py-2 transition ${
-                      isActive ? 'bg-slate-900 text-white' : 'hover:bg-slate-900/6'
+                      isActive ? 'bg-primary text-white' : 'hover:bg-canvas'
                     }`}
                   >
                     {link.label}
@@ -397,7 +397,7 @@ const HeteroLandingPage = ({ variant = 'home' }) => {
               <button
                 type="button"
                 onClick={handleEnterChat}
-                className="rounded-full bg-slate-900 px-5 py-2.5 font-semibold text-white transition hover:bg-slate-800"
+                className="rounded-full bg-primary px-5 py-2.5 font-semibold text-white transition hover:bg-primary-hover"
               >
                 Entrar
               </button>

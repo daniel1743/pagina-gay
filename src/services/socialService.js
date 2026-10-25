@@ -504,6 +504,11 @@ export const signalPrivateChatOpen = async ({
   title = '',
   created = false,
 }) => {
+  // A5.1H — En modo Supabase el privado no debe abrir un canal Firestore sólo para
+  // señalar la apertura (dos getDoc: users + private_chats). El servicio canónico
+  // ya expone la señal como no-op; en Firebase se conserva el comportamiento.
+  if (useSupabasePrivateChat()) return supabasePrivateChatService.signalPrivateChatOpen();
+
   const PRIVATE_CHAT_REOPEN_NOTIFICATIONS_ENABLED = false;
   let stage = 'validate_input';
   try {

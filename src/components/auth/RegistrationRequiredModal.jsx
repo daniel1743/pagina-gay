@@ -112,7 +112,7 @@ export const RegistrationRequiredModal = ({
       }}
     >
       <DialogContent 
-        className="sm:max-w-[500px] neon-border-card text-white p-0"
+        className="sm:max-w-[500px] bg-surface border border-line text-ink p-0"
         onInteractOutside={() => {
           // ✅ Permitir cerrar haciendo clic fuera del modal
           handleDialogClose();
@@ -125,7 +125,7 @@ export const RegistrationRequiredModal = ({
       >
         <button 
           onClick={handleDialogClose}
-          className="absolute right-4 top-4 p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors z-50"
+          className="absolute right-4 top-4 p-2 rounded-full hover:bg-canvas text-ink-subtle hover:text-ink transition-colors z-50"
           aria-label="Cerrar"
         >
           <X className="h-6 w-6" />
@@ -145,21 +145,21 @@ export const RegistrationRequiredModal = ({
                   ease: "easeInOut"
                 }}
               >
-                <div className="rounded-full p-4 bg-purple-500/20 border-2 border-purple-400/50">
-                  <Shield className="h-10 w-10 text-purple-400" />
+                <div className="rounded-full p-4 bg-primary-soft border-2 border-primary/30">
+                  <Shield className="h-10 w-10 text-primary" />
                 </div>
               </motion.div>
             </div>
 
             <DialogTitle className="text-2xl sm:text-3xl font-bold text-center mb-3">
-              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+              <span className="text-primary">
                 {finalTitle}
               </span>
             </DialogTitle>
 
-            <DialogDescription className="text-center text-gray-300 text-base leading-relaxed">
+            <DialogDescription className="text-center text-ink-muted text-base leading-relaxed">
               {finalDescription}
-              <span className="text-sm text-gray-400 block mt-2">
+              <span className="text-sm text-ink-subtle block mt-2">
                 Registro gratis · Solo email · 30 segundos
               </span>
             </DialogDescription>
@@ -173,7 +173,7 @@ export const RegistrationRequiredModal = ({
             >
               <Button
                 onClick={handleContinueToRegister}
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold py-6 text-lg rounded-xl shadow-xl hover:shadow-purple-500/50 transition-all relative overflow-hidden group"
+                className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-6 text-lg rounded-xl shadow-xl  transition-all relative overflow-hidden group"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
                 <span className="relative z-10 flex items-center justify-center gap-2">
@@ -192,7 +192,7 @@ export const RegistrationRequiredModal = ({
               <Button
                 onClick={handleContinueWithoutRegister}
                 variant="outline"
-                className="w-full border-2 border-gray-600 hover:border-gray-500 text-gray-300 hover:text-white font-semibold py-5 text-base rounded-xl bg-gray-800/50 hover:bg-gray-700/50 transition-all"
+                className="w-full border-2 border-line-strong hover:border-ink-subtle text-ink-muted hover:text-ink font-semibold py-5 text-base rounded-xl bg-canvas hover:bg-line transition-all"
               >
                 Ahora no
               </Button>
@@ -206,16 +206,16 @@ export const RegistrationRequiredModal = ({
               <Button
                 onClick={handleDialogClose}
                 variant="ghost"
-                className="w-full text-gray-400 hover:text-white font-medium py-4 text-sm rounded-xl hover:bg-gray-800/30 transition-all"
+                className="w-full text-ink-subtle hover:text-ink font-medium py-4 text-sm rounded-xl hover:bg-canvas transition-all"
               >
                 Cerrar
               </Button>
             </motion.div>
 
             {/* Info adicional */}
-            <div className="bg-purple-900/20 rounded-lg p-3 border border-purple-500/30 mt-2">
-              <p className="text-xs text-gray-300 text-center">
-                💡 El registro es <span className="text-purple-300 font-semibold">gratis y rápido</span>. Solo necesitas un email.
+            <div className="bg-primary-soft rounded-lg p-3 border border-primary/30 mt-2">
+              <p className="text-xs text-ink-muted text-center">
+                💡 El registro es <span className="text-primary-ink font-semibold">gratis y rápido</span>. Solo necesitas un email.
               </p>
             </div>
           </div>

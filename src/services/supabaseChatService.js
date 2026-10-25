@@ -1,5 +1,10 @@
 import { supabase } from '@/config/supabase';
 import { refreshSignedMediaUrl } from '@/services/supabaseMediaService';
+import {
+  getSafeViewerId,
+  resolveHistoricalAuthor,
+  resolveHistoricalAuthors,
+} from '@/services/r25SafeReadService';
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_IMAGE_SIZE = 140 * 1024;
@@ -33,21 +38,26 @@ const normalizeReactionCounts = (rows = []) => {
   return counts;
 };
 
-const normalizeMessage = (row = {}) => {
-  const author = row.author || row.profiles || {};
+const normalizeMessage = (row = {}, author = null) => {
+  const safeAuthor = author || { name: 'Usuario no disponible', avatar: null, available: false };
   const mediaPath = row.media_path || null;
   const mediaBucket = row.media_bucket || null;
   const timestamp = row.created_at || row.timestamp || new Date().toISOString();
   return {
     id: row.id,
+    // A5.1G — `client_id` es la clave de correlación optimista/real que usa la sala
+    // para no duplicar el mensaje propio cuando llega el eco de Realtime.
+    clientId: row.client_id || row.clientId || null,
+    client_id: row.client_id || row.clientId || null,
     roomId: row.room_id,
     room_id: row.room_id,
     userId: row.author_id || row.user_id || null,
     user_id: row.author_id || row.user_id || null,
     senderUid: row.author_id || row.user_id || null,
     sender_uid: row.author_id || row.user_id || null,
-    username: author.username || row.username || 'Usuario',
-    avatar: author.avatar_url || row.avatar || null,
+    username: safeAuthor.name,
+    avatar: safeAuthor.available ? (safeAuthor.avatar || null) : null,
+    authorAvailable: safeAuthor.available === true,
     content: row.content || '',
     type: row.message_type || row.type || 'text',
     messageType: row.message_type || row.type || 'text',
@@ -140,7 +150,23 @@ const getCurrentUser = async () => {
   return data.user;
 };
 
-const selectMessage = '*, author:profiles(id, username, avatar_url)';
+const selectMessage = '*';
+
+/**
+ * Resolves the stored `author_id` of every row through the safe surface only.
+ * Messages, author_id and timestamps are never rewritten. A hidden, blocked or
+ * unresolved author becomes the neutral placeholder.
+ */
+const resolveAuthorsForRows = async (rows = []) => {
+  const client = ensureClient();
+  const viewerId = await getSafeViewerId(client);
+  const authors = await resolveHistoricalAuthors(
+    client,
+    viewerId,
+    (Array.isArray(rows) ? rows : []).map((row) => row.author_id)
+  );
+  return { client, viewerId, authors };
+};
 
 export const sendMessage = async (roomId, messageData = {}) => {
   try {
@@ -163,7 +189,8 @@ export const sendMessage = async (roomId, messageData = {}) => {
       .select(selectMessage)
       .single();
     if (error) throw error;
-    return { message: await hydrateMessageMediaUrl(normalizeMessage(data)), error: null };
+    const author = await resolveHistoricalAuthor(client, user.id, data.author_id || user.id);
+    return { message: await hydrateMessageMediaUrl(normalizeMessage(data, author)), error: null };
   } catch (error) {
     return { message: null, error };
   }
@@ -230,7 +257,9 @@ export const getRoomMessages = async (roomId, limit = 50) => {
       .order('created_at', { ascending: false })
       .limit(safeLimit);
     if (error) throw error;
-    const messages = await Promise.all((data || []).map((row) => hydrateMessageMediaUrl(normalizeMessage(row))));
+    const rows = data || [];
+    const { authors } = await resolveAuthorsForRows(rows);
+    const messages = await Promise.all(rows.map((row) => hydrateMessageMediaUrl(normalizeMessage(row, authors.get(row.author_id)))));
     const hydrated = await hydrateMessageReactions(messages);
     return { messages: hydrated.reverse(), error: null };
   } catch (error) {
@@ -279,7 +308,8 @@ export const subscribeToRoomMessages = (roomId, callback) => {
       } catch {
         // El evento sigue siendo válido aunque la hidratación del autor falle.
       }
-      const nextMessage = (await hydrateMessageReactions([await hydrateMessageMediaUrl(normalizeMessage(row))]))[0];
+      const { authors } = await resolveAuthorsForRows([row]);
+      const nextMessage = (await hydrateMessageReactions([await hydrateMessageMediaUrl(normalizeMessage(row, authors.get(row.author_id)))]))[0];
       currentMessages = [...currentMessages.filter((item) => item.id !== nextMessage.id), nextMessage]
         .sort((a, b) => (a.timestampMs || 0) - (b.timestampMs || 0))
         .slice(-100);
@@ -290,16 +320,14 @@ export const subscribeToRoomMessages = (roomId, callback) => {
       schema: 'public',
       table: 'messages',
       filter: `room_id=eq.${String(roomId || '').trim()}`,
-    }, (payload) => {
-      if (active) {
-          Promise.resolve(hydrateMessageMediaUrl(normalizeMessage(payload.new)))
-            .then((updated) => hydrateMessageReactions([updated]))
-            .then(([hydrated]) => {
-              if (!active) return;
-              currentMessages = currentMessages.map((item) => item.id === hydrated.id ? hydrated : item);
-              publish();
-            });
-      }
+    }, async (payload) => {
+      if (!active) return;
+      const { authors } = await resolveAuthorsForRows([payload.new]);
+      const updated = await hydrateMessageMediaUrl(normalizeMessage(payload.new, authors.get(payload.new.author_id)));
+      const [hydrated] = await hydrateMessageReactions([updated]);
+      if (!active) return;
+      currentMessages = currentMessages.map((item) => item.id === hydrated.id ? hydrated : item);
+      publish();
     })
     .on('postgres_changes', {
       event: '*',
@@ -393,7 +421,8 @@ export const updateMessage = async (messageId, updates = {}) => {
       .select(selectMessage)
       .single();
     if (error) throw error;
-    return { message: await hydrateMessageMediaUrl(normalizeMessage(data)), error: null };
+    const author = await resolveHistoricalAuthor(client, user.id, data.author_id || user.id);
+    return { message: await hydrateMessageMediaUrl(normalizeMessage(data, author)), error: null };
   } catch (error) {
     return { message: null, error };
   }

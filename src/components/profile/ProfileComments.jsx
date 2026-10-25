@@ -63,7 +63,7 @@ const ProfileComments = () => {
           placeholder="Deja un comentario público..."
           className="bg-card border-2 border-border focus:border-cyan-500 dark:focus:border-cyan-400 text-foreground placeholder:text-muted-foreground min-h-[80px]"
         />
-        <Button type="submit" className="self-end bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white dark:text-black font-bold shadow-lg">
+        <Button type="submit" className="self-end bg-[#0E50D0] hover:from-[#0E50D0] hover:to-[#0E50D0] text-white dark:text-black font-bold shadow-lg">
           <Send className="mr-2 h-4 w-4" />
           Comentar
         </Button>

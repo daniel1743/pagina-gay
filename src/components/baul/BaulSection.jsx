@@ -77,7 +77,7 @@ const BaulHeader = ({
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={onClose}
-          className="flex items-center gap-2 p-2 -ml-2 rounded-lg text-gray-300 hover:text-white hover:bg-gray-700/50 transition-colors"
+          className="flex items-center gap-2 p-2 -ml-2 rounded-lg text-gray-300 hover:text-ink hover:bg-gray-700/50 transition-colors"
           title="Volver"
           aria-label="Volver"
         >

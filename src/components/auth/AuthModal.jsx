@@ -152,7 +152,7 @@ export const AuthModal = ({ open, onClose }) => {
             width: '100%',
             maxHeight: '90vh',
             overflowY: 'auto',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
             fontFamily: 'Arial, sans-serif',
             padding: '40px',
             boxSizing: 'border-box'
@@ -175,7 +175,7 @@ export const AuthModal = ({ open, onClose }) => {
               <DialogDescription className="sr-only">Accede a tu cuenta o crea una nueva</DialogDescription>
             </DialogHeader>
             
-            <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#667eea', marginBottom: '10px' }}>
+            <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#0D47B8', marginBottom: '10px' }}>
               Iniciar Sesión o Registrarse
             </h1>
             <p style={{ fontSize: '14px', color: '#666', marginBottom: '30px' }}>
@@ -186,13 +186,13 @@ export const AuthModal = ({ open, onClose }) => {
               <TabsList className="grid w-full grid-cols-2 mb-6 bg-gray-100">
                 <TabsTrigger 
                   value="login" 
-                  className="data-[state=active]:bg-white data-[state=active]:text-[#667eea] text-gray-600"
+                  className="data-[state=active]:bg-white data-[state=active]:text-[#0D47B8] text-gray-600"
                 >
                   Iniciar Sesión
                 </TabsTrigger>
                 <TabsTrigger 
                   value="register" 
-                  className="data-[state=active]:bg-white data-[state=active]:text-[#667eea] text-gray-600"
+                  className="data-[state=active]:bg-white data-[state=active]:text-[#0D47B8] text-gray-600"
                 >
                   Registrarse
                 </TabsTrigger>
@@ -215,7 +215,7 @@ export const AuthModal = ({ open, onClose }) => {
                           width: '100%',
                           padding: '12px',
                           fontSize: '16px',
-                          border: '2px solid #667eea',
+                          border: '2px solid #0D47B8',
                           borderRadius: '10px',
                           outline: 'none',
                           boxSizing: 'border-box',
@@ -243,7 +243,7 @@ export const AuthModal = ({ open, onClose }) => {
                           width: '100%',
                           padding: '12px',
                           fontSize: '16px',
-                          border: '2px solid #667eea',
+                          border: '2px solid #0D47B8',
                           borderRadius: '10px',
                           outline: 'none',
                           boxSizing: 'border-box',
@@ -276,7 +276,7 @@ export const AuthModal = ({ open, onClose }) => {
                       fontSize: '18px',
                       fontWeight: 'bold',
                       color: 'white',
-                      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                      background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
                       border: 'none',
                       borderRadius: '10px',
                       cursor: isLoading ? 'not-allowed' : 'pointer',
@@ -311,7 +311,7 @@ export const AuthModal = ({ open, onClose }) => {
                         width: '100%',
                         padding: '12px',
                         fontSize: '16px',
-                        border: ageError ? '2px solid #f33' : '2px solid #667eea',
+                        border: ageError ? '2px solid #f33' : '2px solid #0D47B8',
                         borderRadius: '10px',
                         outline: 'none',
                         boxSizing: 'border-box',
@@ -346,7 +346,7 @@ export const AuthModal = ({ open, onClose }) => {
                         width: '100%',
                         padding: '12px',
                         fontSize: '16px',
-                        border: roleError ? '2px solid #f33' : '2px solid #667eea',
+                        border: roleError ? '2px solid #f33' : '2px solid #0D47B8',
                         borderRadius: '10px',
                         outline: 'none',
                         boxSizing: 'border-box',
@@ -382,7 +382,7 @@ export const AuthModal = ({ open, onClose }) => {
                           width: '100%',
                           padding: '12px',
                           fontSize: '16px',
-                          border: '2px solid #667eea',
+                          border: '2px solid #0D47B8',
                           borderRadius: '10px',
                           outline: 'none',
                           boxSizing: 'border-box',
@@ -410,7 +410,7 @@ export const AuthModal = ({ open, onClose }) => {
                           width: '100%',
                           padding: '12px',
                           fontSize: '16px',
-                          border: '2px solid #667eea',
+                          border: '2px solid #0D47B8',
                           borderRadius: '10px',
                           outline: 'none',
                           boxSizing: 'border-box',
@@ -470,7 +470,7 @@ export const AuthModal = ({ open, onClose }) => {
                       fontSize: '18px',
                       fontWeight: 'bold',
                       color: 'white',
-                      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                      background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
                       border: 'none',
                       borderRadius: '10px',
                       cursor: isLoading ? 'not-allowed' : 'pointer',

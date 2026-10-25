@@ -37,7 +37,7 @@ const TestModalPage = () => {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
       fontFamily: 'Arial, sans-serif',
       padding: '20px'
     }}>
@@ -54,7 +54,7 @@ const TestModalPage = () => {
         <h1 style={{
           fontSize: '36px',
           fontWeight: 'bold',
-          color: '#667eea',
+          color: '#0D47B8',
           marginBottom: '10px'
         }}>
           🧪 Test Modal
@@ -81,7 +81,7 @@ const TestModalPage = () => {
               width: '100%',
               padding: '15px',
               fontSize: '16px',
-              border: '2px solid #667eea',
+              border: '2px solid #0D47B8',
               borderRadius: '10px',
               marginBottom: '20px',
               outline: 'none',
@@ -98,7 +98,7 @@ const TestModalPage = () => {
               fontSize: '18px',
               fontWeight: 'bold',
               color: 'white',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
               border: 'none',
               borderRadius: '10px',
               cursor: nickname.trim() && !isLoading ? 'pointer' : 'not-allowed',

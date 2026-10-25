@@ -42,7 +42,7 @@ const LoadingMessagesPrompt = ({ roomName }) => {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2, duration: 0.3 }}
-          className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border-2 border-purple-500/30 rounded-xl p-6 text-center"
+          className="bg-gradient-to-r from-[#0D47B8]/10 to-[#1560EF]/10 border-2 border-purple-500/30 rounded-xl p-6 text-center"
         >
           <p className="text-foreground font-semibold text-lg mb-2">
             💬 ¡Escribe algo para mantenerte activo!

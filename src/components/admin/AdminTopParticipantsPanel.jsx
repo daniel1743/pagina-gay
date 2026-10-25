@@ -159,7 +159,7 @@ const AdminTopParticipantsPanel = () => {
           <Button
             onClick={handleSyncFromActivity}
             disabled={syncing}
-            className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+            className="bg-[#0E50D0] hover:from-[#0E50D0] hover:to-[#0E50D0]"
           >
             <Zap className="w-4 h-4 mr-2" />
             {syncing ? 'Sincronizando...' : 'Sincronizar desde actividad'}

@@ -33,7 +33,7 @@ const PrivateChatDirectMessageToast = ({ message, onOpen, onClose }) => {
         className="fixed left-0 right-0 bottom-[5.1rem] sm:bottom-6 z-[141] mx-auto w-full max-w-[calc(100vw-1.25rem)] sm:max-w-[25rem] px-3 sm:px-4"
       >
         <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_18px_44px_rgba(15,23,42,0.16)]">
-          <div className="pointer-events-none h-px w-full bg-gradient-to-r from-transparent via-sky-300/90 to-transparent" />
+          <div className="pointer-events-none h-px w-full bg-gradient-to-r from-transparent via-[#0E50D0]/90 to-transparent" />
 
           <div className="p-3.5 sm:p-4">
             <div className="flex items-start gap-3">
@@ -50,7 +50,7 @@ const PrivateChatDirectMessageToast = ({ message, onOpen, onClose }) => {
                     Privado
                   </span>
                   <MessageCircle className="h-3.5 w-3.5 flex-shrink-0 text-sky-500/80" />
-                  <p className="truncate text-sm font-semibold text-slate-900 leading-tight">
+                  <p className="truncate text-sm font-semibold text-ink leading-tight">
                     {title}
                   </p>
                 </div>
@@ -77,7 +77,7 @@ const PrivateChatDirectMessageToast = ({ message, onOpen, onClose }) => {
               onClick={() => onClose?.({ reason: 'dismiss' })}
               variant="outline"
               size="sm"
-              className="h-9 flex-1 rounded-full border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              className="h-9 flex-1 rounded-full border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-ink"
             >
               Ahora no
             </Button>
@@ -87,7 +87,7 @@ const PrivateChatDirectMessageToast = ({ message, onOpen, onClose }) => {
                 onClose?.({ reason: 'open' });
               }}
               size="sm"
-              className="h-9 flex-1 rounded-full bg-[#1473E6] text-white shadow-[0_10px_24px_rgba(20,115,230,0.22)] hover:bg-[#0F67D8]"
+              className="h-9 flex-1 rounded-full bg-[#1560EF] text-white shadow-[0_10px_24px_rgba(21,96,239,0.22)] hover:bg-[#0E50D0]"
             >
               {actionLabel}
             </Button>

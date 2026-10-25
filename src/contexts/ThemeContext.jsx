@@ -4,12 +4,18 @@ const ThemeContext = createContext();
 
 export const useTheme = () => useContext(ThemeContext);
 
+/* Identidad canónica (Magic Patterns): el prototipo es light-only, así que el
+   claro es el tema de la aplicación. El CSS oscuro (.dark) y el toggle se
+   conservan intactos: para volver a habilitar el oscuro por defecto, poner
+   DARK_MODE_ENABLED = true (y ajustar el bootstrap de index.html). */
+const DARK_MODE_ENABLED = false;
+
 export const ThemeProvider = ({ children }) => {
-  // 🔥 PREDETERMINADO: Modo oscuro por defecto (solo usa light si el usuario lo cambió antes)
+  // 🔥 PREDETERMINADO: Modo claro (identidad canónica).
   const [theme, setTheme] = useState(() => {
+    if (!DARK_MODE_ENABLED) return 'light';
     const savedTheme = localStorage.getItem('chactivo-theme');
-    // Si no hay tema guardado o es null/undefined, usar 'dark' (modo oscuro)
-    return savedTheme === 'light' ? 'light' : 'dark';
+    return savedTheme === 'dark' ? 'dark' : 'light';
   });
 
   // 🔥 APLICAR TEMA INMEDIATAMENTE al montar (antes del primer render)
@@ -17,21 +23,21 @@ export const ThemeProvider = ({ children }) => {
     const root = window.document.documentElement;
     // Remover ambas clases primero
     root.classList.remove('light', 'dark');
-    // Aplicar el tema actual (dark por defecto)
+    // Aplicar el tema actual
     root.classList.add(theme);
     // Guardar en localStorage
     localStorage.setItem('chactivo-theme', theme);
   }, [theme]);
 
-  // 🔥 APLICAR TEMA OSCURO INMEDIATAMENTE al cargar la página (antes de React)
+  // 🔥 FIJAR EL TEMA CLARO al cargar la página (antes de React).
+  // Mientras el modo oscuro esté deshabilitado, esto gana sobre cualquier valor
+  // viejo en localStorage (la versión anterior escribía 'dark' en cada arranque,
+  // así que ese valor no representaba una elección real del usuario).
   useEffect(() => {
-    // Asegurar que el HTML tenga la clase 'dark' desde el inicio
     const root = window.document.documentElement;
-    const savedTheme = localStorage.getItem('chactivo-theme');
-    if (!savedTheme || savedTheme !== 'light') {
-      // Si no hay tema guardado o no es 'light', aplicar 'dark' inmediatamente
-      root.classList.remove('light');
-      root.classList.add('dark');
+    if (!DARK_MODE_ENABLED) {
+      root.classList.remove('dark');
+      root.classList.add('light');
     }
   }, []); // Solo ejecutar una vez al montar
 

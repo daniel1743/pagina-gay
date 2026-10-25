@@ -10,7 +10,7 @@ const CommunityPolicyCompactNotice = ({
   const copy = getPolicyCopy(locale);
 
   return (
-    <div className={`rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-4 shadow-[0_8px_24px_rgba(245,158,11,0.08)] ${className}`}>
+    <div className={`rounded-2xl border border-amber-200 bg-gradient-to-br from-[#B45309] via-white to-[#B45309] p-4 shadow-[0_8px_24px_rgba(245,158,11,0.08)] ${className}`}>
       <div className="flex items-start gap-2">
         <Shield className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
         <div className="min-w-0">

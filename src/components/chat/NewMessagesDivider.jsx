@@ -18,7 +18,7 @@ const NewMessagesDivider = ({ show }) => {
       animate={{ opacity: 1, scaleX: 1 }}
       className="flex items-center gap-3 my-3 px-4"
     >
-      <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+      <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#0E50D0] to-transparent"></div>
       <motion.span
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
@@ -27,7 +27,7 @@ const NewMessagesDivider = ({ show }) => {
       >
         Mensajes nuevos
       </motion.span>
-      <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+      <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#0E50D0] to-transparent"></div>
     </motion.div>
   );
 };

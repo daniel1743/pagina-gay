@@ -9,6 +9,7 @@ import { Users, ChevronRight, Sparkles, MapPin } from 'lucide-react';
 import { collection, query, where, getDocs, limit } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import { getSafePresenceList, getSafeViewerId } from '@/services/r25SafeReadService';
 
 const BAUL_PROMO_QUERY_CAP = 100;
 const BAUL_PROMO_REFRESH_MS = 3 * 60 * 1000;
@@ -20,13 +21,16 @@ const obtenerConteoUsuarios = async () => {
   if (isSupabaseAuthEnabled()) {
     try {
       const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
-      const [onlineResult, recentResult] = await Promise.all([
-        supabase.from('room_presence').select('user_id', { count: 'exact', head: true }).eq('is_online', true).gte('last_seen_at', twoHoursAgo),
+      // Presence comes from the safe derived surface only. `baul_cards` keeps
+      // its aggregate (head-only) count: it returns no user rows.
+      const [recentResult, viewerId] = await Promise.all([
         supabase.from('baul_cards').select('user_id', { count: 'exact', head: true }).eq('card_visible', true).gte('updated_at', twoHoursAgo),
+        getSafeViewerId(supabase),
       ]);
-      if (onlineResult.error) throw onlineResult.error;
       if (recentResult.error) throw recentResult.error;
-      const online = Number(onlineResult.count || 0); const recientes = Number(recentResult.count || 0);
+      const states = viewerId ? await getSafePresenceList(supabase, viewerId) : [];
+      const online = states.filter((row) => row.state === 'ACTIVE_NOW').length;
+      const recientes = Number(recentResult.count || 0);
       return { online, recientes: Math.max(recientes, online) };
     } catch (error) { console.warn('[BAUL PROMO] Error leyendo conteo Supabase:', error?.message || error); return { online: 0, recientes: 0 }; }
   }
@@ -81,7 +85,7 @@ export const BaulPromoCompact = ({ onClick }) => {
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className="w-full flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 hover:border-purple-500/50 transition-all"
+      className="w-full flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-[#0D47B8]/20 to-[#1560EF]/20 border border-purple-500/30 hover:border-purple-500/50 transition-all"
     >
       <div className="p-2 rounded-lg bg-purple-500/30">
         <Users className="w-5 h-5 text-purple-400" />
@@ -117,7 +121,7 @@ export const BaulPromoBanner = ({ onClick, className = '' }) => {
       className={`relative overflow-hidden rounded-2xl ${className}`}
     >
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-600/30 via-pink-600/30 to-cyan-600/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0D47B8]/30 via-[#1560EF]/30 to-[#0E50D0]/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
       {/* Contenido */}
@@ -201,11 +205,11 @@ const BaulPromoCard = ({ onClick, onClose }) => {
     >
       <div className="relative bg-gray-800/95 backdrop-blur-sm rounded-2xl border border-gray-700 shadow-2xl overflow-hidden">
         {/* Gradiente superior */}
-        <div className="h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500" />
+        <div className="h-1 bg-gradient-to-r from-[#0D47B8] via-[#1560EF] to-[#0E50D0]" />
 
         <div className="p-4">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-gradient-to-br from-purple-500/30 to-pink-500/30 flex-shrink-0">
+            <div className="p-2.5 rounded-xl bg-gradient-to-br from-[#0D47B8]/30 to-[#1560EF]/30 flex-shrink-0">
               <Users className="w-6 h-6 text-purple-400" />
             </div>
             <div className="flex-1">
@@ -231,7 +235,7 @@ const BaulPromoCard = ({ onClick, onClose }) => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={onClick}
-              className="flex-1 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-1"
+              className="flex-1 py-2 rounded-xl bg-gradient-to-r from-[#0D47B8] to-[#1560EF] text-white font-medium text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-1"
             >
               Ver perfiles
               <ChevronRight className="w-4 h-4" />

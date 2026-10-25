@@ -277,7 +277,7 @@ export default function AdminEventosPanel() {
                 placeholder="Ej: Noche de Confesiones"
                 maxLength={80}
                 required
-                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-cyan-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-ink text-sm placeholder-gray-500 focus:outline-none focus:border-cyan-500/50"
               />
             </div>
             <div>
@@ -288,7 +288,7 @@ export default function AdminEventosPanel() {
                 onChange={(e) => setDescripcion(e.target.value)}
                 placeholder="Descripción breve del evento"
                 maxLength={200}
-                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-cyan-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-ink text-sm placeholder-gray-500 focus:outline-none focus:border-cyan-500/50"
               />
             </div>
           </div>
@@ -302,7 +302,7 @@ export default function AdminEventosPanel() {
                 onChange={(e) => setFechaStr(e.target.value)}
                 min={hoy}
                 required
-                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-white text-sm focus:outline-none focus:border-cyan-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-ink text-sm focus:outline-none focus:border-cyan-500/50"
               />
             </div>
             <div>
@@ -312,7 +312,7 @@ export default function AdminEventosPanel() {
                 value={horaStr}
                 onChange={(e) => setHoraStr(e.target.value)}
                 required
-                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-white text-sm focus:outline-none focus:border-cyan-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-ink text-sm focus:outline-none focus:border-cyan-500/50"
               />
             </div>
             <div>
@@ -320,7 +320,7 @@ export default function AdminEventosPanel() {
               <select
                 value={duracion}
                 onChange={(e) => setDuracion(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-white text-sm focus:outline-none focus:border-cyan-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-gray-700/50 border border-gray-600/50 text-ink text-sm focus:outline-none focus:border-cyan-500/50"
               >
                 <option value={15}>15 minutos</option>
                 <option value={30}>30 minutos</option>

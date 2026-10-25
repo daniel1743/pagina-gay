@@ -1,4 +1,9 @@
 import { supabase } from '@/config/supabase';
+import {
+  getSafeProfileMap,
+  getSafeViewerId,
+  HISTORICAL_AUTHOR_UNAVAILABLE_TEXT,
+} from '@/services/r25SafeReadService';
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_IMAGE_SIZE = 140 * 1024;
@@ -44,13 +49,39 @@ const getReceiptState = (receiptRows = []) => {
   };
 };
 
+/**
+ * Safe author projection. Only the allowlisted live profile may supply the
+ * display name/avatar; blocked or hidden authors resolve to the neutral
+ * placeholder while `author_id` and the message rows stay untouched.
+ */
+const safeProfileFor = (userId, profile = null) => (profile ? {
+  userId,
+  id: profile.id || userId,
+  username: profile.displayName || profile.username || 'Usuario',
+  avatar_url: profile.avatarUrl || null,
+  is_premium: false,
+  profile_role: null,
+  comuna: profile.city || null,
+  safe: true,
+} : {
+  userId,
+  id: userId,
+  username: HISTORICAL_AUTHOR_UNAVAILABLE_TEXT,
+  avatar_url: null,
+  is_premium: false,
+  profile_role: null,
+  comuna: null,
+  safe: false,
+});
+
 const mapMessage = (row = {}, profile = {}, receipt = [], mediaUrl = null) => ({
   id: row.id,
   clientId: row.client_id || null,
   userId: row.sender_id,
   senderUid: row.sender_id,
-  username: profile.username || 'Usuario',
-  avatar: profile.avatar_url || '',
+  username: profile.username || HISTORICAL_AUTHOR_UNAVAILABLE_TEXT,
+  avatar: profile.safe === false ? '' : (profile.avatar_url || ''),
+  authorAvailable: profile.safe !== false,
   content: mediaUrl || row.content || '',
   type: row.message_type || 'text',
   messageType: row.message_type || 'text',
@@ -85,18 +116,17 @@ const mapConversation = (row = {}, members = []) => ({
   updatedAt: row.updated_at,
 });
 
-const fetchMembers = async (conversationId) => {
+const fetchMembers = async (conversationId, viewerId = null) => {
   const client = ensureClient();
   const { data, error } = await client.from('conversation_members').select('conversation_id, user_id, member_role, joined_at, last_read_at').eq('conversation_id', conversationId).is('left_at', null);
   if (error) throw error;
   const ids = (data || []).map((member) => member.user_id);
-  const { data: profiles, error: profileError } = ids.length ? await client.from('profiles').select('id, username, avatar_url, is_premium, profile_role, comuna').in('id', ids) : { data: [], error: null };
-  if (profileError) throw profileError;
-  const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile]));
-  return (data || []).map((member) => ({ ...member, profile: { userId: member.user_id, ...profileMap.get(member.user_id) } }));
+  const effectiveViewer = viewerId || await getSafeViewerId(client);
+  const profileMap = effectiveViewer ? await getSafeProfileMap(client, effectiveViewer, ids) : new Map();
+  return (data || []).map((member) => ({ ...member, profile: safeProfileFor(member.user_id, profileMap.get(member.user_id)) }));
 };
 
-const fetchMessages = async (conversationId, limitCount = 80, beforeIso = null) => {
+const fetchMessages = async (conversationId, limitCount = 80, beforeIso = null, viewerId = null) => {
   const client = ensureClient();
   const safeLimit = Math.max(1, Math.min(Number(limitCount) || 80, 100));
   let query = client.from('private_messages').select('*').eq('conversation_id', conversationId).is('deleted_at', null);
@@ -105,9 +135,8 @@ const fetchMessages = async (conversationId, limitCount = 80, beforeIso = null) 
   if (error) throw error;
   const rows = data || [];
   const ids = [...new Set(rows.map((row) => row.sender_id))];
-  const { data: profiles, error: profileError } = ids.length ? await client.from('profiles').select('id, username, avatar_url').in('id', ids) : { data: [], error: null };
-  if (profileError) throw profileError;
-  const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile]));
+  const effectiveViewer = viewerId || await getSafeViewerId(client);
+  const profileMap = effectiveViewer ? await getSafeProfileMap(client, effectiveViewer, ids) : new Map();
   const messageIds = rows.map((row) => row.id);
   const { data: receipts, error: receiptError } = messageIds.length ? await client.from('private_message_receipts').select('*').in('private_message_id', messageIds) : { data: [], error: null };
   if (receiptError) throw receiptError;
@@ -123,7 +152,7 @@ const fetchMessages = async (conversationId, limitCount = 80, beforeIso = null) 
       const signed = await client.storage.from(row.media_bucket).createSignedUrl(row.media_path, 60 * 60).catch(() => ({ data: null }));
       mediaUrl = signed?.data?.signedUrl || null;
     }
-    return mapMessage(row, profileMap.get(row.sender_id), receiptMap.get(row.id) || [], mediaUrl);
+    return mapMessage(row, safeProfileFor(row.sender_id, profileMap.get(row.sender_id)), receiptMap.get(row.id) || [], mediaUrl);
   }));
   return mapped.reverse();
 };
@@ -218,7 +247,7 @@ export const subscribeToPrivateChatMessages = (chatId, callback, limitCount = 80
     }
     try { const { data } = await client.from('private_messages').select('*').eq('id', row.id).maybeSingle(); row = data || row; } catch {}
     const members = await fetchMembers(chatId).catch(() => []);
-    const profile = members.find((member) => member.user_id === row.sender_id)?.profile || {};
+    const profile = members.find((member) => member.user_id === row.sender_id)?.profile || safeProfileFor(row.sender_id, null);
     let mediaUrl = null;
     if (row.message_type === 'image' && row.media_path && row.media_bucket) {
       const signed = await client.storage.from(row.media_bucket).createSignedUrl(row.media_path, 60 * 60).catch(() => ({ data: null }));
@@ -312,7 +341,11 @@ export const sendDirectMessage = async (fromUserId, toUserId, content) => {
 
 const mapNotification = (row = {}, actor = {}, context = {}) => {
   const rawType = String(row.type || '').trim();
-  const isRequest = row.entity_type === 'private_request' || rawType === 'private_request' || rawType === 'private_chat_request';
+  // CH-01 A5.2 — contrato canónico del remoto legacy: `resource_type`/
+  // `resource_id` para el puntero y `is_read` para el estado de lectura.
+  const resourceType = String(row.resource_type || '').trim();
+  const resourceId = row.resource_id || null;
+  const isRequest = resourceType === 'private_request' || rawType === 'private_request' || rawType === 'private_chat_request';
   const isAccepted = rawType === 'private_request_accepted' || rawType === 'private_chat_accepted';
   const isRejected = rawType === 'private_request_rejected' || rawType === 'private_chat_rejected';
   const type = isRequest ? 'private_chat_request' : (isAccepted ? 'private_chat_accepted' : (isRejected ? 'private_chat_rejected' : (rawType === 'private_message' ? 'direct_message' : rawType)));
@@ -322,8 +355,8 @@ const mapNotification = (row = {}, actor = {}, context = {}) => {
     type,
     id: row.id,
     notificationId: row.id,
-    requestId: isRequest ? (row.entity_id || null) : null,
-    chatId: context.chatId || (row.entity_type === 'conversation' ? (row.entity_id || null) : null),
+    requestId: isRequest ? resourceId : null,
+    chatId: context.chatId || (resourceType === 'conversation' ? resourceId : null),
     from: actorId,
     fromUsername: actor.username || 'Usuario',
     fromAvatar: actor.avatar_url || '',
@@ -331,51 +364,170 @@ const mapNotification = (row = {}, actor = {}, context = {}) => {
     fromVerified: Boolean(actor.verified),
     fromRole: actor.role || actor.profile_role || 'user',
     status: isRequest ? 'pending' : (row.status || null),
-    read: Boolean(row.read_at),
+    read: Boolean(row.is_read),
     timestamp: row.created_at,
     createdAt: row.created_at,
     source: row.source || 'supabase',
-    content: row.content || '',
+    content: row.message || '',
     ...(context.requestStatus ? { status: context.requestStatus } : {}),
   };
 };
 
-export const subscribeToNotifications = (userId, callback) => {
-  let client;
-  try { client = ensureClient(); } catch { callback?.([]); return () => {}; }
-  let active = true;
-  const load = async () => {
-    const { data: rows, error } = await client.from('notifications').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(50);
-    if (error) { if (active) callback?.([]); return; }
-    const actorIds = [...new Set((rows || []).map((row) => row.actor_id).filter(Boolean))];
-    const messageIds = [...new Set((rows || []).filter((row) => row.entity_type === 'private_message').map((row) => row.entity_id).filter(Boolean))];
-    const requestIds = [...new Set((rows || []).filter((row) => row.entity_type === 'private_request').map((row) => row.entity_id).filter(Boolean))];
-    const [{ data: actors }, { data: privateMessages }, { data: privateRequests }] = await Promise.all([
-      actorIds.length
-        ? client.from('profiles').select('id, username, avatar_url, is_premium, verified, role, profile_role').in('id', actorIds)
-        : Promise.resolve({ data: [] }),
+// ─────────────────────────────────────────────────────────────────────────────
+// CH-01 A5.1 · Registro compartido de Realtime para notificaciones
+// Un único canal Supabase por usuario/topic, N listeners locales y cleanup por
+// referencia. El canal se crea, registra (.on) y suscribe UNA sola vez; los
+// consumidores posteriores (NotificationBell, ChatPage, …) sólo añaden o quitan
+// callbacks locales. Sin polling, sin reintentos y sin silenciar excepciones.
+// ─────────────────────────────────────────────────────────────────────────────
+const notificationSubscriptionRegistry = new Map();
+
+const notificationTopicFor = (userId) => `notifications:${userId}`;
+
+const emitToNotificationListeners = (entry, notifications) => {
+  if (!entry.active || entry.listeners.size === 0) return;
+  entry.listeners.forEach((listener) => {
+    try {
+      listener(notifications);
+    } catch (error) {
+      console.error('[NOTIFICATIONS] listener error:', error);
+    }
+  });
+};
+
+const createNotificationSubscriptionEntry = (userId, client) => {
+  const topic = notificationTopicFor(userId);
+  const entry = {
+    key: topic,
+    userId,
+    client,
+    listeners: new Set(),
+    channel: null,
+    lastSnapshot: null,
+    active: true,
+  };
+
+  entry.load = async () => {
+    let rows = [];
+    try {
+      const { data, error } = await client.from('notifications').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(50);
+      if (error) {
+        entry.lastSnapshot = [];
+        emitToNotificationListeners(entry, []);
+        return;
+      }
+      rows = data || [];
+    } catch (error) {
+      entry.lastSnapshot = [];
+      emitToNotificationListeners(entry, []);
+      return;
+    }
+    const actorIds = [...new Set(rows.map((row) => row.actor_id).filter(Boolean))];
+    const messageIds = [...new Set(rows.filter((row) => row.resource_type === 'private_message').map((row) => row.resource_id).filter(Boolean))];
+    const requestIds = [...new Set(rows.filter((row) => row.resource_type === 'private_request').map((row) => row.resource_id).filter(Boolean))];
+    const safeActorsPromise = actorIds.length
+      ? getSafeProfileMap(client, userId, actorIds).catch(() => new Map())
+      : Promise.resolve(new Map());
+    const [{ data: privateMessages }, { data: privateRequests }, safeActors] = await Promise.all([
       messageIds.length
         ? client.from('private_messages').select('id, conversation_id').in('id', messageIds)
         : Promise.resolve({ data: [] }),
       requestIds.length
         ? client.from('private_requests').select('id, status, conversation_id').in('id', requestIds)
         : Promise.resolve({ data: [] }),
+      safeActorsPromise,
     ]);
-    const actorMap = new Map((actors || []).map((actor) => [actor.id, actor]));
+    if (!entry.active) return; // suscripción liberada durante el fetch
+    const actorMap = new Map(actorIds.map((actorId) => [actorId, safeProfileFor(actorId, safeActors.get(actorId))]));
     const conversationByMessage = new Map((privateMessages || []).map((message) => [message.id, message.conversation_id]));
     const requestMap = new Map((privateRequests || []).map((request) => [request.id, request]));
-    if (active) callback?.((rows || []).map((row) => {
-      const request = row.entity_type === 'private_request' ? requestMap.get(row.entity_id) : null;
-      return mapNotification(row, actorMap.get(row.actor_id) || {}, {
-        chatId: conversationByMessage.get(row.entity_id) || request?.conversation_id || null,
+    const notifications = rows.map((row) => {
+      const request = row.resource_type === 'private_request' ? requestMap.get(row.resource_id) : null;
+      return mapNotification(row, actorMap.get(row.actor_id) || safeProfileFor(row.actor_id, null), {
+        chatId: conversationByMessage.get(row.resource_id) || request?.conversation_id || null,
         requestStatus: request?.status || null,
       });
-    }));
+    });
+    entry.lastSnapshot = notifications;
+    emitToNotificationListeners(entry, notifications);
   };
-  load();
-  const channel = client.channel(`notifications:${userId}`).on('postgres_changes', { event: '*', schema: 'public', table: 'notifications', filter: `user_id=eq.${userId}` }, load).subscribe();
-  return () => { active = false; client.removeChannel(channel); };
+
+  // Un único canal, un único handler y un único subscribe por usuario/topic.
+  entry.channel = client.channel(topic)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications', filter: `user_id=eq.${userId}` }, () => { void entry.load(); })
+    .subscribe();
+  notificationSubscriptionRegistry.set(topic, entry);
+  void entry.load();
+  return entry;
 };
+
+const disposeNotificationSubscriptionEntry = (entry) => {
+  entry.active = false;
+  entry.lastSnapshot = null;
+  const registered = notificationSubscriptionRegistry.get(entry.key);
+  if (registered === entry) notificationSubscriptionRegistry.delete(entry.key);
+  try {
+    if (entry.channel) entry.client.removeChannel(entry.channel);
+  } catch (error) {
+    console.warn('[NOTIFICATIONS] removeChannel error:', error);
+  }
+};
+
+export const subscribeToNotifications = (userId, callback) => {
+  let client;
+  try { client = ensureClient(); } catch { callback?.([]); return () => {}; }
+  const normalizedUserId = String(userId || '').trim();
+  if (!normalizedUserId) { callback?.([]); return () => {}; }
+
+  const topic = notificationTopicFor(normalizedUserId);
+  const entry = notificationSubscriptionRegistry.get(topic) || createNotificationSubscriptionEntry(normalizedUserId, client);
+  const listener = typeof callback === 'function' ? callback : null;
+  if (!listener) return () => {};
+
+  entry.listeners.add(listener);
+
+  // Un consumidor que llega tarde recibe el último snapshot sólo él (sin duplicar
+  // la entrega a los listeners que ya estaban suscritos).
+  if (entry.lastSnapshot) {
+    const snapshot = entry.lastSnapshot;
+    Promise.resolve().then(() => {
+      if (!entry.active || !entry.listeners.has(listener)) return;
+      try {
+        listener(snapshot);
+      } catch (error) {
+        console.error('[NOTIFICATIONS] listener error:', error);
+      }
+    });
+  }
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    entry.listeners.delete(listener);
+    if (entry.listeners.size > 0) return; // quedan consumidores: el canal sigue vivo
+    disposeNotificationSubscriptionEntry(entry);
+  };
+};
+
+/** Cleanup explícito para logout/cambio de usuario: cierra canal y borra la entrada. */
+export const releaseNotificationSubscriptions = (userId) => {
+  const topic = notificationTopicFor(String(userId || '').trim());
+  const entry = notificationSubscriptionRegistry.get(topic);
+  if (!entry) return false;
+  entry.listeners.clear();
+  disposeNotificationSubscriptionEntry(entry);
+  return true;
+};
+
+/** Diagnóstico/test-only: estado del registro (nunca expone callbacks). */
+export const getNotificationSubscriptionRegistrySnapshot = () => [...notificationSubscriptionRegistry.values()].map((entry) => ({
+  key: entry.key,
+  userId: entry.userId,
+  listeners: entry.listeners.size,
+  channelState: entry.channel?.state || null,
+  active: entry.active,
+}));
 
 export const subscribeToPrivateInbox = (userId, callback) => {
   let client;
@@ -404,7 +556,7 @@ export const markPrivateInboxConversationRead = async (userId, conversationId) =
 
 export const markNotificationAsRead = async (userId, notificationId) => {
   const actor = await assertActor(userId);
-  const { error } = await ensureClient().from('notifications').update({ read_at: new Date().toISOString() }).eq('id', notificationId).eq('user_id', actor.id);
+  const { error } = await ensureClient().from('notifications').update({ is_read: true }).eq('id', notificationId).eq('user_id', actor.id);
   if (error) throw error;
   return { success: true };
 };
@@ -494,6 +646,8 @@ export default {
   respondToPrivateChatRequest,
   sendDirectMessage,
   subscribeToNotifications,
+  releaseNotificationSubscriptions,
+  getNotificationSubscriptionRegistrySnapshot,
   subscribeToPrivateInbox,
   markPrivateInboxConversationRead,
   markNotificationAsRead,

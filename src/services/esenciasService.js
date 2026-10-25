@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import { getSafeProfileMap, getSafeViewerId } from '@/services/r25SafeReadService';
 
 const ESENCIAS_COLLECTION = 'esencias';
 const ESENCIA_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 1 semana
@@ -29,10 +30,19 @@ const toMillis = (value) => {
   return 0;
 };
 
-const normalizeSupabaseEsencia = (row) => {
+const normalizeSupabaseEsencia = (row, profile = null) => {
   const createdAtMs = new Date(row.created_at).getTime() || 0;
   const expiresAtMs = new Date(row.expires_at).getTime() || 0;
-  return { id: row.id, esenciaId: row.id, userId: row.user_id, username: row.profiles?.username || 'Usuario', avatar: row.profiles?.avatar_url || '', mensaje: row.message, createdAt: row.created_at, expiresAt: row.expires_at, createdAtMs, expiresAtMs };
+  return { id: row.id, esenciaId: row.id, userId: row.user_id, username: profile?.username || profile?.displayName || 'Usuario', avatar: profile?.avatarUrl || '', mensaje: row.message, createdAt: row.created_at, expiresAt: row.expires_at, createdAtMs, expiresAtMs };
+};
+
+/** Cross-user identity through the safe surface only. */
+const fetchSafeProfiles = async (rows = []) => {
+  const ids = [...new Set((rows || []).map((row) => row.user_id).filter(Boolean))];
+  if (!ids.length || !supabase) return new Map();
+  const viewerId = await getSafeViewerId(supabase);
+  if (!viewerId) return new Map();
+  return getSafeProfileMap(supabase, viewerId, ids);
 };
 
 const normalizeEsenciaDoc = (docSnap) => {
@@ -116,9 +126,10 @@ export const createEsencia = async (userId, username, avatar, mensaje) => {
     const { data: authData } = await supabase.auth.getUser();
     if (authData?.user?.id !== userId) throw new Error('Sesión Supabase no autorizada');
     const nowMs = Date.now(); const expiresAtMs = nowMs + ESENCIA_DURATION_MS;
-    const { data, error } = await supabase.from('esencias').insert({ user_id: userId.trim(), message: mensajeNormalizado, expires_at: new Date(expiresAtMs).toISOString() }).select('*, profiles(username,avatar_url)').single();
+    const { data, error } = await supabase.from('esencias').insert({ user_id: userId.trim(), message: mensajeNormalizado, expires_at: new Date(expiresAtMs).toISOString() }).select('*').single();
     if (error) throw error;
-    return normalizeSupabaseEsencia(data);
+    const profiles = await fetchSafeProfiles([data]);
+    return normalizeSupabaseEsencia(data, profiles.get(data.user_id));
   }
   if (!userId || typeof userId !== 'string') {
     throw new Error('userId inválido para crear esencia');
@@ -169,9 +180,10 @@ export const subscribeToActiveEsencias = (onUpdate, onError) => {
     let latestEsencias = [];
     const emitActive = () => { if (active) onUpdate(computeActiveEsencias(latestEsencias)); };
     const load = async () => {
-      const { data, error } = await supabase.from('esencias').select('*, profiles(username,avatar_url)').gt('expires_at', new Date().toISOString()).order('expires_at', { ascending: true }).order('created_at', { ascending: false }).limit(SNAPSHOT_FETCH_LIMIT);
+      const { data, error } = await supabase.from('esencias').select('*').gt('expires_at', new Date().toISOString()).order('expires_at', { ascending: true }).order('created_at', { ascending: false }).limit(SNAPSHOT_FETCH_LIMIT);
       if (error) { onError?.(error); return; }
-      latestEsencias = (data || []).map(normalizeSupabaseEsencia); emitActive();
+      const profiles = await fetchSafeProfiles(data || []);
+      latestEsencias = (data || []).map((row) => normalizeSupabaseEsencia(row, profiles.get(row.user_id))); emitActive();
     };
     void load();
     const channel = supabase.channel('esencias-public').on('postgres_changes', { event: '*', schema: 'public', table: 'esencias' }, () => { void load(); }).subscribe();

@@ -1,21 +1,25 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 /**
- * OpinCard - Item compacto de nota OPIN
+ * OpinCard - Tarjeta de nota OPIN
  *
- * Diseño minimalista tipo lista:
- * - Texto principal (2-3 líneas max, "Ver más" si es largo)
- * - Metadata: Autor · tiempo · likes · Responder
- * - Click en autor → abre tarjeta Baúl
+ * Apariencia: espejo de `nuevo estilo magic patterns/src/components/opin/OpinCard.tsx`.
+ *   - Foto primero (aspect-[16/10]) con el badge de estado encima.
+ *   - Cuerpo con alias, tiempo, Tag de categoría y texto a 2 líneas.
+ *   - Pie anclado abajo (mt-auto) para que la rejilla quede alineada.
+ *   - Un ÚNICO tinte de marca: el prototipo prohíbe un color por categoría.
+ *
+ * Lógica: intacta y propia de Chactivo (Baúl, Buzón, reacciones, contacto seguro,
+ * comentarios en línea, contador de vistas). El prototipo es referencia de
+ * apariencia, nunca sustituto de la lógica.
  */
 
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { 
-  Comment01Icon, 
-  MoreHorizontalIcon, 
-  Delete02Icon, 
-  ArrowDown01Icon, 
-  ArrowUp01Icon, 
+import {
+  Comment01Icon,
+  MoreHorizontalIcon,
+  Delete02Icon,
+  ArrowDown01Icon,
+  ArrowUp01Icon,
   LockPasswordIcon,
   CrownIcon,
   FireIcon,
@@ -24,9 +28,10 @@ import {
   Diamond01Icon,
   StarIcon,
   WhatsappIcon,
-  SmartPhone01Icon
+  SmartPhone01Icon,
+  Location01Icon
 } from '@hugeicons/core-free-icons';
-import { deleteOpinPost, OPIN_COLORS, getReplyPreview, incrementViewCount, getOpinStatusMeta, toggleReaction, getUserReactions } from '@/services/opinService';
+import { deleteOpinPost, getReplyPreview, incrementViewCount, getOpinStatusMeta, toggleReaction, getUserReactions } from '@/services/opinService';
 import { sendPrivateChatRequestFromOpin } from '@/services/socialService';
 import { obtenerTarjeta } from '@/services/tarjetaService';
 import MensajeTarjetaModal from '@/components/baul/MensajeTarjetaModal';
@@ -49,12 +54,11 @@ const OpinCard = forwardRef(({
   onOpenMailbox = null,
   mailboxOptions = [],
 }, ref) => {
-  const navigate = useNavigate();
   const { user, userProfile } = useAuth();
   const [expanded, setExpanded] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [postImageFailed, setPostImageFailed] = useState(false);
+  const [cardImageFailed, setCardImageFailed] = useState(false);
 
   // Estados para Baúl
   const [showBaulModal, setShowBaulModal] = useState(false);
@@ -83,6 +87,14 @@ const OpinCard = forwardRef(({
     ? userProfile.avatar
     : post.avatar || '';
   const authorInitial = authorDisplayName?.charAt(0)?.toUpperCase() || '?';
+  // La foto de la tarjeta, como en el prototipo (`author.photos[0]`).
+  // Chactivo añade la foto propia de la publicación: si existe, manda; si no,
+  // se usa la foto de PERFIL del autor. El estado vacío «Sin foto de perfil»
+  // queda reservado para quien no tiene ninguna de las dos — antes se mostraba
+  // siempre, porque solo se miraba la foto de la publicación.
+  const cardImage = post.imageUrl || authorAvatar;
+  // El prototipo atenúa la foto cuando la publicación está pausada o vieja.
+  const isDimmed = post.status === 'pausado' || post.status === 'cerrado';
   const commentsLabel = totalReplies > 0 ? `Comentarios (${totalReplies})` : 'Nuevo';
   const safePostText = sanitizeOpinPublicText(post.text || '');
 
@@ -122,6 +134,12 @@ const OpinCard = forwardRef(({
     return () => observer.disconnect();
   }, [post?.id, post?.userId, user]);
 
+  // La tarjeta se reutiliza al reciclar la lista: si la foto anterior falló,
+  // el marcador no debe arrastrarse a la publicación siguiente.
+  useEffect(() => {
+    setCardImageFailed(false);
+  }, [cardImage]);
+
   useEffect(() => {
     setShowMailboxOptions(false);
     setLocalReactionCounts(post.reactionCounts || {});
@@ -154,7 +172,8 @@ const OpinCard = forwardRef(({
     };
     loadPreviewReplies();
   }, [post.id, totalReplies, commentsExpanded]);
-  const colorConfig = OPIN_COLORS[post.color || 'purple'];
+
+  // Etiqueta de categoría: la MISMA piel de marca para todas (regla del prototipo).
 
   // Formatear tiempo - siempre mostrar tiempo transcurrido, nunca "Expirado"
   const formatTime = () => {
@@ -358,249 +377,258 @@ const OpinCard = forwardRef(({
     }
   };
 
-  // Obtener estilos y emojis de categoría
+  // Etiqueta de categoría: la MISMA piel de marca para todas (regla del prototipo).
+  // Lo que cambia entre categorías es el icono y el texto, nunca el color.
   const getCategoryMeta = () => {
     switch (post.type) {
       case 'crush':
-        return {
-          Icon: CrownIcon,
-          label: 'Crush',
-          badgeClass: 'border-fuchsia-300/40 bg-fuchsia-300/10 text-fuchsia-100 shadow-[0_0_16px_rgba(217,70,239,0.14)]',
-          borderClass: 'border-[var(--cv-border)] hover:border-[var(--cv-border-strong)]',
-        };
+        return { Icon: CrownIcon, label: 'Crush' };
       case 'encuentro':
-        return {
-          Icon: FireIcon,
-          label: 'Cita / Encuentro',
-          badgeClass: 'border-amber-300/40 bg-amber-300/10 text-amber-100 shadow-[0_0_16px_rgba(245,158,11,0.14)]',
-          borderClass: 'border-[var(--cv-border)] hover:border-[var(--cv-border-strong)]',
-        };
+        return { Icon: FireIcon, label: 'Cita / Encuentro' };
       case 'amistad':
-        return {
-          Icon: UserGroupIcon,
-          label: 'Amistad',
-          badgeClass: 'border-cyan-300/40 bg-cyan-300/10 text-cyan-100 shadow-[0_0_16px_rgba(6,182,212,0.14)]',
-          borderClass: 'border-[var(--cv-border)] hover:border-[var(--cv-border-strong)]',
-        };
+        return { Icon: UserGroupIcon, label: 'Amistad' };
       default:
-        return {
-          Icon: Note01Icon,
-          label: 'Nota',
-          badgeClass: 'border-slate-400/30 bg-slate-400/10 text-slate-200',
-          borderClass: 'border-[var(--cv-border)] hover:border-[var(--cv-border-strong)]',
-        };
+        return { Icon: Note01Icon, label: 'Nota' };
     }
   };
 
   const categoryMeta = getCategoryMeta();
 
+  // Badge de estado sobre la foto: variantes canónicas (Badge.tsx del prototipo).
+  const STATUS_BADGE_CLASS = {
+    buscando: 'bg-active text-white',
+    hablando: 'bg-canvas text-ink-muted border border-line',
+    quiero_mas: 'bg-primary text-white',
+    pausado: 'bg-ink/75 text-white',
+    cerrado: 'bg-canvas text-ink-muted border border-line',
+  };
+  const statusBadgeClass = STATUS_BADGE_CLASS[post.status] || STATUS_BADGE_CLASS.cerrado;
+
+  // Piezas reutilizables del pie (medidas del prototipo).
+  const pillClass = 'inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+  const pillActiveClass = 'inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-primary-ink bg-primary-soft transition-colors duration-150';
+  const btnPrimary = 'inline-flex h-9 items-center gap-1.5 rounded-control bg-primary px-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+  const btnSecondary = 'inline-flex h-9 items-center gap-1.5 rounded-control border border-line bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+
+  const REACTIONS = [
+    { emoji: '💎', Icon: Diamond01Icon, label: 'Apoyo' },
+    { emoji: '🔥', Icon: FireIcon, label: 'Química' },
+    { emoji: '⭐', Icon: StarIcon, label: 'Favorito' },
+  ];
+
   return (
     <>
-      <div
+      <article
         ref={setRefs}
-        className={`cv-card cv-card-interactive group relative h-full px-5 py-5 ${categoryMeta.borderClass} ${post.isStable ? 'ring-1 ring-cyan-300/40' : ''}`}
+        className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface shadow-card ${post.isStable ? 'ring-1 ring-primary/30' : ''}`}
       >
-        <div className="flex-1 min-w-0 flex flex-col h-full">
-          {/* Cabecera */}
-          <div className="flex items-start justify-between gap-2 mb-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase ${categoryMeta.badgeClass}`}>
-                {categoryMeta.Icon && <HugeiconsIcon icon={categoryMeta.Icon} size={14} color="currentColor" />}
-                <span>{categoryMeta.label}</span>
+        {/* ── Media: foto primero, 16/10, como el prototipo ── */}
+        <button
+          type="button"
+          onClick={handleViewIntentClick}
+          aria-label={`Ver publicación de ${authorDisplayName}`}
+          className="relative block aspect-[16/10] w-full overflow-hidden bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        >
+          {cardImage && !cardImageFailed ? (
+            <img
+              src={getSafeAvatarSrc(cardImage)}
+              alt=""
+              loading="lazy"
+              className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] ${isDimmed ? 'saturate-[0.6]' : ''}`}
+              onError={() => setCardImageFailed(true)}
+            />
+          ) : (
+            /* Estado vacío del prototipo: avatar grande centrado + leyenda.
+               Ahora solo aparece cuando el autor no tiene NINGUNA foto, así que
+               ya no se contradice con el avatar que se veía encima. */
+            <div className="flex h-full flex-col items-center justify-center gap-2">
+              <span className="inline-flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft">
+                <span className="text-2xl font-semibold text-primary-ink">{authorInitial}</span>
               </span>
-              <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusMeta.badgeClassName}`}>
-                {statusMeta.shortLabel}
-              </span>
-              {post.isStable && (
-                <span className="inline-flex items-center rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-200">
-                  Fijado
-                </span>
-              )}
-            </div>
-            <div className="min-w-[1px]" />
-          </div>
-
-          {/* Imagen del anuncio si la tiene */}
-          {post.imageUrl && !postImageFailed && (
-            <div className="relative w-full h-44 rounded-xl overflow-hidden mb-3 border border-white/5 shadow-inner">
-              <img
-                src={post.imageUrl}
-                alt={post.title || 'Anuncio'}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-                onError={() => setPostImageFailed(true)}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <span className="text-[13px] font-medium text-ink-subtle">Sin foto de perfil</span>
             </div>
           )}
 
-          {/* Información del autor */}
-          <div className="flex items-center gap-2 mb-3 min-w-0">
-            {!isOwner ? (
-              <button
-                type="button"
-                onClick={handleAuthorClick}
-                className="flex-shrink-0 focus:outline-none"
-                aria-label={`Ver perfil de ${authorDisplayName}`}
-              >
-                {authorAvatar ? (
-                  <img
-                    src={getSafeAvatarSrc(authorAvatar)}
-                    alt={authorDisplayName}
-                    className="w-8 h-8 rounded-full object-cover ring-2 ring-cyan-300/25"
-                    onError={handleAvatarImageError}
-                  />
-                ) : (
-                  <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${colorConfig.gradient} flex items-center justify-center text-xs font-semibold text-white ring-2 ring-cyan-300/25`}>
-                    {authorInitial}
+          <span className={`absolute left-3 top-3 inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-semibold whitespace-nowrap shadow-sm ${statusBadgeClass}`}>
+            {post.isStable && <HugeiconsIcon icon={Note01Icon} size={12} color="currentColor" />}
+            {post.isStable ? 'Fijado' : statusMeta.shortLabel}
+          </span>
+        </button>
+
+        {/* ── Cuerpo ── */}
+        <div className="flex flex-1 flex-col p-4">
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <h3 className="flex items-center gap-1.5 text-[17px] font-bold leading-tight text-ink">
+                <button
+                  type="button"
+                  onClick={handleAuthorClick}
+                  className="truncate rounded text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {authorDisplayName}{post.age ? `, ${post.age}` : ''}
+                </button>
+                {hasNewActivity && (
+                  <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-active-dot" aria-label="Actividad nueva" />
+                )}
+              </h3>
+              {/* Espejo del prototipo: ubicación · tiempo. La comuna solo
+                  aparece si el perfil la tiene; el tiempo va siempre. */}
+              <p className="mt-1 flex items-center gap-1 text-[13px] text-ink-subtle">
+                {post.comuna && (
+                  <>
+                    <HugeiconsIcon icon={Location01Icon} size={14} color="currentColor" className="shrink-0" />
+                    <span className="truncate">{post.comuna}</span>
+                    <span aria-hidden>·</span>
+                  </>
+                )}
+                <span className="shrink-0">{formatTime()}</span>
+              </p>
+            </div>
+            {isOwner && !post.isStable && (
+              <div className="relative -mr-2 -mt-1.5">
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
+                  aria-label="Más opciones"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <HugeiconsIcon icon={MoreHorizontalIcon} size={18} color="currentColor" />
+                </button>
+
+                {showMenu && (
+                  <div className="absolute right-0 top-10 z-20 min-w-[140px] rounded-control border border-line bg-surface py-1 shadow-pop">
+                    <button
+                      type="button"
+                      onClick={handleDelete}
+                      disabled={isDeleting}
+                      className="flex w-full items-center gap-2 px-3 py-2 text-sm font-medium text-danger hover:bg-danger-soft disabled:opacity-60"
+                    >
+                      <HugeiconsIcon icon={Delete02Icon} size={14} color="currentColor" />
+                      {isDeleting ? 'Eliminando...' : 'Eliminar'}
+                    </button>
                   </div>
                 )}
-              </button>
-            ) : (
-              authorAvatar ? (
-                <img
-                  src={getSafeAvatarSrc(authorAvatar)}
-                  alt={authorDisplayName}
-                  className="w-8 h-8 rounded-full object-cover ring-2 ring-cyan-300/30 flex-shrink-0"
-                  onError={handleAvatarImageError}
-                />
-              ) : (
-                <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${colorConfig.gradient} flex items-center justify-center text-xs font-semibold text-white ring-2 ring-cyan-300/25 flex-shrink-0`}>
-                  {authorInitial}
-                </div>
-              )
-            )}
-
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 min-w-0 flex-wrap text-[11px] text-muted-foreground">
-                <span
-                  onClick={handleAuthorClick}
-                  className={`font-semibold truncate ${!isOwner ? 'text-cyan-200 hover:text-cyan-100 cursor-pointer' : 'text-foreground'}`}
-                >
-                  {authorDisplayName}
-                </span>
-                <span>·</span>
-                <span>{formatTime()}</span>
               </div>
+            )}
+          </div>
 
-              <button
-                onClick={handleReplyClick}
-                className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-cyan-300 transition-colors"
-              >
-                <HugeiconsIcon icon={Comment01Icon} size={14} color="currentColor" />
-                <span>{commentsLabel}</span>
-              </button>
+          <span className="mt-3 inline-flex h-7 items-center gap-1.5 self-start whitespace-nowrap rounded-full bg-primary-soft px-3 text-[13px] font-semibold text-primary-ink">
+            <HugeiconsIcon icon={categoryMeta.Icon} size={14} color="currentColor" />
+            {categoryMeta.label}
+          </span>
+
+          <p className={`mt-2.5 text-[15px] leading-relaxed text-ink ${expanded ? '' : 'line-clamp-2'}`}>
+            {displayText}
+            {isLongText && !expanded && '...'}
+          </p>
+
+          {isLongText && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }}
+              className="mt-1 inline-flex items-center gap-0.5 self-start text-xs font-medium text-primary hover:text-primary-ink"
+            >
+              {expanded ? (
+                <>Ver menos <HugeiconsIcon icon={ArrowUp01Icon} size={12} color="currentColor" /></>
+              ) : (
+                <>Ver más <HugeiconsIcon icon={ArrowDown01Icon} size={12} color="currentColor" /></>
+              )}
+            </button>
+          )}
+
+          {/* ── Pie (prototipo): reacciones + comentarios + acciones principales ── */}
+          <div className="mt-auto flex items-center gap-1 pt-4">
+            {REACTIONS.map(({ emoji, Icon, label }, index) => {
+              const active = myActiveReactions.includes(emoji);
+              const count = localReactionCounts[emoji] || 0;
+              return (
+                <button
+                  key={emoji}
+                  type="button"
+                  onClick={(e) => handleVote(e, emoji)}
+                  title={`Marcar ${label.toLowerCase()}`}
+                  aria-label={`${label}${count > 0 ? ` (${count})` : ''}`}
+                  aria-pressed={active}
+                  /* Solo la primera lleva -ml-2: alinea el icono con el borde
+                     del texto, como el prototipo. En todas solaparían. */
+                  className={`${active ? pillActiveClass : pillClass} ${index === 0 ? '-ml-2' : ''}`}
+                >
+                  <HugeiconsIcon icon={Icon} size={18} color="currentColor" />
+                  {count > 0 && <span>{count}</span>}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={handleReplyClick}
+              aria-label={commentsLabel}
+              className={pillClass}
+            >
+              <HugeiconsIcon icon={Comment01Icon} size={18} color="currentColor" />
+              {totalReplies > 0 && <span>{totalReplies}</span>}
+            </button>
+
+            <div className="ml-auto flex items-center gap-2">
+              {isOwner ? (
+                <button type="button" onClick={handleOpenCommentsModal} className={btnSecondary}>
+                  Ver respuestas
+                </button>
+              ) : (
+                <>
+                  <button type="button" onClick={handleAuthorClick} className={btnSecondary}>
+                    Ver perfil
+                  </button>
+                  {isLoggedIn && !post.contactMethod && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleInviteToPrivateChat(e, post.userId, post.username, { postId: post.id })}
+                      disabled={invitingTargetId === post.userId}
+                      className={btnPrimary}
+                    >
+                      {invitingTargetId === post.userId ? 'Enviando...' : 'Escribir'}
+                    </button>
+                  )}
+                </>
+              )}
             </div>
           </div>
 
-          {/* Título y Contenido */}
-          <div className="flex-1 space-y-1">
-            {post.title && (
-              <h3 className="text-sm font-bold text-foreground tracking-tight line-clamp-1">
-                {post.title}
-              </h3>
-            )}
-            <p className="text-sm text-foreground/90 leading-relaxed font-normal">
-              {displayText}
-              {isLongText && !expanded && '...'}
-            </p>
-
-            {isLongText && (
+          {/* ── Acciones propias de Chactivo, repintadas a la paleta canónica ── */}
+          {!isOwner && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
+              {mailboxOptions.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleMailboxToggle}
+                  className="rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-semibold text-ink-muted transition-colors hover:text-ink"
+                >
+                  Buzón
+                </button>
+              )}
               <button
-                onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }}
-                className="text-xs text-cyan-200 hover:text-cyan-100 mt-1 flex items-center gap-0.5 font-medium"
+                type="button"
+                onClick={handleViewIntentClick}
+                className="rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-semibold text-ink-muted transition-colors hover:text-ink"
               >
-                {expanded ? (
-                  <>Ver menos <HugeiconsIcon icon={ArrowUp01Icon} size={12} color="currentColor" /></>
-                ) : (
-                  <>Ver más <HugeiconsIcon icon={ArrowDown01Icon} size={12} color="currentColor" /></>
-                )}
+                Ver
               </button>
-            )}
-          </div>
-
-          {/* Sistema de Votación / Reacciones en Tarjeta */}
-          <div className="mt-3.5 pt-2 flex items-center gap-1.5 border-t border-white/5">
-            <button
-              onClick={(e) => handleVote(e, '💎')}
-              title="Marcar apoyo"
-              aria-label={`Marcar apoyo${localReactionCounts['💎'] > 0 ? ` (${localReactionCounts['💎']})` : ''}`}
-              aria-pressed={myActiveReactions.includes('💎')}
-              className={`px-2.5 py-1.5 rounded-xl text-[10px] font-semibold border flex items-center gap-1 transition-all ${
-                myActiveReactions.includes('💎')
-                  ? 'border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-200 shadow-[0_0_8px_rgba(217,70,239,0.15)] font-bold'
-                  : 'border-white/5 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground'
-              }`}
-            >
-              <HugeiconsIcon icon={Diamond01Icon} size={14} color="currentColor" />
-              <span>Apoyo</span>
-              {localReactionCounts['💎'] > 0 && <span className="ml-0.5 font-bold text-[9px]">{localReactionCounts['💎']}</span>}
-            </button>
-            <button
-              onClick={(e) => handleVote(e, '🔥')}
-              title="Marcar química"
-              aria-label={`Marcar química${localReactionCounts['🔥'] > 0 ? ` (${localReactionCounts['🔥']})` : ''}`}
-              aria-pressed={myActiveReactions.includes('🔥')}
-              className={`px-2.5 py-1.5 rounded-xl text-[10px] font-semibold border flex items-center gap-1 transition-all ${
-                myActiveReactions.includes('🔥')
-                  ? 'border-orange-500/40 bg-orange-500/10 text-orange-200 shadow-[0_0_8px_rgba(249,115,22,0.15)] font-bold'
-                  : 'border-white/5 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground'
-              }`}
-            >
-              <HugeiconsIcon icon={FireIcon} size={14} color="currentColor" />
-              <span>Química</span>
-              {localReactionCounts['🔥'] > 0 && <span className="ml-0.5 font-bold text-[9px]">{localReactionCounts['🔥']}</span>}
-            </button>
-            <button
-              onClick={(e) => handleVote(e, '⭐')}
-              title="Marcar favorito"
-              aria-label={`Marcar favorito${localReactionCounts['⭐'] > 0 ? ` (${localReactionCounts['⭐']})` : ''}`}
-              aria-pressed={myActiveReactions.includes('⭐')}
-              className={`px-2.5 py-1.5 rounded-xl text-[10px] font-semibold border flex items-center gap-1 transition-all ${
-                myActiveReactions.includes('⭐')
-                  ? 'border-yellow-500/40 bg-yellow-500/10 text-yellow-200 shadow-[0_0_8px_rgba(234,179,8,0.15)] font-bold'
-                  : 'border-white/5 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground'
-              }`}
-            >
-              <HugeiconsIcon icon={StarIcon} size={14} color="currentColor" />
-              <span>Favorito</span>
-              {localReactionCounts['⭐'] > 0 && <span className="ml-0.5 font-bold text-[9px]">{localReactionCounts['⭐']}</span>}
-            </button>
-          </div>
-
-          {/* Botones de acción y Pasarela de Contacto Seguro */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-3 border-t border-white/5">
-            {!isOwner && mailboxOptions.length > 0 && (
               <button
-                onClick={handleMailboxToggle}
-                className="rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-2.5 py-1 text-[11px] font-medium text-fuchsia-200 hover:bg-fuchsia-500/15 transition-colors"
-              >
-                Buzón
-              </button>
-            )}
-            <button
-              onClick={handleViewIntentClick}
-              className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-medium text-cyan-200 hover:bg-cyan-500/15 transition-colors"
-            >
-              Ver
-            </button>
-            {!isOwner && (
-              <button
+                type="button"
                 onClick={handleToggleFollow}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   isFollowed
-                    ? 'border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-200'
-                    : 'border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10'
+                    ? 'bg-primary-soft text-primary-ink'
+                    : 'border border-line bg-canvas text-ink-muted hover:text-ink'
                 }`}
               >
                 {isFollowed ? 'Siguiendo' : 'Seguir'}
               </button>
-            )}
 
-            {/* Pasarela de Contacto Seguro */}
-            {!isOwner && (
-              post.contactMethod === 'whatsapp' ? (
+              {/* Pasarela de Contacto Seguro */}
+              {post.contactMethod === 'whatsapp' ? (
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (isReadOnlyMode) {
@@ -611,13 +639,14 @@ const OpinCard = forwardRef(({
                     const cleanNum = post.contactValue.replace(/\D/g, '');
                     window.open(`https://wa.me/${cleanNum}?text=Hola! Te vi en Opin de Chactivo...`, '_blank');
                   }}
-                  className="ml-auto flex items-center gap-1.5 rounded-full px-3 py-1.5 bg-green-500/20 text-[11px] font-bold text-green-300 border border-green-500/30 hover:bg-green-500/30 transition-all shadow-[0_0_10px_rgba(34,197,94,0.1)]"
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-active px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:opacity-90"
                 >
                   <HugeiconsIcon icon={WhatsappIcon} size={14} color="currentColor" />
                   <span>WhatsApp</span>
                 </button>
               ) : post.contactMethod === 'sms' ? (
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (isReadOnlyMode) {
@@ -628,161 +657,123 @@ const OpinCard = forwardRef(({
                     const cleanNum = post.contactValue.replace(/\D/g, '');
                     window.open(`sms:${cleanNum}`, '_blank');
                   }}
-                  className="ml-auto flex items-center gap-1.5 rounded-full px-3 py-1.5 bg-sky-500/20 text-[11px] font-bold text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition-all shadow-[0_0_10px_rgba(14,165,233,0.1)]"
+                  className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-primary-hover"
                 >
                   <HugeiconsIcon icon={SmartPhone01Icon} size={14} color="currentColor" />
                   <span>SMS</span>
                 </button>
-              ) : (
-                isLoggedIn && (
-                  <button
-                    onClick={(e) => handleInviteToPrivateChat(
-                      e,
-                      post.userId,
-                      post.username,
-                      { postId: post.id }
-                    )}
-                    disabled={invitingTargetId === post.userId}
-                    className="ml-auto flex items-center gap-1 rounded-full px-3 py-1.5 bg-fuchsia-500/20 text-[11px] font-bold text-fuchsia-300 hover:bg-fuchsia-500/30 border border-fuchsia-500/25 transition-all disabled:opacity-60"
-                  >
-                    <span>{invitingTargetId === post.userId ? 'Enviando...' : 'Invitar privado'}</span>
-                  </button>
-                )
-              )
-            )}
-          </div>
-
-            {!isOwner && mailboxOptions.length > 0 && showMailboxOptions && (
-              <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-3">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                  Dejar nota rápida
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {mailboxOptions.map((option) => (
-                    <button
-                      key={option.id}
-                      onClick={(e) => handleMailboxOption(e, option)}
-                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-white/10 transition-colors"
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="mt-2 flex items-center justify-end">
-              {/* Menú del dueño */}
-              {isOwner && !post.isStable && (
-                <div className="relative">
-                  <button
-                    onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
-                    className="p-1 hover:bg-white/10 rounded"
-                  >
-                    <HugeiconsIcon icon={MoreHorizontalIcon} size={16} color="currentColor" />
-                  </button>
-
-                  {showMenu && (
-                    <div className="absolute right-0 top-6 z-20 bg-card border border-border rounded-lg shadow-xl py-1 min-w-[120px]">
-                      <button
-                        onClick={handleDelete}
-                        disabled={isDeleting}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10"
-                      >
-                        <HugeiconsIcon icon={Delete02Icon} size={14} color="currentColor" />
-                        {isDeleting ? 'Eliminando...' : 'Eliminar'}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
+              ) : null}
             </div>
+          )}
 
-            {/* Comentarios desplegables */}
-            {commentsExpanded && (
-              <div className="mt-3 rounded-xl border border-white/10 bg-black/20 overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
-                  <p className="text-xs font-medium text-foreground/90">Comentarios</p>
-                  {totalReplies > 0 && (
-                    <span className="text-[11px] text-muted-foreground">
-                      Mostrando {Math.min(totalReplies, COMMENTS_INLINE_LIMIT)} de {totalReplies}
-                    </span>
-                  )}
-                </div>
-
-                <div className="px-3 py-3">
-                  {loadingReplies ? (
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <div className="w-3 h-3 border border-purple-500 border-t-transparent rounded-full animate-spin" />
-                      <span>Cargando comentarios...</span>
-                    </div>
-                  ) : totalReplies <= 0 ? (
-                    <p className="text-xs text-muted-foreground">No hay información aquí</p>
-                  ) : (
-                    <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
-                      {previewReplies.map((reply) => (
-                        <div key={reply.id} className="flex items-start gap-2">
-                          {reply.avatar ? (
-                            <img
-                              src={getSafeAvatarSrc(reply.avatar)}
-                              alt={reply.username}
-                              onError={handleAvatarImageError}
-                              className="w-5 h-5 rounded-full flex-shrink-0 object-cover"
-                            />
-                          ) : (
-                            <div className="w-5 h-5 rounded-full flex-shrink-0 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-[10px] font-bold">
-                              {reply.username?.charAt(0)?.toUpperCase() || '?'}
-                            </div>
-                          )}
-                          <p className="text-xs text-foreground/80 leading-relaxed flex-1">
-                            <span className="font-semibold text-foreground">{reply.username}</span>
-                            {' '}
-                            {sanitizeOpinPublicText(reply.comment || '')}
-                          </p>
-                          {isLoggedIn && reply.userId && reply.userId !== currentUserId && (
-                            <button
-                              onClick={(e) => handleInviteToPrivateChat(
-                                e,
-                                reply.userId,
-                                reply.username,
-                                { postId: post.id, commentId: reply.id }
-                              )}
-                              disabled={invitingTargetId === reply.userId}
-                              className="text-[11px] px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 hover:bg-fuchsia-500/30 transition-colors disabled:opacity-60"
-                            >
-                              {invitingTargetId === reply.userId ? '...' : 'Privado'}
-                            </button>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between px-3 py-2 border-t border-white/10">
-                  <button
-                    onClick={handleOpenCommentsModal}
-                    className="text-xs text-purple-300 hover:text-purple-200 transition-colors"
-                  >
-                    Ver todo y comentar
-                  </button>
-                  {!isLoggedIn && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <HugeiconsIcon icon={LockPasswordIcon} size={12} color="currentColor" />
-                      Registro para responder
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Stats para el dueño */}
-            {isOwner && (post.viewCount || 0) > 0 && (
-              <p className="text-xs text-muted-foreground/60 mt-2">
-                {post.viewCount} {post.viewCount === 1 ? 'persona te vio' : 'personas te vieron'}
+          {!isOwner && mailboxOptions.length > 0 && showMailboxOptions && (
+            <div className="mt-3 rounded-control border border-line bg-canvas p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-subtle">
+                Dejar nota rápida
               </p>
-            )}
+              <div className="mt-2 flex flex-wrap gap-2">
+                {mailboxOptions.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={(e) => handleMailboxOption(e, option)}
+                    className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink transition-colors hover:bg-canvas"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Comentarios desplegables */}
+          {commentsExpanded && (
+            <div className="mt-3 overflow-hidden rounded-control border border-line bg-surface">
+              <div className="flex items-center justify-between border-b border-line px-3 py-2">
+                <p className="text-xs font-semibold text-ink">Comentarios</p>
+                {totalReplies > 0 && (
+                  <span className="text-[11px] text-ink-subtle">
+                    Mostrando {Math.min(totalReplies, COMMENTS_INLINE_LIMIT)} de {totalReplies}
+                  </span>
+                )}
+              </div>
+
+              <div className="px-3 py-3">
+                {loadingReplies ? (
+                  <div className="flex items-center gap-2 text-xs text-ink-subtle">
+                    <div className="h-3 w-3 animate-spin rounded-full border border-primary border-t-transparent" />
+                    <span>Cargando comentarios...</span>
+                  </div>
+                ) : totalReplies <= 0 ? (
+                  <p className="text-xs text-ink-subtle">No hay información aquí</p>
+                ) : (
+                  <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
+                    {previewReplies.map((reply) => (
+                      <div key={reply.id} className="flex items-start gap-2">
+                        {reply.avatar ? (
+                          <img
+                            src={getSafeAvatarSrc(reply.avatar)}
+                            alt={reply.username}
+                            onError={handleAvatarImageError}
+                            className="h-5 w-5 flex-shrink-0 rounded-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                            {reply.username?.charAt(0)?.toUpperCase() || '?'}
+                          </div>
+                        )}
+                        <p className="flex-1 text-xs leading-relaxed text-ink">
+                          <span className="font-semibold">{reply.username}</span>
+                          {' '}
+                          {sanitizeOpinPublicText(reply.comment || '')}
+                        </p>
+                        {isLoggedIn && reply.userId && reply.userId !== currentUserId && (
+                          <button
+                            type="button"
+                            onClick={(e) => handleInviteToPrivateChat(
+                              e,
+                              reply.userId,
+                              reply.username,
+                              { postId: post.id, commentId: reply.id }
+                            )}
+                            disabled={invitingTargetId === reply.userId}
+                            className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary-ink transition-colors hover:bg-primary-50 disabled:opacity-60"
+                          >
+                            {invitingTargetId === reply.userId ? '...' : 'Privado'}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between border-t border-line px-3 py-2">
+                <button
+                  type="button"
+                  onClick={handleOpenCommentsModal}
+                  className="text-xs font-semibold text-primary transition-colors hover:text-primary-ink"
+                >
+                  Ver todo y comentar
+                </button>
+                {!isLoggedIn && (
+                  <span className="inline-flex items-center gap-1 text-[11px] text-ink-subtle">
+                    <HugeiconsIcon icon={LockPasswordIcon} size={12} color="currentColor" />
+                    Registro para responder
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Stats para el dueño */}
+          {isOwner && (post.viewCount || 0) > 0 && (
+            <p className="mt-2 text-xs text-ink-subtle">
+              {post.viewCount} {post.viewCount === 1 ? 'persona te vio' : 'personas te vieron'}
+            </p>
+          )}
         </div>
-      </div>
+      </article>
 
       {/* Modal Baúl */}
       {showBaulModal && baulTarjeta && (

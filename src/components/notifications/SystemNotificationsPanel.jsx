@@ -118,17 +118,17 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
   const getNotificationIcon = (type) => {
     switch (type) {
       case NOTIFICATION_TYPES.WELCOME:
-        return <Sparkles className="w-5 h-5 text-purple-400" />;
+        return <Sparkles className="w-5 h-5 text-primary" />;
       case NOTIFICATION_TYPES.UPDATE:
-        return <Info className="w-5 h-5 text-blue-400" />;
+        return <Info className="w-5 h-5 text-primary" />;
       case NOTIFICATION_TYPES.NEWS:
-        return <Megaphone className="w-5 h-5 text-green-400" />;
+        return <Megaphone className="w-5 h-5 text-active" />;
       case NOTIFICATION_TYPES.BROADCAST:
-        return <Megaphone className="w-5 h-5 text-cyan-400" />;
+        return <Megaphone className="w-5 h-5 text-primary" />;
       case NOTIFICATION_TYPES.ANNOUNCEMENT:
-        return <Bell className="w-5 h-5 text-yellow-400" />;
+        return <Bell className="w-5 h-5 text-primary" />;
       case NOTIFICATION_TYPES.FEATURE:
-        return <Gift className="w-5 h-5 text-pink-400" />;
+        return <Gift className="w-5 h-5 text-primary" />;
       case NOTIFICATION_TYPES.MAINTENANCE:
         return <Wrench className="w-5 h-5 text-orange-400" />;
       default:
@@ -144,7 +144,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
       case 'high':
         return 'border-l-4 border-orange-500 bg-orange-500/5';
       case 'normal':
-        return 'border-l-4 border-blue-500 bg-blue-500/5';
+        return 'border-l-4 border-primary bg-primary-soft';
       case 'low':
         return 'border-l-4 border-gray-500 bg-gray-500/5';
       default:
@@ -175,7 +175,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/20 z-40"
+            className="fixed inset-0 bg-ink/40 z-40"
             onClick={onClose}
           />
 
@@ -191,7 +191,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
             <div className="p-4 border-b border-border bg-accent/30">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
-                  <Bell className="w-5 h-5 text-cyan-400" />
+                  <Bell className="w-5 h-5 text-primary" />
                   Notificaciones
                 </h3>
                 <Button variant="ghost" size="icon" onClick={onClose}>
@@ -211,7 +211,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
                     variant="ghost"
                     size="sm"
                     onClick={handleMarkAllAsRead}
-                    className="text-xs text-cyan-400 hover:text-cyan-300"
+                    className="text-xs text-primary hover:text-primary"
                   >
                     <CheckCheck className="w-3 h-3 mr-1" />
                     Marcar todas como leídas
@@ -224,18 +224,18 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-3 p-3 rounded-lg bg-blue-500/10 border border-blue-500/30"
+                  className="mt-3 p-3 rounded-lg bg-primary-soft border border-primary/30"
                 >
                   <div className="flex items-start gap-2 mb-2">
-                    <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                    <p className="text-xs text-blue-300">
+                    <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-primary-ink">
                       Activa las notificaciones para recibir alertas en tiempo real
                     </p>
                   </div>
                   <Button
                     onClick={handleRequestPermission}
                     size="sm"
-                    className="w-full bg-blue-500 hover:bg-blue-600 text-white"
+                    className="w-full bg-primary hover:bg-primary-hover text-white"
                   >
                     <Bell className="w-3 h-3 mr-2" />
                     Activar Notificaciones
@@ -296,7 +296,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
                               {notification.title}
                             </h4>
                             {!notification.read && (
-                              <div className="w-2 h-2 bg-cyan-400 rounded-full flex-shrink-0 mt-1"></div>
+                              <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-1"></div>
                             )}
                           </div>
 
@@ -310,7 +310,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
                             </p>
 
                             {notification.link && (
-                              <div className="flex items-center gap-1 text-xs text-cyan-400">
+                              <div className="flex items-center gap-1 text-xs text-primary">
                                 <span>Ver más</span>
                                 <ExternalLink className="w-3 h-3" />
                               </div>
@@ -389,7 +389,7 @@ const SystemNotificationsPanel = ({ isOpen, onClose, onNotificationCountChange }
                             setShowNotificationModal(false);
                             navigate(selectedNotification.link);
                           }}
-                          className="bg-cyan-500 hover:bg-cyan-600 text-white"
+                          className="bg-primary hover:bg-primary-hover text-white"
                         >
                           <ExternalLink className="w-4 h-4 mr-2" />
                           Ir al enlace

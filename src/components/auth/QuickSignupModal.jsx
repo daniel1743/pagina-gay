@@ -107,9 +107,9 @@ const QuickSignupModal = ({ isOpen, onClose, redirectTo = '/home' }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-gradient-to-br from-purple-900/95 to-fuchsia-900/95 border-purple-500/30 text-white max-w-md rounded-2xl">
+      <DialogContent className="bg-gradient-to-br from-[#0D47B8]/95 to-[#1560EF]/95 border-purple-500/30 text-white max-w-md rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center bg-gradient-to-r from-purple-300 to-fuchsia-300 bg-clip-text text-transparent">
+          <DialogTitle className="text-2xl font-bold text-center bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
             Registro Rápido
           </DialogTitle>
           <DialogDescription className="text-purple-200 text-center">
@@ -133,7 +133,7 @@ const QuickSignupModal = ({ isOpen, onClose, redirectTo = '/home' }) => {
               autoComplete="off"
               value={formData.age}
               onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-              className={`bg-purple-900/30 border-purple-700 text-white ${
+              className={`bg-purple-900/30 border-purple-700 text-ink ${
                 errors.age ? 'border-red-500' : ''
               }`}
               placeholder="18+"
@@ -151,7 +151,7 @@ const QuickSignupModal = ({ isOpen, onClose, redirectTo = '/home' }) => {
                 autoComplete="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className={`bg-purple-900/30 border-purple-700 text-white pr-10 ${
+                className={`bg-purple-900/30 border-purple-700 text-ink pr-10 ${
                   errors.email ? 'border-red-500' : ''
                 }`}
                 placeholder="tu@email.com"
@@ -167,7 +167,7 @@ const QuickSignupModal = ({ isOpen, onClose, redirectTo = '/home' }) => {
               id="profile-role"
               value={formData.profileRole}
               onChange={(e) => setFormData({ ...formData, profileRole: e.target.value })}
-              className={`w-full h-10 rounded-md px-3 bg-purple-900/30 border text-white ${
+              className={`w-full h-10 rounded-md px-3 bg-purple-900/30 border text-ink ${
                 errors.profileRole ? 'border-red-500' : 'border-purple-700'
               }`}
             >
@@ -190,7 +190,7 @@ const QuickSignupModal = ({ isOpen, onClose, redirectTo = '/home' }) => {
                 autoComplete="new-password"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className={`bg-purple-900/30 border-purple-700 text-white pr-10 ${
+                className={`bg-purple-900/30 border-purple-700 text-ink pr-10 ${
                   errors.password ? 'border-red-500' : ''
                 }`}
                 placeholder="Mínimo 6 caracteres"
@@ -231,7 +231,7 @@ const QuickSignupModal = ({ isOpen, onClose, redirectTo = '/home' }) => {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-600 hover:to-fuchsia-600 text-white font-bold"
+            className="w-full bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white font-bold"
           >
             {isLoading ? 'Creando cuenta...' : 'Crear Cuenta'}
           </Button>

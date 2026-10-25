@@ -117,7 +117,7 @@ const PublicProfileView = ({
                   alt={profile.username || 'Perfil'}
                   onError={handleAvatarImageError}
                 />
-                <AvatarFallback className="text-2xl bg-[#413e62] text-white">
+                <AvatarFallback className="text-2xl bg-primary-soft text-primary-ink">
                   {getAvatarInitial(profile.username)}
                 </AvatarFallback>
               </Avatar>
@@ -126,8 +126,8 @@ const PublicProfileView = ({
             <div className="flex-1">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2 flex flex-wrap items-center gap-2">
                 {profile.username}
-                {profile.isPremium && <Crown className="w-5 h-5 text-amber-300" />}
-                {profile.verified && <CheckCircle className="w-5 h-5 text-[#1DA1F2]" />}
+                {profile.isPremium && <Crown className="w-5 h-5 text-primary" />}
+                {profile.verified && <CheckCircle className="w-5 h-5 text-primary" />}
               </h1>
 
               <div className="flex flex-wrap gap-2 text-xs">

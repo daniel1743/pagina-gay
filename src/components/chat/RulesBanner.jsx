@@ -77,7 +77,7 @@ const RulesBanner = ({ message, onDismiss, roomId, userId }) => {
         exit={{ opacity: 0, y: -20 }}
         className="fixed top-16 left-0 right-0 z-40 mx-auto max-w-3xl px-4"
       >
-        <div className="flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-lg shadow-lg">
+        <div className="flex items-center gap-2 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] text-white px-4 py-2 rounded-lg shadow-lg">
           <Button
             onClick={handleMaximize}
             size="sm"
@@ -112,7 +112,7 @@ const RulesBanner = ({ message, onDismiss, roomId, userId }) => {
         onMouseEnter={handleInteraction}
         onTouchStart={handleInteraction}
       >
-        <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/90 dark:to-pink-900/90 border-2 border-purple-300/60 dark:border-purple-600/50 rounded-lg shadow-xl backdrop-blur-sm">
+        <div className="bg-gradient-to-br from-[#0D47B8] to-[#1560EF] dark:from-[#0D47B8]/90 dark:to-[#1560EF]/90 border-2 border-purple-300/60 dark:border-purple-600/50 rounded-lg shadow-xl backdrop-blur-sm">
           {/* Header con botones */}
           <div className="flex items-center gap-2 px-4 py-2 border-b border-purple-200 dark:border-purple-700">
             <div className="flex items-center gap-2 flex-1">

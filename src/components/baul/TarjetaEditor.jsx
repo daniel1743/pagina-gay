@@ -70,7 +70,7 @@ const CampoSelect = ({ label, value, onChange, opciones, placeholder }) => (
     <select
       value={value || ''}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full bg-gray-700/50 border border-gray-600 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none"
+      className="w-full bg-gray-700/50 border border-gray-600 rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:border-cyan-500 transition-colors appearance-none"
     >
       <option value="">{placeholder}</option>
       {opciones.map((op) => {
@@ -96,7 +96,7 @@ const CampoTexto = ({ label, value, onChange, placeholder, maxLength, multiline 
         placeholder={placeholder}
         maxLength={maxLength}
         rows={multiline ? 3 : undefined}
-        className={`w-full bg-gray-700/50 border border-gray-600 rounded-xl px-3 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors ${multiline ? 'resize-none' : ''}`}
+        className={`w-full bg-gray-700/50 border border-gray-600 rounded-xl px-3 py-2.5 text-ink placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors ${multiline ? 'resize-none' : ''}`}
       />
       {maxLength && (
         <p className="text-xs text-gray-500 mt-1 text-right">{(value || '').length}/{maxLength}</p>
@@ -132,7 +132,7 @@ const CampoNumero = ({
         }}
         onBlur={onBlur}
         placeholder={placeholder}
-        className={`w-full bg-gray-700/50 border rounded-xl px-3 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors pr-12 ${error ? 'border-red-400/70' : 'border-gray-600'}`}
+        className={`w-full bg-gray-700/50 border rounded-xl px-3 py-2.5 text-ink placeholder-gray-500 focus:outline-none focus:border-cyan-500 transition-colors pr-12 ${error ? 'border-red-400/70' : 'border-gray-600'}`}
       />
       {suffix && (
         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">
@@ -723,7 +723,7 @@ const TarjetaEditor = ({ isOpen, onClose, tarjeta }) => {
             <h3 className="font-bold text-lg text-white">Editar mi tarjeta</h3>
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-gray-700 text-gray-400 hover:text-white transition-colors"
+              className="p-2 rounded-full hover:bg-canvas text-ink-subtle hover:text-ink transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -793,7 +793,7 @@ const TarjetaEditor = ({ isOpen, onClose, tarjeta }) => {
             {isProUser && (
               <div className="border border-amber-500/30 rounded-xl p-3 bg-amber-500/5">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 to-orange-500 text-white uppercase tracking-wider">PRO</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#B45309] text-white uppercase tracking-wider">PRO</span>
                   <span className="text-sm font-medium text-amber-200">Segunda foto</span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -944,7 +944,7 @@ const TarjetaEditor = ({ isOpen, onClose, tarjeta }) => {
                   max={getMaxIntentDate()}
                   onChange={(e) => updateDato('intencionExpiracion', e.target.value)}
                   disabled={!datos.intencion}
-                  className="w-full bg-gray-700/50 border border-gray-600 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
+                  className="w-full bg-gray-700/50 border border-gray-600 rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
                 />
                 {!datos.intencion && <p className="text-xs text-gray-500 mt-1">Selecciona una intención para definir una expiración.</p>}
               </div>

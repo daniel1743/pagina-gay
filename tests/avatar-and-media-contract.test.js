@@ -16,6 +16,7 @@ const functions = read('../functions/index.js');
   const supabaseMedia = read('../src/services/supabaseMediaService.js');
 const opinService = read('../src/services/opinService.js');
 const opinPage = read('../src/pages/OpinFeedPage.jsx');
+const opinViews = read('../src/contexts/OpinFiltersContext.jsx');
 const chatPage = read('../src/pages/ChatPage.jsx');
   const chatMessages = read('../src/components/chat/ChatMessages.jsx');
   const publicProfile = read('../src/components/profile/PublicProfileView.jsx');
@@ -106,9 +107,9 @@ const publicChatPath = 'chat_media/rooms/uid123/principal/message123/asset123.jp
 
   it('expone el orden cronológico de OPIN y no limita la vista pública a 24 tarjetas', () => {
     expect(opinService).toContain('const OPIN_FEED_DEFAULT_LIMIT = 36;');
-    expect(opinPage).toContain('const OPIN_FEED_LIMIT = 36;');
-    expect(opinPage).toContain("{ id: 'recent', label: 'Más recientes', count: posts.length }");
-    expect(opinPage).toContain('Orden actual: publicaciones más recientes primero.');
+    expect(opinPage).toContain('const OPIN_FEED_LIMIT = 500;');
+    expect(opinViews).toContain("{ id: 'recent', label: 'Más recientes' }");
+    expect(opinPage).toContain('recent: posts.length,');
     expect(opinService).toContain("orderBy('createdAt', 'desc')");
   });
 

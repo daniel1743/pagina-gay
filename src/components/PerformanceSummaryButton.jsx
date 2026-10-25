@@ -39,7 +39,7 @@ const PerformanceSummaryButton = () => {
         right: '20px',
         zIndex: 999998,
         padding: '12px 20px',
-        backgroundColor: '#667eea',
+        backgroundColor: '#0D47B8',
         color: 'white',
         border: 'none',
         borderRadius: '8px',

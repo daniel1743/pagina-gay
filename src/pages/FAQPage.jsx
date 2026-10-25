@@ -82,7 +82,7 @@ const FAQPage = () => {
             className="text-center mb-8"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="bg-[#0E50D0] bg-clip-text text-transparent">
                 Preguntas Frecuentes
               </span>
             </h1>
@@ -128,7 +128,7 @@ const FAQPage = () => {
             </p>
             <Button
               onClick={() => navigate('/')}
-              className="magenta-gradient text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl shadow-lg hover:shadow-[#E4007C]/50 hover:scale-105 transition-all"
+              className="magenta-gradient text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 rounded-xl shadow-lg hover:shadow-[#1560EF]/50 hover:scale-105 transition-all"
             >
               Volver al Inicio
             </Button>

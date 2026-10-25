@@ -112,7 +112,7 @@ const SaludMentalModal = ({ isOpen, onClose }) => {
               </div>
               <p className="text-muted-foreground text-sm">{option.description}</p>
               {option.premium && (
-                <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-bold text-black bg-gradient-to-r from-purple-400 to-pink-500 px-2 py-1 rounded-full">
+                <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-bold text-black bg-gradient-to-r from-[#0D47B8] to-[#1560EF] px-2 py-1 rounded-full">
                   <Crown className="w-3 h-3"/> Premium
                 </div>
               )}

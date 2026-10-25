@@ -10,6 +10,7 @@ import {
 } from 'firebase/firestore';
 import { db, auth } from '@/config/firebase';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import { getSafePresenceList, getSafeViewerId, subscribeSafePolling } from '@/services/r25SafeReadService';
 
 /**
  * Servicio de Analytics en tiempo real
@@ -830,9 +831,13 @@ export const getTrafficSources = async () => {
  */
 export const getActiveUsersNow = async (roomId = 'principal') => {
   if (isSupabaseAuthEnabled()) {
-    const { count, error } = await supabase.from('room_presence').select('user_id', { count: 'exact', head: true }).eq('room_id', roomId).eq('is_online', true).gte('last_seen_at', new Date(Date.now() - 5 * 60 * 1000).toISOString());
-    if (error) throw error;
-    return Number(count || 0);
+    // Safe derived count: visible, non-blocked peers whose state is ACTIVE_NOW.
+    // The safe surface is viewer-scoped and has no room dimension, so `roomId`
+    // no longer narrows the count (documented loss until R7).
+    const viewerId = await getSafeViewerId(supabase);
+    if (!viewerId) return 0;
+    const rows = await getSafePresenceList(supabase, viewerId);
+    return rows.filter((row) => row.state === 'ACTIVE_NOW').length;
   }
   try {
     const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
@@ -859,10 +864,27 @@ export const getActiveUsersNow = async (roomId = 'principal') => {
  */
 export const subscribeToActiveUsers = (callback, roomId = 'principal') => {
   if (isSupabaseAuthEnabled()) {
-    const load = async () => { try { callback(await getActiveUsersNow(roomId)); } catch (error) { console.warn('[ANALYTICS] Error en usuarios activos Supabase:', error?.message || error); callback(0); } };
-    void load();
-    const channel = supabase.channel(`analytics-presence:${roomId}`).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${roomId}` }, () => { void load(); }).subscribe();
-    return () => { void supabase.removeChannel(channel); };
+    // Safe 30-second polling replaces the raw `room_presence` channel.
+    let active = true;
+    let stopPolling = null;
+    void (async () => {
+      const viewerId = await getSafeViewerId(supabase);
+      if (!active) return;
+      if (!viewerId) { callback(0); return; }
+      stopPolling = subscribeSafePolling(
+        `r25-active-users:${viewerId}:${roomId}`,
+        () => getActiveUsersNow(roomId),
+        (count) => { if (active) callback(Number(count) || 0); },
+        {
+          intervalMs: 30 * 1000,
+          onError: (error) => {
+            console.warn('[ANALYTICS] Error en usuarios activos Supabase:', error?.message || error);
+            if (active) callback(0);
+          },
+        }
+      );
+    })();
+    return () => { active = false; stopPolling?.(); stopPolling = null; };
   }
   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
   const presenceRef = collection(db, 'roomPresence', roomId, 'users');

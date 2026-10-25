@@ -23,9 +23,72 @@ import { doc, getDoc, setDoc, addDoc, collection, serverTimestamp, Timestamp } f
 import { db, auth } from '@/config/firebase';
 import { createModerationIncidentAlert } from '@/services/moderationService';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import {
+  getSupabaseAccessToken, getSupabaseUrl, getSupabaseAnonKey,
+} from '@/config/supabase';
 
-// La moderación del navegador es local y determinista.
-// Las claves privadas y las llamadas a proveedores externos están prohibidas en VITE_*.
+// La moderación del navegador es local y determinista para la banda dura.
+// La banda ambigua se delega al endpoint servidor `ai-moderate`; el navegador
+// nunca posee credenciales de proveedor ni llama a proveedores directamente.
+const AI_ENDPOINT_PATH = '/functions/v1/ai-moderate';
+const AI_REQUEST_TIMEOUT_MS = 6000;
+const AI_RETRY_MESSAGE = 'No pudimos revisar tu mensaje en este momento. Inténtalo de nuevo en unos segundos.';
+
+const REASON_LABELS = {
+  sexual_minor: 'Contenido sexual con menores',
+  violence: 'Amenaza o violencia',
+  hate: 'Lenguaje de odio',
+  drugs: 'Contenido de drogas',
+  external_contact: 'Intento de contacto externo',
+  coercion: 'Coerción o presión',
+  harassment: 'Acoso',
+  spam: 'Spam',
+  other: 'Contenido no permitido',
+};
+
+/**
+ * Llama al endpoint servidor de moderación con el token de la sesión activa.
+ * Devuelve { status: 'ok', data } | { status: <motivo>, reasonCode }.
+ * Nunca lanza: la ausencia de sesión o red se traduce en degradación segura.
+ */
+async function requestServerModeration(message, contextType = 'public_chat') {
+  const token = await getSupabaseAccessToken();
+  if (!token) return { status: 'no_session', reasonCode: 'no_session' };
+  const url = getSupabaseUrl();
+  if (!url) return { status: 'not_configured', reasonCode: 'not_configured' };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), AI_REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(`${url}${AI_ENDPOINT_PATH}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        apikey: getSupabaseAnonKey() || '',
+      },
+      body: JSON.stringify({
+        text: String(message || '').slice(0, 2000),
+        context_type: contextType,
+      }),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      return {
+        status: response.status === 429 ? 'rate_limited' : 'unavailable',
+        reasonCode: `http_${response.status}`,
+      };
+    }
+    const data = await response.json();
+    if (!data || typeof data.decision !== 'string') {
+      return { status: 'malformed', reasonCode: 'malformed_response' };
+    }
+    return { status: 'ok', data };
+  } catch {
+    return { status: 'unavailable', reasonCode: 'network_error' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 // Escalación progresiva (en minutos)
 const ESCALATION = [
@@ -619,18 +682,52 @@ export async function evaluateMessage(message, userId, username, roomId) {
       return { safe: true, detectedBy: 'local' };
     }
 
-    // 4. Las señales ambiguas no se envían fuera del navegador.
-    // Se permite el mensaje y queda marcada la necesidad de revisión futura
-    // desde un backend autorizado, sin bloquear por un error técnico.
-    return {
-      safe: true,
-      detectedBy: 'local',
-      reviewDeferred: true,
-      reviewReason: localRisk.primaryFlag?.label || 'Señal ambigua',
-    };
+    // 4. Banda ambigua: la decisión la toma el servidor (ai-moderate).
+    //    El navegador no conoce proveedores ni credenciales.
+    const degradedResult = (reasonCode, degraded = true) => ({
+      safe: false,
+      action: 'retry_later',
+      reason: AI_RETRY_MESSAGE,
+      reasonCode,
+      severity: 'low',
+      detectedBy: 'ai',
+      degraded,
+      noStrike: true,
+    });
+
+    const serverResult = await requestServerModeration(message, 'public_chat');
+    if (serverResult.status !== 'ok') {
+      console.warn('[MOD-AI] Moderación remota no disponible:', serverResult.reasonCode);
+      return degradedResult(serverResult.reasonCode);
+    }
+
+    const verdict = serverResult.data;
+    if (verdict.decision === 'allow') {
+      return { safe: true, detectedBy: 'ai', providerUsed: verdict.provider_used || null };
+    }
+    if (verdict.decision === 'block') {
+      return await applyEscalation(userId, username, message, roomId, {
+        safe: false,
+        reason: REASON_LABELS[verdict.reason_code] || REASON_LABELS.other,
+        severity: 'high',
+        detectedBy: 'ai',
+      }, { localRisk, reasonCode: verdict.reason_code, providerUsed: verdict.provider_used });
+    }
+    // review_required: no se declara seguro en silencio.
+    return degradedResult(verdict.reason_code || 'review_required', !!verdict.degraded);
   } catch (err) {
-    console.error('[MOD-AI] Error general:', err);
-    return { safe: true }; // Fail-open siempre
+    console.error('[MOD-AI] Error general:', err?.message || 'unknown');
+    // Fail-closed: un error técnico no convierte contenido ambiguo en seguro.
+    return {
+      safe: false,
+      action: 'retry_later',
+      reason: AI_RETRY_MESSAGE,
+      reasonCode: 'internal_error',
+      severity: 'low',
+      detectedBy: 'ai',
+      degraded: true,
+      noStrike: true,
+    };
   }
 }
 

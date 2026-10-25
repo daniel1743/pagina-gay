@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+
+    <!-- Tipografía canónica: Inter 400/500/600/700/800 (identidad Magic Patterns).
+         Mismos pesos y familia que el prototipo. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
 
     <!-- Canonical host: forzar non-www -->
@@ -18,11 +27,13 @@
     </script>
 
     <!-- Tema rápido -->
+    <!-- Identidad canónica (Magic Patterns): el tema claro es el predeterminado.
+         Se respeta un "dark" guardado explícitamente por el usuario. -->
     <script>
       (function () {
         const savedTheme = localStorage.getItem("chactivo-theme");
         const html = document.documentElement;
-        if (!savedTheme || savedTheme !== "light") {
+        if (savedTheme === "dark") {
           html.classList.remove("light");
           html.classList.add("dark");
         } else {
@@ -33,7 +44,10 @@
     </script>
 
     <!-- Favicons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon_chativo.svg" />
+    <!-- Favicon canónico: símbolo generado desde src/utils/brandSvg.js -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-chactivo.svg" />
+    <!-- PNG canónicos, rasterizados desde src/utils/brandSvg.js (misma geometría
+         que el SVG y que el prototipo). -->
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
@@ -154,12 +168,12 @@
     <meta name="twitter:image:alt" content="Chactivo, chat gay Chile en vivo y sin registro" />
 
     <!-- PWA -->
-    <meta name="theme-color" content="#E4007C" />
+    <meta name="theme-color" content="#1560EF" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Chactivo" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
 
     <!-- Performance hints -->

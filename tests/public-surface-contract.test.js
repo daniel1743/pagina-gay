@@ -34,10 +34,6 @@ const opinService = read('src/services/opinService.js');
 const chatService = read('src/services/chatService.js');
 const presenceService = read('src/services/presenceService.js');
 const featuredAdsService = read('src/services/featuredAdsService.js');
-const createReportSource = reportService.slice(
-  reportService.indexOf('export const createReport'),
-  reportService.indexOf('/**\n * Obtiene todas las denuncias')
-);
 
 const hasLocation = (html, pathName) => html.includes(`href="${pathName}"`) || html.includes(`href='${pathName}'`);
 
@@ -146,8 +142,15 @@ describe('integridad de superficies públicas', () => {
   });
 
   it('no habilita denuncias nuevas sobre Firestore ni promete envío cuando falta Supabase', () => {
-    expect(createReportSource).toContain('SUPABASE_REQUIRED_FOR_REPORTS');
-    expect(createReportSource).not.toContain("collection(db, 'reports')");
+    // CH-01 A4: la aserción ya no depende de un `slice` con marcador LF.
+    // El archivo es CRLF, así que `indexOf('/**\n * …')` devolvía -1 y el slice
+    // cubría todo el archivo: el test medía otra cosa de la que decía medir.
+    // Ahora se evalúa el archivo completo, que es estrictamente más fuerte:
+    // el dominio de denuncias es Supabase-only.
+    expect(reportService).toContain('SUPABASE_REQUIRED_FOR_REPORTS');
+    expect(reportService).not.toContain("collection(db, 'reports')");
+    expect(reportService).not.toContain("from 'firebase/firestore'");
+    expect(reportService).not.toContain("from '@/config/firebase'");
     expect(denunciaModal).toContain('reportsReady');
     expect(denunciaModal).toContain('El formulario no enviará datos');
   });

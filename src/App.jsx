@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Toaster } from '@/components/ui/toaster';
 import PageLoader from '@/components/ui/PageLoader';
 import { LoadingOverlay } from '@/components/ui/LoadingOverlay'; // ✅ FASE 2: Overlay de loading
+import { OfflineNotice } from '@/components/ui/OfflineNotice';
 
 // ⚡ CRITICAL COMPONENTS - Cargados síncronamente (necesarios para primera carga)
 import Header from '@/components/layout/Header';
@@ -11,6 +12,7 @@ import LandingLayout from '@/components/layout/LandingLayout';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { PrivateChatProvider } from '@/contexts/PrivateChatContext';
+import { OpinFiltersProvider } from '@/contexts/OpinFiltersContext';
 import GlobalPrivateChatWindow from '@/components/chat/GlobalPrivateChatWindow';
 import RewardReceivedModal from '@/components/rewards/RewardReceivedModal';
 import PWASplashScreen from '@/components/pwa/PWASplashScreen';
@@ -19,6 +21,7 @@ import { useVersionChecker } from '@/hooks/useVersionChecker';
 import { useSessionTracking } from '@/hooks/useSessionTracking';
 import { subscribeToUserRewards, REWARD_TYPES } from '@/services/rewardsService';
 import { isSupabaseAuthEnabled } from '@/config/supabase';
+import { resolveProtectedRoute, PROTECTED_ROUTE_ALLOWED, PROTECTED_ROUTE_PENDING } from '@/routing/authGuard';
 import { arrayUnion, doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import PerformanceSummaryButton from '@/components/PerformanceSummaryButton'; // 📊 Performance Monitor Button
@@ -69,10 +72,25 @@ const CommunityPolicyPage = lazy(() => import('@/pages/CommunityPolicyPage'));
 const OpinFeedPage = lazy(() => import('@/pages/OpinFeedPage'));
 const OpinComposerPage = lazy(() => import('@/pages/OpinComposerPage'));
 
+/** Estado de espera mientras AuthContext hidrata la sesión (no es "no autenticado"). */
+function RouteHydrationPending() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center px-4" role="status" aria-live="polite">
+      <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+        Verificando sesión…
+      </div>
+    </div>
+  );
+}
+
 // ✅ Componentes que usan useAuth deben estar dentro del AuthProvider
 function PrivateRoute({ children }) {
-  const { user } = useAuth();
-  return user && !user.isGuest ? children : <Navigate to="/auth" />;
+  const { user, loading } = useAuth();
+  const decision = resolveProtectedRoute({ loading, user });
+
+  if (decision === PROTECTED_ROUTE_PENDING) return <RouteHydrationPending />;
+  return decision === PROTECTED_ROUTE_ALLOWED ? children : <Navigate to="/auth" replace />;
 }
 
 function LandingRoute({ children, redirectTo = '/home' }) {
@@ -88,12 +106,12 @@ function LandingRoute({ children, redirectTo = '/home' }) {
 }
 
 function HomeRoute({ children }) {
-  const { user } = useAuth();
-  // ✅ Solo mostrar home si está logueado (NO guests)
-  if (!user || user.isGuest || user.isAnonymous) {
-    return <Navigate to="/chat/principal" replace />;
-  }
-  return children;
+  const { user, loading } = useAuth();
+  const decision = resolveProtectedRoute({ loading, user });
+
+  if (decision === PROTECTED_ROUTE_PENDING) return <RouteHydrationPending />;
+  if (decision === PROTECTED_ROUTE_ALLOWED) return children;
+  return <Navigate to="/chat/principal" replace />;
 }
 
 function MainLayout({ children }) {
@@ -152,20 +170,22 @@ function OpinLayout({ children }) {
   const { user } = useAuth();
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <style>{`
-        :root {
-          ${user?.theme?.colors || ''}
-        }
-        body {
-          ${user?.theme?.font ? `font-family: ${user.theme.font};` : ''}
-        }
-      `}</style>
-      <Header />
-      <main className="flex-1 pb-16 lg:pb-0">{children}</main>
-      <Footer />
-      <ChatBottomNav />
-    </div>
+    <OpinFiltersProvider>
+      <div className="flex flex-col min-h-screen">
+        <style>{`
+          :root {
+            ${user?.theme?.colors || ''}
+          }
+          body {
+            ${user?.theme?.font ? `font-family: ${user.theme.font};` : ''}
+          }
+        `}</style>
+        <Header />
+        <main className="flex-1 pb-16 lg:pb-0">{children}</main>
+        <Footer />
+        <ChatBottomNav />
+      </div>
+    </OpinFiltersProvider>
   );
 }
 
@@ -681,6 +701,8 @@ function AppRoutes() {
         </Routes>
       </Suspense>
       <Toaster />
+      {/* Aviso de conexión (marca canónica) — aparece al perder la red */}
+      <OfflineNotice />
       {/* 📊 Performance Monitor - Botón flotante para ver resumen */}
       {import.meta.env.DEV && <PerformanceSummaryButton />}
     </Router>

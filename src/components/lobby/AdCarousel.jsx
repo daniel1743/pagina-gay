@@ -15,7 +15,7 @@ const AdCarousel = ({ onAdClick }) => {
       description: '2x1 en tragos de 18:00 a 21:00',
       image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=250&fit=crop',
       link: 'https://ejemplo.com/bar-rainbow',
-      gradient: 'from-purple-600 to-pink-600'
+      gradient: 'from-[#0D47B8] to-[#1560EF]'
     },
     {
       id: 2,
@@ -24,7 +24,7 @@ const AdCarousel = ({ onAdClick }) => {
       description: 'Envía tu CV a rrhh@empresa.com',
       image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=250&fit=crop',
       link: 'https://ejemplo.com/empleo',
-      gradient: 'from-blue-600 to-cyan-600'
+      gradient: 'from-[#0E50D0] to-[#0E50D0]'
     },
     {
       id: 3,
@@ -33,7 +33,7 @@ const AdCarousel = ({ onAdClick }) => {
       description: 'Menciona "CHACTIVO" al registrarte',
       image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=250&fit=crop',
       link: 'https://ejemplo.com/gym',
-      gradient: 'from-green-600 to-teal-600'
+      gradient: 'from-[#15803D] to-[#15803D]'
     },
     {
       id: 4,
@@ -42,7 +42,7 @@ const AdCarousel = ({ onAdClick }) => {
       description: 'Funciones vie-sáb-dom 20:00hrs',
       image: 'https://images.unsplash.com/photo-1503095396549-807759245b35?w=400&h=250&fit=crop',
       link: 'https://ejemplo.com/teatro',
-      gradient: 'from-red-600 to-orange-600'
+      gradient: 'from-[#D92D20] to-[#B45309]'
     },
     {
       id: 5,
@@ -51,7 +51,7 @@ const AdCarousel = ({ onAdClick }) => {
       description: 'Madrid, NYC, São Paulo y más',
       image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=250&fit=crop',
       link: 'https://ejemplo.com/viajes',
-      gradient: 'from-indigo-600 to-purple-600'
+      gradient: 'from-[#0D47B8] to-[#0D47B8]'
     },
     {
       id: 6,
@@ -60,7 +60,7 @@ const AdCarousel = ({ onAdClick }) => {
       description: '20% descuento reservando por Chactivo',
       image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=250&fit=crop',
       link: 'https://ejemplo.com/hotel',
-      gradient: 'from-yellow-600 to-orange-600'
+      gradient: 'from-[#B45309] to-[#B45309]'
     }
   ];
 

@@ -1228,7 +1228,7 @@ const ChatInput = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[70] bg-black/45 backdrop-blur-[1px]"
+                className="fixed inset-0 z-[70] bg-ink/40 backdrop-blur-[1px]"
                 onClick={() => setShowEmojiPicker(false)}
                 aria-label="Cerrar selector de emojis"
               />
@@ -1349,9 +1349,9 @@ const ChatInput = ({
             className="mb-2 flex items-start gap-2 rounded-[18px] border border-[var(--chat-divider)] bg-[var(--chat-surface-feed)]/90 px-3 py-2.5"
             style={{ boxShadow: 'var(--chat-card-shadow)' }}
           >
-            <Reply className="w-4 h-4 text-[#1473E6] flex-shrink-0 mt-0.5" />
+            <Reply className="w-4 h-4 text-[#1560EF] flex-shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
-              <p className="truncate text-[12px] font-semibold text-[#1473E6]">
+              <p className="truncate text-[12px] font-semibold text-[#1560EF]">
                 Respondiendo a {replyTo.username}
               </p>
               <p className="truncate text-[12px] text-muted-foreground">
@@ -1393,7 +1393,7 @@ const ChatInput = ({
           />
 
           <div className="mt-3 border-t border-[var(--chat-divider)] pt-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1473E6] dark:text-[#B8D4FF]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1560EF] dark:text-[#EBF2FE]">
             Cómo hablar aquí
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -1411,8 +1411,8 @@ const ChatInput = ({
                 onClick={() => handleRoleSelect(chip.value)}
                 className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   selectedRole === chip.value
-                    ? 'border-[#1473E6]/25 bg-[#1473E6]/12 text-[#1473E6] dark:text-[#B8D4FF]'
-                    : 'border-[var(--chat-divider)] bg-foreground/[0.03] text-muted-foreground hover:border-[#1473E6]/20 hover:text-foreground'
+                    ? 'border-[#1560EF]/25 bg-[#1560EF]/12 text-[#1560EF] dark:text-[#EBF2FE]'
+                    : 'border-[var(--chat-divider)] bg-foreground/[0.03] text-muted-foreground hover:border-[#1560EF]/20 hover:text-foreground'
                 }`}
               >
                 {chip.label}
@@ -1426,7 +1426,7 @@ const ChatInput = ({
                 key={template.key}
                 type="button"
                 onClick={() => handleOnboardingTemplateClick(template.message)}
-                className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1473E6]/20 hover:bg-[#1473E6]/8 hover:text-foreground"
+                className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1560EF]/20 hover:bg-[#1560EF]/8 hover:text-foreground"
               >
                 {template.label}
               </button>
@@ -1442,7 +1442,7 @@ const ChatInput = ({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className="mb-2 rounded-[18px] border border-[#1473E6]/12 bg-[#1473E6]/8 px-3 py-2 text-xs text-[#0F67D8] dark:text-[#B8D4FF]"
+            className="mb-2 rounded-[18px] border border-[#1560EF]/12 bg-[#1560EF]/8 px-3 py-2 text-xs text-[#0E50D0] dark:text-[#EBF2FE]"
           >
             Tip: di rol + comuna + si tienes lugar o te mueves. Eso recibe más respuesta que solo “hola”.
           </motion.div>
@@ -1450,15 +1450,15 @@ const ChatInput = ({
       </AnimatePresence>
 
       {shouldShowPreventiveChecklist && (
-        <div className="mb-2 rounded-[20px] border border-[var(--chat-divider)] bg-[linear-gradient(180deg,rgba(20,115,230,0.08),rgba(255,255,255,0.02))] px-3 py-3">
+        <div className="mb-2 rounded-[20px] border border-[var(--chat-divider)] bg-[linear-gradient(180deg,rgba(21,96,239,0.08),rgba(255,255,255,0.02))] px-3 py-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-[#1473E6]/18 bg-[#1473E6]/10 text-[#1473E6] dark:text-[#B8D4FF]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-[#1560EF]/18 bg-[#1560EF]/10 text-[#1560EF] dark:text-[#EBF2FE]">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1473E6] dark:text-[#B8D4FF]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1560EF] dark:text-[#EBF2FE]">
                     Antes de enviar
                   </p>
                   <p className="mt-1 text-xs text-foreground/90">
@@ -1503,7 +1503,7 @@ const ChatInput = ({
                 key={chip.value}
                 type="button"
                 onClick={() => handleRoleSelect(chip.value)}
-                className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1473E6]/20 hover:text-foreground"
+                className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1560EF]/20 hover:text-foreground"
               >
                 {chip.label}
               </button>
@@ -1513,7 +1513,7 @@ const ChatInput = ({
               <button
                 type="button"
                 onClick={() => setShowComunaSelector(true)}
-                className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1473E6]/20 hover:text-foreground"
+                className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1560EF]/20 hover:text-foreground"
               >
                 <MapPin className="mr-1 inline h-3.5 w-3.5" />
                 Elegir comuna
@@ -1527,7 +1527,7 @@ const ChatInput = ({
                   key={chip.key}
                   type="button"
                   onClick={() => handleStructuredComposerChip(chip)}
-                  className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1473E6]/20 hover:text-foreground"
+                  className="rounded-full border border-[var(--chat-divider)] bg-foreground/[0.03] px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-[#1560EF]/20 hover:text-foreground"
                 >
                   {chip.label}
                 </button>
@@ -1537,7 +1537,7 @@ const ChatInput = ({
               <button
                 type="button"
                 onClick={handlePreventiveExample}
-                className="rounded-full border border-[#1473E6]/18 bg-[#1473E6]/8 px-2.5 py-1 text-[11px] font-medium text-[#1473E6] transition-colors hover:bg-[#1473E6]/12 dark:text-[#B8D4FF]"
+                className="rounded-full border border-[#1560EF]/18 bg-[#1560EF]/8 px-2.5 py-1 text-[11px] font-medium text-[#1560EF] transition-colors hover:bg-[#1560EF]/12 dark:text-[#EBF2FE]"
               >
                 Usar ejemplo útil
               </button>
@@ -1552,7 +1552,7 @@ const ChatInput = ({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className="mb-2 rounded-[20px] border border-amber-500/18 bg-amber-500/8 px-3 py-3"
+            className="mb-2 rounded-[20px] border border-line bg-amber-500/8 px-3 py-3"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -1567,7 +1567,7 @@ const ChatInput = ({
                 type="button"
                 onClick={() => dismissPreventiveRescue('manual_close')}
                 aria-label="Cerrar ayuda de mensaje"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-500/18 bg-white/70 text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-white/70 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1579,7 +1579,7 @@ const ChatInput = ({
                 size="sm"
                 variant="outline"
                 onClick={handlePreventiveExample}
-                className="h-8 rounded-xl border-[#1473E6]/18 bg-white/70 text-xs"
+                className="h-8 rounded-xl border-[#1560EF]/18 bg-white/70 text-xs"
               >
                 Mejorar mensaje
               </Button>
@@ -1589,7 +1589,7 @@ const ChatInput = ({
                   type="button"
                   size="sm"
                   onClick={handleOpenPreventiveMatch}
-                  className="h-8 rounded-xl bg-cyan-500 text-xs text-slate-950 hover:bg-cyan-400"
+                  className="h-8 rounded-xl bg-primary text-xs text-white hover:bg-primary-hover"
                 >
                   <MessageCircle className="mr-1.5 h-3.5 w-3.5" />
                   Hablar con {preventiveOpportunity?.username || 'este usuario'}
@@ -1625,8 +1625,8 @@ const ChatInput = ({
                   onClick={() => handleStructuredComposerChip(chip)}
                   className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     isActive
-                      ? 'border-[#1473E6]/25 bg-[#1473E6]/12 text-[#1473E6] dark:text-[#B8D4FF]'
-                      : 'border-[var(--chat-divider)] bg-foreground/[0.03] text-muted-foreground hover:border-[#1473E6]/20 hover:text-foreground'
+                      ? 'border-[#1560EF]/25 bg-[#1560EF]/12 text-[#1560EF] dark:text-[#EBF2FE]'
+                      : 'border-[var(--chat-divider)] bg-foreground/[0.03] text-muted-foreground hover:border-[#1560EF]/20 hover:text-foreground'
                   }`}
                 >
                   {chip.label}
@@ -1638,8 +1638,8 @@ const ChatInput = ({
               onClick={() => setShowComunaSelector((prev) => !prev)}
               className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 showComunaSelector || selectedComuna
-                  ? 'border-[#1473E6]/25 bg-[#1473E6]/12 text-[#1473E6] dark:text-[#B8D4FF]'
-                  : 'border-[var(--chat-divider)] bg-foreground/[0.03] text-muted-foreground hover:border-[#1473E6]/20 hover:text-foreground'
+                  ? 'border-[#1560EF]/25 bg-[#1560EF]/12 text-[#1560EF] dark:text-[#EBF2FE]'
+                  : 'border-[var(--chat-divider)] bg-foreground/[0.03] text-muted-foreground hover:border-[#1560EF]/20 hover:text-foreground'
               }`}
             >
               {selectedComuna ? `Comuna: ${selectedComuna}` : 'Elegir comuna'}
@@ -1655,7 +1655,7 @@ const ChatInput = ({
               }}
             >
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1473E6] dark:text-[#B8D4FF]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1560EF] dark:text-[#EBF2FE]">
                   Tu comuna o ciudad
                 </p>
                 {selectedComuna ? (
@@ -1676,7 +1676,7 @@ const ChatInput = ({
                     handleComunaSelect(event.target.value);
                     setShowComunaSelector(false);
                   }}
-                  className="w-full rounded-[16px] border border-[var(--chat-divider)] bg-[var(--chat-surface-feed)]/88 px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-[#1473E6]/28"
+                  className="w-full rounded-[16px] border border-[var(--chat-divider)] bg-[var(--chat-surface-feed)]/88 px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-[#1560EF]/28"
                 >
                   <option value="">Selecciona tu comuna o ciudad</option>
                   {COMUNA_OPTIONS.map((comunaOption) => (
@@ -1724,7 +1724,7 @@ const ChatInput = ({
           onClick={() => { setShowEmojiPicker(prev => !prev); setShowQuickPhrases(false);}}
           className={`cv-composer-tool h-[40px] min-h-[40px] w-[40px] min-w-[40px] rounded-full border border-transparent transition-colors sm:min-h-0 sm:min-w-0 ${
             showEmojiPicker
-              ? 'text-[#1473E6] border-[#1473E6]/15 bg-[#1473E6]/8 hover:text-[#0F67D8] hover:bg-[#1473E6]/12'
+              ? 'text-[#1560EF] border-[#1560EF]/15 bg-[#1560EF]/8 hover:text-[#0E50D0] hover:bg-[#1560EF]/12'
               : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
           }`}
           title="Selector de Emojis"
@@ -1748,7 +1748,7 @@ const ChatInput = ({
             className={`cv-composer-tool h-[40px] min-h-[40px] w-[40px] min-w-[40px] rounded-full border border-transparent transition-colors sm:min-h-0 sm:min-w-0 ${
               canSendPhotoNow && !reachedPhotoHourlyLimit
                 ? 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
-                : 'text-muted-foreground/80 hover:text-[#1473E6]'
+                : 'text-muted-foreground/80 hover:text-[#1560EF]'
             } ${isUploadingPhoto ? 'opacity-70' : ''}`}
             title={getPhotoTooltipText()}
             aria-label="Subir imagen al chat"

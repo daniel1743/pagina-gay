@@ -89,7 +89,7 @@ const MatchesList = ({ isOpen, onClose, miUserId, onEnviarMensaje, onVerPerfil }
           className="absolute right-0 top-0 bottom-0 w-full max-w-md bg-gray-900 shadow-2xl flex flex-col"
         >
           {/* Header */}
-          <div className="sticky top-0 z-10 bg-gradient-to-r from-pink-600 to-purple-600 px-4 py-4">
+          <div className="sticky top-0 z-10 bg-gradient-to-r from-[#1560EF] to-[#0D47B8] px-4 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
@@ -146,7 +146,7 @@ const MatchesList = ({ isOpen, onClose, miUserId, onEnviarMensaje, onVerPerfil }
                       relative flex items-center gap-4 p-4 rounded-2xl cursor-pointer
                       transition-all duration-200
                       ${match.tengoNoLeido
-                        ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/20 border border-pink-500/30'
+                        ? 'bg-gradient-to-r from-[#1560EF]/20 to-[#0D47B8]/20 border border-pink-500/30'
                         : 'bg-gray-800/50 hover:bg-gray-800'
                       }
                     `}
@@ -170,7 +170,7 @@ const MatchesList = ({ isOpen, onClose, miUserId, onEnviarMensaje, onVerPerfil }
                           className="w-16 h-16 rounded-full object-cover ring-2 ring-pink-500/50"
                         />
                       ) : (
-                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center ring-2 ring-pink-500/50">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#1560EF] to-[#0D47B8] flex items-center justify-center ring-2 ring-pink-500/50">
                           <span className="text-2xl font-bold text-white">
                             {(match.otroUsuario?.nombre || '?').charAt(0).toUpperCase()}
                           </span>

@@ -43,13 +43,13 @@ const PrivateChatInviteToast = ({ request, onAccept, onDecline, onClose }) => {
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         className="fixed left-0 right-0 bottom-[4.8rem] sm:bottom-6 z-[140] mx-auto w-full max-w-[calc(100vw-1rem)] sm:max-w-md px-2 sm:px-4"
       >
-        <div className="glass-effect rounded-2xl border border-cyan-500/30 shadow-2xl overflow-hidden backdrop-blur-xl bg-slate-950/92">
+        <div className="glass-effect rounded-2xl border border-line shadow-2xl overflow-hidden backdrop-blur-xl bg-surface">
           {/* Barra de progreso de 10 segundos */}
           <motion.div
             initial={{ width: '100%' }}
             animate={{ width: '0%' }}
             transition={{ duration: 10, ease: 'linear' }}
-            className="h-1 bg-gradient-to-r from-cyan-400 to-purple-400"
+            className="h-1 bg-gradient-to-r from-[#0E50D0] to-[#0D47B8]"
           />
 
           <div className="p-3 sm:p-4">
@@ -65,7 +65,7 @@ const PrivateChatInviteToast = ({ request, onAccept, onDecline, onClose }) => {
             {/* Contenido del mensaje */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1.5">
-                <MessageCircle className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                <MessageCircle className="w-4 h-4 text-primary flex-shrink-0" />
                 <p className="text-sm font-bold text-white leading-tight">
                   {isGroupInvite ? `${invitingUsername} te invitó a un chat grupal` : `${invitingUsername} te ha invitado a un chat privado`}
                 </p>
@@ -73,7 +73,7 @@ const PrivateChatInviteToast = ({ request, onAccept, onDecline, onClose }) => {
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 {isGroupInvite ? (
                   <>
-                    Quiere sumar a <span className="font-bold text-cyan-300">{requestedUsername}</span> a una conversación privada ya existente.
+                    Quiere sumar a <span className="font-bold text-primary-ink">{requestedUsername}</span> a una conversación privada ya existente.
                   </>
                 ) : (
                   <>
@@ -86,7 +86,7 @@ const PrivateChatInviteToast = ({ request, onAccept, onDecline, onClose }) => {
             {/* Botón cerrar */}
             <button
               onClick={() => onClose?.({ reason: 'dismiss' })}
-              className="flex-shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 transition-colors"
+              className="flex-shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink-muted hover:bg-line transition-colors"
               aria-label="Cerrar aviso"
             >
               <X className="w-4 h-4" />
@@ -94,7 +94,7 @@ const PrivateChatInviteToast = ({ request, onAccept, onDecline, onClose }) => {
             </div>
 
             <p className="mt-2 text-[11px] sm:text-xs text-slate-400">
-              Puedes aceptar ahora, declinar o cerrar este aviso. Si lo cierras, la solicitud seguirá disponible en <span className="font-semibold text-cyan-300">Privados</span>.
+              Puedes aceptar ahora, declinar o cerrar este aviso. Si lo cierras, la solicitud seguirá disponible en <span className="font-semibold text-primary-ink">Privados</span>.
             </p>
           </div>
 
@@ -111,7 +111,7 @@ const PrivateChatInviteToast = ({ request, onAccept, onDecline, onClose }) => {
             <Button
               onClick={handleAccept}
               size="sm"
-              className="flex-1 h-10 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold"
+              className="flex-1 h-10 bg-primary hover:bg-primary-hover text-white font-bold"
             >
               Aceptar
             </Button>

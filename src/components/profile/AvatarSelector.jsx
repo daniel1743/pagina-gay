@@ -155,7 +155,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-gradient-to-br from-[#1a0d2e] via-[#2d1b4e] to-[#1a0d2e] border-2 border-[#E4007C]/30 text-white max-w-5xl w-[95vw] max-h-[90vh] rounded-2xl p-0 overflow-hidden flex flex-col">
+      <DialogContent className="bg-surface border border-line text-ink max-w-5xl w-[95vw] max-h-[90vh] rounded-2xl p-0 overflow-hidden flex flex-col">
         <DialogHeader className="p-4 pb-3 flex-shrink-0 border-b border-border">
           <DialogTitle className="text-2xl font-extrabold text-foreground pr-8">
             Elige tu Avatar
@@ -185,7 +185,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
               variant={filterTier === 'free' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setFilterTier('free')}
-              className={filterTier === 'free' ? 'bg-gray-600 text-white' : ''}
+              className={filterTier === 'free' ? 'bg-primary text-white' : ''}
             >
               Gratis ({tierCounts.free})
             </Button>
@@ -193,7 +193,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
               variant={filterTier === 'verified' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setFilterTier('verified')}
-              className={filterTier === 'verified' ? 'bg-[#1DA1F2] text-white' : ''}
+              className={filterTier === 'verified' ? 'bg-primary text-white' : ''}
             >
               <Shield className="w-3 h-3 mr-1" />
               Verificado ({tierCounts.verified})
@@ -202,7 +202,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
               variant={filterTier === 'premium' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setFilterTier('premium')}
-              className={filterTier === 'premium' ? 'bg-[#FFD700] text-black' : ''}
+              className={filterTier === 'premium' ? 'bg-primary text-white' : ''}
             >
               <Crown className="w-3 h-3 mr-1" />
               Premium ({tierCounts.premium})
@@ -231,22 +231,22 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
                       : 'cursor-pointer hover:scale-105'
                   } ${
                     isSelected
-                      ? 'bg-gradient-to-br from-[#E4007C]/30 to-cyan-500/30 border-2 border-[#E4007C] shadow-lg shadow-pink-500/50'
-                      : 'bg-gradient-to-br from-[#E4007C]/20 to-cyan-500/20 hover:from-[#E4007C]/30 hover:to-cyan-500/30 border-2 border-transparent hover:border-[#E4007C]/50'
+                      ? 'bg-primary-soft border-2 border-primary'
+                      : 'bg-canvas border-2 border-transparent hover:border-line-strong'
                   }`}
                 >
                   <div className={`relative ${isLocked ? 'grayscale opacity-60' : ''}`}>
-                    <div className="w-full aspect-square rounded-full overflow-hidden bg-gradient-to-br from-[#E4007C]/20 to-cyan-500/20 p-1">
-                      <img 
-                        src={avatar.svg} 
+                    <div className="w-full aspect-square rounded-full overflow-hidden bg-primary-soft p-1">
+                      <img
+                        src={avatar.svg}
                         alt={avatar.name}
-                        className="w-full h-full object-contain rounded-full bg-white/10"
+                        className="w-full h-full object-contain rounded-full bg-surface"
                       />
                     </div>
 
                     {/* Candado si está bloqueado */}
                     {isLocked && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full">
+                      <div className="absolute inset-0 flex items-center justify-center bg-ink/75 rounded-full">
                         <Lock className="w-8 h-8 text-white" />
                       </div>
                     )}
@@ -263,13 +263,13 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
                   {!isLocked && avatar.tierRequired !== 'free' && (
                     <div className="absolute top-1 left-1">
                       {avatar.tierRequired === 'verified' && (
-                        <div className="bg-[#1DA1F2] rounded-full p-1 shadow-lg">
+                        <div className="bg-primary rounded-full p-1">
                           <Shield className="w-3 h-3 text-white" />
                         </div>
                       )}
                       {avatar.tierRequired === 'premium' && (
-                        <div className="bg-[#FFD700] rounded-full p-1 shadow-lg">
-                          <Crown className="w-3 h-3 text-black" />
+                        <div className="bg-primary rounded-full p-1">
+                          <Crown className="w-3 h-3 text-white" />
                         </div>
                       )}
                     </div>
@@ -277,7 +277,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
 
                   {/* Tooltip para bloqueados */}
                   {isLocked && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-xl opacity-0 hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 flex items-center justify-center bg-ink/75 rounded-xl opacity-0 hover:opacity-100 transition-opacity">
                       <div className="text-center p-2">
                         <Lock className="w-6 h-6 text-white mx-auto mb-1" />
                         <p className="text-xs text-white font-semibold">
@@ -304,7 +304,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
           {!user?.isPremium && !user?.verified && (
             <Button
               onClick={handleUpgrade}
-              className="flex-1 gold-gradient"
+              className="flex-1 bg-primary-soft text-primary-ink hover:bg-primary-soft/70"
             >
               <Crown className="w-4 h-4 mr-2" />
               Ver Premium
@@ -319,7 +319,7 @@ const AvatarSelector = ({ isOpen, onClose, currentAvatar, onSelect }) => {
           </Button>
           <Button
             onClick={handleConfirm}
-            className="flex-1 bg-gradient-to-r from-[#E4007C] to-cyan-500 hover:from-[#ff0087] hover:to-cyan-400 text-white font-bold"
+            className="flex-1 bg-primary text-white hover:bg-primary-hover font-bold"
             disabled={!selectedAvatarId || isSaving}
           >
             {isSaving ? (

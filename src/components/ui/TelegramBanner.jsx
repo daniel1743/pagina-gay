@@ -12,10 +12,10 @@ const TelegramBanner = ({ className = '' }) => {
       target="_blank"
       rel="noopener noreferrer"
       className={`
-        bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600
+        bg-[#0E50D0]
         text-white text-center py-2 px-4
         flex items-center justify-center gap-2
-        hover:from-blue-500 hover:via-cyan-400 hover:to-blue-500
+        hover:from-[#0E50D0] hover:via-[#0E50D0] hover:to-[#0E50D0]
         transition-all cursor-pointer
         ${className}
       `}

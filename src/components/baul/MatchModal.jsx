@@ -69,7 +69,7 @@ const MatchModal = ({ isOpen, onClose, matchData, onEnviarMensaje }) => {
           exit={{ scale: 0.5, opacity: 0, y: 50 }}
           transition={{ type: 'spring', damping: 15, stiffness: 200 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative bg-gradient-to-br from-pink-600 via-purple-600 to-indigo-700 rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl"
+          className="relative bg-gradient-to-br from-[#1560EF] via-[#0D47B8] to-[#0D47B8] rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl"
         >
           {/* Botón cerrar */}
           <button
@@ -180,7 +180,7 @@ const MatchModal = ({ isOpen, onClose, matchData, onEnviarMensaje }) => {
           </div>
 
           {/* Decoración inferior */}
-          <div className="h-2 bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400" />
+          <div className="h-2 bg-gradient-to-r from-[#1560EF] via-[#0D47B8] to-[#0D47B8]" />
         </motion.div>
       </motion.div>
     </AnimatePresence>

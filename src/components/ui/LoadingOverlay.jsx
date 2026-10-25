@@ -64,7 +64,7 @@ export const LoadingOverlay = ({ show }) => {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="absolute inset-6 w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500"
+                className="absolute inset-6 w-8 h-8 rounded-full bg-gradient-to-br from-[#0D47B8] to-[#0E50D0]"
               />
             </div>
 

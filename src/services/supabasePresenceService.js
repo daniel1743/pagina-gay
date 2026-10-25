@@ -1,4 +1,11 @@
 import { supabase } from '@/config/supabase';
+import {
+  getSafePresenceList,
+  getSafeProfile,
+  getSafeProfileMap,
+  getSafeViewerId,
+  subscribeSafePolling,
+} from '@/services/r25SafeReadService';
 
 const ensureClient = () => {
   if (!supabase) throw new Error('SUPABASE_NOT_CONFIGURED');
@@ -15,30 +22,35 @@ const currentUser = async () => {
 
 const safeRoomId = (roomId) => String(roomId || '').trim().slice(0, 80);
 
-const mapPresence = (row = {}) => {
-  const profile = row.profile || row.profiles || {};
-  const lastSeen = row.last_seen_at || row.updated_at || null;
-  return {
-    id: row.user_id,
-    userId: row.user_id,
-    username: profile.username || 'Usuario',
-    avatar: profile.avatar_url || '',
-    isPremium: Boolean(profile.is_premium),
-    profileRole: profile.profile_role || '',
-    comuna: row.comuna || profile.comuna || '',
-    isOnline: row.is_online === true,
-    estaOnline: row.is_online === true,
-    connectionStatus: row.connection_status || 'offline',
-    availableForChat: row.available_for_chat === true && (!row.available_for_chat_expires_at || new Date(row.available_for_chat_expires_at).getTime() > Date.now()),
-    lastSeen,
-    ultimaConexion: lastSeen,
-    lastSeenMs: lastSeen ? new Date(lastSeen).getTime() : 0,
-    lastSeenAt: lastSeen,
-    joinedAt: row.created_at || null,
-  };
-};
+// R7 will replace this safe polling with a certified safe realtime stream.
+const SAFE_PRESENCE_POLL_MS = 30 * 1000;
 
-const selectPresence = '*, profile:profiles(id, username, avatar_url, is_premium, profile_role, comuna)';
+const ACTIVE_STATE = 'ACTIVE_NOW';
+
+const mapSafePresenceEntry = (userId, state, profile = null) => ({
+  id: userId,
+  userId,
+  username: profile?.displayName || profile?.username || 'Usuario',
+  avatar: profile?.avatarUrl || '',
+  isPremium: false,
+  profileRole: '',
+  comuna: profile?.city || '',
+  // The only presence information that may reach the browser is the derived
+  // state. `isOnline` is a UI projection of ACTIVE_NOW, never a raw column.
+  presenceState: state,
+  isOnline: state === ACTIVE_STATE,
+  estaOnline: state === ACTIVE_STATE,
+  connectionStatus: state === ACTIVE_STATE ? 'online' : 'offline',
+  // `available_for_chat` is not part of the safe surface; an ACTIVE_NOW peer is
+  // the closest safe approximation and keeps the private-chat gate functional.
+  availableForChat: state === ACTIVE_STATE,
+  lastSeen: null,
+  ultimaConexion: null,
+  lastSeenMs: 0,
+  lastSeenAt: null,
+  joinedAt: null,
+  source: 'r25_safe_presence_read',
+});
 
 export const joinRoom = async (roomId, userData = {}) => {
   const actor = await currentUser();
@@ -88,10 +100,22 @@ export const setAvailabilityForConversation = async (roomId, enabled = true) => 
 export const setInPrivateChat = async (roomId, partnerId) => { const actor = await currentUser(); const { error } = await ensureClient().from('room_presence').update({ in_private_with: partnerId || null, last_seen_at: new Date().toISOString() }).eq('room_id', safeRoomId(roomId)).eq('user_id', actor.id); if (error) throw error; return { success: true }; };
 export const clearInPrivateChat = async (roomId) => setInPrivateChat(roomId, null);
 
+/**
+ * Cross-user presence through the safe surface only: derived state plus the
+ * allowlisted live profile. No raw `room_presence` read, no timestamp and no
+ * `available_for_chat` column can reach this caller.
+ */
 export const getRoomPresenceUser = async (roomId, userId) => {
-  const { data, error } = await ensureClient().from('room_presence').select(selectPresence).eq('room_id', safeRoomId(roomId)).eq('user_id', userId).maybeSingle();
-  if (error) throw error;
-  return data ? mapPresence(data) : null;
+  const targetId = String(userId || '').trim();
+  if (!targetId) return null;
+  const client = ensureClient();
+  const viewerId = await getSafeViewerId(client);
+  if (!viewerId || viewerId === targetId) return null;
+  const states = await getSafePresenceList(client, viewerId);
+  const state = states.find((row) => row.userId === targetId)?.state || 'NO_STATUS';
+  const profile = await getSafeProfile(client, viewerId, targetId).catch(() => null);
+  if (!profile && state === 'NO_STATUS') return null;
+  return mapSafePresenceEntry(targetId, state, profile);
 };
 
 export const validateUserAvailabilityInRoom = async (roomId, userId) => {
@@ -99,37 +123,72 @@ export const validateUserAvailabilityInRoom = async (roomId, userId) => {
   return Boolean(entry?.availableForChat);
 };
 
+/**
+ * Safe 30-second polling replacement for the raw `room_presence` channel.
+ * The RPC is viewer-scoped, so the room argument only keys the shared poller:
+ * the returned list is every visible, non-blocked peer with an active state.
+ * Room scoping and exact activity time are documented losses until R7.
+ */
 export const subscribeToRoomUsers = (roomId, callback, limitCount = 100) => {
-  let client;
-  try { client = ensureClient(); } catch { callback?.([]); return () => {}; }
   let active = true;
-  const load = async () => {
-    const { data } = await client.from('room_presence').select(selectPresence).eq('room_id', safeRoomId(roomId)).eq('is_online', true).order('last_seen_at', { ascending: false }).limit(Math.min(Number(limitCount) || 100, 200));
-    if (active) callback?.((data || []).map(mapPresence));
+  let stopPolling = null;
+  const roomKey = safeRoomId(roomId);
+  const maxRows = Math.max(1, Math.min(Number(limitCount) || 100, 200));
+
+  void (async () => {
+    let client;
+    let viewerId;
+    try {
+      client = ensureClient();
+      viewerId = await getSafeViewerId(client);
+    } catch {
+      if (active) callback?.([]);
+      return;
+    }
+    if (!active) return;
+    if (!viewerId) {
+      callback?.([]);
+      return;
+    }
+
+    const load = async () => {
+      const states = await getSafePresenceList(client, viewerId);
+      const ranked = states
+        .slice()
+        .sort((a, b) => (b.state === ACTIVE_STATE ? 1 : 0) - (a.state === ACTIVE_STATE ? 1 : 0))
+        .slice(0, maxRows);
+      const profileMap = await getSafeProfileMap(client, viewerId, ranked.map((row) => row.userId));
+      return ranked.map((row) => mapSafePresenceEntry(row.userId, row.state, profileMap.get(row.userId)));
+    };
+
+    stopPolling = subscribeSafePolling(
+      `r25-room-users:${viewerId}:${roomKey}`,
+      load,
+      (users) => { if (active) callback?.(Array.isArray(users) ? users : []); },
+      {
+        intervalMs: SAFE_PRESENCE_POLL_MS,
+        onError: () => { if (active) callback?.([]); },
+      }
+    );
+  })();
+
+  return () => {
+    active = false;
+    stopPolling?.();
+    stopPolling = null;
   };
-  load();
-  const channel = client.channel(`room-presence:${safeRoomId(roomId)}`).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${safeRoomId(roomId)}` }, load).subscribe();
-  return () => { active = false; client.removeChannel(channel); };
 };
 
+/**
+ * Raw room-scoped presence counts are retired. There is no safe RPC that can
+ * produce a per-room online count, so the safe behaviour is an explicit zero
+ * rather than a raw count. Consumers of this function are currently disabled;
+ * R7 owns the certified replacement.
+ */
 export const subscribeToMultipleRoomCounts = (roomIds = [], callback) => {
-  const safeIds = roomIds.map(safeRoomId).filter(Boolean);
-  let active = true;
-  let unsubscribers = [];
-  const load = async () => {
-    const counts = {};
-    for (const roomId of safeIds) {
-      const { count } = await ensureClient().from('room_presence').select('user_id', { count: 'exact', head: true }).eq('room_id', roomId).eq('is_online', true);
-      counts[roomId] = Number(count || 0);
-    }
-    if (active) callback?.(counts);
-  };
-  load();
-  unsubscribers = safeIds.map((roomId) => {
-    const channel = ensureClient().channel(`room-count:${roomId}`).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${roomId}` }, load).subscribe();
-    return () => ensureClient().removeChannel(channel);
-  });
-  return () => { active = false; unsubscribers.forEach((unsubscribe) => unsubscribe()); };
+  const safeIds = (Array.isArray(roomIds) ? roomIds : []).map(safeRoomId).filter(Boolean);
+  callback?.(Object.fromEntries(safeIds.map((roomId) => [roomId, 0])));
+  return () => {};
 };
 
 export const subscribeToRoomUserCount = (roomId, callback) => subscribeToMultipleRoomCounts([roomId], (counts) => callback?.(counts[safeRoomId(roomId)] || 0));

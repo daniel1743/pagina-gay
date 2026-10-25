@@ -96,6 +96,33 @@ export const uploadPublicChatPhotoToSupabase = async (file, roomId, messageId = 
   maxDimension: 960,
 });
 
+/**
+ * Foto de una publicación de OPIN.
+ *
+ * Reutiliza el bucket privado `card-media` (el mismo del Baúl) en vez de crear
+ * uno nuevo, para no depender de una migración de storage. Se guarda la RUTA
+ * del objeto, no una URL: las URLs firmadas caducan en 1 hora, así que la
+ * tarjeta las vuelve a firmar al leer el feed (ver hydrateOpinMedia).
+ *
+ * La lectura por terceros requiere la política `opin_media_visible_read`
+ * (migración 202608270036). Sin ella, solo el autor ve su propia foto.
+ */
+export const uploadOpinPhotoToSupabase = async (file) => {
+  const { url, ...rest } = await uploadSupabaseMedia({
+    file,
+    bucket: SUPABASE_MEDIA_BUCKETS.card,
+    // Sin `pathPrefixIncludesUser`: uploadSupabaseMedia antepone el uid, así
+    // que la ruta queda `<uid>/opin/<archivo>` y `foldername(name)[1]` es el
+    // uid, que es justo lo que exige la política de escritura del bucket.
+    // (No pasar "/" en el prefijo: safeSegment los convierte en "_".)
+    pathPrefix: 'opin',
+    maxBytes: SUPABASE_IMAGE_MAX_BYTES,
+    maxDimension: 960,
+  });
+  // `url` se descarta a propósito: lo que se persiste es `path`.
+  return rest;
+};
+
 export const refreshSignedMediaUrl = async (bucket, path, expiresIn = 60 * 60) => {
   const client = ensureClient();
   const { data, error } = await client.storage.from(bucket).createSignedUrl(path, expiresIn);

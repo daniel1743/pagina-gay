@@ -7,37 +7,37 @@ const typeConfig = {
   [REWARD_TYPES.PREMIUM_1_MONTH]: {
     icon: Crown,
     title: 'Premium por 1 mes',
-    accent: 'from-yellow-400 to-amber-500',
+    accent: 'from-[#B45309] to-[#B45309]',
   },
   [REWARD_TYPES.VERIFIED_1_MONTH]: {
     icon: Shield,
     title: 'Verificacion por 1 mes',
-    accent: 'from-blue-400 to-cyan-500',
+    accent: 'from-[#0E50D0] to-[#0E50D0]',
   },
   [REWARD_TYPES.SPECIAL_AVATAR]: {
     icon: Star,
     title: 'Avatar especial',
-    accent: 'from-purple-400 to-fuchsia-500',
+    accent: 'from-[#0D47B8] to-[#1560EF]',
   },
   [REWARD_TYPES.FEATURED_USER]: {
     icon: Award,
     title: 'Usuario destacado',
-    accent: 'from-pink-400 to-rose-500',
+    accent: 'from-[#1560EF] to-[#1560EF]',
   },
   [REWARD_TYPES.MODERATOR_1_MONTH]: {
     icon: Shield,
     title: 'Moderador por 1 mes',
-    accent: 'from-cyan-400 to-teal-500',
+    accent: 'from-[#0E50D0] to-[#15803D]',
   },
   [REWARD_TYPES.PRO_USER]: {
     icon: Zap,
     title: 'Premio PRO',
-    accent: 'from-amber-400 to-orange-500',
+    accent: 'from-[#B45309] to-[#B45309]',
   },
   [REWARD_TYPES.CHAT_PHOTO_ACCESS]: {
     icon: Camera,
     title: 'Acceso a fotos en chat',
-    accent: 'from-green-400 to-emerald-500',
+    accent: 'from-[#15803D] to-[#15803D]',
   },
 };
 
@@ -47,7 +47,7 @@ const RewardReceivedModal = ({ isOpen, reward, onAccept, username }) => {
   const config = typeConfig[reward.type] || {
     icon: Gift,
     title: 'Recompensa especial',
-    accent: 'from-green-400 to-emerald-500',
+    accent: 'from-[#15803D] to-[#15803D]',
   };
   const Icon = config.icon;
 
@@ -67,12 +67,12 @@ const RewardReceivedModal = ({ isOpen, reward, onAccept, username }) => {
           className="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/10 bg-[#1f1b30] shadow-2xl"
         >
           <motion.div
-            className="absolute left-0 top-0 h-full w-10 bg-gradient-to-r from-fuchsia-600/35 to-transparent"
+            className="absolute left-0 top-0 h-full w-10 bg-gradient-to-r from-[#1560EF]/35 to-transparent"
             animate={{ x: [0, 3, 0] }}
             transition={{ duration: 2.5, repeat: Infinity }}
           />
           <motion.div
-            className="absolute right-0 top-0 h-full w-10 bg-gradient-to-l from-cyan-500/30 to-transparent"
+            className="absolute right-0 top-0 h-full w-10 bg-gradient-to-l from-[#0E50D0]/30 to-transparent"
             animate={{ x: [0, -3, 0] }}
             transition={{ duration: 2.5, repeat: Infinity, delay: 0.4 }}
           />

@@ -26,6 +26,7 @@ import { db, auth } from '@/config/firebase';
 import { isEventoFinalizado } from '@/utils/eventosUtils';
 import { incrementEventosParticipados } from '@/services/badgeService';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
+import { getSafePresenceList, getSafeViewerId } from '@/services/r25SafeReadService';
 
 // ═══════════════════════════════════════════════════════════════════
 // CREAR EVENTO
@@ -392,19 +393,30 @@ export async function obtenerMetricasEvento(evento) {
   }
 
   if (isSupabaseAuthEnabled()) {
-    const [attendees, messages, replies, presence, latest] = await Promise.all([
+    const [attendees, messages, replies, latest] = await Promise.all([
       supabase.from('event_attendees').select('user_id', { count: 'exact', head: true }).eq('event_id', evento.id),
       supabase.from('messages').select('id', { count: 'exact', head: true }).eq('room_id', evento.roomId).is('deleted_at', null),
       supabase.from('messages').select('id', { count: 'exact', head: true }).eq('room_id', evento.roomId).not('reply_to', 'is', null).is('deleted_at', null),
-      supabase.from('room_presence').select('user_id', { count: 'exact', head: true }).eq('room_id', evento.roomId).gt('last_seen_at', new Date(Date.now() - 10 * 60 * 1000).toISOString()),
       supabase.from('messages').select('created_at').eq('room_id', evento.roomId).is('deleted_at', null).order('created_at', { ascending: false }).limit(1),
     ]);
-    const errors = [attendees, messages, replies, presence, latest].map((item) => item.error).filter(Boolean);
+    const errors = [attendees, messages, replies, latest].map((item) => item.error).filter(Boolean);
     if (errors.length) throw errors[0];
     const participantes = Number(attendees.count || 0);
     const mensajes = Number(messages.count || 0);
     const respuestas = Number(replies.count || 0);
-    const conexionesActivas = Number(presence.count || 0);
+    // Safe derived presence count: peers seen within the safe 15-minute window.
+    // It replaces the raw room-scoped `last_seen_at` count (no room dimension
+    // and no exact 10-minute boundary until R7).
+    let conexionesActivas = 0;
+    try {
+      const viewerId = await getSafeViewerId(supabase);
+      if (viewerId) {
+        const states = await getSafePresenceList(supabase, viewerId);
+        conexionesActivas = states.filter((row) => row.state !== 'NO_STATUS').length;
+      }
+    } catch {
+      conexionesActivas = 0;
+    }
     const duracionHoras = Math.max((Number(evento.duracionMinutos) || 60) / 60, 0.25);
     const mensajesPorHora = Number((mensajes / duracionHoras).toFixed(1));
     const ultimaActividadMs = latest.data?.[0]?.created_at ? new Date(latest.data[0].created_at).getTime() : 0;

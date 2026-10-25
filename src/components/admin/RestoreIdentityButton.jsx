@@ -27,7 +27,7 @@ const RestoreIdentityButton = () => {
           onClick={restoreAdminIdentity}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-full shadow-2xl flex items-center gap-3 border-2 border-white/20"
+          className="bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white font-bold py-4 px-6 rounded-full shadow-2xl flex items-center gap-3 border-2 border-white/20"
         >
           <ShieldCheck className="w-6 h-6" />
           <div className="flex flex-col items-start">
@@ -41,7 +41,7 @@ const RestoreIdentityButton = () => {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="absolute -left-2 top-1/2 -translate-y-1/2 -translate-x-full bg-gray-900/90 backdrop-blur-sm text-white px-3 py-2 rounded-lg shadow-lg border border-purple-500/30 whitespace-nowrap"
+          className="absolute -left-2 top-1/2 -translate-y-1/2 -translate-x-full bg-gray-900/90 backdrop-blur-sm text-ink px-3 py-2 rounded-lg shadow-lg border border-purple-500/30 whitespace-nowrap"
         >
           <div className="flex items-center gap-2">
             <User className="w-4 h-4 text-purple-400" />

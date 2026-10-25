@@ -20,6 +20,8 @@ import { getUnreadNotificationsCount } from '@/services/systemNotificationsServi
 import { motion, AnimatePresence } from 'framer-motion';
 import { ENABLE_BAUL } from '@/config/featureFlags';
 import { isSupabaseAuthEnabled } from '@/config/supabase';
+import { ChactivoLogo } from '@/components/brand/ChactivoLogo';
+import OpinNavbarControls, { OpinIntentButton } from '@/components/opin/OpinNavbarControls';
 
 const Header = () => {
   const logoSources = ["/transparente_logo.png"];
@@ -172,23 +174,11 @@ const Header = () => {
               navigate('/chat/principal');
             }
           }}>
-            <div className="cv-brand-mark shrink-0">
-              {logoSrc ? (
-                <img 
-                  src={logoSrc} 
-                  alt="Chactivo Logo" 
-                  className="w-10 h-10 object-contain" 
-                  onError={handleLogoError}
-                />
-              ) : (
-                <div className="cv-brand-mark">
-                  <span className="text-white font-bold text-lg">C</span>
-                </div>
-              )}
-            </div>
+            {/* Marca canónica (Magic Patterns): geometría de brandSvg.js.
+                Lockup horizontal = símbolo 28px + wordmark 22px. */}
+            <ChactivoLogo lockup="horizontal" tone="default" className="shrink-0" />
             <div className="hidden sm:flex items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-[-0.03em] text-foreground">Chactivo</h1>
-              <span className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-orange-500 text-gray-900 rounded-md shadow-sm ${showBetaPulse ? 'animate-pulse' : ''}`}>
+              <span className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#B45309] text-white rounded-md shadow-sm ${showBetaPulse ? 'animate-pulse' : ''}`}>
                 Beta
               </span>
             </div>
@@ -214,8 +204,10 @@ const Header = () => {
             </nav>
           )}
         </div>
+        <OpinNavbarControls />
 
         <div className="flex items-center gap-2 sm:gap-4">
+          <OpinIntentButton />
           {/* ✅ Navbar dinámica - Mostrar para TODOS los usuarios (invitados + registrados) */}
           {user && (
             <>
@@ -247,7 +239,7 @@ const Header = () => {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
-                      className="absolute -top-1 -right-1 bg-[#E4007C] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"
+                      className="absolute -top-1 -right-1 bg-[#1560EF] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"
                     >
                       {unreadNotificationsCount > 9 ? '9+' : unreadNotificationsCount}
                     </motion.div>

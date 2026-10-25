@@ -276,7 +276,7 @@ export default function AdminOpinRepliesPanel() {
                   </p>
                   {previewReplies.map((reply) => (
                     <div key={reply.id} className="flex items-start gap-2 text-sm">
-                      <div className="w-5 h-5 rounded-full flex-shrink-0 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-[10px] font-bold">
+                      <div className="w-5 h-5 rounded-full flex-shrink-0 bg-gradient-to-br from-[#0D47B8] to-[#1560EF] flex items-center justify-center text-white text-[10px] font-bold">
                         {reply.username?.charAt(0)?.toUpperCase() || '?'}
                       </div>
                       <p className="text-foreground/80">

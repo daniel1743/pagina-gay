@@ -29,7 +29,7 @@ const VerificationModal = ({ onClose, engagementTime }) => {
   return (
     <>
       <Dialog open={true} onOpenChange={onClose}>
-        <DialogContent className="bg-gradient-to-br from-[#22203a] via-[#2a2449] to-[#22203a] border-[#413e62] text-white max-w-md rounded-2xl overflow-hidden">
+        <DialogContent className="bg-surface border border-line text-ink max-w-md rounded-2xl overflow-hidden">
           {/* Confetti effect */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             {[...Array(20)].map((_, i) => (
@@ -61,7 +61,7 @@ const VerificationModal = ({ onClose, engagementTime }) => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', duration: 0.6 }}
-              className="w-20 h-20 bg-gradient-to-br from-yellow-400 via-pink-500 to-purple-600 rounded-full flex items-center justify-center mb-4 shadow-2xl"
+              className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mb-4 shadow-2xl"
             >
               <PartyPopper className="w-10 h-10 text-white" />
             </motion.div>
@@ -71,10 +71,10 @@ const VerificationModal = ({ onClose, engagementTime }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              <DialogTitle className="text-white text-3xl font-extrabold mb-2 flex items-center justify-center gap-2">
-                <Sparkles className="w-6 h-6 text-yellow-400" />
+              <DialogTitle className="text-ink text-3xl font-extrabold mb-2 flex items-center justify-center gap-2">
+                <Sparkles className="w-6 h-6 text-primary" />
                 ¡Uff, Qué Enganche!
-                <Sparkles className="w-6 h-6 text-yellow-400" />
+                <Sparkles className="w-6 h-6 text-primary" />
               </DialogTitle>
             </motion.div>
 
@@ -83,17 +83,17 @@ const VerificationModal = ({ onClose, engagementTime }) => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
-              <DialogDescription className="text-gray-200 pt-3 text-lg leading-relaxed">
+              <DialogDescription className="text-ink-muted pt-3 text-lg leading-relaxed">
                 <div className="flex items-center justify-center gap-2 mb-3">
-                  <Clock className="w-5 h-5 text-cyan-400" />
-                  <span className="font-bold text-cyan-400 text-xl">
+                  <Clock className="w-5 h-5 text-primary" />
+                  <span className="font-bold text-primary text-xl">
                     ¡Ya llevas {engagementTime || '1 hora'} en nuestro sitio!
                   </span>
                 </div>
                 <p className="text-base">
-                  Eso significa que <span className="font-bold text-yellow-400">te gusta estar aquí</span>.
+                  Eso significa que <span className="font-bold text-primary">te gusta estar aquí</span>.
                   <br />
-                  <span className="text-sm text-gray-300 mt-2 block">
+                  <span className="text-sm text-ink-muted mt-2 block">
                     Regístrate en <span className="font-bold">30 segundos</span> y continúa sin límites.
                     ¡Es gratis siempre!
                   </span>
@@ -110,7 +110,7 @@ const VerificationModal = ({ onClose, engagementTime }) => {
           >
             <Button
               onClick={handleQuickSignup}
-              className="w-full bg-gradient-to-r from-yellow-500 via-pink-500 to-purple-600 hover:from-yellow-400 hover:via-pink-400 hover:to-purple-500 text-white font-bold py-6 text-lg shadow-xl hover:shadow-2xl transition-all transform hover:scale-105"
+              className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-6 text-lg shadow-xl hover:shadow-2xl transition-all transform hover:scale-105"
             >
               <UserPlus className="w-5 h-5 mr-2" />
               Registro Rápido (30s) - ¡Gratis!
@@ -118,13 +118,13 @@ const VerificationModal = ({ onClose, engagementTime }) => {
             <Button
               onClick={() => handleNavigate('/auth')}
               variant="outline"
-              className="w-full border-2 border-cyan-400/70 text-cyan-300 font-semibold py-4 hover:bg-cyan-500/20 transition-all"
+              className="w-full border-2 border-primary text-primary font-semibold py-4 hover:bg-primary-soft transition-all"
             >
               <LogIn className="w-5 h-5 mr-2" />
               Ya tengo cuenta
             </Button>
 
-            <p className="text-xs text-center text-gray-400 mt-2">
+            <p className="text-xs text-center text-ink-subtle mt-2">
               Acceso gratuito al chat público • ⚡ Registro rápido sin email cuando corresponda
             </p>
           </motion.div>

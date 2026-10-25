@@ -123,7 +123,7 @@ const Mas30LandingPage = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-violet-950/70 px-5 py-12 shadow-2xl shadow-violet-950/20 sm:px-10 sm:py-16 lg:px-16"
+          className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#EBF2FE] via-[#EBF2FE] to-[#0D47B8]/70 px-5 py-12 shadow-2xl shadow-violet-950/20 sm:px-10 sm:py-16 lg:px-16"
         >
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl" aria-hidden="true" />
@@ -142,7 +142,7 @@ const Mas30LandingPage = () => {
               <Button
                 type="button"
                 onClick={handleEnterChat}
-                className="min-h-12 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 px-6 text-base font-bold text-slate-950 shadow-lg shadow-fuchsia-500/20 hover:from-fuchsia-400 hover:to-cyan-300"
+                className="min-h-12 rounded-xl bg-gradient-to-r from-[#1560EF] to-[#0E50D0] px-6 text-base font-bold text-slate-950 shadow-lg shadow-fuchsia-500/20 hover:from-[#1560EF] hover:to-[#0E50D0]"
               >
                 Entrar al chat principal
                 <HugeiconsIcon icon={ArrowRight01Icon} size={20} color="currentColor" className="ml-2" aria-hidden="true" />
@@ -222,7 +222,7 @@ const Mas30LandingPage = () => {
           </div>
         </section>
 
-        <section className="mt-16 rounded-3xl border border-fuchsia-300/20 bg-gradient-to-br from-fuchsia-500/10 via-card/60 to-cyan-400/10 p-7 text-center sm:mt-20 sm:p-12">
+        <section className="mt-16 rounded-3xl border border-fuchsia-300/20 bg-gradient-to-br from-[#1560EF]/10 via-card/60 to-[#0E50D0]/10 p-7 text-center sm:mt-20 sm:p-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">¿Quieres conversar ahora?</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted-foreground">Entra a la sala principal y revisa el estado real de la comunidad. Si no hay actividad, no verás perfiles ni mensajes inventados.</p>
           <Button

@@ -36,7 +36,7 @@ const EventsCalendar = ({ roomSlug, compact = false }) => {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-lg p-3 border border-purple-200 dark:border-purple-800"
+        className="bg-gradient-to-r from-[#0D47B8] to-[#1560EF] dark:from-[#0D47B8]/20 dark:to-[#1560EF]/20 rounded-lg p-3 border border-purple-200 dark:border-purple-800"
       >
         <div className="flex items-start gap-2">
           <div className="text-2xl">{nextEvent.emoji}</div>
@@ -63,7 +63,7 @@ const EventsCalendar = ({ roomSlug, compact = false }) => {
           animate={{ opacity: 1, scale: 1 }}
           className="relative overflow-hidden rounded-xl"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] opacity-10"></div>
           <Card className="border-2 border-purple-500 dark:border-purple-600">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -99,7 +99,7 @@ const EventsCalendar = ({ roomSlug, compact = false }) => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border-2 border-purple-300 dark:border-purple-700">
+          <Card className="bg-gradient-to-br from-[#0D47B8] to-[#1560EF] dark:from-[#0D47B8]/20 dark:to-[#1560EF]/20 border-2 border-purple-300 dark:border-purple-700">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2 mb-2">
                 <Calendar className="w-4 h-4 text-purple-600" />

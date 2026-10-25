@@ -35,7 +35,7 @@ export const PremiumWelcomeModal = ({ open, onClose }) => {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] max-h-[90vh] bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 border-pink-500 text-white overflow-y-auto scrollbar-hide">
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] bg-[#0D47B8] border-pink-500 text-white overflow-y-auto scrollbar-hide">
         <DialogHeader>
           <div className="flex items-center justify-center mb-2">
             <div className="relative">
@@ -60,7 +60,7 @@ export const PremiumWelcomeModal = ({ open, onClose }) => {
                 </p>
               </div>
 
-              <div className="bg-gradient-to-r from-yellow-500/20 to-pink-500/20 rounded-lg p-3 border border-yellow-400/50">
+              <div className="bg-gradient-to-r from-[#B45309]/20 to-[#1560EF]/20 rounded-lg p-3 border border-yellow-400/50">
                 <Users className="h-6 w-6 text-yellow-300 mx-auto mb-1" />
                 <p className="text-xs font-semibold mb-1">
                   Las primeras <span className="text-yellow-300 font-bold">100 personas</span> activas
@@ -106,7 +106,7 @@ export const PremiumWelcomeModal = ({ open, onClose }) => {
         <DialogFooter className="flex-col sm:flex-col gap-2 mt-3">
           <Button
             onClick={handleShare}
-            className="w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg text-sm py-2"
+            className="w-full bg-gradient-to-r from-[#1560EF] to-[#0D47B8] hover:from-[#1560EF] hover:to-[#0D47B8] text-white font-semibold shadow-lg text-sm py-2"
           >
             <Share2 className="mr-2 h-3 w-3" />
             Compartir Ahora

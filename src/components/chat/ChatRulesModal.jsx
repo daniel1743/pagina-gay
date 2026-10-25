@@ -18,37 +18,37 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
       icon: Heart,
       title: 'Respeto y Tolerancia',
       description: 'Trata a todos con respeto. No toleramos discriminación, acoso o lenguaje ofensivo.',
-      color: 'from-pink-500 to-rose-500',
+      color: 'bg-primary-soft',
     },
     {
       icon: Shield,
       title: 'Privacidad',
       description: 'No compartas información personal (teléfono, dirección, etc.) en el chat público.',
-      color: 'from-purple-500 to-indigo-500',
+      color: 'bg-primary-soft',
     },
     {
       icon: Users,
       title: 'Mayores de 18 años',
       description: 'Este espacio es exclusivo para mayores de 18 años. Verificamos la edad de todos los usuarios.',
-      color: 'from-cyan-500 to-blue-500',
+      color: 'bg-primary-soft',
     },
     {
       icon: XCircle,
       title: 'Contenido Prohibido',
       description: 'Está prohibido: spam, contenido ilegal, venta de drogas, acoso, amenazas o contenido que viole los términos de servicio.',
-      color: 'from-red-500 to-orange-500',
+      color: 'bg-danger-soft',
     },
     {
       icon: MessageSquare,
       title: 'Conversación Natural',
       description: 'Mantén conversaciones naturales y auténticas. Evita comportamientos sospechosos o automatizados.',
-      color: 'from-green-500 to-emerald-500',
+      color: 'bg-active-soft',
     },
     {
       icon: Sparkles,
       title: 'Disfruta y Sé Tú Mismo',
       description: 'Este es un espacio seguro para ser quien eres. ¡Relájate, diviértete y conoce gente increíble!',
-      color: 'from-yellow-500 to-amber-500',
+      color: 'bg-primary-soft',
     },
   ];
 
@@ -56,40 +56,10 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
     <AnimatePresence>
       {isOpen && (
         <Dialog open={isOpen} onOpenChange={() => {}} modal={true}>
-          <DialogContent className="bg-gradient-to-br from-[#1a0d2e] via-[#2d1b4e] to-[#1a0d2e] border-2 border-pink-500/30 text-white max-w-3xl max-h-[90vh] rounded-3xl p-0 overflow-hidden flex flex-col">
-            {/* Fondo animado con colores arcoíris */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <motion.div
-                className="absolute w-64 h-64 bg-pink-500/20 rounded-full blur-3xl"
-                animate={{
-                  x: [0, 100, 0],
-                  y: [0, -50, 0],
-                }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                style={{ top: '10%', left: '10%' }}
-              />
-              <motion.div
-                className="absolute w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"
-                animate={{
-                  x: [0, -80, 0],
-                  y: [0, 60, 0],
-                }}
-                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                style={{ bottom: '10%', right: '10%' }}
-              />
-              <motion.div
-                className="absolute w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl"
-                animate={{
-                  x: [0, 50, 0],
-                  y: [0, -80, 0],
-                }}
-                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                style={{ top: '50%', left: '50%' }}
-              />
-            </div>
+          <DialogContent className="bg-surface border border-line text-ink max-w-3xl max-h-[90vh] rounded-3xl p-0 overflow-hidden flex flex-col">
 
             {/* Header */}
-            <div className="relative z-10 p-6 pb-4 border-b border-pink-500/30">
+            <div className="relative z-10 p-6 pb-4 border-b border-line">
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 animate={{ scale: 1, rotate: 0 }}
@@ -97,13 +67,7 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
                 className="flex justify-center mb-4"
               >
                 <div className="relative">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 via-cyan-500 to-pink-500 rounded-full blur-xl opacity-50"
-                    style={{ width: '120px', height: '120px', margin: '-10px' }}
-                  />
-                  <div className="relative w-24 h-24 bg-gradient-to-br from-pink-500 via-purple-500 to-cyan-500 rounded-full flex items-center justify-center shadow-2xl">
+                  <div className="relative w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-pop">
                     <Shield className="w-12 h-12 text-white" />
                   </div>
                 </div>
@@ -113,7 +77,7 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-3xl font-extrabold text-center mb-2 bg-gradient-to-r from-pink-400 via-purple-400 via-cyan-400 to-pink-400 bg-clip-text text-transparent"
+                className="text-3xl font-extrabold text-center mb-2 text-primary"
               >
                 Reglas del Chat
               </motion.h2>
@@ -133,15 +97,15 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.3 + index * 0.1 }}
-                      className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10 hover:border-white/20 transition-all"
+                      className="bg-canvas rounded-xl p-4 border border-line hover:border-line-strong transition-all"
                     >
                       <div className="flex items-start gap-4">
-                        <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${rule.color} flex items-center justify-center flex-shrink-0 shadow-lg`}>
-                          <Icon className="w-6 h-6 text-white" />
+                        <div className={`w-12 h-12 rounded-full ${rule.color} flex items-center justify-center flex-shrink-0`}>
+                          <Icon className="w-6 h-6 text-ink" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-bold text-lg mb-1 text-white">{rule.title}</h3>
-                          <p className="text-sm text-gray-300 leading-relaxed">{rule.description}</p>
+                          <h3 className="font-bold text-lg mb-1 text-ink">{rule.title}</h3>
+                          <p className="text-sm text-ink-muted leading-relaxed">{rule.description}</p>
                         </div>
                       </div>
                     </motion.div>
@@ -154,13 +118,13 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9 }}
-                className="mt-6 bg-gradient-to-r from-red-500/20 to-orange-500/20 border-2 border-red-500/30 rounded-xl p-4 backdrop-blur-sm"
+                className="mt-6 bg-danger-soft border border-danger/30 rounded-xl p-4"
               >
                 <div className="flex items-start gap-3">
-                  <XCircle className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
+                  <XCircle className="w-6 h-6 text-danger flex-shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-red-400 mb-1">⚠️ Importante</h4>
-                    <p className="text-sm text-gray-300">
+                    <h4 className="font-bold text-danger mb-1">⚠️ Importante</h4>
+                    <p className="text-sm text-ink-muted">
                       El incumplimiento de estas reglas puede resultar en advertencias, suspensiones temporales o ban permanente. 
                       Nuestro equipo de moderadores revisa el contenido constantemente.
                     </p>
@@ -170,7 +134,7 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
             </div>
 
             {/* Footer con checkbox y botón */}
-            <div className="relative z-10 p-6 pt-4 border-t border-pink-500/30 bg-gradient-to-t from-[#1a0d2e] to-transparent">
+            <div className="relative z-10 p-6 pt-4 border-t border-line bg-surface">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -182,9 +146,9 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
                     type="checkbox"
                     checked={hasReadAll}
                     onChange={(e) => setHasReadAll(e.target.checked)}
-                    className="w-5 h-5 rounded border-2 border-pink-500/50 bg-transparent checked:bg-gradient-to-r checked:from-pink-500 checked:to-purple-500 checked:border-transparent focus:ring-2 focus:ring-pink-500/50 transition-all"
+                    className="w-5 h-5 rounded border-2 border-line-strong bg-transparent checked:bg-primary checked:border-transparent focus:ring-2 focus:ring-primary transition-all"
                   />
-                  <span className="text-sm text-gray-300 group-hover:text-white transition-colors">
+                  <span className="text-sm text-ink-muted group-hover:text-ink transition-colors">
                     He leído y acepto las reglas del chat. Entiendo que el incumplimiento puede resultar en sanciones.
                   </span>
                 </label>
@@ -196,7 +160,7 @@ const ChatRulesModal = ({ isOpen, onAccept }) => {
                     }
                   }}
                   disabled={!hasReadAll}
-                  className="w-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 hover:from-pink-600 hover:via-purple-600 hover:to-cyan-600 text-white font-bold py-6 rounded-xl shadow-lg transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-lg"
+                  className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-6 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed text-lg"
                 >
                   <CheckCircle className="w-6 h-6 mr-2" />
                   Acepto las Reglas y Quiero Chatear

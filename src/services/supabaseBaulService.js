@@ -1,5 +1,11 @@
 import { supabase } from '@/config/supabase';
 import { refreshSignedMediaUrl } from '@/services/supabaseMediaService';
+import {
+  getSafePresenceList,
+  getSafeProfileMap,
+  getSafeViewerId,
+} from '@/services/r25SafeReadService';
+import { getSupabaseProfile } from '@/services/supabaseProfileService';
 
 const MAX_CARD_LIMIT = 120;
 const CHILE_TIME_ZONE = 'America/Santiago';
@@ -43,14 +49,15 @@ const getChileDay = (date = new Date()) => {
   }
 };
 
+// Accepts both the safe camelCase projection and the legacy snake_case row.
 const mapProfile = (profile = {}) => ({
   id: profile.id,
-  username: profile.username || 'Usuario',
-  avatar: profile.avatar_url || null,
-  avatar_url: profile.avatar_url || null,
+  username: profile.username || profile.displayName || 'Usuario',
+  avatar: profile.avatarUrl || profile.avatar_url || null,
+  avatar_url: profile.avatarUrl || profile.avatar_url || null,
   age: profile.age ?? null,
-  profileRole: profile.profile_role || null,
-  comuna: profile.comuna || null,
+  profileRole: profile.profileRole || profile.profile_role || null,
+  comuna: profile.city || profile.comuna || null,
   bio: profile.bio || '',
   isGuest: Boolean(profile.is_guest),
   verified: Boolean(profile.verified),
@@ -111,13 +118,14 @@ export const mapSupabaseCardToLegacy = (row = {}, profile = {}) => {
   };
 };
 
+/** Cross-user identity through the safe surface only; never a raw profiles read. */
 const fetchProfiles = async (ids = []) => {
   const uniqueIds = [...new Set(ids.filter(Boolean))];
   if (!uniqueIds.length) return new Map();
   const client = ensureClient();
-  const { data, error } = await client.from('profiles').select('*').in('id', uniqueIds);
-  if (error) throw error;
-  return new Map((data || []).map((profile) => [profile.id, profile]));
+  const viewerId = await getSafeViewerId(client);
+  if (!viewerId) return new Map();
+  return getSafeProfileMap(client, viewerId, uniqueIds);
 };
 
 const hydrateCardMedia = async (card) => {
@@ -146,22 +154,17 @@ const fetchVisibleCards = async ({ ownerId = null, limit = MAX_CARD_LIMIT, order
   const rows = data || [];
   const userIds = rows.map((row) => row.user_id).filter(Boolean);
   const profiles = await fetchProfiles(userIds);
-  const { data: presenceRows } = userIds.length
-    ? await client.from('room_presence').select('user_id, is_online, last_seen_at').in('user_id', userIds).eq('is_online', true)
-    : { data: [] };
-  const presenceByUser = new Map();
-  (presenceRows || []).forEach((presence) => {
-    if (!presence?.user_id) return;
-    const previous = presenceByUser.get(presence.user_id);
-    if (!previous || toDateMs(presence.last_seen_at) > toDateMs(previous.last_seen_at)) presenceByUser.set(presence.user_id, presence);
-  });
+  // Derived presence only: the safe surface never returns raw is_online or
+  // last_seen_at, so the card shows an online flag and no exact timestamp.
+  const viewerId = await getSafeViewerId(client);
+  const presenceStates = viewerId ? await getSafePresenceList(client, viewerId).catch(() => []) : [];
+  const onlineByUser = new Map(presenceStates.map((entry) => [entry.userId, entry.state === 'ACTIVE_NOW']));
   return Promise.all(rows.map((row) => {
-    const presence = presenceByUser.get(row.user_id);
     const card = mapSupabaseCardToLegacy(row, profiles.get(row.user_id));
     return hydrateCardMedia({
       ...card,
-      estaOnline: Boolean(presence?.is_online),
-      ultimaConexion: presence?.last_seen_at || null,
+      estaOnline: onlineByUser.get(row.user_id) === true,
+      ultimaConexion: null,
     });
   }));
 };
@@ -180,7 +183,8 @@ export const crearTarjetaAutomatica = async (usuario = {}) => {
     const authUser = await getCurrentUser();
     const userId = authUser.id;
     const client = ensureClient();
-    const { data: profile } = await client.from('profiles').select('*').eq('id', userId).maybeSingle();
+    // Self-only profile read for the caller's own card defaults.
+    const profile = await getSupabaseProfile(userId).catch(() => null);
     const { data, error } = await client
       .from('baul_cards')
       .upsert({

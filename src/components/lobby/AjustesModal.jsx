@@ -32,8 +32,8 @@ const avatars = [
 ];
 
 const PremiumFeature = ({ icon, title, children }) => (
-    <div className="bg-[#2C2A4A]/60 p-4 rounded-lg">
-        <h4 className="font-bold text-white flex items-center gap-2 mb-3"><div className="text-cyan-400">{icon}</div>{title}</h4>
+    <div className="bg-canvas p-4 rounded-lg">
+        <h4 className="font-bold text-ink flex items-center gap-2 mb-3"><div className="text-primary">{icon}</div>{title}</h4>
         {children}
     </div>
 );
@@ -68,32 +68,32 @@ const AjustesModal = ({ isOpen, onClose }) => {
     return (
         <>
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="bg-[#22203a] border-[#413e62] text-white max-w-3xl rounded-2xl p-0">
+            <DialogContent className="bg-surface border border-line text-ink max-w-3xl rounded-2xl p-0">
                 <DialogHeader className="p-6">
                     <DialogTitle className="text-3xl font-extrabold flex items-center gap-2">
-                        <Crown className="text-yellow-400" />
+                        <Crown className="text-primary" />
                         Tienda y Ajustes Premium
                     </DialogTitle>
-                    <DialogDescription className="text-gray-300">
+                    <DialogDescription className="text-ink-muted">
                         Personaliza tu experiencia en Chactivo al máximo.
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="px-6 pb-6">
                     {!user || !user.isPremium ? (
-                        <div className="text-center p-8 bg-[#2C2A4A]/50 rounded-xl">
-                            <Crown className="w-16 h-16 mx-auto text-yellow-400 mb-4" />
-                            <h3 className="text-2xl font-bold mb-2 text-white">Desbloquea la Personalización Total</h3>
-                            <p className="text-gray-300 mb-6">
+                        <div className="text-center p-8 bg-canvas rounded-xl">
+                            <Crown className="w-16 h-16 mx-auto text-primary mb-4" />
+                            <h3 className="text-2xl font-bold mb-2 text-ink">Desbloquea la Personalización Total</h3>
+                            <p className="text-ink-muted mb-6">
                                 Estas opciones son exclusivas para miembros Premium. ¡Actualiza tu cuenta para disfrutar de una experiencia única!
                             </p>
-                            <Button onClick={handleGoPremium} className="gold-gradient text-purple-950 font-bold text-lg">
+                            <Button onClick={handleGoPremium} className="bg-primary text-white font-bold text-lg">
                                 Hazte Premium Ahora
                             </Button>
                         </div>
                     ) : (
                         <Tabs defaultValue="apariencia" className="w-full">
-                            <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 bg-[#2C2A4A]">
+                            <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 bg-canvas">
                                 <TabsTrigger value="apariencia">Apariencia</TabsTrigger>
                                 <TabsTrigger value="chat">Chat</TabsTrigger>
                                 <TabsTrigger value="cuenta">Cuenta</TabsTrigger>
@@ -110,17 +110,17 @@ const AjustesModal = ({ isOpen, onClose }) => {
                                     </div>
                                 </PremiumFeature>
                                  <PremiumFeature icon={<Star size={24} />} title="Anillos de Avatar">
-                                    <div className="text-gray-300">¡Tu anillo de avatar ya está activo por ser Premium!</div>
+                                    <div className="text-ink-muted">¡Tu anillo de avatar ya está activo por ser Premium!</div>
                                 </PremiumFeature>
                             </TabsContent>
                             <TabsContent value="chat" className="mt-6 space-y-4">
                                <PremiumFeature icon={<MessageCircle size={24} />} title="Estilos de Burbuja y Sonidos">
-                                    <div className="text-gray-300 cursor-pointer hover:text-cyan-400 transition-colors" onClick={() => handleFeatureComingSoon('los estilos de burbuja y sonidos', 'Podrás elegir entre 10 diseños únicos para tus mensajes y sonidos personalizados de notificación.')}>
+                                    <div className="text-ink-muted cursor-pointer hover:text-primary transition-colors" onClick={() => handleFeatureComingSoon('los estilos de burbuja y sonidos', 'Podrás elegir entre 10 diseños únicos para tus mensajes y sonidos personalizados de notificación.')}>
                                         Próximamente podrás elegir entre 10 diseños y sonidos únicos. Haz clic para más info.
                                     </div>
                                 </PremiumFeature>
                                <PremiumFeature icon={<Smile size={24} />} title="Set de Emojis Premium">
-                                    <div className="text-gray-300">¡Ya tienes acceso a emojis exclusivos en el selector de emojis del chat!</div>
+                                    <div className="text-ink-muted">¡Ya tienes acceso a emojis exclusivos en el selector de emojis del chat!</div>
                                 </PremiumFeature>
                                  <PremiumFeature icon={<MessageCircle size={24} />} title="Frases Rápidas">
                                     <form onSubmit={handleAddPhrase} className="flex gap-2 mb-3">
@@ -131,7 +131,7 @@ const AjustesModal = ({ isOpen, onClose }) => {
                                         {(user.quickPhrases || []).map((phrase, i) => (
                                             <div key={i} className="flex justify-between items-center bg-secondary p-2 rounded">
                                                 <p className="text-sm">{phrase}</p>
-                                                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => removeQuickPhrase(phrase)}><Trash2 size={16} className="text-red-400"/></Button>
+                                                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => removeQuickPhrase(phrase)}><Trash2 size={16} className="text-danger"/></Button>
                                             </div>
                                         ))}
                                     </div>
@@ -148,7 +148,7 @@ const AjustesModal = ({ isOpen, onClose }) => {
                     )}
                 </div>
 
-                <Button variant="ghost" size="icon" onClick={onClose} className="absolute top-4 right-4 z-50 text-gray-400 hover:text-white">
+                <Button variant="ghost" size="icon" onClick={onClose} className="absolute top-4 right-4 z-50 text-ink-subtle hover:text-ink">
                     <X className="w-6 h-6" />
                 </Button>
             </DialogContent>

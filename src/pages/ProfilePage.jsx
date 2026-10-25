@@ -185,26 +185,26 @@ const ProfilePage = () => {
                 <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2 flex items-center justify-center md:justify-start gap-2">
                   {user.username}
                   {hasProVisual && (
-                    <span className="inline-flex items-center gap-0.5 bg-gradient-to-r from-amber-500 to-orange-500 text-[9px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-0.5 bg-primary text-[9px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">
                       PRO
                     </span>
                   )}
                   {(user.isPremium || isAdminRole) && (
-                    <CheckCircle className="w-6 h-6 text-[#FFD700]"/>
+                    <CheckCircle className="w-6 h-6 text-primary"/>
                   )}
                   {user.verified && !user.isPremium && !isAdminRole && (
-                    <CheckCircle className="w-6 h-6 text-[#1DA1F2]"/>
+                    <CheckCircle className="w-6 h-6 text-primary"/>
                   )}
                 </h1>
                 <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-4">
                   {hasProVisual && (
-                    <span className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                    <span className="bg-primary text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
                       <Crown className="w-4 h-4" />
                       Usuario PRO
                     </span>
                   )}
                   {user.verified && (
-                    <span className="bg-[#1DA1F2] text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                    <span className="bg-primary text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
                       <Shield className="w-4 h-4" />
                       Participación verificada
                     </span>
@@ -301,7 +301,7 @@ const ProfilePage = () => {
                 </div>
                 <div className="w-full bg-background rounded-full h-3 mb-2">
                   <div
-                    className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all"
+                    className="bg-gradient-to-r from-[#0E50D0] to-[#0D47B8] h-3 rounded-full transition-all"
                     style={{ width: `${Math.min(100, (verificationStatus.consecutiveDays / 30) * 100)}%` }}
                   />
                 </div>
@@ -376,7 +376,7 @@ const ProfilePage = () => {
                         className="flex flex-col items-center justify-center gap-2 group"
                         title="Ver todos los favoritos"
                       >
-                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500/20 to-purple-500/20 border-2 border-pink-500/30 group-hover:border-pink-400 flex items-center justify-center transition-colors">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#1560EF]/20 to-[#0D47B8]/20 border-2 border-pink-500/30 group-hover:border-pink-400 flex items-center justify-center transition-colors">
                           <Plus className="w-8 h-8 text-pink-400 group-hover:text-pink-300" />
                         </div>
                         <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">

@@ -110,13 +110,13 @@ const UserProfileModal = ({ user, onClose, onReport, onSelectUser }) => {
             <DialogTitle className="text-foreground text-2xl flex items-center gap-2">
               {user.username}
               {hasProVisual && (
-                <span className="inline-flex items-center gap-0.5 bg-gradient-to-r from-amber-500 to-orange-500 text-[9px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">PRO</span>
+                <span className="inline-flex items-center gap-0.5 bg-[#B45309] text-[9px] font-bold px-1.5 py-0.5 rounded text-white uppercase tracking-wider">PRO</span>
               )}
               {(user.isPremium || user.role === 'admin') && (
                 <CheckCircle className="w-5 h-5 text-[#FFD700]"/>
               )}
               {user.verified && !user.isPremium && user.role !== 'admin' && (
-                <CheckCircle className="w-5 h-5 text-[#1DA1F2]"/>
+                <CheckCircle className="w-5 h-5 text-primary"/>
               )}
             </DialogTitle>
             <DialogDescription className="text-muted-foreground">
@@ -216,7 +216,7 @@ const UserProfileModal = ({ user, onClose, onReport, onSelectUser }) => {
                         className="flex flex-col items-center justify-center gap-1 group"
                         title="Ver todos los favoritos"
                       >
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500/20 to-purple-500/20 border-2 border-pink-500/30 group-hover:border-pink-400 flex items-center justify-center transition-colors">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#1560EF]/20 to-[#0D47B8]/20 border-2 border-pink-500/30 group-hover:border-pink-400 flex items-center justify-center transition-colors">
                           <Plus className="w-6 h-6 text-pink-400 group-hover:text-pink-300" />
                         </div>
                         <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">

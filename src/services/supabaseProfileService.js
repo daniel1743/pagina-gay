@@ -1,4 +1,5 @@
 import { supabase } from '@/config/supabase';
+import { getSafeViewerId, subscribeSafePolling } from '@/services/r25SafeReadService';
 
 const PROFILE_FIELDS = [
   'username',
@@ -20,9 +21,27 @@ const PROFILE_FIELDS = [
   'updated_at',
 ];
 
+const PROFILE_SELECT = ['id', ...PROFILE_FIELDS].join(', ');
+
+// R7 owns the certified safe realtime replacement for the self profile.
+const SELF_PROFILE_POLL_MS = 30 * 1000;
+
 const ensureClient = () => {
   if (!supabase) throw new Error('SUPABASE_NOT_CONFIGURED');
   return supabase;
+};
+
+/**
+ * Self-only contract for the raw `profiles` path (`profile_getOwn`).
+ * The caller must be authenticated and may only read its own row; any
+ * cross-user read must go through the safe RPC surface instead.
+ */
+const assertSelfProfileAccess = async (client, userId) => {
+  const viewerId = await getSafeViewerId(client);
+  if (!viewerId) throw new Error('PROFILE_SELF_ONLY');
+  const targetId = String(userId || '').trim();
+  if (targetId && targetId !== viewerId) throw new Error('PROFILE_SELF_ONLY');
+  return viewerId;
 };
 
 const cleanText = (value, maxLength) => {
@@ -134,10 +153,11 @@ const pickProfileFields = (updates = {}) => {
 
 export const getSupabaseProfile = async (userId) => {
   const client = ensureClient();
+  const selfId = await assertSelfProfileAccess(client, userId);
   const { data, error } = await client
     .from('profiles')
-    .select('*')
-    .eq('id', userId)
+    .select(PROFILE_SELECT)
+    .eq('id', selfId)
     .maybeSingle();
   if (error) throw error;
   return data;
@@ -146,7 +166,8 @@ export const getSupabaseProfile = async (userId) => {
 export const ensureSupabaseProfile = async (authUser, profileUpdates = {}) => {
   const client = ensureClient();
   if (!authUser?.id) throw new Error('SUPABASE_AUTH_USER_MISSING');
-  const existing = await getSupabaseProfile(authUser.id);
+  const selfId = await assertSelfProfileAccess(client, authUser.id);
+  const existing = await getSupabaseProfile(selfId);
   if (existing) return existing;
 
   const metadata = authUser.user_metadata || {};
@@ -166,7 +187,7 @@ export const ensureSupabaseProfile = async (authUser, profileUpdates = {}) => {
   const { data, error } = await client
     .from('profiles')
     .insert(insert)
-    .select('*')
+    .select(PROFILE_SELECT)
     .single();
   if (error) throw error;
   return data;
@@ -174,13 +195,15 @@ export const ensureSupabaseProfile = async (authUser, profileUpdates = {}) => {
 
 export const getSupabasePrivateContact = async (userId) => {
   const client = ensureClient();
-  const { data, error } = await client.from('profile_private_contacts').select('phone').eq('user_id', userId).maybeSingle();
+  const selfId = await assertSelfProfileAccess(client, userId);
+  const { data, error } = await client.from('profile_private_contacts').select('phone').eq('user_id', selfId).maybeSingle();
   if (error) throw error;
   return data;
 };
 
 export const updateSupabasePrivateContact = async (userId, phone) => {
   const client = ensureClient();
+  await assertSelfProfileAccess(client, userId);
   const normalized = String(phone || '').trim().slice(0, 40);
   if (!normalized || normalized.length < 3) {
     const { error } = await client.from('profile_private_contacts').delete().eq('user_id', userId);
@@ -194,16 +217,17 @@ export const updateSupabasePrivateContact = async (userId, phone) => {
 
 export const updateSupabaseProfile = async (userId, updates) => {
   const client = ensureClient();
+  const selfId = await assertSelfProfileAccess(client, userId);
   const patch = pickProfileFields(updates);
   const hasPrivatePhoneUpdate = Object.prototype.hasOwnProperty.call(updates || {}, 'phone');
-  if (Object.keys(patch).length === 0 && !hasPrivatePhoneUpdate) return getSupabaseProfile(userId);
+  if (Object.keys(patch).length === 0 && !hasPrivatePhoneUpdate) return getSupabaseProfile(selfId);
   let data;
   if (Object.keys(patch).length > 0) {
-    const result = await client.from('profiles').update(patch).eq('id', userId).select('*').single();
+    const result = await client.from('profiles').update(patch).eq('id', selfId).select(PROFILE_SELECT).single();
     if (result.error) throw result.error;
     data = result.data;
   } else {
-    data = await getSupabaseProfile(userId);
+    data = await getSupabaseProfile(selfId);
   }
   if (!data) throw new Error('PROFILE_NOT_FOUND');
   if (hasPrivatePhoneUpdate) {
@@ -213,30 +237,37 @@ export const updateSupabaseProfile = async (userId, updates) => {
   return data;
 };
 
+/**
+ * Self-profile subscription. The raw `profiles` realtime channel is retired in
+ * favour of safe 30-second polling over the self-only path; a cross-user
+ * request is refused rather than downgraded to a raw read.
+ */
 export const subscribeToSupabaseProfile = (userId, callback) => {
-  const client = ensureClient();
   let active = true;
-  getSupabaseProfile(userId)
-    .then((profile) => {
-      if (active && profile) callback(profile);
-    })
-    .catch(() => {});
-
-  const channel = client
-    .channel(`profile:${userId}`)
-    .on('postgres_changes', {
-      event: '*',
-      schema: 'public',
-      table: 'profiles',
-      filter: `id=eq.${userId}`,
-    }, (payload) => {
-      if (active && payload?.new) callback(payload.new);
-    })
-    .subscribe();
+  let stopPolling = null;
+  void (async () => {
+    let client;
+    let viewerId;
+    try {
+      client = ensureClient();
+      viewerId = await getSafeViewerId(client);
+    } catch {
+      return;
+    }
+    if (!active || !viewerId) return;
+    if (userId && userId !== viewerId) return;
+    stopPolling = subscribeSafePolling(
+      `r25-self-profile:${viewerId}`,
+      () => getSupabaseProfile(viewerId),
+      (profile) => { if (active && profile) callback(profile); },
+      { intervalMs: SELF_PROFILE_POLL_MS, onError: () => {} }
+    );
+  })();
 
   return () => {
     active = false;
-    client.removeChannel(channel);
+    stopPolling?.();
+    stopPolling = null;
   };
 };
 

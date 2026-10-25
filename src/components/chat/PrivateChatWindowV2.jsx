@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from '@/components/ui/use-toast';
+import { WaitingReply } from '@/components/brand/WaitingReply';
 import { db } from '@/config/firebase';
 import {
   collection,
@@ -43,7 +44,7 @@ import { ENABLE_PRIVATE_TYPING } from '@/config/featureFlags';
 import { getSafeAvatarSrc } from '@/utils/avatar';
 import { isSupabaseAuthEnabled } from '@/config/supabase';
 import { uploadPrivateChatPhotoToSupabase } from '@/services/supabaseMediaService';
-import { getSupabaseProfile } from '@/services/supabaseProfileService';
+import { getPublicProfileById } from '@/services/userService';
 import { getPrivateContactState } from '@/services/supabasePrivateChatService';
 import { refreshSignedMediaUrl } from '@/services/supabaseMediaService';
 
@@ -61,6 +62,9 @@ const PRIVATE_CONTACT_SHARE_MIN_MESSAGES_PER_PARTICIPANT = 3;
 const PRIVATE_CONTACT_SHARE_MIN_AGE_MS = 10 * 60 * 1000;
 const PRIVATE_CONTACT_GUIDE_DISMISS_PREFIX = 'chactivo:private_contact_guide_dismissed:';
 const PRIVATE_EARLY_WARNING_MAX_MESSAGES = 4;
+// Sin indicadores prematuros: una pausa natural de la conversacion no debe
+// leerse como desinteres, asi que el estado de espera aparece recien a los 10 s.
+const WAITING_REPLY_DELAY_MS = 10 * 1000;
 const MOBILE_MINIMIZED_PRIVATE_CHAT_SAFE_BOTTOM = 132;
 const DESKTOP_MINIMIZED_PRIVATE_CHAT_SAFE_BOTTOM = 88;
 const MINIMIZED_PRIVATE_CHAT_SPACING = 56;
@@ -152,9 +156,9 @@ const buildReplyPayload = (message, fallbackUsername = 'Usuario') => ({
 
 const TypingDots = () => (
   <div className="inline-flex items-center gap-1">
-    <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
-    <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
-    <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400" />
+    <span className="h-2 w-2 animate-bounce rounded-full bg-ink-subtle [animation-delay:-0.2s]" />
+    <span className="h-2 w-2 animate-bounce rounded-full bg-ink-subtle [animation-delay:-0.1s]" />
+    <span className="h-2 w-2 animate-bounce rounded-full bg-ink-subtle" />
   </div>
 );
 
@@ -342,14 +346,15 @@ export default function PrivateChatWindowV2({
 
     if (isSupabaseAuthEnabled()) {
       let cancelled = false;
-      getSupabaseProfile(partnerId).then((data) => {
+      // Cross-user identity must come from the safe public surface only.
+      getPublicProfileById(partnerId).then((data) => {
         if (cancelled) return;
         setPublicPartnerIdentity(normalizeParticipant({
           ...fallbackPrimaryParticipant,
           userId: partnerId,
-          username: data?.username || fallbackPrimaryParticipant.username,
-          avatar: data?.avatar_url || fallbackPrimaryParticipant.avatar,
-          isPremium: data?.is_premium ?? fallbackPrimaryParticipant.isPremium,
+          username: data?.username || data?.displayName || fallbackPrimaryParticipant.username,
+          avatar: data?.avatar || fallbackPrimaryParticipant.avatar,
+          isPremium: fallbackPrimaryParticipant.isPremium,
         }));
       }).catch(() => {
         if (!cancelled) setPublicPartnerIdentity(null);
@@ -421,6 +426,41 @@ export default function PrivateChatWindowV2({
     if (!latestPartnerPrivateActivityMs) return false;
     return (Date.now() - latestPartnerPrivateActivityMs) <= (3 * 60 * 1000);
   }, [isGroupChat, isPartnerTyping, latestPartnerPrivateActivityMs]);
+
+  // Momento en que se envio tu ultimo mensaje, solo si sigue siendo el ultimo de
+  // la conversacion. Un mensaje optimista aun no tiene hora de servidor fiable.
+  const waitingReplyAnchorMs = useMemo(() => {
+    if (isGroupChat || !user?.id || !Array.isArray(messages) || messages.length === 0) return null;
+    const latest = messages[messages.length - 1];
+    if (!latest || latest.type === 'system' || latest._optimistic) return null;
+    if (latest.userId !== user.id) return null;
+    return getTimestampMs(latest.timestamp);
+  }, [isGroupChat, messages, user?.id]);
+
+  const isWaitingReplyEligible = Boolean(
+    waitingReplyAnchorMs
+    && !isGroupChat
+    && !isPartnerTyping
+    && (partnerPresence.isOnline || isPartnerRecentlyActiveInPrivate)
+  );
+
+  const [showWaitingReply, setShowWaitingReply] = useState(false);
+
+  useEffect(() => {
+    if (!isWaitingReplyEligible || !waitingReplyAnchorMs) {
+      setShowWaitingReply(false);
+      return undefined;
+    }
+
+    const remainingMs = WAITING_REPLY_DELAY_MS - (Date.now() - waitingReplyAnchorMs);
+    if (remainingMs <= 0) {
+      setShowWaitingReply(true);
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => setShowWaitingReply(true), remainingMs);
+    return () => window.clearTimeout(timeoutId);
+  }, [isWaitingReplyEligible, waitingReplyAnchorMs]);
 
   useEffect(() => {
     onChatActivityRef.current = onChatActivity;
@@ -523,6 +563,17 @@ export default function PrivateChatWindowV2({
 
   useEffect(() => {
     setOptimisticMessages([]);
+  }, [chatId]);
+
+  useEffect(() => {
+    // A5.1H — Aislamiento entre conversaciones: al cambiar de chat no deben quedar
+    // mensajes (ni cursor de historial) de la conversación anterior mientras llega
+    // el snapshot canónico de la nueva. Sin esto, B podía renderizarse como C y sus
+    // mensajes se marcaban como leídos en la conversación equivocada.
+    setRecentMessages([]);
+    setOlderMessages([]);
+    historyCursorRef.current = null;
+    setHasMoreHistory(false);
   }, [chatId]);
 
   useEffect(() => {
@@ -1165,7 +1216,7 @@ export default function PrivateChatWindowV2({
       return <Clock strokeWidth={2.6} className={`${className} text-white/60`} />;
     }
     if (status === 'read') {
-      return <CheckCheck strokeWidth={2.8} className={`${className} text-cyan-200 drop-shadow-[0_0_3px_rgba(186,230,253,0.45)]`} />;
+      return <CheckCheck strokeWidth={2.8} className={`${className} text-primary-soft drop-shadow-[0_0_3px_rgba(186,230,253,0.45)]`} />;
     }
     if (status === 'delivered') {
       return <CheckCheck strokeWidth={2.8} className={`${className} text-white/55`} />;
@@ -1872,7 +1923,7 @@ export default function PrivateChatWindowV2({
 
     return (
       <div
-        className="fixed z-[94] flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/95 px-2.5 py-2 text-slate-900 shadow-[0_18px_44px_rgba(15,23,42,0.16)] backdrop-blur-xl touch-none select-none"
+        className="fixed z-[94] flex items-center gap-2 rounded-2xl border border-line bg-surface px-2.5 py-2 text-ink shadow-[0_18px_44px_rgba(15,23,42,0.16)] backdrop-blur-xl touch-none select-none"
         style={interactiveMinimizedStyle}
         onPointerDown={handleMinimizedPointerDown}
         onPointerMove={handleMinimizedPointerMove}
@@ -1884,7 +1935,7 @@ export default function PrivateChatWindowV2({
           className="flex min-w-0 flex-1 cursor-grab items-center gap-3 text-left active:cursor-grabbing"
         >
           <div className="relative">
-            <Avatar className="h-9 w-9 border border-slate-200">
+            <Avatar className="h-9 w-9 border border-line">
               <AvatarImage src={getSafeAvatarSrc(primaryParticipant.avatar)} alt={conversationTitle} />
               <AvatarFallback>{conversationTitle.slice(0, 1).toUpperCase()}</AvatarFallback>
             </Avatar>
@@ -1892,14 +1943,14 @@ export default function PrivateChatWindowV2({
               <span
                 className={[
                   'absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white',
-                  shouldShowPartnerActiveDot ? 'bg-emerald-500' : 'bg-slate-300',
+                  shouldShowPartnerActiveDot ? 'bg-active-dot' : 'bg-line-strong',
                 ].join(' ')}
               />
             ) : null}
           </div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold">{conversationTitle}</div>
-            <div className="truncate text-[11px] text-slate-500">
+            <div className="truncate text-[11px] text-ink-subtle">
               {isPartnerTyping ? 'escribiendo...' : (buildPreview(messages[messages.length - 1]) || statusLabel)}
             </div>
           </div>
@@ -1909,7 +1960,7 @@ export default function PrivateChatWindowV2({
           type="button"
           variant="ghost"
           size="icon"
-          className="h-7 w-7 shrink-0 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+          className="h-7 w-7 shrink-0 rounded-full text-ink-subtle hover:bg-canvas hover:text-ink"
           onClick={() => onClose?.(chatId)}
           data-no-drag="true"
         >
@@ -1922,14 +1973,14 @@ export default function PrivateChatWindowV2({
   return (
     <div
       className={[
-        'fixed z-[95] flex flex-col overflow-hidden border border-slate-200/90 bg-white/95 text-slate-900 shadow-[0_28px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl',
+        'fixed z-[95] flex flex-col overflow-hidden border border-line bg-surface text-ink shadow-[0_28px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl',
         isMobile ? 'inset-0 rounded-none' : 'rounded-3xl',
       ].join(' ')}
       style={desktopStyle}
     >
-      <div className="flex items-center gap-3 border-b border-slate-200/80 bg-white/92 px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3">
         <div className="relative">
-          <Avatar className="h-11 w-11 border border-slate-200">
+          <Avatar className="h-11 w-11 border border-line">
             <AvatarImage src={getSafeAvatarSrc(primaryParticipant.avatar)} alt={conversationTitle} />
             <AvatarFallback>{conversationTitle.slice(0, 1).toUpperCase()}</AvatarFallback>
           </Avatar>
@@ -1937,7 +1988,7 @@ export default function PrivateChatWindowV2({
             <span
               className={[
                 'absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white',
-                shouldShowPartnerActiveDot ? 'bg-emerald-500' : 'bg-slate-300',
+                shouldShowPartnerActiveDot ? 'bg-active-dot' : 'bg-line-strong',
               ].join(' ')}
             />
           ) : null}
@@ -1945,7 +1996,7 @@ export default function PrivateChatWindowV2({
 
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold">{conversationTitle}</div>
-          <div className="truncate text-xs text-slate-500">
+          <div className="truncate text-xs text-ink-subtle">
             {statusLabel}
           </div>
         </div>
@@ -1955,7 +2006,7 @@ export default function PrivateChatWindowV2({
             type="button"
             variant="ghost"
             size="icon"
-            className="h-9 w-9 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="h-9 w-9 rounded-full text-ink-subtle hover:bg-canvas hover:text-ink"
             onClick={handleMinimize}
           >
             <Minus className="h-4 w-4" />
@@ -1964,7 +2015,7 @@ export default function PrivateChatWindowV2({
             type="button"
             variant="ghost"
             size="icon"
-            className="h-9 w-9 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="h-9 w-9 rounded-full text-ink-subtle hover:bg-canvas hover:text-ink"
             onClick={() => onClose?.(chatId)}
           >
             <X className="h-4 w-4" />
@@ -1973,14 +2024,14 @@ export default function PrivateChatWindowV2({
       </div>
 
       {!isGroupChat ? (
-        <div className="border-b border-slate-200/80 bg-slate-50/80 px-3 py-2">
+        <div className="border-b border-line bg-canvas/80 px-3 py-2">
           <div className="mx-auto flex max-w-3xl flex-col gap-2">
             {partnerSharedContact?.phone ? (
               <div className="rounded-2xl border border-sky-200 bg-sky-50 px-3 py-2">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-700">
                   Contacto compartido
                 </div>
-                <div className="mt-1 text-sm text-slate-700">
+                <div className="mt-1 text-sm text-ink-muted">
                   {partnerSharedContact.username || conversationTitle} compartio su telefono:
                 </div>
                 <div className="mt-1 text-[11px] text-sky-700/80">
@@ -1998,15 +2049,15 @@ export default function PrivateChatWindowV2({
             ) : null}
 
             {incomingContactShareRequest ? (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2">
-                <div className="text-sm text-slate-700">
+              <div className="rounded-2xl border border-line bg-primary-soft px-3 py-2">
+                <div className="text-sm text-ink-muted">
                   {incomingContactRequester?.username || 'Esta persona'} quiere compartir su telefono contigo.
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Button
                     type="button"
                     size="sm"
-                    className="rounded-full bg-blue-600 text-white hover:bg-blue-700"
+                    className="rounded-full bg-primary text-white hover:bg-primary-hover"
                     disabled={isSubmittingContactShare}
                     onClick={() => handleRespondContactShare(true)}
                   >
@@ -2016,7 +2067,7 @@ export default function PrivateChatWindowV2({
                     type="button"
                     size="sm"
                     variant="ghost"
-                    className="rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                    className="rounded-full border border-line bg-white text-ink-muted hover:bg-canvas hover:text-ink"
                     disabled={isSubmittingContactShare}
                     onClick={() => handleRespondContactShare(false)}
                   >
@@ -2027,15 +2078,15 @@ export default function PrivateChatWindowV2({
             ) : null}
 
             {myContactShareRequest?.status === 'pending' ? (
-              <div className="rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600">
+              <div className="rounded-2xl border border-line bg-white px-3 py-2 text-sm text-ink-muted">
                 Tu solicitud para compartir telefono sigue pendiente.
               </div>
             ) : null}
 
             {mySharedContactVisibleToPartner ? (
-              <div className="rounded-2xl border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-slate-700">
+              <div className="rounded-2xl border border-primary/30 bg-primary-soft px-3 py-2 text-sm text-ink-muted">
                 <div>Tu telefono ya fue compartido en este chat con aceptacion mutua.</div>
-                <div className="mt-1 text-[11px] text-blue-700/75">
+                <div className="mt-1 text-[11px] text-primary-ink">
                   {myContactVisibilityState.expiresAtMs
                     ? formatRemainingDuration(myContactVisibilityState.expiresAtMs)
                     : 'vigencia activa'}
@@ -2045,7 +2096,7 @@ export default function PrivateChatWindowV2({
                     type="button"
                     size="sm"
                     variant="ghost"
-                    className="rounded-full border border-blue-200 bg-white text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                    className="rounded-full border border-primary/30 bg-surface text-primary-ink hover:bg-primary-soft"
                     disabled={isSubmittingContactShare}
                     onClick={handleRevokeContactShare}
                   >
@@ -2056,28 +2107,28 @@ export default function PrivateChatWindowV2({
             ) : null}
 
             {myContactVisibilityState.isExpired ? (
-              <div className="rounded-2xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-600">
+              <div className="rounded-2xl border border-line bg-canvas px-3 py-2 text-sm text-ink-muted">
                 Tu permiso de contacto en este chat ya vencio.
               </div>
             ) : null}
 
             {partnerContactVisibilityState.isExpired ? (
-              <div className="rounded-2xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-600">
+              <div className="rounded-2xl border border-line bg-canvas px-3 py-2 text-sm text-ink-muted">
                 El contacto compartido por la otra persona ya vencio.
               </div>
             ) : null}
 
             {!isContactGuideDismissed ? (
-              <div className="rounded-2xl border border-slate-200 bg-white px-3 py-2">
+              <div className="rounded-2xl border border-line bg-white px-3 py-2">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="text-[12px] text-slate-600">
+                  <div className="text-[12px] text-ink-muted">
                     {contactShareStatusText}
                   </div>
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-7 w-7 shrink-0 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-900"
+                    className="h-7 w-7 shrink-0 rounded-full text-ink-subtle hover:bg-canvas hover:text-ink"
                     onClick={handleDismissContactGuide}
                   >
                     <X className="h-4 w-4" />
@@ -2088,7 +2139,7 @@ export default function PrivateChatWindowV2({
                     <Button
                       type="button"
                       size="sm"
-                      className="rounded-full bg-blue-600 text-white hover:bg-blue-700"
+                      className="rounded-full bg-primary text-white hover:bg-primary-hover"
                       disabled={isSubmittingContactShare}
                       onClick={handleRequestContactShare}
                     >
@@ -2102,13 +2153,13 @@ export default function PrivateChatWindowV2({
         </div>
       ) : null}
 
-      <div ref={messagesScrollRef} className="flex-1 overflow-y-auto bg-gradient-to-b from-slate-50 via-white to-slate-50 px-2.5 py-3">
+      <div ref={messagesScrollRef} className="flex-1 overflow-y-auto bg-canvas px-2.5 py-3">
         <div className="mx-auto flex max-w-3xl flex-col gap-2">
           {isInitialMessagesLoading ? (
             <div className="space-y-2 px-1 pb-1">
-              <div className="ml-auto h-14 w-[58%] animate-pulse rounded-[22px] rounded-br-md bg-slate-200/80" />
-              <div className="h-14 w-[66%] animate-pulse rounded-[22px] rounded-bl-md bg-slate-200/80" />
-              <div className="ml-auto h-12 w-[44%] animate-pulse rounded-[22px] rounded-br-md bg-slate-200/80" />
+              <div className="ml-auto h-14 w-[58%] animate-pulse rounded-[22px] rounded-br-md bg-line" />
+              <div className="h-14 w-[66%] animate-pulse rounded-[22px] rounded-bl-md bg-line" />
+              <div className="ml-auto h-12 w-[44%] animate-pulse rounded-[22px] rounded-br-md bg-line" />
             </div>
           ) : null}
 
@@ -2120,7 +2171,7 @@ export default function PrivateChatWindowV2({
                 size="sm"
                 onClick={loadOlderMessages}
                 disabled={isLoadingOlderHistory}
-                className="rounded-full border border-slate-200 bg-white px-4 text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                className="rounded-full border border-line bg-white px-4 text-xs text-ink-muted hover:bg-canvas hover:text-ink"
               >
                 {isLoadingOlderHistory ? 'Cargando mensajes anteriores...' : 'Cargar mensajes anteriores'}
               </Button>
@@ -2133,7 +2184,7 @@ export default function PrivateChatWindowV2({
 
             if (isSystem) {
               return (
-                <div key={message.id} className="text-center text-xs text-slate-400">
+                <div key={message.id} className="text-center text-xs text-ink-subtle">
                   {message.content}
                 </div>
               );
@@ -2151,7 +2202,7 @@ export default function PrivateChatWindowV2({
                 className={['flex', isOwn ? 'justify-end' : 'justify-start'].join(' ')}
               >
                 {isMobile && swipeReplyMessageId === (message._realId || message.id) ? (
-                  <div className="pointer-events-none mr-2 flex items-center text-blue-600">
+                  <div className="pointer-events-none mr-2 flex items-center text-primary">
                     <CornerUpLeft className="h-4 w-4" />
                   </div>
                 ) : null}
@@ -2159,8 +2210,8 @@ export default function PrivateChatWindowV2({
                   className={[
                     'max-w-[90%] sm:max-w-[88%] rounded-[22px] px-3 py-1.5 shadow-[0_8px_22px_rgba(15,23,42,0.06)] transition-opacity',
                     isOwn
-                      ? 'rounded-br-md bg-[#1473E6] text-white'
-                      : 'rounded-bl-md border border-slate-200 bg-white text-slate-900',
+                      ? 'rounded-br-md bg-[#1560EF] text-white'
+                      : 'rounded-bl-md border border-line bg-white text-ink',
                     message?._optimistic ? 'opacity-90' : '',
                   ].join(' ')}
                   style={
@@ -2177,7 +2228,7 @@ export default function PrivateChatWindowV2({
                   onTouchCancel={() => handleSwipeEnd(message)}
                 >
                   {!isOwn && isGroupChat ? (
-                    <div className="mb-0.5 text-[11px] font-medium text-slate-500">
+                    <div className="mb-0.5 text-[11px] font-medium text-ink-subtle">
                       {message.username || primaryParticipant.username || 'Usuario'}
                     </div>
                   ) : null}
@@ -2188,7 +2239,7 @@ export default function PrivateChatWindowV2({
                         'mb-1 rounded-2xl border px-2.5 py-1.5 text-[11px] leading-tight shadow-sm',
                         isOwn
                           ? 'border-white/20 bg-white/15 text-white'
-                          : 'border-slate-200 bg-slate-50 text-slate-600',
+                          : 'border-line bg-canvas text-ink-muted',
                       ].join(' ')}
                     >
                       <div className="font-semibold">
@@ -2202,7 +2253,7 @@ export default function PrivateChatWindowV2({
 
                   {message.type === 'image' ? (
                     privateImageUrl && !imageUnavailable ? (
-                      <a href={privateImageUrl} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl bg-slate-100">
+                      <a href={privateImageUrl} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl bg-canvas">
                         <img
                           src={privateImageUrl}
                           alt="Imagen enviada"
@@ -2212,14 +2263,14 @@ export default function PrivateChatWindowV2({
                         />
                       </a>
                     ) : (
-                      <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-500">Imagen no disponible</div>
+                      <div className="rounded-2xl border border-line bg-canvas px-3 py-3 text-xs text-ink-subtle">Imagen no disponible</div>
                     )
                   ) : (
-                    <div className={['text-[14px] leading-[1.35]', isOwn ? 'text-white' : 'text-slate-900'].join(' ')}>
+                    <div className={['text-[14px] leading-[1.35]', isOwn ? 'text-white' : 'text-ink'].join(' ')}>
                       <span className="whitespace-pre-wrap break-words">
                         {message.content}
                       </span>
-                      <span className={['ml-2 inline-flex items-center gap-1 align-bottom whitespace-nowrap text-[10px] font-medium', isOwn ? 'text-blue-50/95' : 'text-slate-400'].join(' ')}>
+                      <span className={['ml-2 inline-flex items-center gap-1 align-bottom whitespace-nowrap text-[10px] font-medium', isOwn ? 'text-blue-50/95' : 'text-ink-subtle'].join(' ')}>
                         <span>{formatMessageTime(message.timestamp)}</span>
                         {isOwn ? renderStatusIcon(status, 'h-3 w-3') : null}
                       </span>
@@ -2227,7 +2278,7 @@ export default function PrivateChatWindowV2({
                   )}
 
                   {message.type === 'image' ? (
-                    <div className={['mt-1 flex items-center gap-1 text-[10px] font-medium', isOwn ? 'justify-end text-blue-50/95' : 'justify-end text-slate-400'].join(' ')}>
+                    <div className={['mt-1 flex items-center gap-1 text-[10px] font-medium', isOwn ? 'justify-end text-blue-50/95' : 'justify-end text-ink-subtle'].join(' ')}>
                       <span>{formatMessageTime(message.timestamp)}</span>
                       {isOwn ? renderStatusIcon(status, 'h-3 w-3') : null}
                     </div>
@@ -2239,27 +2290,34 @@ export default function PrivateChatWindowV2({
 
           {isPartnerTyping ? (
             <div className="flex justify-start">
-              <div className="max-w-[70%] rounded-3xl rounded-bl-md border border-slate-200 bg-white px-4 py-3 text-slate-500 shadow-[0_8px_22px_rgba(15,23,42,0.06)]">
-                <div className="mb-1 text-[11px] font-medium text-slate-400">
+              <div className="max-w-[70%] rounded-3xl rounded-bl-md border border-line bg-white px-4 py-3 text-ink-subtle shadow-[0_8px_22px_rgba(15,23,42,0.06)]">
+                <div className="mb-1 text-[11px] font-medium text-ink-subtle">
                   {typingUsers[0]?.username || primaryParticipant.username || 'Usuario'}
                 </div>
                 <TypingDots />
               </div>
             </div>
           ) : null}
+
+          {showWaitingReply ? (
+            <WaitingReply
+              label="Esperando respuesta"
+              hint="Sigue en linea. La respuesta puede tardar un momento."
+            />
+          ) : null}
           <div ref={bottomRef} />
         </div>
       </div>
 
       {showEmojiPicker ? (
-        <div className="border-t border-slate-200 bg-slate-50/90 px-3 pb-3 pt-2">
+        <div className="border-t border-line bg-canvas/90 px-3 pb-3 pt-2">
           <div className="mb-2 flex items-center justify-between">
-            <div className="text-xs font-medium text-slate-500">Emoticones</div>
+            <div className="text-xs font-medium text-ink-subtle">Emoticones</div>
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="h-8 px-2 text-slate-500 hover:bg-white hover:text-slate-900"
+              className="h-8 px-2 text-ink-subtle hover:bg-white hover:text-ink"
               onClick={() => setShowEmojiPicker(false)}
             >
               Cerrar
@@ -2270,15 +2328,15 @@ export default function PrivateChatWindowV2({
               <button
                 key={emoji}
                 type="button"
-                className="rounded-full border border-slate-200 bg-white px-2 py-1 text-lg hover:bg-slate-50"
+                className="rounded-full border border-line bg-white px-2 py-1 text-lg hover:bg-canvas"
                 onClick={() => handleEmojiClick({ emoji })}
               >
                 {emoji}
               </button>
             ))}
           </div>
-          <div className={isMobile ? 'max-h-[280px] overflow-hidden rounded-2xl border border-slate-200 bg-white' : 'rounded-2xl border border-slate-200 bg-white'}>
-            <Suspense fallback={<div className="p-4 text-sm text-slate-500">Cargando emoticones...</div>}>
+          <div className={isMobile ? 'max-h-[280px] overflow-hidden rounded-2xl border border-line bg-white' : 'rounded-2xl border border-line bg-white'}>
+            <Suspense fallback={<div className="p-4 text-sm text-ink-subtle">Cargando emoticones...</div>}>
               <EmojiPicker
                 onEmojiClick={handleEmojiClick}
                 autoFocusSearch={false}
@@ -2303,17 +2361,17 @@ export default function PrivateChatWindowV2({
         </div>
       ) : null}
 
-      <form onSubmit={handleSendMessage} className="border-t border-slate-200 bg-white/95 px-3 py-3">
+      <form onSubmit={handleSendMessage} className="border-t border-line bg-surface px-3 py-3">
         {replyTo ? (
-          <div className="mb-2 flex items-start gap-2 rounded-2xl border border-blue-200 bg-blue-50 px-3 py-2 text-slate-900 shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
-            <div className="mt-0.5 text-blue-600">
+          <div className="mb-2 flex items-start gap-2 rounded-2xl border border-primary/30 bg-primary-soft px-3 py-2 text-ink shadow-[0_8px_20px_rgba(15,23,42,0.06)]">
+            <div className="mt-0.5 text-primary">
               <CornerUpLeft className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-semibold text-blue-700">
+              <div className="text-[11px] font-semibold text-primary-ink">
                 Respondiendo a {replyTo.username || 'Usuario'}
               </div>
-              <div className="truncate text-xs text-slate-600">
+              <div className="truncate text-xs text-ink-muted">
                 {replyTo.content || 'Mensaje'}
               </div>
             </div>
@@ -2321,7 +2379,7 @@ export default function PrivateChatWindowV2({
               type="button"
               variant="ghost"
               size="icon"
-              className="h-7 w-7 shrink-0 rounded-full text-slate-400 hover:bg-white/80 hover:text-slate-900"
+              className="h-7 w-7 shrink-0 rounded-full text-ink-subtle hover:bg-white/80 hover:text-ink"
               onClick={() => setReplyTo(null)}
             >
               <X className="h-3.5 w-3.5" />
@@ -2329,7 +2387,7 @@ export default function PrivateChatWindowV2({
           </div>
         ) : null}
         {isGuestMode ? (
-          <div className="mb-2 flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
+          <div className="mb-2 flex items-center justify-between rounded-2xl border border-line bg-primary-soft px-3 py-2 text-[11px] text-primary-ink">
             <span>
               Invitado: {Math.min(guestPrivateSentCount, GUEST_PRIVATE_MESSAGES_LIMIT)}/{GUEST_PRIVATE_MESSAGES_LIMIT} mensajes privados.
               Sin fotos ni emojis.
@@ -2337,7 +2395,7 @@ export default function PrivateChatWindowV2({
             {guestPrivateSentCount >= GUEST_PRIVATE_MESSAGES_LIMIT ? (
               <button
                 type="button"
-                className="shrink-0 font-semibold text-amber-700 hover:text-amber-900"
+                className="shrink-0 font-semibold text-primary-ink hover:text-primary"
                 onClick={() => showGuestRegistrationPrompt('seguir enviando mensajes privados')}
               >
                 Registrarme
@@ -2359,10 +2417,10 @@ export default function PrivateChatWindowV2({
             variant="ghost"
             size="icon"
             className={[
-              'h-11 w-11 shrink-0 rounded-full border border-slate-200 bg-white',
+              'h-11 w-11 shrink-0 rounded-full border border-line bg-white',
               isGuestMode
-                ? 'text-slate-300 hover:bg-white hover:text-slate-300'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900',
+                ? 'text-ink-subtle hover:bg-white hover:text-ink-subtle'
+                : 'text-ink-subtle hover:bg-canvas hover:text-ink',
             ].join(' ')}
             onClick={() => {
               if (isGuestMode) {
@@ -2380,10 +2438,10 @@ export default function PrivateChatWindowV2({
             variant="ghost"
             size="icon"
             className={[
-              'h-11 w-11 shrink-0 rounded-full border border-slate-200 bg-white',
+              'h-11 w-11 shrink-0 rounded-full border border-line bg-white',
               isGuestMode
-                ? 'text-slate-300 hover:bg-white hover:text-slate-300'
-                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900',
+                ? 'text-ink-subtle hover:bg-white hover:text-ink-subtle'
+                : 'text-ink-subtle hover:bg-canvas hover:text-ink',
             ].join(' ')}
             onClick={() => {
               if (isGuestMode) {
@@ -2409,10 +2467,10 @@ export default function PrivateChatWindowV2({
                     ? 'Escribe un mensaje privado'
                     : (isPartnerTyping ? 'Responder...' : 'Escribe un mensaje')
               }
-              className="h-11 rounded-full border-slate-200 bg-white px-4 text-slate-900 placeholder:text-slate-400 focus-visible:ring-blue-500"
+              className="h-11 rounded-full border-line bg-white px-4 text-ink placeholder:text-ink-subtle focus-visible:ring-blue-500"
             />
             {shouldShowEarlyExternalWarning ? (
-              <p className="mt-1 px-2 text-[11px] text-slate-500">
+              <p className="mt-1 px-2 text-[11px] text-ink-subtle">
                 Al inicio evita compartir telefono o redes. Primero conversen aqui y usa el boton de compartir cuando se habilite.
               </p>
             ) : null}
@@ -2421,7 +2479,7 @@ export default function PrivateChatWindowV2({
           <Button
             type="submit"
             size="icon"
-            className="h-11 w-11 shrink-0 rounded-full bg-blue-600 text-white hover:bg-blue-700"
+            className="h-11 w-11 shrink-0 rounded-full bg-primary text-white hover:bg-primary-hover"
             disabled={!newMessage.trim()}
             onMouseDown={(event) => event.preventDefault()}
             onPointerDown={(event) => event.preventDefault()}

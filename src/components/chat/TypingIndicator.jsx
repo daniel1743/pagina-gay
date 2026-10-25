@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DotsLoader } from '@/components/brand/DotsLoader';
 
 /**
  * Indicador de "escribiendo" con lógica inteligente
@@ -26,32 +27,19 @@ const TypingIndicator = ({ typingUsers = [], totalUsersInRoom = 0 }) => {
         exit={{ opacity: 0, y: 10 }}
         className="px-4 pb-2 h-6 flex items-center"
       >
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="flex items-center gap-2 text-sm text-ink-muted">
           {showName && typingUser.username && (
-            <span className="font-semibold text-foreground">
+            <span className="font-semibold text-ink">
               {typingUser.username}
             </span>
           )}
           {showText && (
             <span>{showName ? 'está escribiendo' : 'escribiendo'}</span>
           )}
-          <div className="flex gap-1 items-center">
-            <motion.span
-              className="w-1.5 h-1.5 bg-cyan-400 rounded-full"
-              animate={{ y: [0, -3, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.span
-              className="w-1.5 h-1.5 bg-cyan-400 rounded-full"
-              animate={{ y: [0, -3, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-            />
-            <motion.span
-              className="w-1.5 h-1.5 bg-cyan-400 rounded-full"
-              animate={{ y: [0, -3, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-            />
-          </div>
+          {/* Puntos de marca (Magic Patterns) — reemplazan los puntos cyan
+              sueltos. La lógica de arriba (cuántos escriben, si se muestra el
+              nombre) queda intacta. */}
+          <DotsLoader size="sm" />
         </div>
       </motion.div>
     </AnimatePresence>

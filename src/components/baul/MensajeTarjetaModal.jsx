@@ -261,7 +261,7 @@ const MensajeTarjetaModal = ({
           <div className="relative">
             {/* Foto */} 
             <div
-              className="aspect-[4/3] bg-gradient-to-br from-gray-700 to-gray-900 relative cursor-zoom-in"
+              className="aspect-[4/3] bg-[#EBF2FE] relative cursor-zoom-in"
               onClick={() => {
                 if (photoToShow) setIsPhotoViewerOpen(true);
               }}
@@ -322,7 +322,7 @@ const MensajeTarjetaModal = ({
               )}
 
               {/* Gradiente inferior */}
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-800 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#EBF2FE] via-transparent to-transparent" />
             </div>
 
             {/* Botón cerrar */}
@@ -453,7 +453,7 @@ const MensajeTarjetaModal = ({
                 className={`w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2 mb-3 transition-colors
                   ${chatSolicitado
                     ? 'bg-green-500/20 text-green-400 cursor-default'
-                    : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600'
+                    : 'bg-gradient-to-r from-[#0D47B8] to-[#1560EF] text-white hover:from-[#0D47B8] hover:to-[#1560EF]'
                   }
                   ${solicitandoChat ? 'opacity-70' : ''}
                 `}
@@ -498,7 +498,7 @@ const MensajeTarjetaModal = ({
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value.slice(0, maxChars))}
                   placeholder="Escribe un mensaje corto..."
-                  className="w-full h-24 bg-gray-700/50 border border-gray-600 rounded-xl p-3 text-white placeholder-gray-500 resize-none focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full h-24 bg-gray-700/50 border border-gray-600 rounded-xl p-3 text-ink placeholder-gray-500 resize-none focus:outline-none focus:border-cyan-500 transition-colors"
                   autoFocus
                 />
                 <div className="flex justify-between items-center">

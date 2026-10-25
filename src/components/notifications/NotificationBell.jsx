@@ -179,7 +179,7 @@ const NotificationBell = ({ onOpenPrivateChat }) => {
             onClick={() => setIsOpen(!isOpen)}
             className={`relative min-h-[40px] min-w-[40px] rounded-[14px] transition-colors ${
               isOpen || importantCount > 0
-                ? 'bg-[#1473E6]/10 text-[#1473E6] hover:text-[#0F67D8]'
+                ? 'bg-[#1560EF]/10 text-[#1560EF] hover:text-[#0E50D0]'
                 : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground'
             }`}
           >
@@ -193,7 +193,7 @@ const NotificationBell = ({ onOpenPrivateChat }) => {
                   className="absolute -top-1 -right-1"
                 >
                   <Badge
-                    className="flex h-5 min-w-5 items-center justify-center rounded-full border border-white/10 bg-[#1473E6] px-1 text-xs font-bold text-white shadow-[0_8px_18px_rgba(20,115,230,0.22)]"
+                    className="flex h-5 min-w-5 items-center justify-center rounded-full border border-line bg-[#1560EF] px-1 text-xs font-bold text-white shadow-[0_8px_18px_rgba(21,96,239,0.22)]"
                   >
                     {importantCount > 9 ? '9+' : importantCount}
                   </Badge>
@@ -204,7 +204,7 @@ const NotificationBell = ({ onOpenPrivateChat }) => {
             {/* Animación de pulso para notificaciones nuevas */}
             {importantCount > 0 && (
               <motion.div
-                className="absolute inset-0 rounded-[14px] bg-[#1473E6]/14"
+                className="absolute inset-0 rounded-[14px] bg-[#1560EF]/14"
                 animate={{
                   scale: [1, 1.08, 1],
                   opacity: [0.35, 0, 0.35],

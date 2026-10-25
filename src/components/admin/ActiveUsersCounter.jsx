@@ -50,7 +50,7 @@ export const ActiveUsersCounter = () => {
 
       {/* Icono principal */}
       <div className="flex items-center gap-4 mb-4">
-        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+        <div className="w-14 h-14 rounded-full bg-[#15803D] flex items-center justify-center">
           <Activity className="w-7 h-7 text-white" />
         </div>
         <div>
@@ -84,7 +84,7 @@ export const ActiveUsersCounter = () => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="h-full w-1/3 bg-gradient-to-r from-transparent via-green-400 to-transparent"
+          className="h-full w-1/3 bg-gradient-to-r from-transparent via-[#15803D] to-transparent"
         />
       </div>
     </motion.div>

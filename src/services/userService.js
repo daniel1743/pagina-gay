@@ -1,6 +1,12 @@
 import { doc, getDoc, setDoc, updateDoc, serverTimestamp, collection, query, where, getDocs, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/config/firebase';
 import { resolveProfileRole } from '@/config/profileRoles';
+import {
+  getSafeProfile,
+  getSafeProfileMap,
+  getSafeViewerId,
+  listSafeProfiles,
+} from '@/services/r25SafeReadService';
 import { normalizeComuna } from '@/config/comunas';
 import { supabase, isSupabaseAuthEnabled } from '@/config/supabase';
 import * as supabaseBaulService from '@/services/supabaseBaulService';
@@ -39,12 +45,20 @@ export const checkUsernameAvailability = async (username, excludeUserId = null) 
   if (isSupabaseAuthEnabled()) {
     try {
       const client = (await import('@/config/supabase')).supabase;
-      if (!client || !username?.trim()) return false;
-      let query = client.from('profiles').select('id').ilike('username', username.trim()).limit(1);
-      if (excludeUserId) query = query.neq('id', excludeUserId);
-      const { data, error } = await query;
-      if (error) throw error;
-      return !data?.length;
+      const term = String(username || '').trim();
+      if (!client || !term) return false;
+      const viewerId = await getSafeViewerId(client);
+      if (!viewerId) return false;
+      // Safe surface only: visible, non-blocked profiles through the list RPC.
+      // A hidden profile cannot be observed here; the database uniqueness
+      // constraint remains the authoritative check on write.
+      const { data } = await listSafeProfiles(client, viewerId, { searchText: term, pageSize: 25 });
+      const wanted = term.toLowerCase();
+      const taken = (data || []).some((profile) => (
+        String(profile?.username || '').toLowerCase() === wanted &&
+        profile?.id !== excludeUserId
+      ));
+      return !taken;
     } catch {
       return false;
     }
@@ -333,13 +347,22 @@ export const searchUsers = async (searchTerm) => {
     try {
       const term = String(searchTerm || '').trim();
       if (!term || !supabase) return [];
-      const { data, error } = await supabase.from('profiles')
-        .select('id, username, avatar_url, display_name, profile_role, comuna, is_premium, verified, profile_visible')
-        .ilike('username', `%${term}%`)
-        .eq('profile_visible', true)
-        .limit(20);
-      if (error) throw error;
-      return (data || []).map((profile) => ({ ...mapSupabaseProfileToLegacy(profile), userId: profile.id }));
+      const viewerId = await getSafeViewerId(supabase);
+      if (!viewerId) return [];
+      // Admin search through the safe list surface. Only visible, non-blocked
+      // profiles are searchable; hidden accounts require a future
+      // admin-scoped safe surface (R7).
+      const { data } = await listSafeProfiles(supabase, viewerId, { searchText: term, pageSize: 20 });
+      return (data || []).slice(0, 20).map((profile) => ({
+        ...mapSupabaseProfileToLegacy({
+          id: profile.id,
+          username: profile.username,
+          avatar_url: profile.avatarUrl,
+          display_name: profile.displayName,
+          comuna: profile.city,
+        }),
+        userId: profile.id,
+      }));
     } catch (error) {
       console.warn('[USER] Error buscando perfiles Supabase:', error?.message || error);
       return [];
@@ -424,8 +447,21 @@ export const getPublicProfileById = async (userId) => {
   if (isSupabaseAuthEnabled()) {
     try {
       if (!userId || !supabase) return null;
-      const profile = await getSupabaseProfile(userId);
-      return profile ? { ...mapSupabaseProfileToLegacy(profile), userId: profile.id } : null;
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !authData?.user?.id) return null;
+      const profile = await getSafeProfile(supabase, authData.user.id, userId);
+      if (!profile) return null;
+      return {
+        id: profile.id,
+        userId: profile.id,
+        username: profile.username || `Usuario${String(profile.id).replaceAll('-', '').slice(0, 6)}`,
+        avatar: profile.avatarUrl || null,
+        displayName: profile.displayName || profile.username || null,
+        bio: profile.bio || null,
+        city: profile.city || null,
+        interests: profile.interests || [],
+        profileVisible: true,
+      };
     } catch (error) {
       console.warn('[USER] Error leyendo perfil público Supabase:', error?.message || error);
       return null;
@@ -441,14 +477,30 @@ export const getPublicProfileById = async (userId) => {
   }
 };
 
-export const getPublicProfilesByIds = async (userIds = []) => {
-  if (isSupabaseAuthEnabled()) {
+export const getPublicProfilesByIds = async (userIds = [], { forceFirebase = false } = {}) => {
+  if (!forceFirebase && isSupabaseAuthEnabled()) {
     try {
       const normalizedIds = [...new Set((Array.isArray(userIds) ? userIds : []).map((value) => String(value || '').trim()).filter(Boolean))];
       if (!normalizedIds.length || !supabase) return [];
-      const { data, error } = await supabase.from('profiles').select('*').in('id', normalizedIds).eq('profile_visible', true);
-      if (error) throw error;
-      return (data || []).map((profile) => ({ ...mapSupabaseProfileToLegacy(profile), userId: profile.id }));
+      const viewerId = await getSafeViewerId(supabase);
+      if (!viewerId) return [];
+      const profileMap = await getSafeProfileMap(supabase, viewerId, normalizedIds);
+      return normalizedIds.reduce((rows, userId) => {
+        const profile = profileMap.get(userId);
+        if (!profile) return rows;
+        rows.push({
+          ...mapSupabaseProfileToLegacy({
+            id: profile.id || userId,
+            username: profile.username,
+            avatar_url: profile.avatarUrl,
+            display_name: profile.displayName,
+            comuna: profile.city,
+            bio: profile.bio,
+          }),
+          userId: profile.id || userId,
+        });
+        return rows;
+      }, []);
     } catch (error) {
       console.warn('[USER] Error leyendo perfiles públicos Supabase:', error?.message || error);
       return [];

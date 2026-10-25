@@ -327,7 +327,7 @@ const OpinCommentsModal = ({
                   className="w-10 h-10 rounded-full ring-2 ring-primary/20 flex-shrink-0 object-cover"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-full ring-2 ring-cyan-300/25 flex-shrink-0 bg-gradient-to-br from-cyan-300 to-blue-600 flex items-center justify-center text-slate-950 font-bold">
+                <div className="w-10 h-10 rounded-full ring-2 ring-cyan-300/25 flex-shrink-0 bg-[#0E50D0] flex items-center justify-center text-slate-950 font-bold">
                   {post.username?.charAt(0)?.toUpperCase() || '?'}
                 </div>
               )}
@@ -411,7 +411,7 @@ const OpinCommentsModal = ({
                         className="w-7 h-7 rounded-full flex-shrink-0 object-cover"
                       />
                     ) : (
-                      <div className="w-7 h-7 rounded-full flex-shrink-0 bg-gradient-to-br from-cyan-300 to-blue-600 flex items-center justify-center text-slate-950 text-xs font-bold">
+                      <div className="w-7 h-7 rounded-full flex-shrink-0 bg-[#0E50D0] flex items-center justify-center text-slate-950 text-xs font-bold">
                         {comment.username?.charAt(0)?.toUpperCase() || '?'}
                       </div>
                     )}
@@ -474,7 +474,7 @@ const OpinCommentsModal = ({
                     </p>
                     <button
                       onClick={() => navigate('/auth')}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-medium hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#0D47B8] to-[#1560EF] text-white text-sm font-medium hover:opacity-90 transition-opacity"
                     >
                       <UserPlus className="w-4 h-4" />
                       Crear cuenta gratis
@@ -535,8 +535,8 @@ const OpinCommentsModal = ({
                   <button
                     type="submit"
                     disabled={!commentText.trim() || submitting || comments.length >= 100}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500
-                             hover:from-purple-600 hover:to-pink-600 text-white font-semibold
+                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#0D47B8] to-[#1560EF]
+                             hover:from-[#0D47B8] hover:to-[#1560EF] text-white font-semibold
                              disabled:opacity-50 disabled:cursor-not-allowed
                              transition-all flex items-center gap-2"
                   >

@@ -2484,7 +2484,11 @@ const ChatPage = () => {
   }, [roomUsers, user?.id, isHeteroRoom, isSystemUserId, isAutomatedUserId]);
 
   useEffect(() => {
-    if (currentRoom !== 'principal' || isHeteroRoom || !user?.id || opinCandidateUserIds.length === 0) {
+    // A5.1D3 — Las intenciones OPIN son un enriquecimiento legacy exclusivo de
+    // Firebase para el scoring de match privado de la sala. En modo Supabase la
+    // sala no debe abrir un canal Firestore por ellas (`getDocs` → `opin_posts`,
+    // atribuido por initiator + sourcemap); en modo Firebase se conserva igual.
+    if (isSupabaseAuthEnabled() || currentRoom !== 'principal' || isHeteroRoom || !user?.id || opinCandidateUserIds.length === 0) {
       setActiveOpinIntents([]);
       return undefined;
     }
@@ -6577,7 +6581,15 @@ const ChatPage = () => {
                 setMessages(prev => prev.filter(m => m.id !== optimisticId && m._realId !== sentMessage?.id));
 
                 // Mostrar feedback según acción
-                if (modResult.action === 'warning') {
+                if (modResult.action === 'retry_later') {
+                  // Degradación segura: la revisión no pudo completarse.
+                  // El mensaje se retira sin strike ni silencio.
+                  toast({
+                    title: "Mensaje no enviado",
+                    description: modResult.reason || 'No pudimos revisar tu mensaje. Inténtalo de nuevo.',
+                    duration: 6000,
+                  });
+                } else if (modResult.action === 'warning') {
                   toast({
                     title: "Advertencia",
                     description: modResult.reason || 'Tu mensaje fue eliminado por violar las normas.',
@@ -7905,7 +7917,7 @@ const ChatPage = () => {
             <div className="flex gap-2 overflow-x-auto scrollbar-hide">
               {activityPulseBadges.map((badge) => {
                 const toneClass = badge.tone === 'cyan'
-                  ? 'border-[#1473E6]/12 bg-[#1473E6]/8 text-[#0F67D8] dark:text-[#B8D4FF]'
+                  ? 'border-[#1560EF]/12 bg-[#1560EF]/8 text-[#0E50D0] dark:text-[#EBF2FE]'
                   : badge.tone === 'emerald'
                     ? 'border-emerald-500/14 bg-emerald-500/8 text-emerald-700 dark:text-emerald-200'
                     : badge.tone === 'amber'

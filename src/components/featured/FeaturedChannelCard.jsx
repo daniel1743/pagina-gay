@@ -63,7 +63,7 @@ const CardMedia = ({ ad, blurAmountPx }) => {
       )}
 
       {((mediaType !== 'image' && !canRenderEmbed) || !ad.mediaUrl) && (
-        <div className="h-full w-full flex items-center justify-center text-muted-foreground text-xs bg-gradient-to-br from-slate-700/30 to-slate-900/20">
+        <div className="h-full w-full flex items-center justify-center text-muted-foreground text-xs bg-gradient-to-br from-[#EBF2FE]/30 to-[#EBF2FE]/20">
           <div className="flex items-center gap-1.5">
             <PlayCircle className="w-4 h-4" />
             <span>Preview no disponible</span>

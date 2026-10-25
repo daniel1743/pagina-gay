@@ -113,7 +113,7 @@ const ActividadItem = ({ actividad, onVerTarjeta, onDevolverLike, loadingLike })
                 className="w-12 h-12 rounded-full object-cover ring-2 ring-white/10"
               />
             ) : (
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0D47B8] to-[#1560EF] flex items-center justify-center text-white font-bold">
                 {actividad.deUsername?.charAt(0)?.toUpperCase() || '?'}
               </div>
             )}
@@ -193,8 +193,8 @@ const ActividadItem = ({ actividad, onVerTarjeta, onDevolverLike, loadingLike })
               }}
               disabled={loadingLike === actividad.deUserId}
               className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg
-                       bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm font-medium
-                       hover:from-pink-600 hover:to-rose-600 transition-all
+                       bg-[#1560EF] text-white text-sm font-medium
+                       hover:from-[#1560EF] hover:to-[#1560EF] transition-all
                        disabled:opacity-50"
             >
               {loadingLike === actividad.deUserId ? (
@@ -225,7 +225,7 @@ const ActividadItem = ({ actividad, onVerTarjeta, onDevolverLike, loadingLike })
                      text-sm font-medium transition-all
                      ${actividad.tipo === 'like' && !actividad.yaDevolviLike
                        ? 'bg-white/5 text-gray-300 hover:bg-white/10'
-                       : 'flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600'
+                       : 'flex-1 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] text-white hover:from-[#0D47B8] hover:to-[#1560EF]'
                      }`}
           >
             {actividad.tipo === 'mensaje' ? (
@@ -251,7 +251,7 @@ const ActividadItem = ({ actividad, onVerTarjeta, onDevolverLike, loadingLike })
  */
 const EstadoVacio = () => (
   <div className="flex flex-col items-center justify-center py-16 text-center px-4">
-    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-4">
+    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#0D47B8]/20 to-[#1560EF]/20 flex items-center justify-center mb-4">
       <Bell className="w-10 h-10 text-gray-500" />
     </div>
     <h3 className="text-lg font-medium text-gray-300 mb-2">
@@ -452,7 +452,7 @@ const ActividadFeed = ({ isOpen, onClose, miUserId }) => {
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-gray-700 text-gray-400 hover:text-white transition-colors"
+              className="p-2 rounded-full hover:bg-canvas text-ink-subtle hover:text-ink transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

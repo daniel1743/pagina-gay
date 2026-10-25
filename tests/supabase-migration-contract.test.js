@@ -185,7 +185,7 @@ describe('Supabase migration contract', () => {
   it('maps notification request ids separately from notification ids', () => {
     const privateService = read('src/services/supabasePrivateChatService.js');
     const notificationsPanel = read('src/components/notifications/NotificationsPanel.jsx');
-    expect(privateService).toContain('requestId: isRequest ? (row.entity_id || null)');
+    expect(privateService).toContain('requestId: isRequest ? resourceId : null');
     expect(privateService).toContain('const targetRequestId = String(requestId ||');
     expect(privateService).toContain('private_message_id');
     expect(privateService).toContain('deliveredTo');
@@ -235,7 +235,10 @@ describe('Supabase migration contract', () => {
     expect(tarjetaEditor).toContain('uploadSupabaseMedia');
     expect(tarjetaEditor).toContain('SUPABASE_MEDIA_BUCKETS.card');
     expect(tarjetaEditor).toContain('pathPrefixIncludesUser: true');
-    expect(baulPromo).toContain("supabase.from('room_presence')");
+    // R2_5 Stage B4: the raw room_presence count is retired in favour of the
+    // safe derived presence surface; only the aggregate baul_cards count stays.
+    expect(baulPromo).not.toContain("supabase.from('room_presence')");
+    expect(baulPromo).toContain('getSafePresenceList');
     expect(baulPromo).toContain("supabase.from('baul_cards')");
   });
 

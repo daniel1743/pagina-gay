@@ -109,10 +109,10 @@ const AgeVerificationModal = ({ isOpen, onConfirm, onClose }) => {
         handleClose();
       }
     }} modal>
-      <DialogContent className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white border border-fuchsia-500/30 shadow-2xl max-w-2xl">
+      <DialogContent className="bg-[#EBF2FE] text-white border border-fuchsia-500/30 shadow-2xl max-w-2xl">
         <div className="overflow-y-auto scrollbar-hide max-h-[calc(90vh-8rem)]">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-fuchsia-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-[#1560EF] via-[#0D47B8] to-[#0E50D0] bg-clip-text text-transparent">
               Completa tu perfil
             </DialogTitle>
             <DialogDescription className="text-sm text-slate-200">
@@ -132,7 +132,7 @@ const AgeVerificationModal = ({ isOpen, onConfirm, onClose }) => {
               value={age}
               onChange={(e) => setAge(e.target.value)}
               placeholder="Ej: 24"
-              className="bg-slate-900 border-slate-700 text-white"
+              className="bg-canvas border border-line text-ink"
             />
             <p className="text-xs text-cyan-200/80">
               {copy.privacyNotice}
@@ -150,7 +150,7 @@ const AgeVerificationModal = ({ isOpen, onConfirm, onClose }) => {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Elige un nombre único"
               maxLength={20}
-              className="bg-slate-900 border-slate-700 text-white"
+              className="bg-canvas border border-line text-ink"
             />
             <p className="text-xs text-slate-400">
               Entre 3 y 20 caracteres. Este será tu nombre en el chat.
@@ -242,7 +242,7 @@ const AgeVerificationModal = ({ isOpen, onConfirm, onClose }) => {
         <DialogFooter className="sm:justify-end">
           <Button
             onClick={handleConfirm}
-            className="w-full sm:w-auto bg-gradient-to-r from-fuchsia-500 via-purple-500 to-cyan-500 text-white hover:from-fuchsia-600 hover:via-purple-600 hover:to-cyan-600"
+            className="w-full sm:w-auto bg-gradient-to-r from-[#1560EF] via-[#0D47B8] to-[#0E50D0] text-white hover:from-[#1560EF] hover:via-[#0D47B8] hover:to-[#0E50D0]"
           >
             Continuar
           </Button>

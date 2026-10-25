@@ -38,7 +38,7 @@ const ScreenSaver = ({ onClose }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[9999] bg-gradient-to-br from-gray-900 via-gray-800 to-black flex flex-col items-center justify-center"
+      className="fixed inset-0 z-[9999] bg-gradient-to-br from-[#EBF2FE] via-[#EBF2FE] to-black flex flex-col items-center justify-center"
       onClick={onClose} // Cerrar al hacer clic en cualquier parte
     >
       {/* Hora grande */}

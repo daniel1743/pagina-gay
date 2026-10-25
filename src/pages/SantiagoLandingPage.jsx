@@ -81,7 +81,7 @@ const SantiagoLandingPage = () => {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-950 via-cyan-950/80 to-violet-950/80 px-5 py-12 shadow-2xl shadow-cyan-950/20 sm:px-10 sm:py-16 lg:px-16"
+          className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#EBF2FE] via-[#0E50D0]/80 to-[#0D47B8]/80 px-5 py-12 shadow-2xl shadow-cyan-950/20 sm:px-10 sm:py-16 lg:px-16"
         >
           <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-cyan-300/10 blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-violet-400/10 blur-3xl" aria-hidden="true" />
@@ -98,7 +98,7 @@ const SantiagoLandingPage = () => {
               <Button
                 type="button"
                 onClick={handleEnterChat}
-                className="min-h-12 rounded-xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 px-6 text-base font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:from-cyan-300 hover:to-fuchsia-400"
+                className="min-h-12 rounded-xl bg-gradient-to-r from-[#0E50D0] to-[#1560EF] px-6 text-base font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:from-[#0E50D0] hover:to-[#1560EF]"
               >
                 Entrar al chat principal
                 <HugeiconsIcon icon={ArrowRight01Icon} size={20} color="currentColor" className="ml-2" aria-hidden="true" />
@@ -152,7 +152,7 @@ const SantiagoLandingPage = () => {
           </div>
         </section>
 
-        <section className="mt-16 rounded-3xl border border-fuchsia-300/20 bg-gradient-to-br from-fuchsia-500/10 via-card/60 to-cyan-400/10 p-7 text-center sm:mt-20 sm:p-12">
+        <section className="mt-16 rounded-3xl border border-fuchsia-300/20 bg-gradient-to-br from-[#1560EF]/10 via-card/60 to-[#0E50D0]/10 p-7 text-center sm:mt-20 sm:p-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">¿Quieres conversar con la comunidad de Santiago?</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted-foreground">Entra a la sala principal y comprueba el estado real. Volver más tarde también es una opción válida cuando la comunidad está tranquila.</p>
           <Button type="button" onClick={handleEnterChat} className="mt-7 min-h-12 rounded-xl bg-foreground px-7 text-base font-bold text-background hover:bg-foreground/90">

@@ -80,7 +80,7 @@ const PremiumPage = () => {
             <div className="inline-block gold-gradient p-4 rounded-full mb-4">
               <Crown className="w-12 h-12 text-purple-950" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-yellow-400 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#B45309] via-[#1560EF] to-[#0D47B8] bg-clip-text text-transparent">
               Chactivo Premium en preparación
             </h1>
             <p className="text-xl text-muted-foreground">
@@ -129,7 +129,7 @@ const PremiumPage = () => {
               <div className="absolute top-0 right-0 gold-gradient text-purple-950 px-4 py-1 rounded-bl-2xl font-bold text-sm">
                 EN PREPARACIÓN
               </div>
-              <h2 className="text-2xl font-bold mb-2 bg-gradient-to-r from-yellow-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <h2 className="text-2xl font-bold mb-2 bg-gradient-to-r from-[#B45309] to-[#1560EF] bg-clip-text text-transparent">
                 Plan Premium
               </h2>
               <p className="text-3xl font-bold mb-2 text-foreground">No disponible</p>

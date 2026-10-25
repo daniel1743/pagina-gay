@@ -6,6 +6,7 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
+import { buildAuthProviderWarning, describeAuthProvider } from '@/config/authProvider';
 
 // ⚠️ Validar variables de entorno (OPCIONAL - no rompe la app si faltan)
 const requiredEnvVars = {
@@ -19,8 +20,22 @@ const missingVars = Object.entries(requiredEnvVars)
   .map(([key]) => key);
 
 const supabaseEnabledByFlag = String(requiredEnvVars.VITE_ENABLE_SUPABASE || '').toLowerCase() === 'true';
-const authProvider = String(import.meta.env.VITE_AUTH_PROVIDER || 'firebase').trim().toLowerCase();
+
+// ── Selector canónico de identidad (CH-01 A4) ───────────────────────────────
+// Fuente de verdad: src/config/authProvider.js
+// Documento: docs/CHACTIVO_BACKEND_CONFIGURATION_CONTRACT.md
+// Default intacto: 'firebase'. Este módulo NO cambia el default productivo.
+// Un valor inválido se reporta de forma visible y cae al default (nunca en silencio).
+const authProviderDiagnostics = describeAuthProvider(import.meta.env.VITE_AUTH_PROVIDER);
+const authProvider = authProviderDiagnostics.provider;
 const supabaseAuthEnabledByProvider = authProvider === 'supabase';
+
+if (authProviderDiagnostics.invalid) {
+  console.error(`❌ [SUPABASE] ${buildAuthProviderWarning(authProviderDiagnostics)}`);
+}
+
+/** Estado del selector de identidad (para diagnósticos y tests de contrato). */
+export const getAuthProviderDiagnostics = () => ({ ...authProviderDiagnostics });
 
 if (missingVars.length > 0) {
   const errorMessage = `⚠️ [SUPABASE] Variables faltantes: ${missingVars.join(', ')}`;
@@ -101,10 +116,36 @@ export const isSupabaseConfigured = () => {
 
 export const isSupabaseEnabled = () => supabaseEnabledByFlag;
 
+// Acceso acotado para llamadas a Edge Functions propias (ai-moderate).
+// Expone únicamente la URL pública y la anon key (ya públicas por diseño) y el
+// token de la sesión activa. Nunca claves privadas de proveedor.
+export const getSupabaseUrl = () => supabaseConfig.url;
+export const getSupabaseAnonKey = () => supabaseConfig.anonKey;
+
+export const getSupabaseAccessToken = async () => {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) return null;
+    return data?.session?.access_token ?? null;
+  } catch {
+    return null;
+  }
+};
+
 // Auth cambia a Supabase solo cuando el entorno lo declara explícitamente.
 // Esto evita un corte accidental mientras se completan tablas, RLS y migración de usuarios.
 export const isSupabaseAuthEnabled = () => supabaseAuthEnabledByProvider && isSupabaseConfigured();
 export const getAuthProvider = () => (isSupabaseAuthEnabled() ? 'supabase' : 'firebase');
+
+// ── Gating por dominio ──────────────────────────────────────────────────────
+// OPIN está anclado a Firebase de forma deliberada:
+//   · su corpus histórico vive en Firestore (chat-gay-3016f/opin_posts, ~261 docs)
+//   · su rama de escritura usa Firebase Auth (auth.currentUser.uid) + reglas de Firestore
+//   · una sesión de Supabase no emite token válido para esas reglas
+// Por eso OPIN NO se enruta a Supabase aunque VITE_USE_SUPABASE_OPIN=true.
+// Migrar OPIN a Supabase exige resolver antes la identidad (bridge) y migrar el corpus.
+export const isSupabaseOpinEnabled = () => false;
 
 // Helper para obtener el usuario actual
 export const getCurrentUser = async () => {

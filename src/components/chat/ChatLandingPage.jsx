@@ -119,7 +119,7 @@ const ChatLandingPage = ({ roomSlug }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#0D47B8] via-[#1560EF] to-[#0E50D0] dark:from-[#EBF2FE] dark:via-[#0D47B8] dark:to-[#EBF2FE]">
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Header con logo */}
@@ -131,7 +131,7 @@ const ChatLandingPage = ({ roomSlug }) => {
           >
             <div className="inline-flex items-center gap-2 mb-6 cursor-pointer" onClick={handleGoHome}>
               <span className="text-4xl">🏳️‍🌈</span>
-              <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
                 Chactivo
               </span>
             </div>
@@ -144,7 +144,7 @@ const ChatLandingPage = ({ roomSlug }) => {
             className="mb-6"
           >
             <div className="text-7xl mb-4">{content.icon}</div>
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-[#0D47B8] via-[#1560EF] to-[#0E50D0] bg-clip-text text-transparent">
               {content.title}
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8">
@@ -166,7 +166,7 @@ const ChatLandingPage = ({ roomSlug }) => {
             <Button
               onClick={handleJoinChat}
               size="lg"
-              className="h-16 sm:h-20 px-10 sm:px-14 text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:from-purple-500 hover:via-pink-500 hover:to-purple-500 shadow-2xl hover:shadow-purple-500/50 transition-all hover:scale-105 w-full sm:w-auto uppercase tracking-wide relative overflow-hidden group"
+              className="h-16 sm:h-20 px-10 sm:px-14 text-xl sm:text-2xl font-extrabold bg-[#0D47B8] hover:from-[#0D47B8] hover:via-[#1560EF] hover:to-[#0D47B8] shadow-2xl hover:shadow-purple-500/50 transition-all hover:scale-105 w-full sm:w-auto uppercase tracking-wide relative overflow-hidden group"
             >
               {/* Efecto de brillo animado */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
@@ -276,7 +276,7 @@ const ChatLandingPage = ({ roomSlug }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.6, duration: 0.5 }}
-          className="text-center bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-12 text-white"
+          className="text-center bg-gradient-to-r from-[#0D47B8] to-[#1560EF] rounded-2xl p-12 text-white"
         >
           <h2 className="text-4xl font-bold mb-4">
             ¿Listo para conocer gente increíble?

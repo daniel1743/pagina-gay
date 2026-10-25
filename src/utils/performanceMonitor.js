@@ -425,7 +425,7 @@ function createVisualSummary(summary) {
     width: 400px;
     max-height: 80vh;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    border: 2px solid #667eea;
+    border: 2px solid #0D47B8;
     border-radius: 12px;
     padding: 20px;
     color: white;
@@ -439,10 +439,10 @@ function createVisualSummary(summary) {
 
   // Header
   const header = document.createElement('div');
-  header.style.cssText = 'margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #667eea;';
+  header.style.cssText = 'margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #0D47B8;';
   header.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h2 style="margin: 0; color: #667eea; font-size: 18px; font-weight: bold;">
+      <h2 style="margin: 0; color: #0D47B8; font-size: 18px; font-weight: bold;">
         📊 Performance Report
       </h2>
       <button id="close-summary" style="background: #ff4444; border: none; color: white; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-weight: bold;">
@@ -500,7 +500,7 @@ function createVisualSummary(summary) {
   const footer = document.createElement('div');
   footer.style.cssText = 'margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 8px;';
   footer.innerHTML = `
-    <button id="refresh-summary" style="flex: 1; padding: 8px; background: #667eea; border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;">
+    <button id="refresh-summary" style="flex: 1; padding: 8px; background: #0D47B8; border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;">
       🔄 Actualizar
     </button>
     <button id="clear-summary" style="flex: 1; padding: 8px; background: #ff4444; border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;">

@@ -125,15 +125,15 @@ const PWAInstallBanner = () => {
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50"
       >
-        <div className="relative bg-gradient-to-br from-[#2C2A4A] via-[#3d3a5c] to-[#2C2A4A] rounded-2xl shadow-2xl border-2 border-[#E4007C]/30 overflow-hidden">
+        <div className="relative bg-surface rounded-2xl shadow-2xl border border-line overflow-hidden">
           {/* Efecto de brillo animado */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer"
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-line to-transparent animate-shimmer"
                style={{ backgroundSize: '200% 100%' }} />
 
           {/* Botón cerrar */}
           <button
             onClick={handleDismiss}
-            className="absolute top-3 right-3 z-10 text-gray-400 hover:text-white transition-colors"
+            className="absolute top-3 right-3 z-10 text-ink-subtle hover:text-ink transition-colors"
             aria-label="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -142,7 +142,7 @@ const PWAInstallBanner = () => {
           <div className="relative p-6">
             {/* Header con icono */}
             <div className="flex items-start gap-4 mb-4">
-              <div className="flex-shrink-0 w-14 h-14 rounded-xl overflow-hidden shadow-lg border border-white/20 bg-transparent">
+              <div className="flex-shrink-0 w-14 h-14 rounded-xl overflow-hidden shadow-lg border border-line bg-transparent">
                 <img
                   src="/transparente_logo.png"
                   alt="Logo Chactivo"
@@ -154,13 +154,13 @@ const PWAInstallBanner = () => {
               </div>
 
               <div className="flex-1">
-                <h3 className="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-ink mb-1 flex items-center gap-2">
                   Instala Chactivo
-                  <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-orange-500 text-gray-900 rounded">
+                  <span className="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-primary text-white rounded">
                     Beta
                   </span>
                 </h3>
-                <p className="text-sm text-gray-300">
+                <p className="text-sm text-ink-muted">
                   {importantCount > 0
                     ? `Tienes ${importantCount > 9 ? '9+' : importantCount} avisos importantes pendientes`
                     : 'Acceso rápido desde tu pantalla de inicio'}
@@ -170,28 +170,28 @@ const PWAInstallBanner = () => {
 
             {/* Beneficios */}
             <div className="grid grid-cols-3 gap-2 mb-5">
-              <div className="text-center p-2 bg-white/5 rounded-lg backdrop-blur-sm">
-                <Zap className="w-5 h-5 text-amber-400 mx-auto mb-1" />
-                <p className="text-[10px] text-gray-300 font-medium">Súper rápido</p>
+              <div className="text-center p-2 bg-canvas rounded-lg backdrop-blur-sm">
+                <Zap className="w-5 h-5 text-primary mx-auto mb-1" />
+                <p className="text-[10px] text-ink-muted font-medium">Súper rápido</p>
               </div>
-              <div className="text-center p-2 bg-white/5 rounded-lg backdrop-blur-sm">
-                <Shield className="w-5 h-5 text-cyan-400 mx-auto mb-1" />
-                <p className="text-[10px] text-gray-300 font-medium">Instalación opcional</p>
+              <div className="text-center p-2 bg-canvas rounded-lg backdrop-blur-sm">
+                <Shield className="w-5 h-5 text-primary mx-auto mb-1" />
+                <p className="text-[10px] text-ink-muted font-medium">Instalación opcional</p>
               </div>
-              <div className="text-center p-2 bg-white/5 rounded-lg backdrop-blur-sm">
-                <Wifi className="w-5 h-5 text-green-400 mx-auto mb-1" />
-                <p className="text-[10px] text-gray-300 font-medium">Acceso desde tu inicio</p>
+              <div className="text-center p-2 bg-canvas rounded-lg backdrop-blur-sm">
+                <Wifi className="w-5 h-5 text-active mx-auto mb-1" />
+                <p className="text-[10px] text-ink-muted font-medium">Acceso desde tu inicio</p>
               </div>
             </div>
 
             {/* Info adicional */}
-            <div className="bg-white/5 rounded-lg p-3 mb-4 backdrop-blur-sm border border-white/10">
-              <p className="text-xs text-gray-300 leading-relaxed">
-                ✨ <span className="font-semibold text-white">No necesitas descargar nada</span> de una tienda de apps.
+            <div className="bg-canvas rounded-lg p-3 mb-4 backdrop-blur-sm border border-line">
+              <p className="text-xs text-ink-muted leading-relaxed">
+                ✨ <span className="font-semibold text-ink">No necesitas descargar nada</span> de una tienda de apps.
                 <br />
-                💾 <span className="font-semibold text-white">Ocupa solo ~2MB</span> - nada de espacio desperdiciado.
+                💾 <span className="font-semibold text-ink">Ocupa solo ~2MB</span> - nada de espacio desperdiciado.
                 <br />
-                🔒 <span className="font-semibold text-white">Siempre actualizado</span> automáticamente.
+                🔒 <span className="font-semibold text-ink">Siempre actualizado</span> automáticamente.
               </p>
             </div>
 
@@ -199,12 +199,12 @@ const PWAInstallBanner = () => {
             <div className="flex gap-2">
               <Button
                 onClick={handleInstallClick}
-                className="relative flex-1 bg-gradient-to-r from-[#E4007C] to-[#a3005a] hover:from-[#ff0087] hover:to-[#c0006b] text-white font-bold py-3 rounded-xl shadow-lg transition-all hover:scale-105"
+                className="relative flex-1 bg-primary hover:bg-primary-hover text-white font-bold py-3 rounded-xl shadow-lg transition-all hover:scale-105"
               >
                 <Download className="w-4 h-4 mr-2" />
                 Instalar Ahora
                 {importantCount > 0 && (
-                  <span className="absolute -top-2 -right-2 h-6 min-w-6 px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center border-2 border-[#2C2A4A]">
+                  <span className="absolute -top-2 -right-2 h-6 min-w-6 px-1 rounded-full bg-danger text-white text-xs font-bold flex items-center justify-center border-2 border-surface">
                     {importantCount > 9 ? '9+' : importantCount}
                   </span>
                 )}
@@ -212,7 +212,7 @@ const PWAInstallBanner = () => {
               <Button
                 onClick={handleDismiss}
                 variant="ghost"
-                className="px-4 text-gray-400 hover:text-white hover:bg-white/10"
+                className="px-4 text-ink-subtle hover:text-ink hover:bg-canvas"
               >
                 Después
               </Button>
