@@ -1,0 +1,265 @@
+{
+  "task": "CHACTIVO_V2_R2_5A1_APPLICATION_CONTRACT_RECONCILIATION_AND_E2E",
+  "captured_at": "2026-10-23",
+  "production_mutations": 0,
+  "source_root": "v2-integration/approved/src",
+  "contract_version": "2.0.0-design.2",
+  "source_status": "canonical_ports_and_view_models_only; no Supabase implementation installed",
+  "production_reference": {
+    "project_ref": "uvggszuvxdrdbaaedqyr",
+    "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da",
+    "capture": "2026-10-23T17:31:43.876526+00:00",
+    "transport": "read-only REPEATABLE READ; TLS verify-full"
+  },
+  "callers": [
+    {
+      "class": "PROFILE_LIST",
+      "source_file": "v2-integration/approved/src/routes/_app/personas.tsx",
+      "symbols": [
+        "Grid",
+        "Filtered",
+        "PersonCard",
+        "QuickView"
+      ],
+      "operation": "people.list",
+      "current_relation": "abstract client port; physical relation unspecified",
+      "selected_fields": "PersonVM: id,displayName,bio,city,photo,presence,canOpenProfile,request/block/report flags",
+      "actually_consumed": [
+        "id",
+        "displayName",
+        "bio",
+        "city",
+        "photo",
+        "presence",
+        "canOpenProfile"
+      ],
+      "fallback": "empty ResourceView; no raw fallback",
+      "pagination": "cursor=null, limit=rules.pageLimitMax",
+      "ordering": "server page order preserved",
+      "filtering": "local presence online and text search over displayName/city/bio",
+      "realtime": "streamForOperation people.list",
+      "loading_error": "ResourceView loading/error; retry"
+    },
+    {
+      "class": "PROFILE_DETAIL",
+      "source_file": "v2-integration/approved/src/routes/_app/u/$personId.tsx",
+      "symbols": [
+        "ProfileRoute"
+      ],
+      "operation": "profile.get",
+      "current_relation": "abstract client port; physical relation unspecified",
+      "selected_fields": "ProfileVM",
+      "actually_consumed": [
+        "id",
+        "displayName",
+        "bio",
+        "city",
+        "photo",
+        "presence",
+        "canOpenProfile",
+        "canRequestPrivateChat",
+        "canStartPrivateChat"
+      ],
+      "fallback": "NOT_FOUND/ResourceView",
+      "pagination": null,
+      "ordering": "single target",
+      "filtering": "server target and privacy",
+      "realtime": "operation invalidation",
+      "loading_error": "ResourceView"
+    },
+    {
+      "class": "SELF_PROFILE",
+      "source_file": "v2-integration/approved/src/routes/_app/perfil.tsx",
+      "symbols": [
+        "Perfil",
+        "ProfileHeader"
+      ],
+      "operation": "profile.getOwn",
+      "current_relation": "auth.uid-bound abstract port",
+      "selected_fields": "OwnProfileVM",
+      "actually_consumed": [
+        "displayName",
+        "bio",
+        "city",
+        "photo",
+        "presence",
+        "onboarding",
+        "canEdit"
+      ],
+      "fallback": "auth/session pending",
+      "pagination": null,
+      "ordering": "single own target",
+      "filtering": "own only",
+      "realtime": "auth stream",
+      "loading_error": "ResourceView"
+    },
+    {
+      "class": "DISCOVERY",
+      "source_file": "v2-integration/approved/src/routes/_app/personas.tsx; v2-integration/approved/src/routes/_app/ahora.tsx",
+      "symbols": [
+        "people.list",
+        "PeopleSection"
+      ],
+      "operation": "people.list/ahora.getSummary",
+      "current_relation": "abstract ports",
+      "selected_fields": "Page<PersonVM>",
+      "actually_consumed": [
+        "id",
+        "displayName",
+        "city",
+        "photo",
+        "presence",
+        "canOpenProfile"
+      ],
+      "fallback": "empty summary",
+      "pagination": "cursor + limit",
+      "ordering": "server order; local slice for Ahora",
+      "filtering": "online and text filters",
+      "realtime": "operation stream"
+    },
+    {
+      "class": "PRESENCE_INDICATOR",
+      "source_file": "v2-integration/approved/src/components/v2/ui/Avatar.tsx; v2-integration/approved/src/routes/_app/personas.tsx; v2-integration/approved/src/routes/_app/ahora.tsx; v2-integration/approved/src/routes/_app/perfil.tsx",
+      "symbols": [
+        "Avatar",
+        "PresenceAvatar",
+        "PRESENCE"
+      ],
+      "operation": "people.list/profile.get/ahora.getSummary",
+      "current_relation": "PersonVM.presence; no raw relation in canonical source",
+      "selected_fields": "online/recent/offline/hidden",
+      "actually_consumed": [
+        "presence"
+      ],
+      "fallback": "unknown/no indicator",
+      "pagination": null,
+      "ordering": "inherited",
+      "filtering": "online mode",
+      "realtime": "presence stream only for room route; canonical stream is unavailable-gated",
+      "loading_error": "no presence => no dot"
+    },
+    {
+      "class": "CHAT_HEADER",
+      "source_file": "v2-integration/approved/src/routes/_app/chat/privados/index.tsx; v2-integration/approved/src/routes/_app/ahora.tsx",
+      "symbols": [
+        "ContinueSection",
+        "ConversationRow"
+      ],
+      "operation": "privateChat.list",
+      "current_relation": "abstract port",
+      "selected_fields": "ConversationVM.counterparty",
+      "actually_consumed": [
+        "counterparty.displayName",
+        "counterparty.photo",
+        "counterparty.presence",
+        "lastMessage.content"
+      ],
+      "fallback": "Mensaje no disponible",
+      "pagination": "cursor + limit",
+      "ordering": "server conversation order",
+      "filtering": "unread/pending local",
+      "realtime": "conversation stream"
+    },
+    {
+      "class": "CHAT_HISTORY_AUTHOR",
+      "source_file": "v2-integration/approved/src/components/v2/views.tsx; v2-integration/approved/src/components/v2/ChatParts.tsx",
+      "symbols": [
+        "MessageRow",
+        "MessageBubble"
+      ],
+      "operation": "privateChat.getMessages",
+      "current_relation": "abstract port",
+      "selected_fields": "MessageVM.author",
+      "actually_consumed": [
+        "authorDisplayName",
+        "authorAvatarPresentation",
+        "authorProfileId",
+        "attribution",
+        "canOpenAuthorProfile"
+      ],
+      "fallback": "historical_snapshot with no live profile",
+      "pagination": "cursor + limit",
+      "ordering": "message chronology from port",
+      "filtering": "conversation scope",
+      "realtime": "conversation stream"
+    },
+    {
+      "class": "CONVERSATION_LIST",
+      "source_file": "v2-integration/approved/src/routes/_app/chat/privados/index.tsx; v2-integration/approved/src/routes/_app/ahora.tsx",
+      "symbols": [
+        "PrivateChats",
+        "ContinueSection"
+      ],
+      "operation": "privateChat.list",
+      "current_relation": "abstract port",
+      "selected_fields": "ConversationVM[]",
+      "actually_consumed": [
+        "id",
+        "counterparty",
+        "lastMessage",
+        "unreadCount",
+        "canSend",
+        "canReadArchive"
+      ],
+      "fallback": "empty/error ResourceView",
+      "pagination": "cursor + limit",
+      "ordering": "server order",
+      "filtering": "pending/unread local",
+      "realtime": "conversation stream"
+    },
+    {
+      "class": "LEGACY",
+      "source_file": "R2_5A_CALLER_INVENTORY.md",
+      "symbols": [
+        "historical raw inventory"
+      ],
+      "operation": "raw profiles/room_presence",
+      "current_relation": "production legacy callers reported by prior review",
+      "selected_fields": "raw rows (not accepted by V2 canonical source)",
+      "actually_consumed": "not verifiable from approved source",
+      "fallback": "none certified",
+      "pagination": "unknown",
+      "ordering": "unknown",
+      "filtering": "unknown",
+      "realtime": "raw room_presence risk"
+    },
+    {
+      "class": "REALTIME",
+      "source_file": "v2-integration/approved/src/routes/_app/chat/salas/$threadId.tsx; v2-integration/approved/src/contracts/ports.ts",
+      "symbols": [
+        "useStream",
+        "Stream kind presence"
+      ],
+      "operation": "presence stream",
+      "current_relation": "abstract stream; raw room_presence dependency declared in capabilities only",
+      "selected_fields": "no payload consumed (callback noop)",
+      "actually_consumed": [],
+      "fallback": "FormAlert presence no disponible",
+      "pagination": null,
+      "ordering": null,
+      "filtering": "room scope",
+      "realtime": "presence stream subscription exists but callback is noop",
+      "loading_error": "error shown"
+    }
+  ],
+  "contract_conflict": {
+    "field": "city",
+    "callers": [
+      "people.list",
+      "profile.get",
+      "profile.getOwn",
+      "ahora.getSummary"
+    ],
+    "current_consumption": "display/search in Personas and display in profile/Ahora",
+    "safe_surface": "r25_safe_profile_read does not return city/comuna",
+    "classification": "REQUIRED_AND_SAFE_AFTER_EXPLICIT_OWNER_APPROVAL",
+    "action": "Do not widen payload automatically; approve a privacy-safe city derivation or remove city search/display in a separate product decision.",
+    "status": "RESOLVED_BY_OWNER_APPROVAL",
+    "resolution": "city added to local safe projection as optional user-declared coarse field; comuna remains excluded"
+  },
+  "safe_profile_revision": {
+    "city": "allowed optional user-declared coarse location",
+    "comuna": "excluded",
+    "presence_unchanged": true
+  }
+}

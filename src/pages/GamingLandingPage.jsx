@@ -144,7 +144,7 @@ const GamingLandingPage = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="inline-block mb-6"
           >
-            <div className="bg-gradient-to-r from-violet-500/20 to-purple-500/20 border border-violet-500/30 rounded-full px-4 sm:px-6 py-2 sm:py-3">
+            <div className="bg-gradient-to-r from-[#0D47B8]/20 to-[#0D47B8]/20 border border-violet-500/30 rounded-full px-4 sm:px-6 py-2 sm:py-3">
               <p className="text-xs sm:text-sm font-semibold text-violet-300 flex items-center gap-2">
                 <Gamepad2 className="w-4 h-4" />
                 <span>Un espacio para gamers LGBT+ de Chile</span>
@@ -155,7 +155,7 @@ const GamingLandingPage = () => {
           {/* H1 */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
             Chat Gay para{' '}
-            <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0D47B8] via-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
               Gamers en Chile
             </span>
           </h1>
@@ -190,7 +190,7 @@ const GamingLandingPage = () => {
               <Button
                 onClick={handleChatearAhora}
                 size="lg"
-                className="magenta-gradient text-white font-extrabold text-lg sm:text-xl md:text-2xl px-8 sm:px-12 md:px-16 py-6 sm:py-7 md:py-8 rounded-2xl shadow-2xl hover:shadow-[#E4007C]/70 hover:scale-105 transition-all w-full sm:w-auto animate-pulse-subtle"
+                className="magenta-gradient text-white font-extrabold text-lg sm:text-xl md:text-2xl px-8 sm:px-12 md:px-16 py-6 sm:py-7 md:py-8 rounded-2xl shadow-2xl hover:shadow-[#1560EF]/70 hover:scale-105 transition-all w-full sm:w-auto animate-pulse-subtle"
               >
                 <Zap className="w-6 h-6 mr-2" />
                 Chatear Ahora - ¡Es Gratis!
@@ -269,7 +269,7 @@ const GamingLandingPage = () => {
           </p>
           <Button
             onClick={handleChatearAhora}
-            className="magenta-gradient text-white font-bold text-lg sm:text-xl px-10 sm:px-14 py-6 sm:py-7 rounded-xl shadow-xl hover:shadow-[#E4007C]/50 hover:scale-105 transition-all"
+            className="magenta-gradient text-white font-bold text-lg sm:text-xl px-10 sm:px-14 py-6 sm:py-7 rounded-xl shadow-xl hover:shadow-[#1560EF]/50 hover:scale-105 transition-all"
           >
             ⚡ Empezar a Chatear Gratis
           </Button>
@@ -287,14 +287,14 @@ const GamingLandingPage = () => {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
             {[
-              { name: 'League of Legends', emoji: '⚔️', color: 'from-yellow-500 to-orange-500' },
-              { name: 'Valorant', emoji: '🔫', color: 'from-red-500 to-pink-500' },
-              { name: 'Minecraft', emoji: '🧱', color: 'from-green-500 to-emerald-500' },
-              { name: 'Genshin Impact', emoji: '⚡', color: 'from-purple-500 to-violet-500' },
-              { name: 'Fortnite', emoji: '🪂', color: 'from-blue-500 to-cyan-500' },
-              { name: 'FIFA/FC 24', emoji: '⚽', color: 'from-green-600 to-teal-500' },
-              { name: 'GTA V', emoji: '🚗', color: 'from-orange-600 to-red-500' },
-              { name: 'Among Us', emoji: '🚀', color: 'from-red-400 to-pink-400' },
+              { name: 'League of Legends', emoji: '⚔️', color: 'from-[#B45309] to-[#B45309]' },
+              { name: 'Valorant', emoji: '🔫', color: 'from-[#D92D20] to-[#1560EF]' },
+              { name: 'Minecraft', emoji: '🧱', color: 'from-[#15803D] to-[#15803D]' },
+              { name: 'Genshin Impact', emoji: '⚡', color: 'from-[#0D47B8] to-[#0D47B8]' },
+              { name: 'Fortnite', emoji: '🪂', color: 'from-[#0E50D0] to-[#0E50D0]' },
+              { name: 'FIFA/FC 24', emoji: '⚽', color: 'from-[#15803D] to-[#15803D]' },
+              { name: 'GTA V', emoji: '🚗', color: 'from-[#B45309] to-[#D92D20]' },
+              { name: 'Among Us', emoji: '🚀', color: 'from-[#D92D20] to-[#1560EF]' },
             ].map((game, index) => (
               <motion.div
                 key={index}
@@ -322,7 +322,7 @@ const GamingLandingPage = () => {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             <div className="glass-effect rounded-2xl p-6 sm:p-8 border border-border">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center mb-5">
+              <div className="w-14 h-14 rounded-full bg-[#0D47B8] flex items-center justify-center mb-5">
                 <Users className="w-7 h-7 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-3">Comunidad Activa</h3>
@@ -332,7 +332,7 @@ const GamingLandingPage = () => {
             </div>
 
             <div className="glass-effect rounded-2xl p-6 sm:p-8 border border-border">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center mb-5">
+              <div className="w-14 h-14 rounded-full bg-[#0E50D0] flex items-center justify-center mb-5">
                 <MessageSquare className="w-7 h-7 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-3">Sin Presión</h3>
@@ -342,7 +342,7 @@ const GamingLandingPage = () => {
             </div>
 
             <div className="glass-effect rounded-2xl p-6 sm:p-8 border border-border">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-500 to-fuchsia-500 flex items-center justify-center mb-5">
+              <div className="w-14 h-14 rounded-full bg-[#1560EF] flex items-center justify-center mb-5">
                 <Gamepad2 className="w-7 h-7 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-3">Forma Equipos</h3>
@@ -403,7 +403,7 @@ const GamingLandingPage = () => {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center text-3xl font-black text-white">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#0D47B8] flex items-center justify-center text-3xl font-black text-white">
                 1
               </div>
               <h3 className="text-xl font-bold mb-2">Regístrate en 30s</h3>
@@ -413,7 +413,7 @@ const GamingLandingPage = () => {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-3xl font-black text-white">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#0E50D0] flex items-center justify-center text-3xl font-black text-white">
                 2
               </div>
               <h3 className="text-xl font-bold mb-2">Comparte Tus Juegos</h3>
@@ -423,7 +423,7 @@ const GamingLandingPage = () => {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500 to-fuchsia-500 flex items-center justify-center text-3xl font-black text-white">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#1560EF] flex items-center justify-center text-3xl font-black text-white">
                 3
               </div>
               <h3 className="text-xl font-bold mb-2">Conecta y Juega</h3>
@@ -449,7 +449,7 @@ const GamingLandingPage = () => {
             className="flex justify-center mb-6"
           >
             <div className="glass-effect px-6 py-3 rounded-full border border-green-500/40 backdrop-blur-xl">
-              <p className="text-sm sm:text-base font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent flex items-center gap-2">
+              <p className="text-sm sm:text-base font-bold bg-[#15803D] bg-clip-text text-transparent flex items-center gap-2">
                 <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
@@ -460,7 +460,7 @@ const GamingLandingPage = () => {
 
           {/* Título principal */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4">
-            <span className="bg-gradient-to-r from-cyan-400 via-green-400 to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0E50D0] via-[#15803D] to-[#15803D] bg-clip-text text-transparent">
               Privacidad Real, No Promesas Vacías
             </span>
           </h2>
@@ -477,7 +477,7 @@ const GamingLandingPage = () => {
               transition={{ delay: 0.5 }}
               className="glass-effect p-6 rounded-2xl border-2 border-cyan-500/30 hover:border-cyan-500/60 transition-all group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#0E50D0] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                 </svg>
@@ -495,7 +495,7 @@ const GamingLandingPage = () => {
               transition={{ delay: 0.6 }}
               className="glass-effect p-6 rounded-2xl border-2 border-purple-500/30 hover:border-purple-500/60 transition-all group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#0D47B8] to-[#1560EF] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
                 </svg>
@@ -513,7 +513,7 @@ const GamingLandingPage = () => {
               transition={{ delay: 0.7 }}
               className="glass-effect p-6 rounded-2xl border-2 border-green-500/30 hover:border-green-500/60 transition-all group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#15803D] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
@@ -531,7 +531,7 @@ const GamingLandingPage = () => {
               transition={{ delay: 0.8 }}
               className="glass-effect p-6 rounded-2xl border-2 border-red-500/30 hover:border-red-500/60 transition-all group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#D92D20] to-[#B45309] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clipRule="evenodd" />
                 </svg>
@@ -549,7 +549,7 @@ const GamingLandingPage = () => {
               transition={{ delay: 0.9 }}
               className="glass-effect p-6 rounded-2xl border-2 border-yellow-500/30 hover:border-yellow-500/60 transition-all group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#B45309] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
                 </svg>
@@ -567,7 +567,7 @@ const GamingLandingPage = () => {
               transition={{ delay: 1.0 }}
               className="glass-effect p-6 rounded-2xl border-2 border-blue-500/30 hover:border-blue-500/60 transition-all group"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#0E50D0] to-[#0D47B8] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-1 1-1 1H6v2H2v-4l4.257-4.257A6 6 0 1118 8zm-6-4a1 1 0 100 2 2 2 0 012 2 1 1 0 102 0 4 4 0 00-4-4z" clipRule="evenodd" />
                 </svg>
@@ -586,7 +586,7 @@ const GamingLandingPage = () => {
             transition={{ delay: 1.1 }}
             className="max-w-3xl mx-auto glass-effect p-6 sm:p-8 rounded-2xl border-2 border-cyan-500/30"
           >
-            <h3 className="text-2xl font-bold text-center mb-6 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            <h3 className="text-2xl font-bold text-center mb-6 bg-gradient-to-r from-[#0E50D0] to-[#0D47B8] bg-clip-text text-transparent">
               Chactivo vs Otras Apps
             </h3>
             <div className="space-y-4">
@@ -627,7 +627,7 @@ const GamingLandingPage = () => {
             className="text-center mt-12 sm:mt-16 mb-8 px-4"
           >
             <div className="glass-effect max-w-2xl mx-auto p-8 sm:p-10 rounded-2xl border border-green-500/30">
-              <h3 className="text-2xl sm:text-3xl font-bold mb-4 bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent">
+              <h3 className="text-2xl sm:text-3xl font-bold mb-4 bg-gradient-to-r from-[#15803D] to-[#0E50D0] bg-clip-text text-transparent">
                 ¿Cansado de apps que venden tus datos?
               </h3>
               <p className="text-base sm:text-lg text-muted-foreground mb-6 leading-relaxed">
@@ -635,7 +635,7 @@ const GamingLandingPage = () => {
               </p>
               <Button
                 onClick={handleChatearAhora}
-                className="magenta-gradient text-white font-bold text-lg sm:text-xl px-10 sm:px-14 py-6 sm:py-7 rounded-xl shadow-xl hover:shadow-[#E4007C]/50 hover:scale-105 transition-all"
+                className="magenta-gradient text-white font-bold text-lg sm:text-xl px-10 sm:px-14 py-6 sm:py-7 rounded-xl shadow-xl hover:shadow-[#1560EF]/50 hover:scale-105 transition-all"
               >
                 🔒 Chatear con Privacidad clara
               </Button>
@@ -658,7 +658,7 @@ const GamingLandingPage = () => {
             className="flex justify-center mb-6"
           >
             <div className="glass-effect px-6 py-3 rounded-full border border-cyan-500/40 backdrop-blur-xl">
-              <p className="text-sm sm:text-base font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent flex items-center gap-2">
+              <p className="text-sm sm:text-base font-bold bg-[#0E50D0] bg-clip-text text-transparent flex items-center gap-2">
                 <svg className="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
                 </svg>
@@ -669,7 +669,7 @@ const GamingLandingPage = () => {
 
           {/* Título */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4">
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0E50D0] via-[#0E50D0] to-[#0D47B8] bg-clip-text text-transparent">
               Todo lo que Necesitas Saber
             </span>
           </h2>
@@ -760,7 +760,7 @@ const GamingLandingPage = () => {
             </p>
             <Button
               onClick={handleChatearAhora}
-              className="magenta-gradient text-white font-bold text-lg sm:text-xl px-8 sm:px-12 py-6 sm:py-7 rounded-xl shadow-xl hover:shadow-[#E4007C]/50 hover:scale-105 transition-all"
+              className="magenta-gradient text-white font-bold text-lg sm:text-xl px-8 sm:px-12 py-6 sm:py-7 rounded-xl shadow-xl hover:shadow-[#1560EF]/50 hover:scale-105 transition-all"
             >
               ⚡ Chatear Ahora - Gratis
             </Button>
@@ -783,7 +783,7 @@ const GamingLandingPage = () => {
               className="flex justify-center mb-6"
             >
               <div className="glass-effect px-5 py-2 rounded-full border border-purple-500/40 backdrop-blur-xl">
-                <p className="text-sm font-semibold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <p className="text-sm font-semibold bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
                   💜 Conoce al Creador
                 </p>
               </div>
@@ -797,7 +797,7 @@ const GamingLandingPage = () => {
               className="relative"
             >
               {/* Glow effect de fondo */}
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-pink-500/20 rounded-3xl blur-2xl opacity-50"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0E50D0]/20 via-[#0D47B8]/20 to-[#1560EF]/20 rounded-3xl blur-2xl opacity-50"></div>
 
               <div className="relative glass-effect p-8 sm:p-10 rounded-3xl border-2 border-cyan-500/30 hover:border-cyan-500/50 transition-all duration-500 backdrop-blur-2xl">
                 <div className="flex flex-col lg:flex-row items-center gap-8">
@@ -808,7 +808,7 @@ const GamingLandingPage = () => {
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     {/* Anillo animado de fondo */}
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 opacity-75 blur-md group-hover:opacity-100 group-hover:blur-lg transition-all duration-500 animate-pulse"></div>
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0E50D0] via-[#0D47B8] to-[#1560EF] opacity-75 blur-md group-hover:opacity-100 group-hover:blur-lg transition-all duration-500 animate-pulse"></div>
 
                     <motion.img
                       initial={{ scale: 0.8, opacity: 0, rotate: -5 }}
@@ -823,12 +823,12 @@ const GamingLandingPage = () => {
                         e.target.nextElementSibling.style.display = 'flex';
                       }}
                     />
-                    <div className="relative w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center border-4 border-white/20 shadow-2xl shadow-cyan-500/50 ring-4 ring-cyan-500/30 hidden">
+                    <div className="relative w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full bg-gradient-to-br from-[#0E50D0] to-[#0D47B8] flex items-center justify-center border-4 border-white/20 shadow-2xl shadow-cyan-500/50 ring-4 ring-cyan-500/30 hidden">
                       <span className="text-4xl sm:text-5xl font-bold text-white">DF</span>
                     </div>
 
                     {/* Badge de verificación */}
-                    <div className="absolute bottom-2 right-2 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full p-2 shadow-lg border-2 border-white/30">
+                    <div className="absolute bottom-2 right-2 bg-[#0E50D0] rounded-full p-2 shadow-lg border-2 border-white/30">
                       <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                       </svg>
@@ -844,7 +844,7 @@ const GamingLandingPage = () => {
                       transition={{ delay: 1 }}
                       className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3"
                     >
-                      <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient">
+                      <span className="bg-gradient-to-r from-[#0E50D0] via-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent animate-gradient">
                         Hola, soy Daniel Falcon 👋
                       </span>
                     </motion.h3>
@@ -1003,7 +1003,7 @@ const GamingLandingPage = () => {
           transition={{ delay: 0.7 }}
           className="text-center"
         >
-          <div className="glass-effect rounded-3xl p-10 sm:p-16 border-2 border-violet-500/30 bg-gradient-to-br from-violet-900/20 to-purple-900/20">
+          <div className="glass-effect rounded-3xl p-10 sm:p-16 border-2 border-violet-500/30 bg-gradient-to-br from-[#0D47B8]/20 to-[#0D47B8]/20">
             <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
               ¿Listo para Conectar con Gamers LGBT+?
             </h2>
@@ -1017,7 +1017,7 @@ const GamingLandingPage = () => {
               <Button
                 onClick={handleChatearAhora}
                 size="lg"
-                className="magenta-gradient text-white font-bold text-xl sm:text-2xl px-12 sm:px-20 py-6 sm:py-8 rounded-2xl shadow-2xl hover:shadow-[#E4007C]/70"
+                className="magenta-gradient text-white font-bold text-xl sm:text-2xl px-12 sm:px-20 py-6 sm:py-8 rounded-2xl shadow-2xl hover:shadow-[#1560EF]/70"
               >
                 <Gamepad2 className="w-7 h-7 mr-3" />
                 Entrar al Chat Ahora
@@ -1040,7 +1040,7 @@ const GamingLandingPage = () => {
       >
         <Button
           onClick={handleChatearAhora}
-          className="w-full magenta-gradient text-white font-extrabold text-base sm:text-lg px-6 py-5 rounded-xl shadow-2xl hover:shadow-[#E4007C]/70 hover:scale-[1.02] transition-all animate-pulse-subtle"
+          className="w-full magenta-gradient text-white font-extrabold text-base sm:text-lg px-6 py-5 rounded-xl shadow-2xl hover:shadow-[#1560EF]/70 hover:scale-[1.02] transition-all animate-pulse-subtle"
         >
           ⚡ Chatear Gratis Ahora
         </Button>

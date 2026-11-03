@@ -1,0 +1,377 @@
+{
+ "gate": "V2_MAGIC_OWNER_HIGH_IMPACT_VISUAL_COMPARISON_MAP_R1",
+ "mode": "READ_ONLY VISUAL COMPARISON",
+ "capturedAt": "2026-10-30T00:00:00Z",
+ "repo": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat",
+ "canonical": "v2-integration/approved",
+ "magicAuthority": {
+  "zip": "C:/Users/Lenovo/Downloads/153402f9-85c7-42cb-8795-d1f302b1e31c.zip",
+  "sha256Expected": "C4D20D794802EB43AEBDCF412F66C2B7087C41EB5677E802FEE6B448C69085FE",
+  "sha256Measured": "c4d20d794802eb43aebdcf412f66c2b7087c41eb5677e802fee6b448c69085fe",
+  "verified": true
+ },
+ "servers": {
+  "v2": { "url": "http://127.0.0.1:4390", "harness": "/__review", "http": 200, "loginRequired": false },
+  "magic": { "url": "http://127.0.0.1:4410", "login": "demo (correo cualquiera + 8 caracteres)", "session": "en memoria: navegacion SPA con pushState", "http": 200, "stoppedAfterCapture": true }
+ },
+ "viewports": ["390x844", "1440x900"],
+ "surfaces": [
+  {
+   "AREA": "Ahora",
+   "ROUTE": "/ahora",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "HIGH",
+   "WHY_OWNER_WILL_NOTICE": "Es la primera pantalla tras entrar y pierde dos secciones completas (Esencias y OPIN para ti). Las filas de conversacion no muestran el ultimo mensaje; solo una fecha. El bloque lateral de personas muestra nombre y comuna, sin la linea de disponibilidad.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Faltan las secciones «Esencias» (con «Tu esencia») y «OPIN para ti»; en su lugar V2 pinta «Salas con conversacion» con tres filas de subtitulo identico.",
+    "«Continuar donde ibas»: la fila de chat solo lleva «22 oct»; Magic lleva la vista previa del ultimo mensaje y la hora.",
+    "Una fila de chat pinta el punto verde de presencia en linea dentro del texto del mensaje; Magic lo pone junto al avatar.",
+    "«Disponibles ahora»: nombre + comuna, sin segunda linea («Libre este sabado»).",
+    "Contador de no leidos a la derecha de la fila en V2; a la izquierda del nombre en Magic."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/ahora.tsx", "src/components/v2/views.tsx (Panel)", "src/components/v2/chat-format.ts"],
+   "VISUAL_CORRECTABLE_NOW": "YES",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "YES",
+   "blocked_scope": "Bloqueado: secciones OPIN/Esencias y linea de disponibilidad (no hay campo en el contrato). Corregible sin bloqueo: vista previa del ultimo mensaje (ConversationVM.lastMessage existe), formato de hora, posicion del contador y del punto de presencia.",
+   "evidence": { "magic": ["TOP1/MAGIC_390x844.png", "TOP1/MAGIC_1440x900.png"], "v2": ["TOP1/V2_390x844.png", "TOP1/V2_1440x900.png"] },
+   "measured": {
+    "390x844": { "magic": { "h1": "Hola, Daniel", "docH": 3394, "cards": 8 }, "v2": { "h1": "Hola, Daniel", "docH": 1200, "cards": 3 } },
+    "1440x900": { "magic": { "h1": "Hola, Daniel", "docH": 1812, "cards": 8 }, "v2": { "h1": "Hola, Daniel", "docH": 900, "cards": 3 } }
+   }
+  },
+  {
+   "AREA": "Personas",
+   "ROUTE": "/personas",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "HIGH",
+   "WHY_OWNER_WILL_NOTICE": "La rejilla de personas es el corazon del descubrimiento y en V2 las tarjetas llegan sin foto y sin edad. La barra de nombre queda con el nombre y la comuna y nada mas. El resultado se lee como una funcion a medio construir, no como un estilo distinto.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Sin fotografias: cada tarjeta muestra un bloque gris con candado (el arnes usa photo=blurred; en runtime depende de PhotoPresentation).",
+    "El nombre no lleva edad ni marca de verificacion.",
+    "Falta la insignia «Interes mutuo» sobre la foto.",
+    "La estrella de favorito no tiene estado activo visible (siempre gris).",
+    "Sin avatares en las filas del filtro ni en la cabecera."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/personas.tsx", "src/components/v2/PersonCard / PhotoPresentation.tsx", "src/contracts/models.ts (ProfileVM)"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "YES",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "ProfileVM no tiene edad, verificacion ni interes mutuo. La foto existe en el contrato (PhotoPresentation) pero el arnes la sirve desenfocada: lo que se ve hoy no es un defecto de producto. No hay parte grande corregible separada de los bloqueos.",
+   "evidence": { "magic": ["reference/MAGIC_personas_390x844.png", "reference/MAGIC_personas_1440x900.png"], "v2": ["reference/V2_personas_390x844.png", "reference/V2_personas_1440x900.png"] },
+   "measured": { "1440x900": { "magic": { "docH": 1064 }, "v2": { "docH": 1261 } } }
+  },
+  {
+   "AREA": "Perfil",
+   "ROUTE": "/perfil",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "HIGH",
+   "WHY_OWNER_WILL_NOTICE": "La identidad propia pierde edad, verificacion, disponibilidad y etiquetas. Tres pestanas se ven deshabilitadas y se explican dos veces. La tarjeta «Tu album» muestra identificadores internos en texto: primary, extra-a, extra-b.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "«Tu album» renderiza photo.id como subtitulo visible: primary, extra-a, extra-b.",
+    "Sin edad, verificacion, linea de disponibilidad ni etiquetas (Trekking, Cafe, Diseno, Cine).",
+    "Pestanas Comentarios / Mis OPIN / Reacciones deshabilitadas + dos frases de «se habilitaran».",
+    "El panel de Ajustes del perfil muestra «Pendiente» en Seguridad y en Eliminar cuenta.",
+    "Rejilla de fotos sustituida por una lista de texto; la tarjeta de foto adicional es un boton punteado «Agregar foto»."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/perfil.tsx", "src/components/v2/AlbumPanel.tsx"],
+   "VISUAL_CORRECTABLE_NOW": "YES",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "YES",
+   "blocked_scope": "Bloqueado: edad, verificacion, disponibilidad, etiquetas y fotos del album (ProfileVM y AlbumPhoto no los exponen). Corregible sin bloqueo: quitar los identificadores internos y dar a la tarjeta del album la anatomia de foto (miniatura + etiqueta), y el estado del panel de Ajustes.",
+   "evidence": { "magic": ["TOP2/MAGIC_390x844.png", "TOP2/MAGIC_1440x900.png"], "v2": ["TOP2/V2_390x844.png", "TOP2/V2_1440x900.png"] },
+   "measured": {
+    "390x844": { "magic": { "h1": "Daniel, 28", "docH": 1599 }, "v2": { "h1": "Daniel", "docH": 2417 } },
+    "1440x900": { "magic": { "h1": "Daniel, 28", "docH": 900 }, "v2": { "h1": "Daniel", "docH": 1680 } }
+   }
+  },
+  {
+   "AREA": "Notificaciones",
+   "ROUTE": "/notificaciones",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "HIGH",
+   "WHY_OWNER_WILL_NOTICE": "El centro de notificaciones se lee como una lista de texto, no como actividad de personas: no hay avatares ni nombres de quien hizo cada cosa. Falta el menu de tres puntos por fila. El punto de no leida es un tinte de fondo, no una marca.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Sin avatar del actor: todas las filas son texto plano.",
+    "Titulos genericos («Nueva solicitud de chat», «Comentaron tu OPIN») frente a los de Magic, escritos con el nombre del actor («Diego quiere conversar contigo»).",
+    "Sin punto de no leida visible: solo fondo tenue y un texto para lectores de pantalla.",
+    "Sin menu «...» por fila (el contrato expone canRemove / canMarkRead).",
+    "V2 anade una tarjeta de permiso del navegador arriba y etiquetas de categoria en mayusculas dentro de cada dia."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/notificaciones.tsx", "src/components/v2/notifications/NotificationFeed.tsx", "src/components/v2/notifications/NotificationOptIn.tsx"],
+   "VISUAL_CORRECTABLE_NOW": "YES",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "YES",
+   "blocked_scope": "Bloqueado: avatar y titulo con nombre del actor (NotificationVM no tiene actor; title/body llegan compuestos del servidor). Corregible sin bloqueo: marca visible de no leida, menu por fila, jerarquia de la fila y tratamiento de la tarjeta de permiso.",
+   "evidence": { "magic": ["TOP3/MAGIC_390x844.png", "TOP3/MAGIC_1440x900.png"], "v2": ["TOP3/V2_390x844.png", "TOP3/V2_1440x900.png"] },
+   "measured": {
+    "390x844": { "magic": { "docH": 1343, "cards": 1 }, "v2": { "docH": 962, "cards": 2 } },
+    "1440x900": { "magic": { "docH": 1049, "cards": 0 }, "v2": { "docH": 900, "cards": 2 } }
+   }
+  },
+  {
+   "AREA": "Ajustes / Privacidad",
+   "ROUTE": "/ajustes/privacidad",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "HIGH",
+   "WHY_OWNER_WILL_NOTICE": "La pantalla de privacidad pasa de dos grupos de opcion y cuatro interruptores explicados a tres interruptores sin explicacion. Faltan dos secciones enteras del menu y los dos enlaces legales del pie.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Faltan los dos grupos de opcion («Quien puede ver tu perfil?» y «Quien puede ver tus fotos adicionales?»).",
+    "Cuatro interruptores con descripcion en Magic; tres sin descripcion en V2.",
+    "Menu: Privacidad / Notificaciones / Bloqueados / Seguridad / Cuenta + Politica de privacidad y Centro de seguridad (Magic) frente a Privacidad / Notificaciones / Bloqueos / Apariencia (V2).",
+    "V2 anade «Apariencia» como seccion propia dentro de Ajustes.",
+    "La descripcion de cabecera cambia de texto («que relaciones mantienes» frente a «quien puede ponerse en contacto contigo»)."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/ajustes/$section.tsx", "src/contracts/models.ts (PreferencesVM)"],
+   "VISUAL_CORRECTABLE_NOW": "YES",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "YES",
+   "blocked_scope": "Bloqueado: los dos grupos de opcion y las secciones Seguridad / Cuenta (PreferencesVM solo tiene hiddenFromDiscovery, showOnlineStatus, allowPrivateRequests y theme). Corregible sin bloqueo: linea descriptiva bajo cada interruptor, fila de enlaces legales y rotulos del menu.",
+   "evidence": { "magic": ["TOP4/MAGIC_390x844.png", "TOP4/MAGIC_1440x900.png"], "v2": ["TOP4/V2_390x844.png", "TOP4/V2_1440x900.png"] },
+   "measured": {
+    "390x844": { "magic": { "docH": 1136, "nav": "Privacidad, Notificaciones, Bloqueados, Seguridad, Cuenta, Politica, Centro de seguridad" }, "v2": { "docH": 844, "nav": "Privacidad, Notificaciones, Bloqueos, Apariencia" } },
+    "1440x900": { "magic": { "docH": 900 }, "v2": { "docH": 900 } }
+   }
+  },
+  {
+   "AREA": "Solicitudes",
+   "ROUTE": "/chat/solicitudes",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "MEDIUM",
+   "WHY_OWNER_WILL_NOTICE": "Cada solicitud pierde el mensaje que la acompanaba y el plazo para responder. Lo que en Magic se lee como una peticion con contexto, en V2 se lee como una fila de estado.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Sin chip de vencimiento («Vence en 7 dias» / «Vence en 2 dias» en ambar): solo un chip gris «Pendiente».",
+    "Sin bloque con el mensaje citado de la solicitud.",
+    "Sin menu «...» por fila.",
+    "El explicador dice «Vencen solas» donde Magic dice «Vencen en 7 dias».",
+    "Sin avatares (monograma D / V) y sin linea de origen («Desde tu OPIN…», «Desde Personas»)."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/chat/solicitudes.tsx", "src/components/v2/RequestsPane.tsx", "src/contracts/models.ts (PrivateRequestVM)"],
+   "VISUAL_CORRECTABLE_NOW": "YES",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "YES",
+   "blocked_scope": "Bloqueado: mensaje citado y linea de origen (PrivateRequestVM no tiene campo de mensaje ni de procedencia). Corregible sin bloqueo: chip de vencimiento (expiresAt existe), menu por fila (canCancel) y la copia del explicador.",
+   "evidence": { "magic": ["TOP5/MAGIC_390x844.png", "TOP5/MAGIC_1440x900.png"], "v2": ["TOP5/V2_390x844.png", "TOP5/V2_1440x900.png"] },
+   "measured": { "1440x900": { "magic": { "h1": "Chat", "docH": 900 }, "v2": { "h1": "Solicitudes", "docH": 900 } } }
+  },
+  {
+   "AREA": "Salas",
+   "ROUTE": "/chat/salas",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "MEDIUM",
+   "WHY_OWNER_WILL_NOTICE": "Ocho salas en Magic con vista previa, hora y presencia; cuatro en V2 con el mismo subtitulo repetido. La lista se ve vacia de contenido aunque este llena.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Sin vista previa del ultimo mensaje ni hora por sala.",
+    "Sin punto de presencia por sala.",
+    "Las cuatro filas comparten el literal «Sala abierta para conversar en vivo.» (description nula en el fixture).",
+    "Cuatro salas frente a ocho.",
+    "La columna vacia de la derecha coincide: «Elige una sala» es identico."
+   ],
+   "EXPECTED_FILES": ["src/routes/_app/chat/salas/index.tsx", "src/contracts/models.ts (RoomVM)"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "RoomVM no expone ultimo mensaje, miembros ni actividad: la anatomia de fila de Magic no es calculable hoy. Las cuatro salas y las descripciones repetidas son del fixture.",
+   "evidence": { "magic": ["reference/MAGIC_salas_390x844.png", "reference/MAGIC_salas_1440x900.png"], "v2": ["reference/V2_salas_390x844.png", "reference/V2_salas_1440x900.png"] },
+   "measured": { "1440x900": { "magic": { "h1": "Chat", "docH": 900 }, "v2": { "h1": "Salas", "docH": 900 } } }
+  },
+  {
+   "AREA": "Legal (shell y chrome)",
+   "ROUTE": "/legal/normas",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "LOW",
+   "WHY_OWNER_WILL_NOTICE": "El marco ya esta certificado en C2: misma tarjeta de estado, mismo radio, mismo borde y misma sombra. Magic publica un borrador completo y V2 un estado honesto: es diferencia de producto, no de diseno.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Magic: cinco documentos + «Politica de cookies»; V2: cuatro (D-02 = A).",
+    "Magic: articulo blanco sin borde, radio 24, ancho 820; V2: frame de estado con borde y radio 16.",
+    "Magic: encabezado publico con «Entrar / Crear cuenta»; V2: «Inicio».",
+    "Magic: barra inferior con Términos / Privacidad / Cookies / Normas / Seguridad / Preferencias de cookies."
+   ],
+   "EXPECTED_FILES": ["src/routes/legal/$slug.tsx"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "C2 = FROZEN_100 y el texto legal no esta aprobado. Nada que corregir aqui.",
+   "evidence": { "magic": ["reference/MAGIC_legal_390x844.png", "reference/MAGIC_legal_1440x900.png"], "v2": ["reference/V2_legal_390x844.png", "reference/V2_legal_1440x900.png"] }
+  },
+  {
+   "AREA": "Soporte (shell)",
+   "ROUTE": "/soporte",
+   "MAGIC_REFERENCE_AVAILABLE": "NO",
+   "OWNER_VISIBLE_DELTA": "LOW",
+   "WHY_OWNER_WILL_NOTICE": "No hay referencia: el prototipo Magic no tiene ruta de soporte. Lo unico comparable es el shell de la app, que coincide.",
+   "BIGGEST_VISIBLE_DIFFERENCES": ["N/A — Magic no tiene /soporte ni /support."],
+   "EXPECTED_FILES": ["src/components/v2/SupportUnavailable.tsx"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "NO",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "C2 = FROZEN_100, certificado en el gate anterior.",
+   "evidence": { "v2": ["reference/V2_support_390x844.png", "reference/V2_support_1440x900.png"] }
+  },
+  {
+   "AREA": "FAQ",
+   "ROUTE": "/faq",
+   "MAGIC_REFERENCE_AVAILABLE": "NO",
+   "OWNER_VISIBLE_DELTA": "LOW",
+   "WHY_OWNER_WILL_NOTICE": "Superficie nueva de V2 sin equivalente en Magic: no hay par que comparar.",
+   "BIGGEST_VISIBLE_DIFFERENCES": ["N/A — Magic no tiene /faq."],
+   "EXPECTED_FILES": ["src/routes/faq.tsx"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "NO",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "Sin referencia externa.",
+   "evidence": { "v2": ["reference/V2_faq_390x844.png", "reference/V2_faq_1440x900.png"] }
+  },
+  {
+   "AREA": "Landing publica",
+   "ROUTE": "/",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "MEDIUM",
+   "WHY_OWNER_WILL_NOTICE": "La portada comparte el hero pero cambia la composicion: menos accesos, subtitulo mas largo y un aviso de cuenta nueva que Magic no tiene.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Magic: cinco accesos (Chat, OPIN, Personas, Salas en vivo, Intenciones) en dos filas; V2: dos visibles y una fila con desplazamiento.",
+    "V2 anade cuatro frases de subtitulo donde Magic usa dos.",
+    "V2 anade el aviso «Chactivo es nuevo…» y la linea «Solo para mayores de 18 anos».",
+    "Sin selector de tema en la cabecera de V2.",
+    "La firma dice «Chactivo» (correcto) donde el prototipo dice «Chatactivo»."
+   ],
+   "EXPECTED_FILES": ["src/routes/index.tsx (o la landing vigente)"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "Los accesos OPIN/Intenciones y el aviso de cuenta nueva son decisiones de producto ya aprobadas (paquete de copy P0 y SUP-NOLOGIN-01 = A). No se corrigen contra Magic sin reabrir esas decisiones.",
+   "evidence": { "magic": ["reference/MAGIC_landing_390x844.png", "reference/MAGIC_landing_1440x900.png"], "v2": ["reference/V2_landing_390x844.png", "reference/V2_landing_1440x900.png"] }
+  },
+  {
+   "AREA": "Fallback 404 / SSR",
+   "ROUTE": "/ruta-que-no-existe-xyz",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "MEDIUM",
+   "WHY_OWNER_WILL_NOTICE": "En V2 la pagina 404 aparece sin cabecera, sin marca navegable y sin shell de la app. En Magic conserva el encabezado publico con «Entrar» y «Crear cuenta».",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Sin cabecera ni pie: V2 no pinta ningun nav, header ni aside en la 404.",
+    "Un «404» de 48 px como h1, con el titulo real («Pagina no encontrada») en h2.",
+    "Magic: titulo 32/800 «Esta pagina no existe» y sin numeral.",
+    "El boton dice «Ir al inicio» (V2) frente a «Volver al inicio» (Magic).",
+    "Magic conserva su encabezado publico con tema y accesos de sesion."
+   ],
+   "EXPECTED_FILES": ["src/routes/__root.tsx (NotFoundComponent)"],
+   "VISUAL_CORRECTABLE_NOW": "YES",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "NO",
+   "SAFE_TO_IMPLEMENT": "YES",
+   "blocked_scope": "Sin bloqueo. Penalizado solo por exposicion: se ve cuando un enlace esta mal escrito.",
+   "evidence": { "magic": ["reference/MAGIC_notfound_390x844.png", "reference/MAGIC_notfound_1440x900.png"], "v2": ["reference/V2_notfound_390x844.png", "reference/V2_notfound_1440x900.png"] },
+   "measured": { "390x844": { "magic": { "h1": "Esta pagina no existe", "navs": 1 }, "v2": { "h1": "404", "navs": 0 } } }
+  },
+  {
+   "AREA": "Navegacion movil",
+   "ROUTE": "todas",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "MEDIUM",
+   "WHY_OWNER_WILL_NOTICE": "En movil la barra inferior tiene cuatro destinos en V2 y cinco en Magic: falta OPIN. En la cabecera, el circulo de cuenta de V2 esta vacio.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Barra inferior: Ahora / Chat / Personas / Perfil (V2) frente a Ahora / OPIN / Chat / Personas / Perfil (Magic).",
+    "Sin avatar en la cabecera: circulo blanco vacio.",
+    "El contador de no leidos de la barra en V2 solo aparece en Chat; Magic lo reparte por destino.",
+    "Cabecera movil de V2 sin el segundo avatar del menu de cuenta."
+   ],
+   "EXPECTED_FILES": ["src/components/v2/layout/* (AppShell movil)"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "El destino OPIN y el avatar de cabecera dependen de AppShell y del contrato de identidad; el gate excluye AppShell.",
+   "evidence": { "magic": ["TOP1/MAGIC_390x844.png"], "v2": ["TOP1/V2_390x844.png"] }
+  },
+  {
+   "AREA": "Shell de escritorio (cabecera)",
+   "ROUTE": "todas",
+   "MAGIC_REFERENCE_AVAILABLE": "YES",
+   "OWNER_VISIBLE_DELTA": "MEDIUM",
+   "WHY_OWNER_WILL_NOTICE": "La cabecera de escritorio de V2 tiene cuatro destinos y la de Magic cinco; el menu de cuenta muestra «Mi cuenta» con un circulo vacio donde Magic muestra el nombre y el avatar.",
+   "BIGGEST_VISIBLE_DIFFERENCES": [
+    "Falta el destino OPIN en la barra superior.",
+    "Sin avatar de usuario: circulo blanco vacio en las 12 superficies auditadas.",
+    "Contadores de no leidos: solo en Chat; Magic reparte por destino.",
+    "Densidad de la cabecera identica (misma altura, mismo orden)."
+   ],
+   "EXPECTED_FILES": ["src/components/v2/layout/* (AppShell escritorio)"],
+   "VISUAL_CORRECTABLE_NOW": "NO",
+   "BLOCKED_BY_DATA": "NO",
+   "BLOCKED_BY_CONTRACT": "YES",
+   "SAFE_TO_IMPLEMENT": "NO",
+   "blocked_scope": "AppShell y destino OPIN fuera de alcance; el avatar exige foto de perfil real, no la del arnes.",
+   "evidence": { "magic": ["TOP1/MAGIC_1440x900.png"], "v2": ["TOP1/V2_1440x900.png"] }
+  }
+ ],
+ "counts": { "SURFACES_AUDITED": 14, "HIGH_VISIBLE": 5, "MEDIUM_VISIBLE": 6, "LOW_VISIBLE": 3 },
+ "top5": [
+  { "rank": 1, "area": "Ahora", "route": "/ahora", "delta": "HIGH", "why": "Primera pantalla y la que mas deltas correctibles concentra: vista previa del ultimo mensaje, hora, contador y posicion del punto de presencia." },
+  { "rank": 2, "area": "Perfil", "route": "/perfil", "delta": "HIGH", "why": "Identidad y album; contiene el unico defecto que ensena identificadores internos al owner (primary, extra-a, extra-b)." },
+  { "rank": 3, "area": "Notificaciones", "route": "/notificaciones", "delta": "HIGH", "why": "Se lee como texto plano: sin marca visible de no leida ni menu por fila, con tarjeta de permiso que compite con la lista." },
+  { "rank": 4, "area": "Ajustes / Privacidad", "route": "/ajustes/privacidad", "delta": "HIGH", "why": "Tres interruptores sin explicacion frente a cuatro explicados, sin enlaces legales y con dos secciones menos." },
+  { "rank": 5, "area": "Solicitudes", "route": "/chat/solicitudes", "delta": "MEDIUM", "why": "Falta el plazo de vencimiento (dato disponible) y el menu por fila; el mensaje citado queda bloqueado por contrato." }
+ ],
+ "excludedFromTop5": [
+  { "area": "Personas", "reason": "HIGH percibido, pero sin parte grande corregible: foto, edad, verificacion e interes mutuo dependen de datos y contrato." },
+  { "area": "Salas", "reason": "RoomVM no expone ultimo mensaje ni actividad: nada de la anatomia de Magic es calculable." },
+  { "area": "Fallback 404", "reason": "El mas corregible de los MEDIUM (cero bloqueos) pero el de menor exposicion; queda primero en la cola de correcciones." },
+  { "area": "Landing publica", "reason": "Las diferencias vienen de decisiones de copy ya aprobadas (P0 y SUP-NOLOGIN-01)." },
+  { "area": "Navegacion movil y shell de escritorio", "reason": "AppShell excluido por el gate; el destino OPIN es decision de producto." }
+ ],
+ "fixtureArtifactsNotDeltas": [
+  "Fotos desenfocadas / candados en Personas y circulos vacios en Perfil: el arnes captura con photo=blurred.",
+  "Salas: 4 de 8 y subtitulo repetido; Solicitudes: 2 filas y «hace 8 dias»: datos del fixture.",
+  "Ahora: «Tienes 3 conversaciones esperandote» y los nombres del fixture (Valentina, Camila) no son diferencia de diseno.",
+  "La marca: «Chactivo» en V2 frente a «Chatactivo» en el prototipo; V2 es el nombre correcto."
+ ],
+ "crossSurfaceObservations": [
+  "El destino OPIN falta en la barra superior de escritorio y en la barra inferior movil en las 12 superficies de la app (AppShell).",
+  "El avatar de cuenta nunca se renderiza: circulo blanco en cabecera de escritorio y movil.",
+  "En este informe no se cuenta ningun delta de 1-2 px, radio, sombra, tipografia menor ni espaciado micro."
+ ],
+ "integrity": {
+  "CODE_CHANGED": "NO",
+  "PRODUCTION_CHANGED": "NO",
+  "DEPLOY": "NO",
+  "writesOnCanonical": "ninguno: el gate solo lee y captura",
+  "c2SliceUnchanged": {
+   "src/components/v2/ui/StatePanel.tsx": "cdcd2cf6379e7d6b56a101e34f7b63e4b80f4fc33c11309cc00bcf24b6359c12",
+   "src/components/v2/views.tsx": "faf5d8f287a20f3bacf64202becbbac0792d580cde31716ce71bc107f38ad806",
+   "src/components/v2/SupportUnavailable.tsx": "6e02951f50ef310bcf7b24ab23d9ca1a90e2d612dfa01990efa84a738a6eaa4f",
+   "src/routes/legal/$slug.tsx": "6ff2010a7c1ae36b9eb07d97878f96ee995de3e0f2339e366c25fd5c259903ee"
+  },
+  "mapReferencedFiles": {
+   "src/routes/_app/ahora.tsx": "bd0b8c3619a9516040f5a025ca58cb7c105bf9bfa9c8ca72a24be444212928d9",
+   "src/routes/_app/perfil.tsx": "4a79686440bb2243e59b33498a418cebe441254a2de9de4762a63a4f2cde44a6",
+   "src/routes/_app/personas.tsx": "5dac4685d593557436492010fa5cb3f536fce5a2939aa96a0eb713f0ffee16f0",
+   "src/routes/_app/notificaciones.tsx": "c1a32cd64c0bea43d61d661bc6f7859de5fb8a2bd59db32fef429e86a5c867e4",
+   "src/routes/_app/chat/solicitudes.tsx": "311b8cf9f3719e9e5befd7f9941dfc08783d2aa86a496015ff5ea2ef94b21c52",
+   "src/routes/_app/chat/salas/index.tsx": "37b7a65dc34cbd74ccee328e461729a3ed3636dba8746d14f4dd08d75f306f19",
+   "src/routes/_app/ajustes/$section.tsx": "168387a1543ad3e6ac60e83bfcd8abe1299cbbdb4cc59a768c717b3d38e183e4",
+   "src/components/v2/AlbumPanel.tsx": "273b046195987e33d701a0c125d9558fe2e7487bc96187bc971f1e63cde99704",
+   "src/components/v2/notifications/NotificationFeed.tsx": "b3ad3523ceff5299e13863b20028b81e81b17859a032d964a26230014b3d5c35",
+   "src/contracts/models.ts": "807b010510699c9471a18f4a40269e2cbcaa16f842b4c333bc25ad87f2bc1cb7",
+   "src/routes/__root.tsx": "6b2373ac308f8ae0fdcbddfdb34dc2faa1c1ced66dec05a19c5f4ac0dc806cfa"
+  }
+ },
+ "ownerReviewUrls": [
+  { "area": "Ahora", "url": "http://127.0.0.1:4390/__review?embed=1&path=/ahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete", "http": 200 },
+  { "area": "Perfil", "url": "http://127.0.0.1:4390/__review?embed=1&path=/perfil&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete", "http": 200 },
+  { "area": "Notificaciones", "url": "http://127.0.0.1:4390/__review?embed=1&path=/notificaciones&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete", "http": 200 },
+  { "area": "Ajustes / Privacidad", "url": "http://127.0.0.1:4390/__review?embed=1&path=/ajustes/privacidad&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete", "http": 200 },
+  { "area": "Solicitudes", "url": "http://127.0.0.1:4390/__review?embed=1&path=/chat/solicitudes&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete", "http": 200 }
+ ]
+}

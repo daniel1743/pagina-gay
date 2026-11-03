@@ -261,14 +261,14 @@ const AnonymousForumPage = () => {
 
           {/* Banner Modo Máscara */}
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-            <div className="glass-effect rounded-2xl p-6 border-2 border-purple-500/50 bg-gradient-to-br from-purple-900/30 via-fuchsia-900/20 to-cyan-900/20 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-cyan-500/10 animate-pulse"></div>
+            <div className="glass-effect rounded-2xl p-6 border-2 border-purple-500/50 bg-gradient-to-br from-[#0D47B8]/30 via-[#1560EF]/20 to-[#0E50D0]/20 relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0D47B8]/10 via-transparent to-[#0E50D0]/10 animate-pulse"></div>
               <div className="relative z-10 flex items-start gap-4">
-                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center shadow-2xl">
+                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-[#0D47B8] to-[#0E50D0] flex items-center justify-center shadow-2xl">
                   <span className="text-3xl">👻</span>
                 </div>
                 <div className="flex-1">
-                  <h2 className="text-xl font-extrabold bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent flex items-center gap-2">
+                  <h2 className="text-xl font-extrabold bg-gradient-to-r from-[#0D47B8] via-[#1560EF] to-[#0E50D0] bg-clip-text text-transparent flex items-center gap-2">
                     <Shield className="w-5 h-5 text-purple-400" /> 🔒 MODO MÁSCARA ACTIVO
                   </h2>
                   <p className="text-gray-200 mt-1">Aquí nadie sabe quién eres. Tu nombre es <span className="font-bold text-cyan-300">'Usuario X'</span>.</p>
@@ -281,7 +281,7 @@ const AnonymousForumPage = () => {
           <AnimatePresence>
             {showChatBanner && (
               <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="relative mb-8">
-                <div className="bg-gradient-to-r from-[#E4007C] via-purple-600 to-cyan-500 p-1 rounded-2xl">
+                <div className="bg-gradient-to-r from-[#1560EF] via-[#0D47B8] to-[#0E50D0] p-1 rounded-2xl">
                   <div className="bg-card rounded-xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex-1 text-center md:text-left">
                       <h2 className="text-2xl font-extrabold text-white mb-2">¡Chatea en Tiempo Real!</h2>

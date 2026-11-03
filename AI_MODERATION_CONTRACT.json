@@ -1,0 +1,89 @@
+{
+  "contract_version": "1.0.0",
+  "task": "CHACTIVO_V2_AI_SERVER_ADAPTER_AND_CLEAN_DEPLOYMENT_PREFLIGHT",
+  "endpoint_id": "ai-moderate",
+  "transport": { "method": "POST", "path": "/functions/v1/ai-moderate", "content_type": "application/json", "cors_allowlist": ["https://chactivo.com"] },
+  "authentication": {
+    "required": true,
+    "scheme": "Authorization: Bearer <Supabase access token>",
+    "verification": "supabase.auth.getUser() with the caller token",
+    "unauthenticated_status": 401,
+    "body_on_failure": { "error": "unauthorized" }
+  },
+  "payload": {
+    "allowed_fields": ["text", "context_type", "client_request_id"],
+    "rejects_unknown_fields": true,
+    "text_max_length": 2000,
+    "text_max_length_justification": "The chat composer caps input at 500 characters (ChatInput maxLength=500). 2000 gives 4x headroom for private/assistant paths while bounding tokens (~600) and latency.",
+    "payload_max_bytes": 8192,
+    "payload_max_bytes_justification": "2000 chars at worst-case 3 bytes/char (UTF-8) = 6000 bytes, plus JSON keys, context and request id overhead; 8192 keeps a single hard limit without truncating valid input.",
+    "context_type_allowed": ["public_chat", "private_chat", "profile"],
+    "client_request_id": { "required": false, "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+  },
+  "rate_limits": {
+    "per_user_per_minute": 20,
+    "per_user_per_day": 300,
+    "exceeded_status": 429,
+    "retry_after_header": "Retry-After",
+    "implementation": "in-memory sliding window per instance (preflight); optional strict Postgres limiter in rate_limit.sql (DRAFT, not applied)"
+  },
+  "response": {
+    "allowed_fields": ["decision", "confidence_band", "reason_code", "provider_used", "degraded"],
+    "decision_values": ["allow", "block", "review_required"],
+    "confidence_band_values": ["high", "medium", "low"],
+    "reason_codes": ["none", "sexual_minor", "violence", "hate", "drugs", "external_contact", "coercion", "harassment", "spam", "other"],
+    "provider_used_values": ["deepseek", "openai", null],
+    "forbidden_in_response": ["provider raw response", "provider credentials", "internal stack traces", "user message echo"]
+  },
+  "status_codes": {
+    "200": "decision returned",
+    "400": "invalid_json | invalid_payload (reason_code detail)",
+    "401": "unauthorized",
+    "403": "origin_not_allowed",
+    "405": "method_not_allowed",
+    "413": "payload_too_large",
+    "429": "rate_limited",
+    "500": "internal_error"
+  },
+  "provider_strategy": {
+    "primary": "deepseek",
+    "fallback": "openai",
+    "qwen": { "status": "OPTIONAL_FUTURE", "reintroduced": false, "rule": "Only with explicit product/cost justification; not reintroduced because legacy code contained it." },
+    "credentials_server_only": ["DEEPSEEK_API_KEY", "OPENAI_API_KEY"],
+    "forbidden_client_names": ["VITE_DEEPSEEK_API_KEY", "VITE_OPENAI_API_KEY", "VITE_QWEN_API_KEY"]
+  },
+  "degradation_model": {
+    "approved_choice": "fail_closed_with_retry_message",
+    "scope": "ambiguous band only; the local hard-block band is unchanged and independent of remote AI",
+    "client_behaviour": {
+      "decision_allow": "message stands",
+      "decision_block": "message removed, escalation/strike applies (existing local escalation)",
+      "decision_review_required": "message removed with a neutral retry message, no strike, no mute",
+      "transport_or_auth_failure": "same as review_required (message removed, neutral retry message)",
+      "internal_client_error": "same as review_required"
+    },
+    "rejected_alternatives": [
+      { "option": "allow_with_reduced_confidence_and_server_event", "reason": "Requires telemetry plus an operator to act; with a solo maintainer it degrades into silent allow in practice." },
+      { "option": "queue_for_later_review", "reason": "Needs storage, reviewer workflow and retention policy; highest operational cost and no reviewer capacity today." }
+    ],
+    "criteria_assessment": {
+      "user_experience": "Only ambiguous messages are affected; the user gets an explicit retry message instead of a silent post-send deletion with no explanation.",
+      "abuse_risk": "Lowest of the three: ambiguity never becomes 'allowed because the provider failed'.",
+      "operational_simplicity": "No new storage, no queue, no reviewer dashboard; reuses the existing post-send removal path.",
+      "solo_maintainer_fit": "Fits: one code path, one message, no background jobs."
+    },
+    "documented_tradeoff": "A user hitting provider downtime loses the ambiguous message and must resend. Accepted to avoid silent fail-open.",
+    "explicitly_not_preserved": "The previous silent FAIL_OPEN behaviour (safe:true on failure) is removed and is not approved."
+  },
+  "local_hard_block_preserved": {
+    "module": "src/services/moderationAIService.js",
+    "mechanism": "analyzeLocalRisk -> directBlock (score >= 6 with a block route) -> applyEscalation",
+    "depends_on_remote_ai": false,
+    "changed_by_this_packet": false
+  },
+  "logging_policy": {
+    "allowed": ["request_id", "user_id", "provider", "latency_ms", "result", "reason_code", "error_class"],
+    "forbidden": ["user message text", "provider credentials", "Authorization header", "provider response body", "stack traces to client"],
+    "verified_by_tests": true
+  }
+}

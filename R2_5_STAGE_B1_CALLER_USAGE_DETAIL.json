@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED_BY_CONTRACT",
+  "adapter_implemented": true,
+  "callers": {
+    "people.list": "BLOCKED: safe RPC has no list/search/pagination endpoint",
+    "profile.get": "ADAPTER_READY_BUT_NOT_WIRED",
+    "profile.getOwn": "PRESERVE_SELF_ONLY_PATH_REVIEW",
+    "ahora.getSummary": "ADAPTER_READY_BUT_RAW_CALLER_REMAINS",
+    "privateChat.list": "BLOCKED: batch hydration requires IDs and visibility semantics",
+    "historical_author": "BLOCKED: raw relation embedding remains"
+  },
+  "realtime": "DEFERRED_RUNTIME_QA"
+}

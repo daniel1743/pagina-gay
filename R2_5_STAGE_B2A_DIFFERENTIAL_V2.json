@@ -1,0 +1,45 @@
+{
+  "artifact": "R2_5_STAGE_B2A_DIFFERENTIAL_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "method": "The frozen B4 candidate body was installed unchanged under the name public.b4_probe_top_participants (renamed only), and compared against V2 on identical fixtures inside a single transaction.",
+  "probe_source": "R2_5_STAGE_B4_SAFE_TOP_PARTICIPANTS_LOCAL.sql (frozen candidate, sha256 d44ad275be8beffdbe5b18af0987f8ad9c681c154fe1efb8407136517f563a1a)",
+  "probe_function_sha256": "6c7da76b8f9945b275de49ab3baa759cb749f33e30d41efc9f4c38bf7aa97292",
+  "checks": [
+    {
+      "name": "diff_all_active_world_identical",
+      "ok": true,
+      "detail": "rows: 6 vs 6; full row+ordinality set equality"
+    },
+    {
+      "name": "diff_empty_room_identical",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "diff_limit_zero_matches_first_active_row",
+      "ok": true,
+      "detail": "clamp to 1: V2 returns the first active row; the probe reaches an inactive row first, which is the excluded delta"
+    },
+    {
+      "name": "diff_relative_order_unchanged",
+      "ok": true,
+      "detail": "same membership sequence, so ranking and both tie-breaks are untouched"
+    },
+    {
+      "name": "diff_removed_rows_are_exactly_the_inactive_ones",
+      "ok": true,
+      "detail": "probe rows minus V2 rows = {golf, juliet}, the only inactive profiles with fresh presence"
+    },
+    {
+      "name": "diff_v2_equals_probe_minus_inactive_rows",
+      "ok": true,
+      "detail": "multiset equality over all seven output columns"
+    }
+  ],
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "conclusion": "With no inactive profiles the two bodies are identical row for row, including output order and ordinality. With inactive profiles present, V2 equals the probe minus exactly those rows, in the same relative order; the retired-browser ranking of the remaining rows is unchanged.",
+  "verdict": "SEMANTIC_DELTA_CONFINED"
+}

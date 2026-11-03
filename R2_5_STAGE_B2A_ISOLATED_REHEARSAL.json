@@ -1,0 +1,66 @@
+{
+  "artifact": "R2_5_STAGE_B2A_ISOLATED_REHEARSAL",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "cluster": {
+    "engine": "PostgreSQL 17.11 (server_version_num 170011)",
+    "binaries": "C:/Users/Lenovo/PostgreSQL/17/bin",
+    "data_dir": "C:/Users/Lenovo/AppData/Local/Temp/r25b2a-work/pgdata",
+    "port": 55432,
+    "database": "r25b2a",
+    "init": "initdb -U postgres -A trust -E UTF8 --no-locale",
+    "production_untouched": true
+  },
+  "local_binding": {
+    "reason": "database name, server_version_num and relation OIDs are environment constants; everything else must stay byte-identical",
+    "substitutions": [
+      [
+        "current_database() <> 'postgres'",
+        "current_database() <> 'r25b2a'"
+      ],
+      [
+        "current_setting('server_version_num') <> '170006'",
+        "current_setting('server_version_num') <> '170011'"
+      ],
+      [
+        "to_regclass('public.profiles')::oid <> 17608",
+        "to_regclass('public.profiles')::oid <> 16414"
+      ],
+      [
+        "to_regclass('public.room_presence')::oid <> 18284",
+        "to_regclass('public.room_presence')::oid <> 16425"
+      ],
+      [
+        "to_regclass('public.blocks')::oid <> 18316",
+        "to_regclass('public.blocks')::oid <> 16434"
+      ],
+      [
+        "to_regclass('public.messages')::oid <> 17508",
+        "to_regclass('public.messages')::oid <> 16439"
+      ]
+    ],
+    "diff_line_count": 2,
+    "note": "A line diff of production vs local binding shows exactly two changed lines, both containing only the six constants above."
+  },
+  "schema_reconstructed": [
+    "public.profiles, public.room_presence, public.blocks, public.messages with RLS enabled",
+    "public.users (PUBLIC_USERS_P0) with no client-role privilege",
+    "public.private_messages, public.private_requests, public.notifications with the privilege shape the guards assert",
+    "policies profiles_public_read and room_presence_select_public; trigger profiles_protect_system_fields",
+    "the six captured production functions plus the R2_2 one-uuid helper, recreated byte-exactly from their captured definitions",
+    "auth.uid() mapped to a settable JWT claim (name parity only; no graded function reads its body)"
+  ],
+  "cycle": {
+    "apply_1": "COMMIT — every pre and post guard passed",
+    "poststate_apply_1": {
+      "r25_safe_profile_list(uuid,text,text,text,uuid,integer)": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "r25_safe_top_participants(uuid,text,integer)": "27ac4e419903023e2956c520f035e72ba06f71d3b190c5ffec398fca295803e7"
+    },
+    "rollback": "COMMIT — both surfaces dropped, Stage A intact, raw policy intact",
+    "apply_2": "COMMIT — same poststate fingerprints reproduced",
+    "poststate_apply_2": {
+      "r25_safe_profile_list(uuid,text,text,text,uuid,integer)": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "r25_safe_top_participants(uuid,text,integer)": "27ac4e419903023e2956c520f035e72ba06f71d3b190c5ffec398fca295803e7"
+    }
+  },
+  "verdict": "REHEARSAL_PASS"
+}

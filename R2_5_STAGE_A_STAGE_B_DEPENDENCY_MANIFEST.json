@@ -1,0 +1,62 @@
+{
+  "status": "REFERENCE_ONLY_NOT_EXECUTED",
+  "stage": "B_CALLER_MIGRATION_DEPLOYMENT",
+  "production_changes": 0,
+  "callers": [
+    {
+      "name": "people.list",
+      "current": "adapter/query port",
+      "future": "r25_safe_profile_read",
+      "payload": [
+        "id",
+        "username",
+        "display_name",
+        "avatar_url",
+        "pronouns",
+        "age_range",
+        "city",
+        "bio",
+        "interests"
+      ]
+    },
+    {
+      "name": "profile.get",
+      "current": "profile adapter",
+      "future": "r25_safe_profile_read",
+      "payload": "safe profile including optional city"
+    },
+    {
+      "name": "profile.getOwn",
+      "current": "own profile adapter",
+      "future": "r25_safe_profile_read",
+      "payload": "safe profile including city"
+    },
+    {
+      "name": "ahora.getSummary",
+      "current": "raw room_presence caller",
+      "future": "r25_safe_presence_read",
+      "payload": [
+        "user_id",
+        "presence_state"
+      ]
+    },
+    {
+      "name": "privateChat.list",
+      "current": "raw profile/presence hydration",
+      "future": "safe adapters",
+      "payload": "safe profile + derived presence"
+    },
+    {
+      "name": "historical author adapter",
+      "current": "raw author hydration",
+      "future": "safe profile adapter",
+      "payload": "safe author projection"
+    }
+  ],
+  "requirements": [
+    "deploy adapter after Stage A poststate PASS",
+    "validate cursor/order/error contracts",
+    "run HTTP/Auth/JWT and caller regression QA",
+    "do not revoke raw reads in Stage B"
+  ]
+}

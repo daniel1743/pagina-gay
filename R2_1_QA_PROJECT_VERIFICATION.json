@@ -1,0 +1,90 @@
+{
+ "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_EXECUTION_PREFLIGHT",
+ "mode": "QA_IDENTITY_VERIFICATION_BEFORE_MUTATION",
+ "date": "2026-10-22",
+ "proposed_qa_ref": "tjigzcyoogmvdkivypym",
+ "proposed_by": "packet text; also present as VITE_SUPABASE_URL in the 'generador de QR' workspace .env.qa",
+ "verification_started_utc": "2026-10-22T21:02:00Z",
+ "verification_finished_utc": "2026-10-22T21:04:06Z",
+ "methods": [
+  {
+   "method": "supabase projects list",
+   "scope": "authenticated CLI inventory",
+   "exit_code": 0,
+   "result": [
+    {
+     "org_id": "gvrxqgvvrbafsxatlmev",
+     "ref": "mlinfiuhkxdhlveflbkj",
+     "name": "codigos qr",
+     "region": "us-east-2",
+     "linked": false
+    },
+    {
+     "org_id": "ulghgulxktbtoipdewyn",
+     "ref": "uvggszuvxdrdbaaedqyr",
+     "name": "chactivo",
+     "region": "us-east-2",
+     "linked": true
+    },
+    {
+     "org_id": "ulghgulxktbtoipdewyn",
+     "ref": "ybvhmbokwobvcrwffwyt",
+     "name": "chat de mascotas",
+     "region": "West US (Oregon)",
+     "linked": false
+    }
+   ],
+   "match_for_proposed_ref": false
+  },
+  {
+   "method": "supabase projects api-keys --project-ref tjigzcyoogmvdkivypym",
+   "scope": "authenticated read-only management call",
+   "exit_code": 1,
+   "stdout_bytes": 0,
+   "stderr_redacted": "unexpected get api keys status 404: {\"message\":\"Resource has been removed\"}",
+   "secrets_printed": false,
+   "match_for_proposed_ref": false
+  },
+  {
+   "method": "read .env.qa identity labels only",
+   "scope": "workspace 'generador de QR'; no secret values read or printed",
+   "observed_non_secret_labels": {
+    "VITE_SUPABASE_URL_ref": "tjigzcyoogmvdkivypym",
+    "QA_PROJECT_NAME": "cripqer-qa",
+    "QA_ORGANIZATION_ID": "gvrxqgvvrbafsxatlmev",
+    "QA_REGION": "us-east-1",
+    "PRODUCTION_PROJECT_REF": "mlinfiuhkxdhlveflbkj"
+   },
+   "match_for_chactivo_qa": false
+  }
+ ],
+ "findings": [
+  "The proposed ref is absent from the authenticated project inventory.",
+  "The management API reports the ref as removed (HTTP 404 'Resource has been removed').",
+  "The organization named in .env.qa (gvrxqgvvrbafsxatlmev) contains only the project 'codigos qr' (mlinfiuhkxdhlveflbkj), which the same env file labels as its production ref.",
+  "No project named 'cripqer-qa' exists in the authenticated inventory.",
+  "The env file is not a Chactivo QA environment: its production ref belongs to a different product, and its organization does not contain the Chactivo project (ulghgulxktbtoipdewyn / uvggszuvxdrdbaaedqyr).",
+  "No Chactivo non-production project is present in the authenticated inventory; the only Chactivo project is the production project."
+ ],
+ "conclusion": {
+  "qa_identity_status": "NOT_PROVEN",
+  "qa_identity_refuted": true,
+  "qa_mutation_authorized": false,
+  "qa_mutation_performed": false,
+  "qa_connection_attempted": false,
+  "qa_schema_compared": false,
+  "decision": "STOP_QA_MUTATION",
+  "substitute": "Exact isolated PostgreSQL reproduction on 127.0.0.1 (ephemeral cluster, bootstrap-trust loopback only), using the same mutation and assertion SQL with only the destination identity, full prestate hash and invariant hash rebound. See R2_1_ISOLATED_TEST_RESULTS.json and R2_1_EXECUTION_PREFLIGHT_REPORT.md."
+ },
+ "security": {
+  "credentials_printed": false,
+  "database_urls_printed": false,
+  "api_keys_returned": false,
+  "production_connection_during_qa_verification": false
+ },
+ "evidence": {
+  "cli_inventory_transcript": "captured in this report from the command output; no secrets",
+  "api_keys_probe_stderr_redacted": "unexpected get api keys status 404: {\"message\":\"Resource has been removed\"}",
+  "env_file": ".env.qa (labels only; secrets not read into evidence)"
+ }
+}

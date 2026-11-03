@@ -33,7 +33,7 @@ const NotificationPrompt = ({ minUsers = 10, currentUsers = 0, countryName = "tu
             </div>
             <button 
               onClick={() => setShow(false)} 
-              className="absolute -top-2 -right-2 bg-gray-700 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-gray-600"
+              className="absolute -top-2 -right-2 bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-gray-600"
             >
               ✕
             </button>

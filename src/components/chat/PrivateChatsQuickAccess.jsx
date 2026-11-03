@@ -121,7 +121,7 @@ export default function PrivateChatsQuickAccess() {
           className="flex w-full items-center justify-between px-3 py-3 text-left"
         >
           <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-900">
-            <MessageCircle className="h-4 w-4 text-[#1473E6]" />
+            <MessageCircle className="h-4 w-4 text-[#1560EF]" />
             Conecta reciente
             <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full border border-sky-100 bg-sky-50 px-1.5 text-[11px] font-semibold text-sky-700">
               {mergedChats.length}
@@ -146,7 +146,7 @@ export default function PrivateChatsQuickAccess() {
                     key={itemKey || `${partnerName}-${recentChat.lastMessageAt || 0}`}
                     className="group flex items-center gap-2 rounded-[18px] border border-slate-200 bg-white px-2.5 py-2.5 transition-colors hover:bg-slate-50"
                   >
-                    <Avatar className="h-9 w-9 ring-1 ring-[#1473E6]/14">
+                    <Avatar className="h-9 w-9 ring-1 ring-[#1560EF]/14">
                       <AvatarImage src={partnerAvatar} alt={partnerName} />
                       <AvatarFallback className="bg-slate-50 text-slate-700 text-xs">
                         {(partnerName || 'U').slice(0, 2).toUpperCase()}

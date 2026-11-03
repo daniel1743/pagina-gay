@@ -1,0 +1,167 @@
+{
+  "stage": "R2_5_STAGE_B4",
+  "mode": "LOCAL_ISOLATED",
+  "port": 55432,
+  "startedAt": "2026-10-24T14:44:24.465Z",
+  "cases": [
+    {
+      "case": "baseline-ranking",
+      "expectedDivergence": null,
+      "status": "PASS",
+      "legacyOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000002",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003"
+      ],
+      "safeRpcOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000002",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003"
+      ],
+      "orderMatches": true,
+      "countsMatch": true,
+      "forbiddenFieldsAbsent": true,
+      "intentionalDivergenceApplied": false
+    },
+    {
+      "case": "two-minute-boundary-full-list",
+      "expectedDivergence": null,
+      "status": "PASS",
+      "legacyOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000002",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003",
+        "aaaaaaaa-0000-0000-0000-00000000000a",
+        "aaaaaaaa-0000-0000-0000-00000000000c",
+        "11111111-1111-1111-1111-111111111111"
+      ],
+      "safeRpcOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000002",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003",
+        "aaaaaaaa-0000-0000-0000-00000000000a",
+        "aaaaaaaa-0000-0000-0000-00000000000c",
+        "11111111-1111-1111-1111-111111111111"
+      ],
+      "orderMatches": true,
+      "countsMatch": true,
+      "forbiddenFieldsAbsent": true,
+      "intentionalDivergenceApplied": false
+    },
+    {
+      "case": "viewer-blocks-active-participant",
+      "expectedDivergence": "bilateral block filter is a new owner-approved privacy filter; the RPC must exclude the blocked user",
+      "status": "PASS",
+      "legacyOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003",
+        "aaaaaaaa-0000-0000-0000-00000000000a"
+      ],
+      "safeRpcOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003",
+        "aaaaaaaa-0000-0000-0000-00000000000a"
+      ],
+      "orderMatches": true,
+      "countsMatch": true,
+      "forbiddenFieldsAbsent": true,
+      "intentionalDivergenceApplied": true
+    },
+    {
+      "case": "active-participant-blocks-viewer",
+      "expectedDivergence": "bilateral block filter is a new owner-approved privacy filter; the RPC must exclude the blocked user",
+      "status": "PASS",
+      "legacyOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003",
+        "aaaaaaaa-0000-0000-0000-00000000000a"
+      ],
+      "safeRpcOrder": [
+        "aaaaaaaa-0000-0000-0000-000000000001",
+        "aaaaaaaa-0000-0000-0000-000000000004",
+        "aaaaaaaa-0000-0000-0000-000000000005",
+        "aaaaaaaa-0000-0000-0000-000000000009",
+        "aaaaaaaa-0000-0000-0000-000000000003",
+        "aaaaaaaa-0000-0000-0000-00000000000a"
+      ],
+      "orderMatches": true,
+      "countsMatch": true,
+      "forbiddenFieldsAbsent": true,
+      "intentionalDivergenceApplied": true
+    },
+    {
+      "case": "viewer-id-must-match-auth-uid",
+      "status": "PASS",
+      "returnedRows": 0
+    },
+    {
+      "case": "unauthenticated-returns-nothing",
+      "status": "PASS",
+      "returnedRows": 0
+    },
+    {
+      "case": "result-limit-clamping",
+      "status": "PASS",
+      "limit1": 1,
+      "limit0": 1,
+      "limit999": 7
+    },
+    {
+      "case": "function-privileges-and-result-contract",
+      "status": "PASS"
+    }
+  ],
+  "reference": {
+    "hiddenProfileExcluded": true,
+    "guestExcluded": true,
+    "offlineHeavyAuthorExcluded": true,
+    "otherRoomIgnored": true,
+    "edgeInsideIncluded": true,
+    "edgeExactIncluded": true,
+    "edgeOutsideExcluded": true,
+    "edgeExactIncludedInTop6": false,
+    "deletedAndOldMessagesIgnored": true,
+    "messageWindowRespected": true
+  },
+  "privileges": {
+    "anon": false,
+    "authenticated": true,
+    "serviceRole": true,
+    "securityDefiner": true,
+    "searchPathPinned": true,
+    "resultColumns": "TABLE(id uuid, username text, avatar_url text, city text, messages_count integer, activity_score integer, presence_state text)"
+  },
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "verdict": "PARITY_PASS"
+  },
+  "finishedAt": "2026-10-24T14:44:36.448Z",
+  "isolatedCluster": {
+    "tempDirRemoved": true,
+    "port": 55432,
+    "productionTouched": false
+  }
+}

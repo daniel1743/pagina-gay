@@ -1,0 +1,9 @@
+{
+  "status": "LOCAL_PAYLOAD_MINIMIZATION_DESIGN",
+  "profile_public": {"allow": ["id", "username", "display_name", "avatar_url", "pronouns", "age_range", "bio", "interests"], "deny": ["last_seen_at", "role", "verified", "verified_state", "is_guest", "is_premium", "is_active", "updated_at"]},
+  "profile_self": {"allow": ["own editable fields", "own account fields when required"], "deny": ["other user private fields"]},
+  "presence_cross_user": {"allow": ["user_id", "presence_state"], "presence_state": ["ACTIVE_NOW", "ACTIVE_RECENTLY", "NO_STATUS"], "deny": ["last_seen_at", "in_private_with", "raw internal state", "comuna", "badges"]},
+  "block_rule": "deny if either direction exists",
+  "caller_migration": "central adapter/query layer",
+  "qa_status": "pending local execution"
+}

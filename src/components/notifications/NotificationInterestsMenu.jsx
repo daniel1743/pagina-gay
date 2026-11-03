@@ -134,7 +134,7 @@ const NotificationInterestsMenu = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="relative rounded-2xl text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0"
+          className="relative rounded-2xl text-muted-foreground hover:text-foreground hover:bg-canvas min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0"
           aria-label="Configurar avisos por intereses"
           title="Avisos por intereses"
         >

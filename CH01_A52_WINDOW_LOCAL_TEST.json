@@ -1,0 +1,146 @@
+{
+  "total": 12,
+  "passed": 12,
+  "results": [
+    {
+      "name": "fail-run-exit",
+      "ok": true,
+      "detail": {
+        "status": 6,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "fail-status",
+      "ok": true,
+      "detail": {
+        "status": "CH01_A52_WINDOW_A_FAILED",
+        "error": "APPLY_FAILED",
+        "artifactHashes": {},
+        "applyExit": 3,
+        "applied": false,
+        "freezeElapsedSeconds": 4,
+        "freezeRestored": true,
+        "restoreExit": 0,
+        "restoreState": {
+          "restoredAt": "2026-10-20T15:29:33.004Z",
+          "aclIdentical": true,
+          "guardGone": {
+            "trigger": true,
+            "function": true,
+            "schema_usage": true,
+            "messages_insert": true,
+            "profiles_insert": true
+          },
+          "writesRestored": true
+        },
+        "aclIdentical": true,
+        "markerGone": true,
+        "remoteMutations": 0,
+        "finishedAt": "2026-10-20T15:29:33.023Z",
+        "rollbackCommand": null
+      }
+    },
+    {
+      "name": "fail-restore-acl",
+      "ok": true,
+      "detail": {
+        "restoredAt": "2026-10-20T15:29:33.004Z",
+        "aclIdentical": true,
+        "guardGone": {
+          "trigger": true,
+          "function": true,
+          "schema_usage": true,
+          "messages_insert": true,
+          "profiles_insert": true
+        },
+        "writesRestored": true
+      }
+    },
+    {
+      "name": "fail-marker-removed",
+      "ok": true
+    },
+    {
+      "name": "fail-signup-restored",
+      "ok": true,
+      "detail": {
+        "status": 0,
+        "counts": "1/1"
+      }
+    },
+    {
+      "name": "ok-run-exit",
+      "ok": true,
+      "detail": {
+        "status": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "ok-status",
+      "ok": true,
+      "detail": {
+        "status": "CH01_A52_WINDOW_A_PASS",
+        "artifactHashes": {},
+        "applyExit": 0,
+        "applied": true,
+        "freezeElapsedSeconds": 4,
+        "freezeRestored": true,
+        "restoreExit": 0,
+        "restoreState": {
+          "restoredAt": "2026-10-20T15:29:45.202Z",
+          "aclIdentical": true,
+          "guardGone": {
+            "trigger": true,
+            "function": true,
+            "schema_usage": true,
+            "messages_insert": true,
+            "profiles_insert": true
+          },
+          "writesRestored": true
+        },
+        "aclIdentical": true,
+        "markerGone": true,
+        "remoteMutations": "DDL_ONLY_STEP2",
+        "finishedAt": "2026-10-20T15:29:45.229Z"
+      }
+    },
+    {
+      "name": "ok-restore-acl",
+      "ok": true,
+      "detail": {
+        "restoredAt": "2026-10-20T15:29:45.202Z",
+        "aclIdentical": true,
+        "guardGone": {
+          "trigger": true,
+          "function": true,
+          "schema_usage": true,
+          "messages_insert": true,
+          "profiles_insert": true
+        },
+        "writesRestored": true
+      }
+    },
+    {
+      "name": "ok-marker-removed",
+      "ok": true
+    },
+    {
+      "name": "stale-run",
+      "ok": true,
+      "detail": {
+        "activate": 0,
+        "stale": 0
+      }
+    },
+    {
+      "name": "stale-marker-removed",
+      "ok": true
+    },
+    {
+      "name": "stale-restored",
+      "ok": true
+    }
+  ]
+}

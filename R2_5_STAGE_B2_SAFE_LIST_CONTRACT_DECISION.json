@@ -1,0 +1,17 @@
+{
+  "status":"R2_5_STAGE_B2_AWAITING_EXPLICIT_OWNER_BACKEND_CONTRACT_APPROVAL",
+  "project_ref":"uvggszuvxdrdbaaedqyr",
+  "proposal":"SAFE_PROFILE_LIST_GATEWAY",
+  "provisional_rpc":"r25_safe_profile_list",
+  "current_single_subject_rpc":"r25_safe_profile_read(uuid,uuid)",
+  "production_mutations":0,
+  "production_deploy":false,
+  "raw_reads_retired":false,
+  "approval_received":false,
+  "implementation_started":false,
+  "stage_c_authorized":false,
+  "forbidden_fields":["comuna","GPS","exact_location","last_seen_at","in_private_with","raw_presence","private_fields","moderation_fields","security_fields"],
+  "required_server_rules":["profile_visible","bilateral_block_exclusion","explicit_allowlist","safe_search","deterministic_order","pagination"],
+  "blocked_callers":["people.list","discovery","top_participants"],
+  "preserved_targets":{"profile.get":"r25_safe_profile_read","ahora.getSummary":"r25_safe_presence_read","profile.getOwn":"self_only_review"}
+}

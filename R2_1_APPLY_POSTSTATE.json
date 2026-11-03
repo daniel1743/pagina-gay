@@ -1,0 +1,177 @@
+{
+  "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_PRODUCTION_APPLY",
+  "owner": "Daniel",
+  "phase": "R2_1",
+  "mode": "AUTHORIZED_PRODUCTION_APPLY",
+  "date_local": "2026-10-22, America/Santiago",
+  "project": {
+    "ref": "uvggszuvxdrdbaaedqyr",
+    "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+    "status": "ACTIVE_HEALTHY",
+    "identity_proven_by": "Authenticated GET /v1/projects/uvggszuvxdrdbaaedqyr plus the candidate's own exact destination guard"
+  },
+  "authorization": {
+    "status": "AUTHORIZED",
+    "scope": "Apply ONLY the exact candidate whose SHA-256 is 5dd4dafcb3962fd47a9e153aa3f2c8c0e965e8e21e0d70b6770617e5a0e3028d",
+    "rollback_authorized": false
+  },
+  "candidate": {
+    "file": "R2_1_NOTIFICATION_LOCKDOWN_EXECUTION_CANDIDATE.sql",
+    "sha256": "5dd4dafcb3962fd47a9e153aa3f2c8c0e965e8e21e0d70b6770617e5a0e3028d",
+    "bytes": 32740,
+    "verified_before_apply": true,
+    "query_sha256_sent": "5dd4dafcb3962fd47a9e153aa3f2c8c0e965e8e21e0d70b6770617e5a0e3028d",
+    "verified_after_apply": true,
+    "regenerated_or_modified": false
+  },
+  "rollback": {
+    "file": "R2_1_NOTIFICATION_LOCKDOWN_ROLLBACK_CANDIDATE.sql",
+    "sha256": "7303474be1d8af1afd9df373f97974b36cb1e91dbddd8d5928499cc1bd534305",
+    "authorized": false,
+    "executed": false
+  },
+  "preflight_reused": {
+    "report": "R2_1_PREFLIGHT_REPORT.md",
+    "report_sha256": "3467b1bea78d1e19fac242a782f991dadf7a9bc73cd41ae781158032a477ff7c",
+    "candidate_hashes": "R2_1_CANDIDATE_HASHES.json",
+    "candidate_hashes_sha256": "1c8b409f63881be4e8f0332e97bb44f8eed7c5f86db108bcda3a9e4bf7a9725c",
+    "fresh_prestate": "R2_1_FRESH_PRESTATE.json",
+    "fresh_prestate_sha256": "57e713282d024190deb9a02ae8e30cafb389301de08cfffe5a564e6033b1f550",
+    "isolated_test_results": "R2_1_ISOLATED_TEST_RESULTS.json",
+    "isolated_test_results_sha256": "8aad27acb21c3576919f2c2095435cdf593518fb0faabfdb01969ba5b3824fcf",
+    "rebuilt_or_rewritten": false
+  },
+  "prestate": {
+    "captured_at": "2026-10-22T20:56:01.100454+00:00",
+    "endpoint": "POST /v1/projects/uvggszuvxdrdbaaedqyr/database/query/read-only",
+    "session": "supabase_read_only_user, transaction_read_only=on",
+    "catalog_sha256": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+    "invariant_sha256": "c10cdce080cb02f4b7c2228ca8efce533da6791f4754329bf83b6e6b69288125",
+    "matches_reviewed_preflight_catalog_exactly": true,
+    "checks": "30/30 PASS"
+  },
+  "execution": {
+    "single_attempt": true,
+    "attempts": 1,
+    "automatic_retry": false,
+    "endpoint": "POST /v1/projects/uvggszuvxdrdbaaedqyr/database/query",
+    "read_only_parameter": false,
+    "http_status": 201,
+    "transaction_id": "1480",
+    "request_started_at": "2026-10-22T20:57:23.144492+00:00",
+    "response_received_at": "2026-10-22T20:57:23.953439+00:00",
+    "packet_receipt": {
+      "packet": "R2_1",
+      "phase": "poststate_assertions_passed_precommit",
+      "database": "postgres",
+      "target_oid": "17529",
+      "server_time": "2026-10-22T20:57:24.141383+00:00",
+      "transaction_id": "1480"
+    },
+    "automatic_rollback_executed": false
+  },
+  "poststate": {
+    "state": "R2_1_POSTSTATE_PASS",
+    "independent_read_only_recaptures": 3,
+    "recapture_1": {
+      "captured_at": "2026-10-22T20:57:33.936932+00:00",
+      "catalog_sha256": "9229ddd904fcf71be8a04ce802b27d490acca175988c0c69b03c5b9499251a45",
+      "invariant_sha256": "c10cdce080cb02f4b7c2228ca8efce533da6791f4754329bf83b6e6b69288125",
+      "checks": "65/65 PASS"
+    },
+    "recapture_3": {
+      "captured_at": "2026-10-22T20:59:51.185821+00:00",
+      "catalog_sha256": "9229ddd904fcf71be8a04ce802b27d490acca175988c0c69b03c5b9499251a45",
+      "invariant_sha256": "c10cdce080cb02f4b7c2228ca8efce533da6791f4754329bf83b6e6b69288125",
+      "checks": "65/65 PASS"
+    },
+    "catalog_identical_across_recaptures": true,
+    "candidate_invariant_reproduced": true,
+    "catalog_changed_by_commit": true
+  },
+  "exact_effect": {
+    "dropped_policy": {
+      "name": "Anyone can create notifications",
+      "oid": "17557",
+      "command": "a",
+      "roles": ["PUBLIC"],
+      "check": "true"
+    },
+    "public_total_policies": "64 -> 63",
+    "notifications_policies": "8 -> 7",
+    "notifications_acl_before": [
+      "postgres=arwdDxtm/postgres",
+      "anon=arwdDxtm/postgres",
+      "authenticated=arwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "notifications_acl_after": [
+      "postgres=arwdDxtm/postgres",
+      "anon=rwdDxtm/postgres",
+      "authenticated=rwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "effective_table_insert": {
+      "anon": false,
+      "authenticated": false,
+      "service_role": true,
+      "postgres": true
+    },
+    "effective_column_insert_true_count": "26 -> 0",
+    "public_table_insert": false,
+    "public_column_insert": false
+  },
+  "preserved": {
+    "service_role_insert": true,
+    "postgres_insert_and_ownership": true,
+    "postgres_role_owns_table": true,
+    "remaining_notification_policies_identical": ["17556", "17558", "18477", "18478", "18479", "25812", "25813"],
+    "select_update_delete_truncate_references_trigger_maintain": "unchanged for anon, authenticated, service_role, postgres",
+    "notification_columns": 13,
+    "notification_indexes": 3,
+    "notification_constraints": 2,
+    "notification_fk": "user_id REFERENCES public.users(id) ON DELETE CASCADE",
+    "notification_triggers": "2 internal RI triggers, unchanged",
+    "realtime_publication": "supabase_realtime, unchanged",
+    "b01": "is_conversation_member(uuid) and is_conversation_member(uuid,uuid), definition_sha256 unchanged",
+    "trusted_producers_definition_sha256_unchanged": ["respond_private_request", "send_private_message", "send_private_request"],
+    "create_system_notification": "absent before and after",
+    "admin_broadcast_system_notification": "absent before and after",
+    "frontend_and_contract": "v2-integration/approved untouched; git diff -- v2-integration empty; contract 2.0.0-design.2 unchanged"
+  },
+  "unrelated_drift": "NONE - normalized prestate catalog equals poststate catalog after removing only the intended delta (all other tables, ACLs, policies, functions, default ACLs, roles, storage policies and views identical)",
+  "states": [
+    "R2_1_APPLIED",
+    "R2_1_POSTSTATE_PASS",
+    "NOTIFICATIONS_CLIENT_INSERT_LOCKED_DOWN",
+    "READY_FOR_NEXT_R2_SECURITY_GATE"
+  ],
+  "evidence": {
+    "private_directory": "C:/Users/Lenovo/AppData/Local/Temp/chactivo-v2-r2-1-notification-apply-20261022/",
+    "manifest": "evidence-manifest.json",
+    "manifest_sha256": "501a571ecb600e5edb36099e16f78f2acaef292ed8204fe3593745ffe3103082",
+    "key_files": [
+      "pre-summary.json",
+      "pre-catalog.json",
+      "pre-supplement.json",
+      "write-attempt.json",
+      "transaction-execution-response.json",
+      "commit-receipt.json",
+      "post-first-summary.json",
+      "post-first-catalog.json",
+      "post-first-supplement.json",
+      "post-summary.json",
+      "post-catalog.json",
+      "post-supplement.json",
+      "api-requests.json",
+      "api-requests-post-3.json"
+    ],
+    "credentials_exported": false,
+    "production_business_rows_read": 0
+  },
+  "open_p0": {
+    "id": "CHACTIVO_V2_DEPLOYED_AI_CREDENTIAL_CONTAINMENT",
+    "mixed_with_r2_1": false,
+    "status": "OPEN - verify immediately after R2_1 close"
+  }
+}

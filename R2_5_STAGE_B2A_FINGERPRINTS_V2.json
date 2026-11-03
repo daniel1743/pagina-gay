@@ -1,0 +1,49 @@
+{
+  "artifact": "R2_5_STAGE_B2A_FINGERPRINTS_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-24T17:58:25.166885+00:00",
+  "method": {
+    "function": "sha256(convert_to(concat_ws(E'\\x1f', schema, name, identity_args, result, language, owner, prosecdef::text, provolatile, proparallel, proisstrict, proleakproof, proretset, proconfig, LF-normalized prosrc, proacl, effective EXECUTE for anon/authenticated/service_role/postgres),'UTF8'),'hex') — byte-identical to the expression certified in R2_4_COMBINED_RPC_DML_EXECUTABLE_V3.sql",
+    "catalog": "sha256(convert_to(raw_catalog::jsonb::text,'UTF8'),'hex') evaluated inside PostgreSQL over the raw JSON substring"
+  },
+  "catalog": {
+    "fresh_value": "c7f07e947108d659b5bf03dcc0a458d7cc4207cd4f92c40a4d64f9219283591c",
+    "reference_post_stage_a_value": "02cc0e28fd816054c1386e9baca4e65acb0ce917827ddd2af8c97eec0ef2b8a6",
+    "drift": "total_field_differences = 0 in R2_5_STAGE_B2A_CAPTURE_INVARIANT_DIFF.json"
+  },
+  "pre_apply_functions_unchanged": {
+    "r25_safe_profile_read(uuid,uuid)": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72",
+    "r25_safe_presence_read(uuid)": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6",
+    "respond_private_request(uuid,boolean)": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "send_private_message(uuid,text,text,text,text,text,text,integer,jsonb)": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "send_private_request(uuid,text)": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "is_conversation_member(uuid,uuid)": "fd41e5f177d9ed8553084d2dd77603a362064f0a2779b504a8aa4f709d8155fa",
+    "is_conversation_member(uuid)": "c94eabeb7622539986d742a8b9c8d23852a5fd582c05ad791bb4be8cc0eb3a37"
+  },
+  "post_apply_functions": {
+    "r25_safe_profile_list(uuid,text,text,text,uuid,integer)": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+    "r25_safe_top_participants(uuid,text,integer)": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96"
+  },
+  "post_apply_changes_vs_v1": {
+    "r25_safe_profile_list": "unchanged (8cb493f6…) — the V2 authorization touches only top_participants",
+    "r25_safe_top_participants": "recomputed: 27ac4e41… (V1) → e3174af1… (V2) after adding profiles.is_active = true"
+  },
+  "prosrc_sha256": {
+    "r25_safe_profile_list": "b5b0dea1a35d50ad9c222687c364bf42cfef2af3f37c9c1b61bd414764319487",
+    "r25_safe_top_participants": "a44da3d707bee82eabdc05b88be39ff5b08c4a9d25fddc8a52c3740c3071f290"
+  },
+  "superseded_v1": {
+    "executable_v1_sha256": "bff924b40df897dcc05b18b7b19324837fbb3af6f9a3325967334362cdf003b7",
+    "rollback_v1_sha256": "3a804953deff1d87fd72f1fb0a1f142e2a438118d6394e2fdae68964162a3a21",
+    "top_participants_v1_fingerprint": "27ac4e419903023e2956c520f035e72ba06f71d3b190c5ffec398fca295803e7",
+    "freeze_v1_aggregate": "e285dc26e3270bd3a07a78c572ddf2111ac6a73d7e15b47f9d573f840640e000"
+  },
+  "evidence_chain": [
+    "The fresh pre-apply state reproduces all seven certified fingerprints on a freshly initialized cluster, before V2 was applied.",
+    "profile_list keeps the exact V1 fingerprint 8cb493f6…, proving the correction did not touch it.",
+    "Apply → rollback → reapply produced the same top_participants fingerprint e3174af1… twice.",
+    "Fingerprints are environment-independent: they cover schema, name, identity args, result type, language, owner, security flags, proconfig, LF-normalized prosrc and proacl."
+  ]
+}

@@ -150,7 +150,7 @@ const TarjetaPromoBanner = ({ onOpenBaul, onOpenOpin }) => {
           exit={{ opacity: 0, y: -20, height: 0 }}
           className="mx-3 mt-2"
         >
-          <div className="relative bg-gradient-to-r from-cyan-500/15 to-purple-500/15 border border-cyan-500/30 rounded-xl p-3 backdrop-blur-sm">
+          <div className="relative bg-gradient-to-r from-[#0E50D0]/15 to-[#0D47B8]/15 border border-cyan-500/30 rounded-xl p-3 backdrop-blur-sm">
             {/* Cerrar */}
             <button
               onClick={handleCerrar}
@@ -205,7 +205,7 @@ const TarjetaPromoBanner = ({ onOpenBaul, onOpenOpin }) => {
                 initial={{ width: 0 }}
                 animate={{ width: `${porcentaje}%` }}
                 transition={{ delay: 0.5, duration: 0.8 }}
-                className="h-full bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full"
+                className="h-full bg-gradient-to-r from-[#0E50D0] to-[#0D47B8] rounded-full"
               />
             </div>
             <p className="text-[10px] text-gray-500 mt-1">Perfil {porcentaje}% completo</p>
@@ -219,7 +219,7 @@ const TarjetaPromoBanner = ({ onOpenBaul, onOpenOpin }) => {
           exit={{ opacity: 0, y: -20, height: 0 }}
           className="mx-3 mt-2"
         >
-          <div className="relative bg-gradient-to-r from-purple-500/15 to-pink-500/15 border border-purple-500/30 rounded-xl p-3 backdrop-blur-sm">
+          <div className="relative bg-gradient-to-r from-[#0D47B8]/15 to-[#1560EF]/15 border border-purple-500/30 rounded-xl p-3 backdrop-blur-sm">
             {/* Cerrar */}
             <button
               onClick={handleCerrar}
@@ -230,7 +230,7 @@ const TarjetaPromoBanner = ({ onOpenBaul, onOpenOpin }) => {
 
             {/* Contenido */}
             <div className="flex items-center gap-3 pr-6">
-              <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+              <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-gradient-to-br from-[#0D47B8] to-[#1560EF] flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
 
@@ -246,7 +246,7 @@ const TarjetaPromoBanner = ({ onOpenBaul, onOpenOpin }) => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={handleAccion}
-                className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+                className="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#0D47B8] to-[#1560EF] text-white text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 Ir a OPIN
                 <ArrowRight className="w-3 h-3" />

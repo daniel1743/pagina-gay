@@ -1,0 +1,82 @@
+{
+  "artifact": "R2_5_STAGE_B2A_COMPATIBILITY",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "frozen_candidate": {
+    "file": "R2_5_STAGE_B_CALLER_MIGRATION_CANDIDATE_V1.json",
+    "aggregate_sha256": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+    "reproduced": true,
+    "files": 25,
+    "mismatched_files": [],
+    "method_note": "Reproduced with sha256 over path\\0sha256\\n records in the stored candidate_files order. The manifest records hashMethod as \"sorted\"; the stored list is actually grouped by artifact type, and only the stored order reproduces the frozen value. Reported rather than silently reinterpreted."
+  },
+  "body_parity": {
+    "profile_list": {
+      "frozen": "R2_5_STAGE_B2_SAFE_LIST_LOCAL.sql",
+      "identical": true,
+      "body_sha256": "6f3711e8680588a0c75bd43f1dc1e811527103e919ffcf2b2db292fde820d103"
+    },
+    "top_participants": {
+      "frozen": "R2_5_STAGE_B4_SAFE_TOP_PARTICIPANTS_LOCAL.sql",
+      "identical": true,
+      "body_sha256": "2e68082c9cb99c28b31b1402ebf9222970a0df0dc47543313c0a6ad83cbd5f3c"
+    }
+  },
+  "behavioral_parity": {
+    "harness": "scripts/r25-b4-parity-harness.mjs",
+    "run_in": "throwaway temp directory, port 55433",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "verdict": "PARITY_PASS"
+  },
+  "caller_tests": [
+    {
+      "suite": "tests/r25-safe-list-adapter.test.js + r25-safe-read-adapter.test.js + r25-stage-b4-contract.test.js",
+      "runner": "node --test",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "suite": "tests/r25-stage-b4-caller-migration-contract.test.js",
+      "runner": "vitest",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "tests/r25-stage-b4-local-e2e.test.js",
+      "runner": "vitest",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "suite": "tests/r25-safe-polling-registry.test.js",
+      "runner": "node --test",
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "rpc_contract": {
+    "r25_safe_profile_list": {
+      "args": [
+        "viewer_id",
+        "search_text",
+        "city_filter",
+        "after_username",
+        "after_id",
+        "page_size"
+      ],
+      "adapter": "src/services/r25SafeReadService.js listSafeProfiles",
+      "matches": true
+    },
+    "r25_safe_top_participants": {
+      "args": [
+        "viewer_id",
+        "room_id",
+        "result_limit"
+      ],
+      "adapter": "src/services/topParticipantsService.js",
+      "matches": true
+    }
+  },
+  "verdict": "COMPATIBLE_WITH_FROZEN_CANDIDATE"
+}

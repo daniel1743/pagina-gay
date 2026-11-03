@@ -1,0 +1,289 @@
+{
+  "status": "R2_5A_APPLICATION_CONTRACT_RESOLVED",
+  "rules": "raw fields are not retained merely because selected; forbidden fields are never requested",
+  "callers": [
+    {
+      "class": "PROFILE_LIST",
+      "operation": "people.list",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "r25_safe_profile_read allowlist"
+      ],
+      "actually_consumed": [
+        "id",
+        "displayName",
+        "bio",
+        "city",
+        "photo",
+        "presence",
+        "canOpenProfile"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "REQUIRED_AND_SAFE",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "PROFILE_DETAIL",
+      "operation": "profile.get",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "r25_safe_profile_read allowlist"
+      ],
+      "actually_consumed": [
+        "id",
+        "displayName",
+        "bio",
+        "city",
+        "photo",
+        "presence",
+        "canOpenProfile",
+        "canRequestPrivateChat",
+        "canStartPrivateChat"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "REQUIRED_AND_SAFE",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "SELF_PROFILE",
+      "operation": "profile.getOwn",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "r25_safe_profile_read allowlist"
+      ],
+      "actually_consumed": [
+        "displayName",
+        "bio",
+        "city",
+        "photo",
+        "presence",
+        "onboarding",
+        "canEdit"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "REQUIRED_AND_SAFE",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "DISCOVERY",
+      "operation": "people.list/ahora.getSummary",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "r25_safe_profile_read allowlist"
+      ],
+      "actually_consumed": [
+        "id",
+        "displayName",
+        "city",
+        "photo",
+        "presence",
+        "canOpenProfile"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "REQUIRED_AND_SAFE",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "PRESENCE_INDICATOR",
+      "operation": "people.list/profile.get/ahora.getSummary",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "r25_safe_presence_read user_id,presence_state"
+      ],
+      "actually_consumed": [
+        "presence"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "NOT_CONSUMED",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "CHAT_HEADER",
+      "operation": "privateChat.list",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "historical author adapter / existing MessageVM"
+      ],
+      "actually_consumed": [
+        "counterparty.displayName",
+        "counterparty.photo",
+        "counterparty.presence",
+        "lastMessage.content"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "REQUIRED_AND_SAFE",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "CHAT_HISTORY_AUTHOR",
+      "operation": "privateChat.getMessages",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "historical author adapter / existing MessageVM"
+      ],
+      "actually_consumed": [
+        "authorDisplayName",
+        "authorAvatarPresentation",
+        "authorProfileId",
+        "attribution",
+        "canOpenAuthorProfile"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "NOT_CONSUMED",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "CONVERSATION_LIST",
+      "operation": "privateChat.list",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "historical author adapter / existing MessageVM"
+      ],
+      "actually_consumed": [
+        "id",
+        "counterparty",
+        "lastMessage",
+        "unreadCount",
+        "canSend",
+        "canReadArchive"
+      ],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "REQUIRED_AND_SAFE",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "LEGACY",
+      "operation": "raw profiles/room_presence",
+      "current_raw_payload": [
+        "profiles raw"
+      ],
+      "safe_surface_payload": [
+        "historical author adapter / existing MessageVM"
+      ],
+      "actually_consumed": "not verifiable from approved source",
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "NOT_CONSUMED",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    },
+    {
+      "class": "REALTIME",
+      "operation": "presence stream",
+      "current_raw_payload": [
+        "port DTO"
+      ],
+      "safe_surface_payload": [
+        "historical author adapter / existing MessageVM"
+      ],
+      "actually_consumed": [],
+      "field_classification": {
+        "id": "REQUIRED_AND_SAFE",
+        "display_name": "REQUIRED_AND_SAFE",
+        "bio": "REQUIRED_AND_SAFE",
+        "photo": "REQUIRED_AND_SAFE via safe presentation handle or none",
+        "presence": "REQUIRED_AND_DERIVED",
+        "city": "NOT_CONSUMED",
+        "last_seen_at": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "in_private_with": "FORBIDDEN_BY_PRIVACY_CONTRACT",
+        "profile_visible": "SERVER_INTERNAL_ONLY",
+        "is_active": "SERVER_INTERNAL_ONLY"
+      }
+    }
+  ]
+}

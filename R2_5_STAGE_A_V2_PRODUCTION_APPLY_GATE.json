@@ -1,0 +1,37 @@
+{
+  "status": "R2_5_STAGE_A_V2_PRODUCTION_APPLY_GATE_READ_ONLY_PASS",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-24T00:16:07.714196+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "capture_mode": "REPEATABLE_READ_READ_ONLY",
+  "tls_verify_full": true,
+  "production_mutations": 0,
+  "rows_read": 0,
+  "candidate": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+    "bytes": 8032,
+    "sha256": "f707d012597e878c6162061c61f1463349b501187b8b3439c05fdf106fa2dc49"
+  },
+  "rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+    "bytes": 1620,
+    "sha256": "8ad8d1e80399e3ea63f0a4b7280927f1afe72ba330a0d820c78590862704c062"
+  },
+  "r2_4_v3_fingerprints": {
+    "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "preserved_gates": [
+    "R2_1",
+    "PUBLIC_USERS_P0",
+    "R2_2",
+    "R2_3",
+    "R2_4",
+    "B01",
+    "PROFILES_F1"
+  ],
+  "authorization_received": false,
+  "apply_attempted": false,
+  "rollback_attempted": false
+}

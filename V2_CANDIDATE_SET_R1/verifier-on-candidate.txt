@@ -1,0 +1,22 @@
+
+V2 · VERIFICADOR INDEPENDIENTE DE PRECOMMIT — READ ONLY
+modo=pre fase=pre
+repo=C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat
+expected congelado en 2026-10-29T20:51:00Z (gate V2_CANONICAL_FRONTEND_GIT_VERSIONING_PLAN_R1)
+──────────────────────────────────────────────────────────────────────────
+CHECK                         STATUS                DETALLE
+C1_COUNT_EXACT                FAIL                  total 372 ≠ 360 (Δ 12) · approved 358 ≠ 352 (Δ 6) · v2-integration/approved/src 304 ≠ 298 (Δ 6)
+C2_FORBIDDEN_PATHS            PASS                  ninguna ruta prohibida
+C3_CANONICAL_COMPLETENESS     PASS                  40 rutas requeridas presentes
+C3b_LOOSE_PROJECT_COHERENCE   PASS                  proyecto suelto reconstruible
+C4_SECRET_SCAN                PASS                  NOT_FOUND en 372 archivos (fixtures JWT no materiales: 1)
+C5_PRESERVED_JWT_GUARD        PASS                  en_candidate=0 · añadibles=0/9
+C6_DEPLOY_DRIFT               PRESENT               vercel.json→dist · firebase.json→dist · configs de approved=0
+C7_CONTRACT_DRIFT             KNOWN_BASELINE_DEBT   src/contracts/capabilities.json: aead91a5… ≠ 677f2ee8…
+──────────────────────────────────────────────────────────────────────────
+CONTRACT_CLEAN    = FORBIDDEN
+PRODUCTION_READY  = FORBIDDEN
+MUTATIONS         = NO
+
+VEREDICTO: PRECOMMIT_VERIFIER_FAIL
+

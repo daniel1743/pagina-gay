@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "production_applied": false,
+  "local_environment": "PostgreSQL 17.11 throwaway",
+  "apply_candidate_local": "PASS",
+  "rollback_candidate_local": "PASS",
+  "rpc_matrix": {
+    "request_create": true,
+    "decline": true,
+    "accept": true,
+    "duplicate_accept_denied": true,
+    "exact_two_members": true,
+    "active_text": true,
+    "duplicate_client_id": true,
+    "notifications_profiles_fk": true,
+    "left_member_denied": true,
+    "unrelated_denied": true,
+    "conversation_forge_denied": true
+  },
+  "dml_matrix": {
+    "private_requests_insert": "42501",
+    "private_requests_update": "42501",
+    "private_requests_delete": "42501",
+    "private_messages_insert": "42501"
+  },
+  "preserved_private_messages_update_delete": true,
+  "fixtures_committed": 0,
+  "production_mutations": 0,
+  "local_rollback_restored_dml": true
+}

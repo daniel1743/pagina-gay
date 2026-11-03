@@ -130,7 +130,7 @@ const RoomPreviewCard = ({
 
         {/* Glow effect para destacada */}
         {highlighted && (
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-blue-500/5 to-cyan-500/5 rounded-2xl pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E50D0]/5 via-[#0E50D0]/5 to-[#0E50D0]/5 rounded-2xl pointer-events-none"></div>
         )}
       </motion.div>
     </motion.div>

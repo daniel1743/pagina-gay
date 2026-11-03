@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "tests": "70 PASS baseline",
+  "typecheck": "NOT_AVAILABLE at root",
+  "build": "NOT_CERTIFIED",
+  "candidate_validation": "blocked by raw caller dependency"
+}

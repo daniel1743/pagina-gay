@@ -1,0 +1,17 @@
+{
+  "status": "R2_5_STAGE_A_APPLIED",
+  "poststate": "R2_5_STAGE_A_POSTSTATE_PASS",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "candidate": {"filename":"R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V3.sql","bytes":8032,"sha256":"e32fbc6b27841ba039645e5c4ccca527629d966aa5012f8fa31487c4dee8f892"},
+  "rollback": {"filename":"R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V3.sql","bytes":1620,"sha256":"4b015cbe37bc4b76744a12000255ba3d851c5e6e573fa515a1fed61c1822ff2e","executed":false,"authorized":false},
+  "preflight": {"captured_at":"2026-10-24T02:06:59.587817+00:00","catalog_sha256":"3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da","tls_verify_full":true,"ca_pem_sha256":"700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7","rows_read":0,"mutations":0},
+  "execution": {"invocation_count":1,"started_at":"2026-10-24T02:07:04.843472+00:00","ended_at":"2026-10-24T02:07:08.304740+00:00","exit_code":0,"stdout_sha256":"7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6","stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","automatic_retry":false},
+  "poststate": {"captured_at":"2026-10-24T02:07:16.999085+00:00","catalog_sha256":"02cc0e28fd816054c1386e9baca4e65acb0ce917827ddd2af8c97eecb3e184a1","independent_check_at":"2026-10-24T02:07:24.708995+00:00","safe_profile":{"exists":true,"owner":"postgres","security_definer":true,"search_path":["public","pg_temp"],"anon_execute":false,"authenticated_execute":true,"service_role_execute":true},"safe_presence":{"exists":true,"owner":"postgres","security_definer":true,"search_path":["public","pg_temp"],"anon_execute":false,"authenticated_execute":true,"service_role_execute":true},"raw_profiles_policy_present":true,"raw_presence_policy_present":true,"r2_1_notifications_insert_anon":false,"r2_1_notifications_insert_authenticated":false,"public_users_insert_anon":false,"public_users_insert_authenticated":false,"r2_4_authenticated_private_messages_update":true,"r2_4_authenticated_private_messages_delete":true,"b01_two_uuid_sha256":"10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"},
+  "production_mutations":1,
+  "business_rows_read":0,
+  "fixtures":0,
+  "stage_b":false,
+  "stage_c":false,
+  "frontend_deploy":false,
+  "rollback_executed":false
+}

@@ -29,7 +29,7 @@ export default function EventReminderPopup({ evento, onDismiss }) {
       >
         <div className="bg-gray-900 border border-red-500/40 rounded-2xl shadow-2xl shadow-red-500/10 overflow-hidden">
           {/* Barra superior roja animada */}
-          <div className="h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500 animate-pulse" />
+          <div className="h-1 bg-[#D92D20] animate-pulse" />
 
           <div className="p-4">
             <div className="flex items-start gap-3">

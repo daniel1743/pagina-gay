@@ -1,0 +1,26 @@
+{
+  "profiles": [
+    "ensureSupabaseProfile INSERT own",
+    "profile update own",
+    "no client delete found"
+  ],
+  "blocks": [
+    "client own block operations",
+    "RPC send_private_request",
+    "RPC send_private_message",
+    "RPC get_or_create_direct_conversation"
+  ],
+  "presence": [
+    "room_presence raw reads/writes",
+    "user_preferences own settings",
+    "no derived safe view found"
+  ],
+  "discovery": [
+    "workspace profile/person queries use profiles reads"
+  ],
+  "private_chat": [
+    "R2_4 send_private_request/send_private_message"
+  ],
+  "unknown_callers_affecting_proposed_privileges": [],
+  "classification": "workspace-only; external deployed callers not provable"
+}

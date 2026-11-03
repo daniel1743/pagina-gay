@@ -1,0 +1,43 @@
+{
+  "artifact": "R2_5_STAGE_B2A_OWNER_POSTSTATE_REPORT_V2",
+  "source": "owner-provided output of R2_5_STAGE_B2A_POSTSTATE_VERIFICATION.sql, pasted 2026-10-24",
+  "database": "postgres",
+  "server_version_num": "170006",
+  "transaction_read_only": "on",
+  "new_surfaces": {
+    "r25_safe_profile_list": {
+      "fingerprint": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_role_execute": true,
+      "public_denied": true,
+      "owner": "postgres",
+      "security_definer": true
+    },
+    "r25_safe_top_participants": {
+      "fingerprint": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96",
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_role_execute": true,
+      "public_denied": true,
+      "owner": "postgres",
+      "security_definer": true,
+      "is_active_exclusion": true
+    }
+  },
+  "invariants": {
+    "b2a_search_path_exact": true,
+    "f1_trigger": true,
+    "rls_enabled": { "profiles": true, "room_presence": true, "blocks": true, "messages": true },
+    "raw_policies": { "profiles_public_read": true, "room_presence_select_public": true, "room_presence_public_read": true }
+  },
+  "certified_prior_fingerprints": {
+    "r25_safe_profile_read": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72",
+    "r25_safe_presence_read": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6",
+    "respond_private_request": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "send_private_message": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "is_conversation_member_2arg": "fd41e5f177d9ed8553084d2dd77603a362064f0a2779b504a8aa4f709d8155fa",
+    "is_conversation_member_1arg": "c94eabeb7622539986d742a8b9c8d23852a5fd582c05ad791bb4be8cc0eb3a37"
+  }
+}

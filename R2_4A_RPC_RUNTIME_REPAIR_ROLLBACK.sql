@@ -1,0 +1,166 @@
+-- R2_4A LOCAL_QA_ONLY ROLLBACK; production_executable=false; no production apply.
+CREATE OR REPLACE FUNCTION public.respond_private_request(target_request_id uuid, accept_request boolean)
+ RETURNS TABLE(accepted boolean, conversation_id uuid)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'auth', 'pg_temp'
+AS $function$
+declare
+  actor_id uuid := auth.uid();
+  request_row public.private_requests%rowtype;
+  conversation_row record;
+  next_conversation_id uuid := null;
+begin
+  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;
+  select r.* into request_row
+  from public.private_requests r
+  where r.id = target_request_id and r.to_user_id = actor_id
+  for update;
+  if request_row.id is null then raise exception 'REQUEST_NOT_FOUND'; end if;
+  if request_row.status <> 'pending' then raise exception 'REQUEST_NOT_PENDING'; end if;
+
+  if not accept_request then
+    update public.private_requests set status = 'rejected', updated_at = now() where id = request_row.id;
+    return query select false, null::uuid;
+    return;
+  end if;
+
+  select * into conversation_row
+  from public.get_or_create_direct_conversation(request_row.from_user_id);
+  next_conversation_id := conversation_row.conversation_id;
+
+  update public.private_requests
+  set status = 'accepted', conversation_id = next_conversation_id, updated_at = now()
+  where id = request_row.id;
+
+  insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)
+  values (request_row.from_user_id, actor_id, 'private_request_accepted', 'Invitación aceptada', 'Tu invitación a privado fue aceptada.', 'conversation', next_conversation_id, false);
+
+  return query select true, next_conversation_id;
+end;
+$function$
+;
+
+CREATE OR REPLACE FUNCTION public.send_private_message(target_conversation_id uuid, target_client_id text, target_content text DEFAULT ''::text, target_message_type text DEFAULT 'text'::text, target_media_path text DEFAULT NULL::text, target_media_bucket text DEFAULT NULL::text, target_media_mime text DEFAULT NULL::text, target_media_size integer DEFAULT NULL::integer, target_reply_to jsonb DEFAULT NULL::jsonb)
+ RETURNS TABLE(message_id uuid, created_at timestamp with time zone, client_id text, inserted boolean)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'auth', 'pg_temp'
+AS $function$
+declare
+  actor_id uuid := auth.uid();
+  message_row public.private_messages%rowtype;
+  normalized_type text := lower(coalesce(target_message_type, 'text'));
+  normalized_content text := btrim(coalesce(target_content, ''));
+  normalized_bucket text := nullif(btrim(coalesce(target_media_bucket, '')), '');
+  normalized_path text := nullif(btrim(coalesce(target_media_path, '')), '');
+  normalized_mime text := lower(nullif(btrim(coalesce(target_media_mime, '')), ''));
+  normalized_reply jsonb := null;
+  inserted_now boolean := false;
+begin
+  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;
+  if target_conversation_id is null then raise exception 'INVALID_CONVERSATION'; end if;
+  if target_client_id is null or char_length(target_client_id) < 8 or char_length(target_client_id) > 160 then raise exception 'INVALID_CLIENT_ID'; end if;
+  if normalized_type not in ('text', 'image') then raise exception 'INVALID_MESSAGE_TYPE'; end if;
+  if not public.is_conversation_member(target_conversation_id, actor_id) then raise exception 'USER_NOT_CHAT_PARTICIPANT'; end if;
+  if exists (
+    select 1
+    from public.blocks b
+    where (
+      b.blocker_id = actor_id
+      and b.blocked_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)
+    ) or (
+      b.blocked_id = actor_id
+      and b.blocker_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)
+    )
+  ) then raise exception 'BLOCKED'; end if;
+
+  if target_reply_to is not null then
+    if jsonb_typeof(target_reply_to) <> 'object'
+       or nullif(btrim(target_reply_to ->> 'messageId'), '') is null
+       or char_length(target_reply_to ->> 'messageId') > 120 then
+      raise exception 'INVALID_REPLY';
+    end if;
+    normalized_reply := jsonb_build_object(
+      'messageId', left(btrim(target_reply_to ->> 'messageId'), 120),
+      'username', left(coalesce(nullif(btrim(target_reply_to ->> 'username'), ''), 'Usuario'), 80),
+      'content', left(coalesce(target_reply_to ->> 'content', ''), 500),
+      'type', left(coalesce(nullif(btrim(target_reply_to ->> 'type'), ''), 'text'), 20)
+    );
+  end if;
+
+  if normalized_type = 'text' then
+    if normalized_content = '' or char_length(normalized_content) > 2000 then raise exception 'INVALID_MESSAGE_CONTENT'; end if;
+    normalized_bucket := null;
+    normalized_path := null;
+    normalized_mime := null;
+    target_media_size := null;
+  else
+    if normalized_bucket <> 'chat-private'
+       or normalized_path is null
+       or split_part(normalized_path, '/', 1) <> target_conversation_id::text
+       or split_part(normalized_path, '/', 2) <> actor_id::text
+       or normalized_mime not in ('image/jpeg', 'image/png', 'image/webp')
+       or target_media_size is null
+       or target_media_size < 1
+       or target_media_size > 143360 then
+      raise exception 'INVALID_PRIVATE_IMAGE';
+    end if;
+    normalized_content := 'Imagen';
+  end if;
+
+  insert into public.private_messages (
+    conversation_id, sender_id, client_id, content, message_type,
+    media_path, media_bucket, media_mime, media_size, reply_to
+  )
+  values (
+    target_conversation_id, actor_id, left(target_client_id, 160), normalized_content, normalized_type,
+    normalized_path, normalized_bucket, normalized_mime, target_media_size, normalized_reply
+  )
+  on conflict (conversation_id, sender_id, client_id) do nothing
+  returning * into message_row;
+
+  if message_row.id is null then
+    select pm.* into message_row
+    from public.private_messages pm
+    where pm.conversation_id = target_conversation_id
+      and pm.sender_id = actor_id
+      and pm.client_id = left(target_client_id, 160)
+    limit 1;
+    if message_row.id is null then raise exception 'MESSAGE_INSERT_FAILED'; end if;
+  else
+    inserted_now := true;
+  end if;
+
+  if inserted_now then
+    update public.conversations
+    set last_message_id = message_row.id,
+        last_message_at = message_row.created_at,
+        last_message_preview = case when normalized_type = 'image' then 'Imagen' else left(normalized_content, 160) end,
+        last_message_type = normalized_type,
+        last_message_sender_id = actor_id,
+        updated_at = now()
+    where id = target_conversation_id;
+
+    insert into public.private_message_receipts (private_message_id, user_id, delivered_at, read_at)
+    select message_row.id, cm.user_id,
+      case when cm.user_id = actor_id then now() else null end,
+      case when cm.user_id = actor_id then now() else null end
+    from public.conversation_members cm
+    where cm.conversation_id = target_conversation_id and cm.left_at is null
+    on conflict (private_message_id, user_id) do nothing;
+
+    insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)
+    select cm.user_id, actor_id, 'private_message', 'Nuevo mensaje privado',
+      case when normalized_type = 'image' then 'Te enviaron una imagen.' else left(normalized_content, 500) end,
+      'private_message', message_row.id, false
+    from public.conversation_members cm
+    where cm.conversation_id = target_conversation_id
+      and cm.left_at is null
+      and cm.user_id <> actor_id;
+  end if;
+
+  return query select message_row.id, message_row.created_at, message_row.client_id, inserted_now;
+end;
+$function$
+;

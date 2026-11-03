@@ -1,0 +1,87 @@
+{
+  "artifact": "R2_5_STAGE_B2A_COMPATIBILITY_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "byte_identity_claim": "NOT CLAIMED. The V2 top_participants body intentionally differs from the frozen B4 candidate by the authorized is_active condition.",
+  "authorized_semantic_delta": {
+    "function": "public.r25_safe_top_participants",
+    "added": "AND p.is_active = true",
+    "effect": "profiles with is_active not true are never returned, even with fresh room_presence data",
+    "everything_else": "byte-identical apart from that single predicate and the file header comment"
+  },
+  "body_parity": {
+    "profile_list": {
+      "frozen": "R2_5_STAGE_B2_SAFE_LIST_LOCAL.sql",
+      "identical": true,
+      "body_sha256": "6f3711e8680588a0c75bd43f1dc1e811527103e919ffcf2b2db292fde820d103"
+    },
+    "top_participants": {
+      "frozen": "R2_5_STAGE_B4_SAFE_TOP_PARTICIPANTS_LOCAL.sql",
+      "identical": false,
+      "delta": "one added predicate: AND p.is_active = true",
+      "delta_proven_confined": "R2_5_STAGE_B2A_DIFFERENTIAL_V2.json — 6/6 checks"
+    }
+  },
+  "frozen_candidate_integrity": {
+    "file": "R2_5_STAGE_B_CALLER_MIGRATION_CANDIDATE_V1.json",
+    "aggregate_sha256": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+    "reproduced": true,
+    "files": 25,
+    "mismatched_files": [],
+    "note": "The frozen caller candidate is untouched; B2A V2 is a backend artifact, not part of that freeze."
+  },
+  "behavioral_parity": {
+    "harness": "scripts/r25-b4-parity-harness.mjs (frozen candidate body)",
+    "run_in": "throwaway temp directory, port 55433",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "verdict": "PARITY_PASS",
+    "scope_note": "The harness certifies the frozen B4 body still matches the retired browser ranking. The V2 delta is certified separately by the differential suite."
+  },
+  "caller_tests": [
+    {
+      "suite": "tests/r25-safe-list-adapter.test.js + r25-safe-read-adapter.test.js + r25-stage-b4-contract.test.js",
+      "runner": "node --test",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "suite": "tests/r25-stage-b4-caller-migration-contract.test.js + r25-stage-b4-local-e2e.test.js",
+      "runner": "vitest",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "suite": "tests/r25-safe-polling-registry.test.js",
+      "runner": "node --test",
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "rpc_contract": {
+    "r25_safe_profile_list": {
+      "args": [
+        "viewer_id",
+        "search_text",
+        "city_filter",
+        "after_username",
+        "after_id",
+        "page_size"
+      ],
+      "adapter": "src/services/r25SafeReadService.js listSafeProfiles",
+      "matches": true
+    },
+    "r25_safe_top_participants": {
+      "args": [
+        "viewer_id",
+        "room_id",
+        "result_limit"
+      ],
+      "adapter": "src/services/topParticipantsService.js",
+      "matches": true,
+      "output_shape": "7 columns, unchanged"
+    }
+  },
+  "verdict": "COMPATIBLE_WITH_RECERTIFIED_SEMANTIC_DELTA"
+}

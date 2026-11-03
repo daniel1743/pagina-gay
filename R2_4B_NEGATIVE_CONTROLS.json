@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "name": "R2_4A function hash drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_1 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_2 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_3 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "B01 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "private_requests policy drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "private_messages policy drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "grant drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "caller inventory contradiction",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "constraint drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "index drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    }
+  ],
+  "production_mutations": 0
+}

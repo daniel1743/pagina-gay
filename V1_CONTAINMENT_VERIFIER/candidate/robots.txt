@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Sitio legacy retirado. Contenido canonico: https://chactivo.com

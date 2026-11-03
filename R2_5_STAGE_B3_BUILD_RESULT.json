@@ -1,0 +1,9 @@
+{
+  "status":"PASS_WITH_ENVIRONMENT_TUNING",
+  "command":"$env:NODE_OPTIONS=--max-old-space-size=8192; npm run build",
+  "exit_code":0,
+  "modules_transformed":9473,
+  "secret_guard":"PASS",
+  "failure_without_tuning":"JavaScript heap out of memory / VirtualAlloc errno=1455",
+  "candidate_regression":"not observed"
+}

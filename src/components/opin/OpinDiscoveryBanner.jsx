@@ -51,7 +51,7 @@ const OpinDiscoveryBanner = ({ onClose, onOpenOpin }) => {
         transition={{ duration: 0.3 }}
         className="relative rounded-lg border border-purple-500/30 bg-purple-500/10 px-3 py-2 mb-3 flex items-center gap-2"
       >
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-[#0D47B8] to-[#1560EF] flex items-center justify-center">
           <Sparkles className="w-4 h-4 text-white" />
         </div>
 

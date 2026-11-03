@@ -1,0 +1,7 @@
+{
+  "status": "NOT_CERTIFIED",
+  "allowed_scope_check": "BLOCKED",
+  "unrelated_changes": "PRE_EXISTING_WORKTREE_DIRTINESS",
+  "stage_c_source_changes": false,
+  "reason": "No exact migrated source candidate exists."
+}

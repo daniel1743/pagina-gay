@@ -1,0 +1,7 @@
+{
+  "status":"BLOCKED_SUPPORTED_CALLERS_REMAIN",
+  "migrated":{"getPublicProfileById":"r25_safe_profile_read"},
+  "remaining":{"raw_profiles":true,"raw_presence":true,"historical_author_live_profile":true,"top_participant_exact_presence":true},
+  "raw_hits_after":["src/services/userService.js searchUsers/getPublicProfilesByIds","src/services/supabasePresenceService.js","src/services/supabasePrivateChatService.js","src/services/supabaseChatService.js","src/services/topParticipantsService.js"],
+  "blocking_product_decisions":["top participants ranking threshold","historical author representation","realtime safe refresh contract"]
+}

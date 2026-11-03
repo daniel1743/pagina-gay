@@ -1,0 +1,42 @@
+{
+  "status": "LOCAL_ISOLATED_QA_PASS",
+  "production_mutations": 0,
+  "candidate": {
+    "filename": "R2_4_COMBINED_RPC_DML_EXECUTABLE_V2.sql",
+    "bytes": 11942,
+    "sha256": "598f386bd68b7bcce396bb821853a722e7044210f4baf89ba7f962d9d2336537",
+    "line_endings": "LF-only"
+  },
+  "rollback": {
+    "filename": "R2_4_COMBINED_RPC_DML_EXECUTABLE_V2_ROLLBACK.sql",
+    "bytes": 8996,
+    "sha256": "d72d5fc5186962305176a79e88ddb31a95459dcd23e44483ed925f403fa3ec48",
+    "executed_local": true,
+    "restored_grants": true
+  },
+  "local_binding": {
+    "database": "r22_exec_isolated",
+    "server_version_num": "170011",
+    "private_requests_oid": 16527,
+    "private_messages_oid": 16516,
+    "send_private_request_md5": "2f38cca3d325652846ab94a4aee513ed",
+    "purpose": "QA copy only; production candidate unchanged"
+  },
+  "checks": {
+    "rpc_matrix": "PASS",
+    "client_dml_denials": {
+      "private_requests_delete": "42501",
+      "private_requests_insert": "42501",
+      "private_requests_update": "42501",
+      "private_messages_insert": "42501"
+    },
+    "fixtures_committed": false,
+    "rollback_catalog_restored": true,
+    "production_bound_candidate_wrong_destination_aborts": true
+  },
+  "limits": [
+    "PostgreSQL 17.11 isolated versus production 17.6",
+    "no HTTP/Auth/JWT transport",
+    "no production apply"
+  ]
+}

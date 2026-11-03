@@ -1,0 +1,88 @@
+{
+ "gate": "V2_MAGIC_CIAN_OWNER_VISUAL_REVIEW_BATCH_AHORA_FAQ_SSR_R1",
+ "capturedAt": "2026-10-30",
+ "mode": "READ_ONLY VISUAL REVIEW",
+ "canonical": "v2-integration/approved",
+ "magicAuthority": {
+  "zip": "C:/Users/Lenovo/Downloads/153402f9-85c7-42cb-8795-d1f302b1e31c.zip",
+  "sha256": "c4d20d794802eb43aebdcf412f66c2b7087c41eb5677e802fee6b448c69085fe",
+  "verified": true
+ },
+ "servers": {
+  "v2": { "url": "http://127.0.0.1:4390", "http": 200, "status": "RUNNING" },
+  "magic": { "url": "http://127.0.0.1:4410", "http": 200, "status": "STOPPED_AFTER_CAPTURE", "login": "demo; sesion en memoria, navegacion por pushState" },
+  "ssr": { "url": "http://127.0.0.1:4394", "http": 200, "status": "RUNNING", "start": "node .visual-qa/ssr-preview/serve.mjs", "render": "node .visual-qa/ssr-preview/render.mjs" }
+ },
+ "screenshots": [
+  "magic-ahora-390x844.png",
+  "v2-ahora-390x844.png",
+  "magic-ahora-1440x900.png",
+  "v2-ahora-1440x900.png",
+  "v2-faq-390x844.png",
+  "v2-faq-1440x900.png",
+  "ssr-390x844.png",
+  "ssr-1440x900.png"
+ ],
+ "ahora": {
+  "reviewUrl": "http://127.0.0.1:4390/__review?embed=1&path=/ahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete&audit=full",
+  "http": 200,
+  "auditFullUsed": true,
+  "auditFullEvidence": "location.search contiene audit=full; los tres bloques usan useVisualQaNow() (fixtures en memoria) y las lecturas extra se ven en la captura",
+  "presenceCapability": "ALLOWED",
+  "presenceEvidence": "el shim de /__review certifica todo salvo ?deny=; el bloque «Disponibles ahora» se renderiza (es condicional a useCapability('presence.join').allowed)",
+  "availableNowVisible": true,
+  "availableNowCards": { "390x844": 4, "1440x900": 4 },
+  "availableNowNames": ["Matías", "Valentina", "Andrés", "Felipe"],
+  "sections": ["Continuar donde ibas", "Disponibles ahora", "Salas con conversación"],
+  "implementedVisible": [
+   "Tarjetas más altas con último mensaje real («Hola, ¿cómo va tu día?», «¡Bien! Recién salgo del trabajo.»)",
+   "Contador de no leídos visible (2) en la conversación de Camila",
+   "Punto de presencia junto al avatar en la fila de Valentina",
+   "«Disponibles ahora» con avatar grande, punto verde, nombre y comuna"
+  ],
+  "remainingDeltas": [
+   { "id": "AH-1", "text": "En 1440x900 los nombres y comunas de «Disponibles ahora» se recortan con puntos suspensivos (Mati…, Vale…, Andr…, Santi…, Provid…). Magic muestra el nombre completo.", "correctableNow": true, "files": ["src/routes/_app/ahora.tsx"] }
+  ],
+  "notDeltas": [
+   "«22 oct» en las solicitudes: el fixture crea los datos el 22/10 y la fecha ya supera las 24 h; `ago()` muestra día cuando corresponde.",
+   "Avatares en blanco: el arnés captura con photo=blurred; el texto «Contenido no disponible» es alternativo y no compite con el diseño.",
+   "Faltan Esencias y OPIN para ti: bloqueado por contrato, no es corrección visual."
+  ],
+  "onlineFilterEmpty": {
+   "result": "NOT_TESTABLE",
+   "reason": "Ningún estado del arnés produce «people poblado con 0 en línea»: res=normal da 2 de 4 en línea, audit=full da 7 de 20, y res=empty devuelve 0 elementos (ResourceView pinta «Nadie disponible ahora»).",
+   "latentGap": "El filtro `presence === 'online'` se aplica dentro del render, después de la decisión de vacío de ResourceView: una respuesta poblada sin nadie en línea pintaría un <ul> vacío sin mensaje. No se fabricó el dato para probarlo."
+  }
+ },
+ "faq": {
+  "reviewUrl": "http://127.0.0.1:4390/faq",
+  "http": 200,
+  "magicComparison": "NEAREST_PUBLIC_SHELL (Magic no tiene FAQ)",
+  "h1": "Preguntas frecuentes",
+  "headerBg": "rgb(11, 16, 32)",
+  "questions": { "390x844": 10, "1440x900": 10 },
+  "ctas": ["Crear cuenta gratis", "Iniciar sesión", "Ver normas"],
+  "overflowX": false,
+  "docH": { "390x844": 2477, "1440x900": 2126 },
+  "remainingDeltas": []
+ },
+ "ssr": {
+  "reviewUrl": "http://127.0.0.1:4394/ssr-error.html",
+  "http": 200,
+  "renderedFrom": "src/lib/error-page.ts → renderErrorPage(), servido fuera de approved/",
+  "title": "Esta página no cargó · Chactivo",
+  "h1": "Esta página no cargó",
+  "headerVisible": true,
+  "logo": { "src": "/favicon-chactivo.svg", "http": 200, "naturalWidth": 920, "naturalHeight": 1290, "visible": true },
+  "retry": { "label": "Reintentar", "onclick": "location.reload()", "verifiedByClick": true, "evidence": "window.__retryMark quedó undefined tras el clic: la página recargó de verdad" },
+  "homeLink": { "label": "Ir al inicio", "href": "/", "resolvesInPreview": "http://127.0.0.1:4394/", "appRootHttp": 200, "note": "en el servidor de preview la raíz sirve la misma página estática; en el host real apunta a la landing" },
+  "overflowX": false,
+  "docH": { "390x844": 844, "1440x900": 900 },
+  "remainingDeltas": [],
+  "observations": [
+   "La cabecera de la página de fallo es clara (blanco translúcido) mientras el shell público de V2 (landing, /faq) usa cabecera azul oscuro. No se cuenta como delta: la página es un fallback autónomo, sin CSS de la app."
+  ]
+ },
+ "validation": { "typecheck": "PASS (tsgo --noEmit, exit 0)", "build": "PASS (node prepare-public-sitemap + vite 8.1.5 + nitro, 4,82 s)", "runCount": "una sola vez" },
+ "mutations": { "CODE_CHANGED": "NO", "APPROVED_CHANGED_BY_THIS_GATE": "NO", "BACKEND_CHANGED": "NO", "SUPABASE_CHANGED": "NO", "PRODUCTION_CHANGED": "NO", "DEPLOY": "NO" }
+}

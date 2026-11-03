@@ -1,0 +1,198 @@
+{
+  "artifact": "R2_5_STAGE_B2A_QA_RESULTS",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "environment": "isolated PostgreSQL 17.11, database r25b2a, local binding of the frozen executable",
+  "fixtures": {
+    "viewer": "00000000-0000-4000-8000-00000000ffff",
+    "profiles": 10,
+    "blocks": 2,
+    "presence_rows": 10,
+    "messages": 22,
+    "notes": [
+      "now() is fixed for fixtures and assertions by running them in one transaction, so the 2-minute presence window and 30-minute message window are exact (119 s included, 121 s excluded).",
+      "golf is is_active=false and appears in top_participants: the frozen B4 candidate filters profile_visible/is_guest/blocks only. Recorded as an observation for the owner, not changed here.",
+      "city_filter is a case-insensitive exact match in the frozen B2 candidate, not a prefix match. Recorded explicitly."
+    ]
+  },
+  "checks": [
+    {
+      "name": "exposure_anon_denied",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exposure_authenticated_granted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_city_exact_match_case_insensitive",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_city_partial_is_not_a_prefix_match",
+      "ok": true,
+      "detail": "documented behaviour of the frozen candidate"
+    },
+    {
+      "name": "pl_cursor_after_bravo",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_cursor_after_hotel_id_tiebreak",
+      "ok": true,
+      "detail": "two rows with identical lower(username) ordered by id"
+    },
+    {
+      "name": "pl_cursor_username_only_is_strict_lower_bound",
+      "ok": true,
+      "detail": "documented behaviour: half cursor advances past the username, still bounded by page_size"
+    },
+    {
+      "name": "pl_default_order_allowed_only",
+      "ok": true,
+      "detail": "visible+active, bilateral blocks excluded, guest included in listing"
+    },
+    {
+      "name": "pl_default_rowcount",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_excludes_blocked_hidden_inactive",
+      "ok": true,
+      "detail": "delta blocked-by-viewer, echo blocks-viewer, foxtrot profile_visible=false, golf is_active=false"
+    },
+    {
+      "name": "pl_field_values_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_null_viewer_zero_rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_high_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_low_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_null_default",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_two",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_bio",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_display_name",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_long_text_bounded",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_quote_injection_is_inert",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_username_case_insensitive",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_wildcard_cannot_escape_filters",
+      "ok": true,
+      "detail": "LIKE wildcard widens text match only; visibility/block/active filters still apply"
+    },
+    {
+      "name": "pl_viewer_mismatch_zero_rows",
+      "ok": true,
+      "detail": "viewer_id must equal auth.uid()"
+    },
+    {
+      "name": "tp_default_order_counts",
+      "ok": true,
+      "detail": "deleted and >30min messages excluded; guest, hidden, blocked and stale-presence rows excluded"
+    },
+    {
+      "name": "tp_does_not_recheck_is_active",
+      "ok": true,
+      "detail": "OBSERVATION: the frozen B4 candidate filters profile_visible/is_guest/blocks only; is_active is re-checked by profile_list but not by top_participants"
+    },
+    {
+      "name": "tp_limit_high_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_limit_low_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_limit_null_default",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_null_viewer_zero_rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_output_shape_no_presence_leak",
+      "ok": true,
+      "detail": "activity_score == messages_count, presence_state is a fixed label"
+    },
+    {
+      "name": "tp_presence_recency_boundary",
+      "ok": true,
+      "detail": "119s present, 121s absent (2-minute window, single fixed now())"
+    },
+    {
+      "name": "tp_room_id_long_bounded",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_room_id_null_defaults",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_room_scoping",
+      "ok": true,
+      "detail": "off-room messages never leak into the principal count"
+    },
+    {
+      "name": "tp_viewer_mismatch_zero_rows",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "verdict": "QA_PASS"
+}

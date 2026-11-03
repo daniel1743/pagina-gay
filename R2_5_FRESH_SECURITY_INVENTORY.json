@@ -1,0 +1,981 @@
+{
+  "status": "FRESH_READ_ONLY_SECURITY_INVENTORY",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T15:57:33.51955+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "production_mutations": 0,
+  "tables": [
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "18316",
+      "rls": true,
+      "kind": "r",
+      "name": "blocks",
+      "root": true,
+      "owner": "postgres",
+      "rules": null,
+      "schema": "public",
+      "columns": [
+        {
+          "num": 1,
+          "name": "blocker_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 2,
+          "name": "blocked_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 3,
+          "name": "reason",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 4,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "18324",
+          "definition": "CREATE UNIQUE INDEX blocks_pkey ON public.blocks USING btree (blocker_id, blocked_id)"
+        },
+        {
+          "oid": "18336",
+          "definition": "CREATE INDEX blocks_blocked_idx ON public.blocks USING btree (blocked_id, created_at DESC)"
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "18320",
+          "name": "blocks_reason_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((reason IS NULL) OR (char_length(reason) <= 200)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18321",
+          "name": "blocks_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((blocker_id <> blocked_id))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18325",
+          "name": "blocks_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (blocker_id, blocked_id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18326",
+          "name": "blocks_blocker_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (blocker_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "18331",
+          "name": "blocks_blocked_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (blocked_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        }
+      ],
+      "replica_identity": "d"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "17608",
+      "rls": true,
+      "kind": "r",
+      "name": "profiles",
+      "root": true,
+      "owner": "postgres",
+      "rules": null,
+      "schema": "public",
+      "columns": [
+        {
+          "num": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 2,
+          "name": "username",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 3,
+          "name": "display_name",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 4,
+          "name": "avatar_url",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 5,
+          "name": "pronouns",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 6,
+          "name": "age_range",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 7,
+          "name": "profile_role",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 8,
+          "name": "city",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 9,
+          "name": "comuna",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 10,
+          "name": "intention",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 11,
+          "name": "availability",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 12,
+          "name": "bio",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 13,
+          "name": "interests",
+          "type": "text[]",
+          "default": "'{}'::text[]",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 14,
+          "name": "is_guest",
+          "type": "boolean",
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 15,
+          "name": "verified_state",
+          "type": "text",
+          "default": "'none'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 16,
+          "name": "is_active",
+          "type": "boolean",
+          "default": "true",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 17,
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 18,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 19,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 20,
+          "name": "is_premium",
+          "type": "boolean",
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 21,
+          "name": "verified",
+          "type": "boolean",
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 22,
+          "name": "role",
+          "type": "text",
+          "default": "'user'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 23,
+          "name": "profile_visible",
+          "type": "boolean",
+          "default": "true",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "17622",
+          "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+        },
+        {
+          "oid": "17629",
+          "definition": "CREATE UNIQUE INDEX profiles_username_lower_idx ON public.profiles USING btree (lower(username))"
+        },
+        {
+          "oid": "17630",
+          "definition": "CREATE INDEX profiles_city_active_idx ON public.profiles USING btree (city, is_active)"
+        },
+        {
+          "oid": "17631",
+          "definition": "CREATE INDEX profiles_last_seen_idx ON public.profiles USING btree (last_seen_at DESC NULLS LAST)"
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "17617",
+          "name": "profiles_username_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((char_length(username) >= 2) AND (char_length(username) <= 40)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "17618",
+          "name": "profiles_bio_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((bio IS NULL) OR (char_length(bio) <= 500)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "17619",
+          "name": "profiles_verified_state_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((verified_state = ANY (ARRAY['none'::text, 'email'::text, 'photo_reviewed'::text, 'moderator'::text, 'ai_assistant'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "17623",
+          "name": "profiles_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "17624",
+          "name": "profiles_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "25737",
+          "name": "profiles_role_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((role = ANY (ARRAY['user'::text, 'moderator'::text, 'admin'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        }
+      ],
+      "replica_identity": "d"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "18284",
+      "rls": true,
+      "kind": "r",
+      "name": "room_presence",
+      "root": true,
+      "owner": "postgres",
+      "rules": null,
+      "schema": "public",
+      "columns": [
+        {
+          "num": 1,
+          "name": "room_id",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 2,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 3,
+          "name": "is_online",
+          "type": "boolean",
+          "default": "true",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 4,
+          "name": "connection_status",
+          "type": "text",
+          "default": "'connected'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 5,
+          "name": "available_for_chat",
+          "type": "boolean",
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 6,
+          "name": "available_for_chat_expires_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 7,
+          "name": "in_private_with",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 8,
+          "name": "comuna",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 9,
+          "name": "chat_seeking_badge_key",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 10,
+          "name": "chat_seeking_badge_label",
+          "type": "text",
+          "default": null,
+          "identity": "",
+          "not_null": false,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 11,
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 12,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 13,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "18296",
+          "definition": "CREATE UNIQUE INDEX room_presence_pkey ON public.room_presence USING btree (room_id, user_id)"
+        },
+        {
+          "oid": "18313",
+          "definition": "CREATE INDEX room_presence_room_seen_idx ON public.room_presence USING btree (room_id, last_seen_at DESC)"
+        },
+        {
+          "oid": "18314",
+          "definition": "CREATE INDEX room_presence_user_idx ON public.room_presence USING btree (user_id, updated_at DESC)"
+        },
+        {
+          "oid": "18315",
+          "definition": "CREATE INDEX room_presence_available_idx ON public.room_presence USING btree (room_id, available_for_chat, available_for_chat_expires_at DESC)"
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "18293",
+          "name": "room_presence_connection_status_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((connection_status = ANY (ARRAY['connected'::text, 'idle'::text, 'disconnected'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18297",
+          "name": "room_presence_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (room_id, user_id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18298",
+          "name": "room_presence_room_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE",
+          "referenced_table": "rooms",
+          "referenced_schema": "public"
+        },
+        {
+          "oid": "18303",
+          "name": "room_presence_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "18308",
+          "name": "room_presence_in_private_with_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (in_private_with) REFERENCES auth.users(id) ON DELETE SET NULL",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        }
+      ],
+      "replica_identity": "d"
+    },
+    {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "oid": "17652",
+      "rls": true,
+      "kind": "r",
+      "name": "user_preferences",
+      "root": true,
+      "owner": "postgres",
+      "rules": null,
+      "schema": "public",
+      "columns": [
+        {
+          "num": 1,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 2,
+          "name": "theme",
+          "type": "text",
+          "default": "'dark'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 3,
+          "name": "language",
+          "type": "text",
+          "default": "'es'::text",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 4,
+          "name": "hidden_from_discovery",
+          "type": "boolean",
+          "default": "false",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 5,
+          "name": "show_online_status",
+          "type": "boolean",
+          "default": "true",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 6,
+          "name": "allow_private_requests",
+          "type": "boolean",
+          "default": "true",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 7,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        },
+        {
+          "num": 8,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "timezone('utc'::text, now())",
+          "identity": "",
+          "not_null": true,
+          "generated": "",
+          "column_acl": null
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "17665",
+          "definition": "CREATE UNIQUE INDEX user_preferences_pkey ON public.user_preferences USING btree (user_id)"
+        }
+      ],
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "17662",
+          "name": "user_preferences_theme_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((theme = ANY (ARRAY['dark'::text, 'light'::text, 'system'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "17666",
+          "name": "user_preferences_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (user_id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "17667",
+          "name": "user_preferences_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        }
+      ],
+      "replica_identity": "d"
+    }
+  ],
+  "policies": [
+    {
+      "oid": "17679",
+      "name": "profiles_public_read",
+      "check": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": "(is_active = true)",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "17680",
+      "name": "profiles_insert_own",
+      "check": "(id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": null,
+      "schema": "public",
+      "command": "a",
+      "permissive": true
+    },
+    {
+      "oid": "17681",
+      "name": "profiles_update_own",
+      "check": "(id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "using": "(id = auth.uid())",
+      "schema": "public",
+      "command": "w",
+      "permissive": true
+    },
+    {
+      "oid": "17685",
+      "name": "user_preferences_own_all",
+      "check": "(user_id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "user_preferences",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "*",
+      "permissive": true
+    },
+    {
+      "oid": "18471",
+      "name": "room_presence_public_read",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "room_presence",
+      "using": "((is_online = true) AND (last_seen_at > (timezone('utc'::text, now()) - '00:15:00'::interval)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = room_presence.user_id) AND (p.is_active = true) AND (COALESCE(( SELECT up.show_online_status\n           FROM user_preferences up\n          WHERE (up.user_id = p.id)), true) = true)))))",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "18472",
+      "name": "room_presence_own_write",
+      "check": "(user_id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "room_presence",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "*",
+      "permissive": true
+    },
+    {
+      "oid": "18473",
+      "name": "blocks_involved_read",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "blocks",
+      "using": "((blocker_id = auth.uid()) OR (blocked_id = auth.uid()))",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "18474",
+      "name": "blocks_own_write",
+      "check": "((blocker_id = auth.uid()) AND (blocker_id <> blocked_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "blocks",
+      "using": "(blocker_id = auth.uid())",
+      "schema": "public",
+      "command": "*",
+      "permissive": true
+    },
+    {
+      "oid": "25810",
+      "name": "room_presence_select_public",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "room_presence",
+      "using": "(auth.uid() IS NOT NULL)",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "25811",
+      "name": "room_presence_owner",
+      "check": "(user_id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "room_presence",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "*",
+      "permissive": true
+    }
+  ],
+  "preserved_gates": [
+    "R2_1",
+    "PUBLIC_USERS_P0",
+    "R2_2",
+    "R2_3",
+    "R2_4",
+    "B01",
+    "PROFILES_F1"
+  ],
+  "rows_read": "catalog only; no business rows"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "STRUCTURAL_REVIEW",
+  "table": "public.room_presence",
+  "policies": [
+    "room_presence_public_read: authenticated, online/recent/profile active/preference",
+    "room_presence_select_public: authenticated, auth.uid() IS NOT NULL (broad overlapping allow)",
+    "room_presence_own_write/owner: user_id=auth.uid()"
+  ],
+  "columns": [
+    "is_online",
+    "connection_status",
+    "available_for_chat",
+    "available_for_chat_expires_at",
+    "in_private_with",
+    "comuna",
+    "badges",
+    "last_seen_at"
+  ],
+  "contract_results": {
+    "broad_raw_select": "VIOLATION",
+    "exact_last_seen_cross_user": "VIOLATION_RISK",
+    "blocked_visibility": "NOT_ENFORCED_BY_POLICY",
+    "other_user_write": "DENIED_BY_OWN_POLICY",
+    "safe_derived_representation": "NOT_IMPLEMENTED"
+  },
+  "design": "remove broad policy and expose derived states through trusted view/RPC; server-manage timestamp and in_private_with"
+}

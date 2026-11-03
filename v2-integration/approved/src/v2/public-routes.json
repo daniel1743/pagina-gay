@@ -1,0 +1,132 @@
+{
+  "baseUrl": "https://chactivo.com",
+  "lastmod": "2026-10-28",
+  "publicRoutes": [
+    {
+      "path": "/",
+      "title": "Conecta, conversa y comparte",
+      "description": "Chactivo: conversación en vivo y personas reales. Sólo para mayores de 18 años.",
+      "indexable": true,
+      "hreflang": true,
+      "lang": "es-CL",
+      "sitemap": { "include": true, "priority": "1.0", "changefreq": "daily" }
+    },
+    {
+      "path": "/global",
+      "title": "Chat gay online en Chile | Conversa en vivo",
+      "description": "Chat gay online para conversar con la comunidad en Chile. Usa un alias y revisa la actividad real disponible.",
+      "indexable": true,
+      "hreflang": false,
+      "lang": "es",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/santiago",
+      "title": "Chat gay Santiago | Conversa con la comunidad",
+      "description": "Entrada local al chat gay de Santiago y la Región Metropolitana. Conversa desde tu navegador y revisa la actividad real disponible en Chactivo.",
+      "indexable": true,
+      "hreflang": false,
+      "lang": "es",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/mas-30",
+      "title": "Chat gay mayores de 30 en Chile",
+      "description": "Entrada temática al chat gay de Chile para personas mayores de 30. Conversa desde tu navegador, usa un alias y revisa la actividad real de la comunidad.",
+      "indexable": true,
+      "hreflang": false,
+      "lang": "es",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/es",
+      "title": "Chat gay España | Conversa desde tu navegador",
+      "description": "Entrada regional al chat gay de España. Conversa desde tu navegador y revisa la actividad real de la comunidad en Chactivo.",
+      "indexable": true,
+      "hreflang": true,
+      "lang": "es-ES",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/br",
+      "title": "Chat gay Brasil | Converse pelo navegador",
+      "description": "Entre no chat gay do Brasil e converse pelo navegador. A atividade visível depende da participação real da comunidade Chactivo.",
+      "indexable": true,
+      "hreflang": true,
+      "lang": "pt-BR",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/mx",
+      "title": "Chat gay México | Conversa desde tu navegador",
+      "description": "Entrada regional al chat gay de México. Conversa desde tu navegador y revisa la actividad real de la comunidad en Chactivo.",
+      "indexable": true,
+      "hreflang": true,
+      "lang": "es-MX",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/ar",
+      "title": "Chat gay Argentina | Conversa desde tu navegador",
+      "description": "Entrada regional al chat gay de Argentina. Conversa desde tu navegador y revisa la actividad real de la comunidad en Chactivo.",
+      "indexable": true,
+      "hreflang": true,
+      "lang": "es-AR",
+      "sitemap": { "include": true, "priority": "0.9", "changefreq": "daily" }
+    },
+    {
+      "path": "/faq",
+      "title": "Preguntas frecuentes",
+      "description": "Respuestas claras sobre privacidad, registro, costo, moderación y seguridad en Chactivo.",
+      "indexable": true,
+      "hreflang": false,
+      "lang": "es",
+      "sitemap": { "include": true, "priority": "0.7", "changefreq": "weekly" }
+    },
+    {
+      "path": "/chat-gay-chile",
+      "title": "Chat gay Chile en vivo | Conversa desde tu navegador",
+      "description": "Entrada histórica al chat gay de Chile. Revisa la actividad real y consulta las normas de Chactivo antes de participar.",
+      "indexable": false,
+      "hreflang": false,
+      "lang": "es",
+      "sitemap": { "include": false }
+    },
+    {
+      "path": "/mx/cdmx",
+      "title": "Chat gay CDMX | Entrada regional",
+      "description": "Entrada regional para quienes buscan chat gay en Ciudad de México. Accede al hub de México sin mapas de usuarios ni actividad inventada.",
+      "indexable": false,
+      "hreflang": false,
+      "lang": "es-MX",
+      "sitemap": { "include": false }
+    },
+    {
+      "path": "/ar/buenos-aires",
+      "title": "Chat gay Buenos Aires | Entrada regional",
+      "description": "Entrada regional para quienes buscan chat gay en Buenos Aires. Accede al hub de Argentina sin actividad local inventada.",
+      "indexable": false,
+      "hreflang": false,
+      "lang": "es-AR",
+      "sitemap": { "include": false }
+    },
+    {
+      "path": "/es/madrid",
+      "title": "Chat gay Madrid | Entrada regional",
+      "description": "Entrada regional para quienes buscan chat gay en Madrid. Accede al hub de España sin fotos, contadores o actividad inventada.",
+      "indexable": false,
+      "hreflang": false,
+      "lang": "es-ES",
+      "sitemap": { "include": false }
+    },
+    {
+      "path": "/br/sao-paulo",
+      "title": "Chat gay São Paulo | Entrada regional",
+      "description": "Entrada regional para quem busca chat gay em São Paulo. Acesse o hub do Brasil sem atividade local inventada.",
+      "indexable": false,
+      "hreflang": false,
+      "lang": "pt-BR",
+      "sitemap": { "include": false }
+    }
+  ]
+}

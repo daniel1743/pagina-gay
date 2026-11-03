@@ -194,7 +194,7 @@ const SpainLandingPage = () => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
         fontFamily: 'Arial, sans-serif',
         padding: '20px',
         paddingTop: '50px',
@@ -218,7 +218,7 @@ const SpainLandingPage = () => {
         <h1 style={{
           fontSize: '32px',
           fontWeight: 'bold',
-          color: '#667eea',
+          color: '#0D47B8',
           marginBottom: '10px'
         }}>
           Chat Gay España
@@ -250,7 +250,7 @@ const SpainLandingPage = () => {
                 width: '100%',
                 padding: '12px',
                 fontSize: '16px',
-                border: '2px solid #667eea',
+                border: '2px solid #0D47B8',
                 borderRadius: '10px',
                 outline: 'none',
                 boxSizing: 'border-box',
@@ -276,7 +276,7 @@ const SpainLandingPage = () => {
                 width: '100%',
                 padding: '12px',
                 fontSize: '16px',
-                border: '2px solid #667eea',
+                border: '2px solid #0D47B8',
                 borderRadius: '10px',
                 outline: 'none',
                 boxSizing: 'border-box',
@@ -306,7 +306,7 @@ const SpainLandingPage = () => {
                     position: 'relative',
                     padding: '10px',
                     borderRadius: '10px',
-                    border: selectedAvatar.id === avatar.id ? '3px solid #667eea' : '2px solid #ddd',
+                    border: selectedAvatar.id === avatar.id ? '3px solid #0D47B8' : '2px solid #ddd',
                     backgroundColor: selectedAvatar.id === avatar.id ? '#f0f0ff' : 'white',
                     cursor: 'pointer',
                     transition: 'all 0.2s',
@@ -321,7 +321,7 @@ const SpainLandingPage = () => {
                       position: 'absolute',
                       top: '5px',
                       right: '5px',
-                      backgroundColor: '#667eea',
+                      backgroundColor: '#0D47B8',
                       borderRadius: '50%',
                       width: '20px',
                       height: '20px',
@@ -370,7 +370,7 @@ const SpainLandingPage = () => {
                   height: '18px',
                   marginTop: '2px',
                   cursor: 'pointer',
-                  accentColor: '#667eea'
+                  accentColor: '#0D47B8'
                 }}
               />
               <span>
@@ -408,7 +408,7 @@ const SpainLandingPage = () => {
               fontSize: '18px',
               fontWeight: 'bold',
               color: 'white',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background: 'linear-gradient(135deg, #0D47B8 0%, #764ba2 100%)',
               border: 'none',
               borderRadius: '10px',
               cursor: isLoading ? 'not-allowed' : 'pointer',
@@ -440,7 +440,7 @@ const SpainLandingPage = () => {
           <h2 style={{
             fontSize: '22px',
             fontWeight: 'bold',
-            color: '#667eea',
+            color: '#0D47B8',
             marginBottom: '15px',
             lineHeight: '1.3'
           }}>

@@ -48,7 +48,7 @@ const LoginGate = ({ roomSlug }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-gray-900 dark:via-purple-900 dark:to-gray-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0D47B8] via-[#1560EF] to-[#0E50D0] dark:from-[#EBF2FE] dark:via-[#0D47B8] dark:to-[#EBF2FE] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -66,13 +66,13 @@ const LoginGate = ({ roomSlug }) => {
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-purple-500 blur-xl opacity-50 rounded-full"></div>
-                <div className="relative bg-gradient-to-br from-purple-500 to-pink-500 p-6 rounded-full">
+                <div className="relative bg-gradient-to-br from-[#0D47B8] to-[#1560EF] p-6 rounded-full">
                   <Lock className="w-12 h-12 text-white" />
                 </div>
               </div>
             </motion.div>
 
-            <CardTitle className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
               🔒 Esta sala es privada
             </CardTitle>
 
@@ -85,7 +85,7 @@ const LoginGate = ({ roomSlug }) => {
             {/* Botón principal: Iniciar sesión */}
             <Button
               onClick={handleLogin}
-              className="w-full h-12 text-lg font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg"
+              className="w-full h-12 text-lg font-semibold bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] shadow-lg"
             >
               <LogIn className="w-5 h-5 mr-2" />
               Iniciar sesión

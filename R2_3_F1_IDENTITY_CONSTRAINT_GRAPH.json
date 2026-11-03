@@ -1,0 +1,308 @@
+{
+  "packet": "CHACTIVO_V2_R2_3_POST_R2_2_IDENTITY_BRIDGE_VERIFICATION",
+  "phase": "R2_3_F1",
+  "mode": "STRICT_READ_ONLY",
+  "generated_at": "2026-10-23T00:00:00Z",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "verdict": "R2_3_F1_PROFILE_IDENTITY_BRIDGE_PASS",
+  "next_state": "R2_3_READY_FOR_EXECUTABLE_CONTAINMENT_DESIGN",
+  "transaction_read_only": "on",
+  "production_mutations": 0,
+  "objects_created_altered_dropped": 0,
+  "contains_row_values": false,
+  "contains_identifiers_of_persons": false,
+
+  "nodes": {
+    "auth.users": {
+      "role": "AUTHORITY",
+      "identity_column": "id",
+      "observed_rows": 4
+    },
+    "public.profiles": {
+      "role": "PROJECTION",
+      "identity_column": "id",
+      "type": "uuid",
+      "not_null": true,
+      "primary_key": { "index": "profiles_pkey", "unique": true, "columns": ["id"] },
+      "other_unique_indexes": ["profiles_username_lower_idx"],
+      "observed_rows": 4,
+      "rls_enabled": true,
+      "rls_forced": false
+    },
+    "public.conversation_members": {
+      "role": "RECIPIENT_SOURCE",
+      "recipient_column": "user_id",
+      "type": "uuid",
+      "not_null": true,
+      "active_predicate": "left_at is null (left_at timestamp with time zone, nullable)",
+      "observed_rows": 0
+    },
+    "public.private_requests": {
+      "role": "RECIPIENT_SOURCE",
+      "recipient_columns": ["from_user_id", "to_user_id"],
+      "types": { "from_user_id": "uuid NOT NULL", "to_user_id": "uuid NOT NULL" },
+      "observed_rows": 0
+    },
+    "public.notifications": {
+      "role": "CONSUMER / FK TARGET UNDER REVIEW",
+      "recipient_column": "user_id",
+      "type": "uuid",
+      "not_null": false,
+      "observed_rows": 0
+    }
+  },
+
+  "edges": [
+    {
+      "constraint": "conversation_members_user_id_fkey",
+      "from": { "table": "public.conversation_members", "columns": ["user_id"] },
+      "to": { "table": "auth.users", "columns": ["id"] },
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "relevance": "proves every conversation recipient is an auth account"
+    },
+    {
+      "constraint": "profiles_id_fkey",
+      "from": { "table": "public.profiles", "columns": ["id"] },
+      "to": { "table": "auth.users", "columns": ["id"] },
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "relevance": "makes profiles an exact projection of auth.users for identity purposes"
+    },
+    {
+      "constraint": "private_requests_from_user_id_fkey",
+      "from": { "table": "public.private_requests", "columns": ["from_user_id"] },
+      "to": { "table": "auth.users", "columns": ["id"] },
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (from_user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "relevance": "makes the respond_private_request recipient an auth account"
+    },
+    {
+      "constraint": "private_requests_to_user_id_fkey",
+      "from": { "table": "public.private_requests", "columns": ["to_user_id"] },
+      "to": { "table": "auth.users", "columns": ["id"] },
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (to_user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "relevance": "keeps request targets inside auth.users"
+    },
+    {
+      "constraint": "private_requests_conversation_id_fkey",
+      "from": { "table": "public.private_requests", "columns": ["conversation_id"] },
+      "to": { "table": "public.conversations", "columns": ["id"] },
+      "on_delete": "SET NULL",
+      "validated": true,
+      "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE SET NULL",
+      "relevance": "not a recipient edge"
+    },
+    {
+      "constraint": "notifications_user_id_fkey",
+      "from": { "table": "public.notifications", "columns": ["user_id"] },
+      "to": { "table": "public.users", "columns": ["id"] },
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+      "relevance": "the constraint F1 exists to replace; public.users has 0 rows, so every producer INSERT currently fails"
+    },
+    {
+      "constraint": "messages_author_id_fkey",
+      "from": { "table": "public.messages", "columns": ["author_id"] },
+      "to": { "table": "public.profiles", "columns": ["id"] },
+      "on_delete": "CASCADE",
+      "validated": true,
+      "definition": "FOREIGN KEY (author_id) REFERENCES profiles(id) ON DELETE CASCADE",
+      "relevance": "precedent: the schema already trusts profiles as an identity target"
+    },
+    {
+      "constraint": "messages_user_id_fkey",
+      "from": { "table": "public.messages", "columns": ["user_id"] },
+      "to": { "table": "public.users", "columns": ["id"] },
+      "on_delete": "SET NULL",
+      "validated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL",
+      "relevance": "declared debt outside R2_3"
+    }
+  ],
+
+  "profile_creation": {
+    "trigger": "on_auth_user_created_profile",
+    "table": "auth.users",
+    "timing": "AFTER",
+    "events": ["INSERT"],
+    "for_each_row": true,
+    "enabled": "O",
+    "enabled_for_origin": true,
+    "function": "public.handle_new_user_profile",
+    "security_definer": true,
+    "function_config": ["search_path=public"],
+    "owner": "postgres",
+    "owner_bypasses_rls": true,
+    "owner_can_insert_profiles": true,
+    "has_exception_block": false,
+    "swallows_errors": false,
+    "body_summary": "insert into public.profiles (id, username, display_name, avatar_url, profile_role, comuna, is_guest) values (new.id, …) on conflict (id) do nothing; return new;",
+    "failure_semantics": "LOUD_ABORT_OF_AUTH_USERS_INSERT",
+    "silent_failure_possible": false,
+    "no_profile_possible_for_new_account": false,
+    "other_profile_writers_in_catalog": [],
+    "client_side_writer": {
+      "symbol": "ensureSupabaseProfile",
+      "path": "src/services/supabaseProfileService.js",
+      "lines": "146-173",
+      "operation": "INSERT id = auth.uid() under policy profiles_insert_own",
+      "effect": "ADDITIVE_ONLY"
+    }
+  },
+
+  "profiles_deletion_surface": {
+    "delete_policy_count": 0,
+    "policies": [
+      { "name": "profiles_insert_own", "command": "INSERT", "roles": ["authenticated"], "check": "id = auth.uid()" },
+      { "name": "profiles_public_read", "command": "SELECT", "roles": ["anon", "authenticated"], "using": "is_active = true" },
+      { "name": "profiles_update_own", "command": "UPDATE", "roles": ["authenticated"], "using": "id = auth.uid()", "check": "id = auth.uid()" }
+    ],
+    "effective_table_privileges": {
+      "source": "effective privilege (has_table_privilege = true); role_table_grants reports grantable=NO; exact grantor not determined",
+      "anon": { "select": true, "insert": true, "update": true, "delete": true },
+      "authenticated": { "select": true, "insert": true, "update": true, "delete": true },
+      "service_role": { "select": true, "insert": true, "update": true, "delete": true }
+    },
+    "api_delete_denied_by_rls": true,
+    "rls_bypass_roles": ["postgres", "service_role", "supabase_admin", "supabase_etl_admin", "supabase_read_only_user"],
+    "functions_deleting_profiles": [],
+    "functions_deleting_auth_users": [],
+    "profiles_triggers": [
+      {
+        "trigger": "profiles_protect_system_fields",
+        "timing": "BEFORE",
+        "events": ["INSERT", "UPDATE"],
+        "function": "public.protect_profile_system_fields",
+        "security_definer": false,
+        "raises_exception": true,
+        "scope": "only when current_user in (anon, authenticated, authenticator)"
+      },
+      {
+        "trigger": "profiles_set_updated_at",
+        "timing": "BEFORE",
+        "events": ["UPDATE"],
+        "function": "public.set_updated_at",
+        "security_definer": false,
+        "raises_exception": false
+      }
+    ],
+    "client_delete_calls": 0,
+    "service_role_client_in_application_code": 0,
+    "service_role_key_occurrences": "one COMMENTED line in the local .env; value not captured, not reproduced",
+    "residual_privileged_delete_possible": true,
+    "residual_reachable_from_supported_paths": false
+  },
+
+  "producers": [
+    {
+      "function": "public.send_private_request",
+      "exists": true,
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public, auth, pg_temp"],
+      "recipient_expression": "target_user_id",
+      "recipient_provenance": "function parameter",
+      "precondition_proving_profile_existence": "if not exists (select 1 from public.profiles where id = target_user_id) then raise exception 'TARGET_USER_NOT_FOUND'",
+      "can_produce_recipient_without_profile": false
+    },
+    {
+      "function": "public.respond_private_request",
+      "exists": true,
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public, auth, pg_temp"],
+      "recipient_expression": "request_row.from_user_id",
+      "recipient_table": "public.private_requests",
+      "recipient_column": "from_user_id (uuid NOT NULL)",
+      "structural_anchor": "private_requests_from_user_id_fkey -> auth.users(id)",
+      "producer_row_sources": [
+        "send_private_request (validates public.profiles before insert)",
+        "direct client INSERT under private_requests_sender_insert (WITH CHECK from_user_id = auth.uid())"
+      ],
+      "can_produce_recipient_without_profile": false
+    },
+    {
+      "function": "public.send_private_message",
+      "exists": true,
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public, auth, pg_temp"],
+      "recipient_expression": "cm.user_id",
+      "recipient_table": "public.conversation_members",
+      "recipient_column": "user_id (uuid NOT NULL)",
+      "recipient_filter": "conversation_id = target and left_at is null and user_id <> actor_id",
+      "structural_anchor": "conversation_members_user_id_fkey -> auth.users(id)",
+      "can_produce_recipient_without_profile": false
+    }
+  ],
+
+  "producers_missing": [],
+
+  "notifications_client_write_surface": {
+    "rls_enabled": true,
+    "policy_count": 7,
+    "policy_commands": { "select": 3, "update": 3, "delete": 1, "insert": 0 },
+    "effective_insert": { "anon": false, "authenticated": false, "service_role": true },
+    "r2_1_intact": true
+  },
+
+  "guarantee_chain": [
+    "every auth.users INSERT either creates its profiles row in the same transaction or aborts (AFTER INSERT trigger, no EXCEPTION block)",
+    "no supported path deletes a profiles row (no DELETE policy, no function, no client call, no service-role client in the app)",
+    "every notification recipient is constrained to auth.users by FK or validated against profiles before insertion",
+    "auth.users deletion cascades to profiles, private_requests and conversation_members, so no orphan recipients survive an account removal"
+  ],
+
+  "guarantee_conditions_for_expiry": [
+    "the profile-creation trigger or its function changes",
+    "the RLS policies on public.profiles change",
+    "the FK of conversation_members.user_id or private_requests user columns changes",
+    "a service-role client appears in the application",
+    "public.notifications stops being empty before the containment is applied"
+  ],
+
+  "residuals": [
+    { "id": "F1-R1", "summary": "privileged out-of-band DELETE/TRUNCATE on public.profiles can break the projection", "reachable_from_supported_path": false, "symptom": "producer aborts loudly, never silently" },
+    { "id": "F1-R2", "summary": "the creation trigger is the single structural guarantee", "reachable_from_supported_path": false },
+    { "id": "F1-R3", "summary": "the new FK makes producers depend on profiles; a concurrent privileged delete aborts the RPC", "reachable_from_supported_path": false },
+    { "id": "F1-R4", "summary": "messages.user_id still references public.users", "reachable_from_supported_path": false },
+    { "id": "F1-R5", "summary": "private_requests_participant_update lets the request recipient rewrite from_user_id within auth.users", "reachable_from_supported_path": true, "impact": "notification content integrity, not FK safety", "owner_phase": "R2_4" }
+  ],
+
+  "evidence": [
+    { "path": "R2_3_F1_EVIDENCE/30_f1_identity_graph.sql", "sha256": "e4d10acf0fc386fea928826a1c775bc86405c306bed3c9d19e254a7dceb093ef", "bytes": 9782 },
+    { "path": "R2_3_F1_EVIDENCE/30_f1_identity_graph.out.json", "sha256": "177216d05d96bb05869b30e0952b7ff5c9563eadfe8671f809921405d25a7cd5", "bytes": 94323 },
+    { "path": "R2_3_F1_EVIDENCE/31_f1_recipient_paths.sql", "sha256": "e9bf7f5dbd87c42203891ec39fabb3e08f14add89522944722e328fc4c94acb4", "bytes": 7419 },
+    { "path": "R2_3_F1_EVIDENCE/31_f1_recipient_paths.out.json", "sha256": "237a5c6b28ccc708de6ac2cc0d492bc2ad2c69d5a78f9906c286d22e3c6090dd", "bytes": 5723 },
+    { "path": "R2_3_F1_EVIDENCE/32_f1_profile_guard_triggers.sql", "sha256": "f3e53d5dcf638eb0d870e6d96520951c72e3453e86e723366bfabab60eea398e", "bytes": 2875 },
+    { "path": "R2_3_F1_EVIDENCE/32_f1_profile_guard_triggers.out.json", "sha256": "52c5f7b3ab84d18a04446812bfdc3f0d0cdcaa413cddf29eaf54201e688a51fa", "bytes": 4113 },
+    { "path": "R2_3_F1_EVIDENCE/33_f1_profile_writer_authority.sql", "sha256": "c0474d858c9ff74419da8af4323a595590e5377f44eafda7a185489b4a512b25", "bytes": 2700 },
+    { "path": "R2_3_F1_EVIDENCE/33_f1_profile_writer_authority.out.json", "sha256": "ce07b0572375dc692c62001d6e5b8678c96a3b661475a535781858324466529d", "bytes": 978 },
+    { "path": "R2_3_F1_EVIDENCE/34_f1_recipient_nullability_and_insert_surface.sql", "sha256": "1c890d2012ee03420cc46bf17e0a2963109d237265002ea5bb01da5de22aff7b", "bytes": 2177 },
+    { "path": "R2_3_F1_EVIDENCE/34_f1_recipient_nullability_and_insert_surface.out.json", "sha256": "1de8af102b28aac4ebff5c358c69cdff7a2e57957f0f9defe2992239d16e846d", "bytes": 2353 },
+    { "path": "R2_EVIDENCE/run_readonly.sh", "sha256": "75ba4660bde36e7e524997c14bffaae5502bf762bbfd5f01021af2a23f2e3bb6", "bytes": 920 }
+  ],
+
+  "err_logs": {
+    "count": 5,
+    "total_bytes": 0,
+    "empty": true
+  }
+}

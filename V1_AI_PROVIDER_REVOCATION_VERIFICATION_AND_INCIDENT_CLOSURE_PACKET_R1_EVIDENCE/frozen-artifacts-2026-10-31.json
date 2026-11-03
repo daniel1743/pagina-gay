@@ -1,0 +1,67 @@
+{
+ "gate": "V1_AI_PROVIDER_REVOCATION_VERIFICATION_AND_INCIDENT_CLOSURE_PACKET_R1 / frozen artifacts",
+ "checkedAt": "2026-10-31T01:11:59.700Z",
+ "mode": "READ_ONLY_LOCAL_HASH",
+ "legacyHostingCacheEntries": 122,
+ "legacyHostingCacheMtime": "2026-04-28T20:50:10.343Z",
+ "rows": [
+  {
+   "path": "V1_CONTAINMENT_VERIFIER/verify-containment.mjs",
+   "bytes": 11297,
+   "sha256": "9b15b34e73affb6288ae49308329e9624cab975cb109633b821372f3b1d4c59f",
+   "expectedPrefix": "9b15b34e73affb62",
+   "preserved": true
+  },
+  {
+   "path": "V1_CONTAINMENT_VERIFIER/candidate/index.html",
+   "bytes": 448,
+   "sha256": "04a4e1c6b97c39f2869004ab4d7b88512319e16df75ca19830968ef76668fafe",
+   "expectedPrefix": "04a4e1c6b97c39f2",
+   "preserved": true
+  },
+  {
+   "path": "V1_CONTAINMENT_VERIFIER/candidate/robots.txt",
+   "bytes": 90,
+   "sha256": "9290fec401d9ccbf2241ab49a2905b3647f534532c30171b47a2730582904058",
+   "expectedPrefix": "9290fec401d9ccbf",
+   "preserved": true
+  },
+  {
+   "path": "V1_CONTAINMENT_VERIFIER/firebase.tombstone.json",
+   "bytes": 571,
+   "sha256": "d5508032d9114ef2f2a457df170a066c37284f892801d22650ade61eaa2cd45f",
+   "expectedPrefix": "d5508032d9114ef2",
+   "preserved": true
+  },
+  {
+   "path": "V1_CONTAINMENT_VERIFIER/MANIFEST.candidate.sha256",
+   "bytes": 154,
+   "sha256": "198d2c3692ea7f3c11a8a3af4ebba927862532db71dc8962266fd11ea0a6309a",
+   "expectedPrefix": "198d2c3692ea7f3c",
+   "preserved": true
+  },
+  {
+   "path": ".firebase/hosting.ZGlzdA.cache",
+   "bytes": 12764,
+   "sha256": "9adaabe1bdb53ca6ee4907073dbabfefab1c203e573a10a8490cd044fefd2424",
+   "expectedPrefix": null,
+   "preserved": true
+  },
+  {
+   "path": "V1_FIREBASE_HOSTING_CONTAINMENT_EXECUTION_R1.md",
+   "bytes": 7940,
+   "sha256": "ad3cf550cf8e354d36363fe59891fdf9bd03b1d238a9584f43f02f7ae913d4f8",
+   "expectedPrefix": null,
+   "preserved": true
+  },
+  {
+   "path": "V1_AI_CREDENTIAL_PUBLIC_ASSET_EXPOSURE_RECON_R1.md",
+   "bytes": 26248,
+   "sha256": "9e77b7eff309cbc5f31b2178c10e90926b2d93720a87d9c6a9a5d938422a941a",
+   "expectedPrefix": null,
+   "preserved": true
+  }
+ ],
+ "preservedCount": 8,
+ "total": 8
+}

@@ -1,0 +1,395 @@
+{
+  "task": "CHACTIVO_V2_PUBLIC_USERS_P0_PRODUCTION_APPLY_RETRY_TLS_GUARD_CORRECTED",
+  "owner": "Daniel",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "states": [
+    "PUBLIC_USERS_P0_APPLIED",
+    "PUBLIC_USERS_P0_POSTSTATE_PASS",
+    "PUBLIC_USERS_CLIENT_IDENTITY_FABRICATION_CLOSED",
+    "PUBLIC_USERS_EMAIL_EXPOSURE_CLOSED",
+    "READY_FOR_NEXT_R2_SECURITY_GATE"
+  ],
+  "scope": "Direct anon/authenticated table capabilities on public.users only",
+  "candidate": {
+    "file": "PUBLIC_USERS_P0_CONTAINMENT_PROPOSAL.sql",
+    "sha256": "a8f215190e2a851bf97557e109b3c572ee75f7e70a49257bd59361482629fc83",
+    "bytes": 9758,
+    "matches_certified_isolated_candidate": true,
+    "rollback_reference": {
+      "file": "PUBLIC_USERS_P0_CONTAINMENT_ROLLBACK.sql",
+      "sha256": "5cb83fea87d4744278e59ac3fa7b3a4fc2073160ff34eab318927b25b5c77450",
+      "bytes": 3995,
+      "authorized": false
+    },
+    "computed_at": "2026-10-22T23:30:08.629973+00:00"
+  },
+  "attempts": 1,
+  "automatic_retry": false,
+  "rollback_executed": false,
+  "prestate": {
+    "capture": {
+      "tls": {
+        "ssl": false,
+        "cipher": null,
+        "version": null
+      },
+      "database": "postgres",
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "captured_at": "2026-10-22T23:27:31.302562+00:00",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "current_user": "postgres",
+      "session_user": "postgres",
+      "server_version_num": "170006"
+    },
+    "catalog_sha256_PostgreSQL_JSONB_text": "9229ddd904fcf71be8a04ce802b27d490acca175988c0c69b03c5b9499251a45",
+    "assertions": {
+      "counts_zero": true,
+      "table_exact_certified_structure_and_ACL": true,
+      "owner_RLS_FORCE_identity": true,
+      "all_three_policy_objects_exact": true,
+      "critical_INSERT_PUBLIC_CHECK_true": true,
+      "incoming_FK_two_exact": true,
+      "no_outgoing_FK": true,
+      "column_ACL_absent": true,
+      "client_effective_privileges_exact": true,
+      "trusted_owner_and_service_shape": true,
+      "dependency_completeness_matches_certified": true,
+      "no_concurrent_writer_or_DDL": true,
+      "R2_1_unchanged": true,
+      "B01_and_all_existing_functions_unchanged": true,
+      "full_catalog_matches_certified_R2_1_poststate": true
+    },
+    "all_pass": true,
+    "policy_inventory": [
+      {
+        "oid": "17549",
+        "name": "Users can read all profiles",
+        "check": null,
+        "roles": [
+          "PUBLIC"
+        ],
+        "table": "users",
+        "using": "true",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      {
+        "oid": "17550",
+        "name": "Users can update own profile",
+        "check": null,
+        "roles": [
+          "PUBLIC"
+        ],
+        "table": "users",
+        "using": "((auth.uid())::text = (id)::text)",
+        "schema": "public",
+        "command": "w",
+        "permissive": true
+      },
+      {
+        "oid": "17551",
+        "name": "Anyone can create user",
+        "check": "true",
+        "roles": [
+          "PUBLIC"
+        ],
+        "table": "users",
+        "using": null,
+        "schema": "public",
+        "command": "a",
+        "permissive": true
+      }
+    ],
+    "ACL_inventory": [
+      "postgres=arwdDxtm/postgres",
+      "anon=arwdDxtm/postgres",
+      "authenticated=arwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "effective_privileges": [
+      {
+        "role": "anon",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      {
+        "role": "authenticated",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      {
+        "role": "postgres",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      {
+        "role": "service_role",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      }
+    ],
+    "counts": {
+      "public.users": 0,
+      "public.messages": 0,
+      "public.notifications": 0
+    }
+  },
+  "poststate": {
+    "capture": {
+      "tls": {
+        "ssl": false,
+        "cipher": null,
+        "version": null
+      },
+      "database": "postgres",
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "captured_at": "2026-10-22T23:27:45.530705+00:00",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "current_user": "postgres",
+      "session_user": "postgres",
+      "server_version_num": "170006"
+    },
+    "catalog_sha256_PostgreSQL_JSONB_text": "8551ecfa1a87ca1ab72612c94b5d70bccf22793ca69f9efe3aca77b9b176954d",
+    "assertions": {
+      "exact_intended_catalog_delta_only": true,
+      "structural_invariants_exact": true,
+      "rows_still_zero": true,
+      "unrelated_catalog_exact": true,
+      "client_all_table_privileges_false": true,
+      "trusted_privileges_exact": true,
+      "inbound_FKs_two_exact": true,
+      "target_policies_absent": true,
+      "dependency_graph_preserved_except_removed_policies": true
+    },
+    "all_pass": true,
+    "policy_inventory": [],
+    "ACL_inventory": [
+      "postgres=arwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "effective_privileges": [
+      {
+        "role": "anon",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "MAINTAIN": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      {
+        "role": "authenticated",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "MAINTAIN": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      {
+        "role": "postgres",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      {
+        "role": "service_role",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      }
+    ],
+    "counts": {
+      "public.users": 0,
+      "public.messages": 0,
+      "public.notifications": 0
+    }
+  },
+  "invariants": {
+    "before_structural_hash": "c944acbae15182995a92f56664ae7c95deff415f4a11475809fd003e73928000",
+    "after_structural_hash": "c944acbae15182995a92f56664ae7c95deff415f4a11475809fd003e73928000",
+    "before_invariant_hash": "0903f87a668a661056538f34695a6f398cdbd056787a66fdb94cc54f4f611f8c",
+    "after_invariant_hash": "0903f87a668a661056538f34695a6f398cdbd056787a66fdb94cc54f4f611f8c"
+  },
+  "invariant_hash_serialization": "SHA256 of locally canonical JSON UTF8, separate from server JSONB::text catalog hashes",
+  "inbound_FK_before": [
+    {
+      "oid": "17524",
+      "name": "messages_user_id_fkey",
+      "source": "messages",
+      "deferred": false,
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL"
+    },
+    {
+      "oid": "17540",
+      "name": "notifications_user_id_fkey",
+      "source": "notifications",
+      "deferred": false,
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    }
+  ],
+  "inbound_FK_after": [
+    {
+      "oid": "17524",
+      "name": "messages_user_id_fkey",
+      "source": "messages",
+      "deferred": false,
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL"
+    },
+    {
+      "oid": "17540",
+      "name": "notifications_user_id_fkey",
+      "source": "notifications",
+      "deferred": false,
+      "validated": true,
+      "deferrable": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    }
+  ],
+  "transport": {
+    "verified": true,
+    "evidence": "You are connected to database \"postgres\" as user \"postgres.uvggszuvxdrdbaaedqyr\" on host \"aws-0-us-east-2.pooler.supabase.com\" (address \"13.59.95.192\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: none)",
+    "process": {
+      "started_at_UTC": "2026-10-22T23:27:21.301034+00:00",
+      "ended_at_UTC": "2026-10-22T23:27:22.440063+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "fd6a871ebe555188e9c5ecb48b6a4c9ce2d6db915124ac79ce60448e5b4e364a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA": {
+      "download_url": "https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt",
+      "official_provenance": "https://github.com/supabase/supabase/blob/master/apps/studio/hooks/custom-content/custom-content.json",
+      "official_provenance_file_sha256": "28269e08393dbed773846600e7493f0fdf57f9af9112671522653c9b510943e6",
+      "download_HTTPS_validated": true,
+      "PEM_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+      "DER_sha256": "807025ad50d4ed219d2c9c7d299c004f824eb00cf7f65afef607d07b72e6cafa",
+      "system_store_modified": false,
+      "scope": "libpq process PGSSLROOTCERT only",
+      "mode": "verify-full",
+      "downloaded_at": "2026-10-22T23:21:22.375426+00:00"
+    },
+    "hostname_verification": true,
+    "certificate_chain_verification": true,
+    "sslmode": "verify-full",
+    "upstream_pg_stat_ssl": "INFORMATIONAL_ONLY",
+    "system_trust_modified": false
+  },
+  "execution": {
+    "status": "PSQL_EXIT_0_CANDIDATE_COMPLETED",
+    "process": {
+      "started_at_UTC": "2026-10-22T23:27:36.548479+00:00",
+      "ended_at_UTC": "2026-10-22T23:27:39.268157+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "a8f215190e2a851bf97557e109b3c572ee75f7e70a49257bd59361482629fc83",
+      "input_file_bytes": 9758,
+      "read_only_process": false,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "64f26087e807116c0b242b8d077835c61d56b842c8a56cdc26313d5a2f700c63",
+      "automatic_retry": false
+    },
+    "prestate_notice": true,
+    "poststate_notice": true,
+    "candidate_bytes_changed": false,
+    "executed_exact_file": true,
+    "COMMIT_file_terminator_reached": true,
+    "transaction_id": "NOT_RETURNED_BY_EXACT_CANDIDATE",
+    "exact_server_COMMIT_timestamp": "NOT_RETURNED_BY_EXACT_CANDIDATE",
+    "rollback_executed": false
+  },
+  "R2_1": "UNCHANGED_IN_CAPTURED_CATALOG",
+  "B01_two_UUID": "UNCHANGED_IN_CAPTURED_CATALOG",
+  "trusted_SECURITY_DEFINER_functions": "UNCHANGED_DEFINITIONS_OWNER_ACL_IN_CAPTURED_CATALOG; runtime journeys not newly tested",
+  "vulnerabilities": {
+    "public_email_read_capability": "CLOSED_FOR_DIRECT_ANON_AUTHENTICATED_PUBLIC_USERS_ACCESS",
+    "anonymous_identity_fabrication": "CLOSED_FOR_DIRECT_PUBLIC_USERS_INSERT",
+    "authenticated_identity_fabrication": "CLOSED_FOR_DIRECT_PUBLIC_USERS_INSERT"
+  },
+  "production_fixtures": 0,
+  "production_DML": 0,
+  "new_HTTP_Auth_JWT_actor_tests": 0,
+  "poststate_comparator_incident": {
+    "incident": "FileNotFoundError after independent poststate capture completed; loader omitted .json extension",
+    "correction": "Resolve already-captured production-prestate.json in memory and evaluate the same unchanged comparison function offline",
+    "no_new_remote_queries": true,
+    "candidate_or_assertions_changed": false,
+    "apply_attempts": 1,
+    "rollback_executed": false,
+    "original_exception_retained": "STOP-postcheck.json",
+    "time": "2026-10-22T23:28:01.047457+00:00"
+  },
+  "broader_readiness_claims": [],
+  "previous_task": "Historical STOP preserved in private previous-deliverables/; previous apply attempts=0"
+}

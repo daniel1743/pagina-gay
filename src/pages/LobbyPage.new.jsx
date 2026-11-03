@@ -170,7 +170,7 @@ const LobbyPage = () => {
                 transition={{ delay: 0.2 }}
                 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 sm:mb-6 leading-tight"
               >
-                <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#0E50D0] via-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent">
                   Elige una sala y entra ahora
                 </span>
               </motion.h1>
@@ -195,7 +195,7 @@ const LobbyPage = () => {
                 {/* CTA Primario */}
                 <Button
                   onClick={() => handleEnterRoom('global')}
-                  className="magenta-gradient text-white font-extrabold text-lg sm:text-xl px-10 sm:px-14 py-6 sm:py-7 rounded-2xl shadow-2xl hover:shadow-[#E4007C]/70 hover:scale-105 transition-all w-full sm:w-auto min-h-[60px]"
+                  className="magenta-gradient text-white font-extrabold text-lg sm:text-xl px-10 sm:px-14 py-6 sm:py-7 rounded-2xl shadow-2xl hover:shadow-[#1560EF]/70 hover:scale-105 transition-all w-full sm:w-auto min-h-[60px]"
                 >
                   ⚡ Entrar a Chat Global
                 </Button>
@@ -390,7 +390,7 @@ const LobbyPage = () => {
               className="glassmorphism-card p-6 sm:p-8 rounded-2xl cursor-pointer border border-green-500/30 hover:border-green-500/60 transition-all"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-[#15803D] flex items-center justify-center flex-shrink-0">
                   <MessageCircle className="w-7 h-7 text-white" />
                 </div>
                 <div className="flex-1">
@@ -417,7 +417,7 @@ const LobbyPage = () => {
               className="glassmorphism-card p-6 sm:p-8 rounded-2xl cursor-pointer border border-purple-500/30 hover:border-purple-500/60 transition-all"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-[#0D47B8] flex items-center justify-center flex-shrink-0">
                   <Gamepad2 className="w-7 h-7 text-white" />
                 </div>
                 <div className="flex-1">
@@ -534,7 +534,7 @@ const LobbyPage = () => {
         >
           <Button
             onClick={() => handleEnterRoom('global')}
-            className="w-full magenta-gradient text-white font-bold text-lg py-6 rounded-xl shadow-2xl hover:shadow-[#E4007C]/70"
+            className="w-full magenta-gradient text-white font-bold text-lg py-6 rounded-xl shadow-2xl hover:shadow-[#1560EF]/70"
           >
             ⚡ Entrar a Chat Global
           </Button>

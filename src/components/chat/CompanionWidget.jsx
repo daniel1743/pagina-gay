@@ -41,7 +41,7 @@ export const CompanionWidget = ({
           >
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
               {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-purple-500 to-pink-500">
+              <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#0D47B8] to-[#1560EF]">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-white" />
                   <span className="text-white font-semibold text-sm">
@@ -97,7 +97,7 @@ export const CompanionWidget = ({
                       <div className="flex gap-2">
                         <Button
                           onClick={onAcceptHelp}
-                          className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-sm py-2 rounded-lg shadow-md"
+                          className="flex-1 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white text-sm py-2 rounded-lg shadow-md"
                         >
                           Sí, ayúdame
                         </Button>
@@ -133,7 +133,7 @@ export const CompanionWidget = ({
         title={isVisible ? 'Cerrar ayuda' : 'Abrir ayuda para empezar'}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 shadow-2xl flex items-center justify-center text-white transition-all hover:shadow-purple-500/50"
+        className="w-14 h-14 rounded-full bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] shadow-2xl flex items-center justify-center text-white transition-all hover:shadow-purple-500/50"
       >
         <AnimatePresence mode="wait">
           {isVisible ? (

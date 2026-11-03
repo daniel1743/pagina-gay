@@ -1,0 +1,10 @@
+{
+  "status": "ISOLATED_PRIVACY_QA_BLOCKED",
+  "production_mutations": 0,
+  "structural_baseline": "PASS",
+  "runtime_matrix": "NOT_EXECUTED",
+  "reason": "Approved contract requires column-safe derived presence and cross-surface block semantics; current raw-row architecture has no safe view/RPC and no dedicated local harness in this task",
+  "R2_4_compatibility": "preserved by catalog; send_private_request/send_private_message block checks unchanged",
+  "fixtures": "none",
+  "HTTP_Auth_JWT": "not executed"
+}

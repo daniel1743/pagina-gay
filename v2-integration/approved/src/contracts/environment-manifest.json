@@ -1,0 +1,35 @@
+{
+  "projectRef": "uvggszuvxdrdbaaedqyr",
+  "variables": [
+    {
+      "name": "VITE_SUPABASE_URL",
+      "kind": "public",
+      "expected": "https://uvggszuvxdrdbaaedqyr.supabase.co"
+    },
+    {
+      "name": "VITE_SUPABASE_ANON_KEY",
+      "kind": "public-client-key",
+      "provided": false,
+      "requiredWhen": "certified Auth adapter connected"
+    }
+  ],
+  "privilegedKeysAllowedInClient": false,
+  "firebaseVariables": [],
+  "serverOnlySecrets": [
+    { "name": "VAPID_PRIVATE_KEY", "location": "server-secret-store", "allowedInClient": false },
+    { "name": "SUPABASE_SERVICE_ROLE_KEY", "location": "server-secret-store", "allowedInClient": false }
+  ],
+  "push": {
+    "vapidPublicKeySource": "push.subscriptionStatus",
+    "clientGeneratesVapidKeys": false,
+    "clientSendsPush": false
+  },
+  "runtimeAdapter": "unavailable",
+  "autoConnect": false,
+  "callbackRoutes": [
+    "/auth/callback",
+    "/restablecer"
+  ],
+  "callbackAllowlistConfigured": false,
+  "publishableKeyAlternative": "Requires explicit approved configuration/validator revision; do not pass sb_secret keys"
+}

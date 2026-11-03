@@ -1,0 +1,43 @@
+{
+  "status": "R2_5_STAGE_A_PRESTATE_FINGERPRINTS_CAPTURED",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "captured_at": "2026-10-23T18:10:32.56491+00:00",
+  "relations": {
+    "profiles": {
+      "oid": 17608
+    },
+    "room_presence": {
+      "oid": 18284
+    },
+    "blocks": {
+      "oid": 18316
+    }
+  },
+  "existing_function_source_sha256_normalized": {
+    "respond_private_request": "d58fa2aab615c38e18c763478f1db7627e65db6133eb9487e50e85c697de75a7",
+    "send_private_message": "132f920a59ccf3e7e4a80c85d48640ecb419546f9e3f9b6f01a358d40ab0167f",
+    "B01_is_conversation_member_uuid_uuid_prosrc": "5fef916d3975694a092bfd2335833fb3164562213c31c7142e487d55d938e5f6"
+  },
+  "B01_definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+  "candidate": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V1.sql",
+    "bytes": 6632,
+    "sha256": "058216b1035e0cef9ab10e9b8d86cc67e24e1f95d499ef8149e319f534f440b9"
+  },
+  "rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V1.sql",
+    "bytes": 1620,
+    "sha256": "06f9180100691702d93b349fdc3b670b3b4735c7f05e7820c660be1d446f3a98"
+  },
+  "new_surfaces": {
+    "r25_safe_profile_read": "absent_prestate",
+    "r25_safe_presence_read": "absent_prestate"
+  },
+  "raw_policy_prestate": {
+    "profiles_public_read": "present",
+    "room_presence_select_public": "present"
+  },
+  "fingerprint_method": "normalized pg_proc prosrc SHA-256 plus explicit signature/owner/security/search_path/ACL guards; no pg_get_functiondef MD5",
+  "local_binding_note": "Isolated binding changed only database/version/OIDs and local R2_4 source guard constants; production bytes above remain frozen."
+}

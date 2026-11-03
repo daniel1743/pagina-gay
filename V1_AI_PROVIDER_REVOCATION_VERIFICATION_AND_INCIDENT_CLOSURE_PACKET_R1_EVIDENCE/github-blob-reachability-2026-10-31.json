@@ -1,0 +1,25 @@
+{
+ "gate": "V1_AI_PROVIDER_REVOCATION_VERIFICATION_AND_INCIDENT_CLOSURE_PACKET_R1 / github reachability",
+ "checkedAt": "2026-10-31T01:12:11.058Z",
+ "mode": "READ_ONLY_UNAUTHENTICATED_STATUS_ONLY",
+ "endpoint": "GET /repos/daniel1743/pagina-gay/git/blobs/{blob}",
+ "bodyRead": false,
+ "credentialUsed": false,
+ "checks": [
+  {
+   "id": "QWEN_DOC_BLOB",
+   "blob": "b3dd95383d12cba9c8450c7dbc915b3dd235f74b",
+   "path": "documentacion_md/04-auth-usuarios/fix-login-cors-errors.md",
+   "httpStatus": 200,
+   "bodyRead": false
+  },
+  {
+   "id": "OPENAI_FOURTH_CANDIDATE_BLOB",
+   "blob": "b786736775ae7066df52e2c46939fb5cf9a8c1cf",
+   "path": "MIGRACION-OPENAI-2025-12-22.md",
+   "httpStatus": 404,
+   "bodyRead": false
+  }
+ ],
+ "instrumentNote": "An earlier probe used the contents API with ?ref=<blob sha> and returned 404 for the Qwen blob. That endpoint takes a branch/tag/commit, not a blob sha; the 404 was an instrument error, not evidence. This file records the correct endpoint."
+}

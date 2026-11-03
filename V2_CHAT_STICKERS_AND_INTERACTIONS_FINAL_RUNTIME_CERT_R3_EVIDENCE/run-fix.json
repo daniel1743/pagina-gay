@@ -1,0 +1,128 @@
+{
+ "actionSheet390": {
+  "title": "Acciones del mensaje",
+  "panel": {
+   "l": 0,
+   "t": 464,
+   "r": 390,
+   "b": 844,
+   "w": 390,
+   "h": 380
+  },
+  "panelBottomGap": 0,
+  "close": {
+   "w": 44,
+   "h": 44
+  },
+  "closeDistanceFromRight": 14,
+  "pbSafe": {
+   "paddingBottom": "0px",
+   "paddingTop": "0px",
+   "rect": {
+    "t": 542,
+    "b": 824
+   }
+  },
+  "lastRow": {
+   "label": "Más",
+   "b": 824,
+   "gapToPanelBottom": 20
+  },
+  "contentScroll": {
+   "clientH": 302,
+   "scrollH": 302,
+   "scrollable": false
+  },
+  "bodyOverflow": "hidden",
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "escapeClosed": true
+ },
+ "actionSheet360": {
+  "title": "Acciones del mensaje",
+  "panel": {
+   "t": 420,
+   "b": 800,
+   "w": 360
+  },
+  "inside": true,
+  "close": {
+   "w": 44,
+   "h": 44
+  },
+  "viewport": {
+   "w": 360,
+   "h": 800
+  }
+ },
+ "notifications": {
+  "click": {
+   "count": 3,
+   "label": null,
+   "text": "Ver detalle"
+  },
+  "modal": {
+   "title": "Nueva solicitud de chat",
+   "description": "31 de octubre de 2026 a las 11:26 a. m.",
+   "panel": {
+    "l": 0,
+    "t": 623.5,
+    "r": 390,
+    "b": 844
+   },
+   "inside": true,
+   "close": {
+    "w": 36,
+    "h": 36
+   },
+   "footer": true,
+   "tabStayedInside": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "escapeClosed": true
+  }
+ },
+ "desktopHover": {
+  "before": {
+   "liCenter": {
+    "x": 760,
+    "y": 286
+   },
+   "btnRect": {
+    "l": 500.3,
+    "t": 291,
+    "w": 44,
+    "h": 44
+   },
+   "wrapperOpacity": "0"
+  },
+  "after": {
+   "wrapperOpacity": "0",
+   "btn": {
+    "w": 44,
+    "h": 44,
+    "l": 500.3,
+    "t": 291
+   },
+   "visible": true
+  }
+ },
+ "desktopButtonReply": {
+  "active": false,
+  "text": null,
+  "dialog": false
+ },
+ "selection": {
+  "text": "",
+  "len": 0,
+  "dialog": false,
+  "replyActive": false
+ },
+ "logs": []
+}

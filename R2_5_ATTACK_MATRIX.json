@@ -1,0 +1,7 @@
+{
+  "status": "ISOLATED_QA_NOT_EXECUTED",
+  "reason": "No production fixtures or Auth transport authorized; dedicated R2_5 harness not present",
+  "cases": [],
+  "production_mutations": 0,
+  "must_not_claim": "HTTP/Auth/JWT runtime or production actor PASS"
+}

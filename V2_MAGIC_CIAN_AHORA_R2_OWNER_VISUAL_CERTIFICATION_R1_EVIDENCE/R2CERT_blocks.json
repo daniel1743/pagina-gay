@@ -1,0 +1,472 @@
+{
+ "gate": "V2_MAGIC_CIAN_AHORA_R2_CERTIFICATION_STATUS_RECOVERY_R1 / blocks",
+ "capturedAt": "2026-10-31T00:59:45.884Z",
+ "magic": {
+  "continue": {
+   "section": {
+    "w": 836,
+    "h": 252,
+    "left": 112,
+    "top": 195
+   },
+   "items": [
+    {
+     "w": 389,
+     "h": 66,
+     "left": 137,
+     "top": 264,
+     "text": "Diego quiere conversar«Vi tu OPIN del San Cristóbal."
+    },
+    {
+     "w": 389,
+     "h": 66,
+     "left": 534,
+     "top": 264,
+     "text": "Nico quiere conversar«Hola, me gustó tu perfil.»Soli"
+    },
+    {
+     "w": 389,
+     "h": 66,
+     "left": 137,
+     "top": 338,
+     "text": "En líneaAndrés¿Te tinca el sábado? ¿Qué te parece a "
+    },
+    {
+     "w": 389,
+     "h": 66,
+     "left": 534,
+     "top": 338,
+     "text": "En líneaMatíasSí, salimos a las 8. Te envío las foto"
+    }
+   ]
+  },
+  "available": {
+   "section": {
+    "w": 360,
+    "h": 252,
+    "left": 968,
+    "top": 195
+   },
+   "display": "block",
+   "linkDir": "row",
+   "items": [
+    {
+     "w": 318,
+     "h": 56,
+     "left": 989,
+     "top": 253,
+     "text": "En líneaEn líneaAndrésSantiago Centro · Libr"
+    },
+    {
+     "w": 318,
+     "h": 56,
+     "left": 989,
+     "top": 311,
+     "text": "En líneaEn líneaMatíasÑuñoa · Fines de seman"
+    },
+    {
+     "w": 318,
+     "h": 56,
+     "left": 989,
+     "top": 369,
+     "text": "En líneaEn líneaTomásSantiago Centro · Mañan"
+    }
+   ]
+  },
+  "essences": {
+   "section": {
+    "w": 1216,
+    "h": 197,
+    "left": 112,
+    "top": 486
+   },
+   "cards": [
+    {
+     "w": 148,
+     "h": 156,
+     "left": 112,
+     "top": 524,
+     "dashed": true,
+     "text": "Tu esenciaCuenta cómo estás ahora"
+    },
+    {
+     "w": 200,
+     "h": 156,
+     "left": 272,
+     "top": 524,
+     "dashed": false,
+     "text": "Felipehace 30 minDía largo. Me vendría b"
+    },
+    {
+     "w": 200,
+     "h": 156,
+     "left": 484,
+     "top": 524,
+     "dashed": false,
+     "text": "Nicohace 2 hAtardecer en Viña. Vuelvo a "
+    },
+    {
+     "w": 200,
+     "h": 156,
+     "left": 696,
+     "top": 524,
+     "dashed": false,
+     "text": "Lucashace 4 hTerminé \"Los detectives sal"
+    },
+    {
+     "w": 200,
+     "h": 156,
+     "left": 908,
+     "top": 524,
+     "dashed": false,
+     "text": "Matíashace 6 hMañana cerro Manquehue. ¿Q"
+    }
+   ]
+  },
+  "opin": {
+   "section": {
+    "w": 1216,
+    "h": 727,
+    "left": 112,
+    "top": 723
+   },
+   "gtc": "394.656px 394.672px 394.656px",
+   "cards": [
+    {
+     "w": 395,
+     "h": 425,
+     "left": 112,
+     "top": 761,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 176,
+      "left": 113,
+      "top": 762
+     },
+     "h3": "¿Alguien para un café este sábado?",
+     "badge": "En línea"
+    },
+    {
+     "w": 395,
+     "h": 425,
+     "left": 523,
+     "top": 761,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 176,
+      "left": 524,
+      "top": 762
+     },
+     "h3": "Gente para plan de fin de semana",
+     "badge": "En línea"
+    },
+    {
+     "w": 395,
+     "h": 425,
+     "left": 933,
+     "top": 761,
+     "imgs": 1,
+     "img": {
+      "w": 40,
+      "h": 40,
+      "left": 950,
+      "top": 778
+     },
+     "h3": "Compañero para trotar en el Bicentenario",
+     "badge": "En línea"
+    },
+    {
+     "w": 395,
+     "h": 249,
+     "left": 112,
+     "top": 1201,
+     "imgs": 1,
+     "img": {
+      "w": 40,
+      "h": 40,
+      "left": 129,
+      "top": 1218
+     },
+     "h3": "¿Alguien va a la Cineteca esta semana?",
+     "badge": "Activo recientemente"
+    },
+    {
+     "w": 395,
+     "h": 249,
+     "left": 523,
+     "top": 1201,
+     "imgs": 1,
+     "img": {
+      "w": 40,
+      "h": 40,
+      "left": 540,
+      "top": 1218
+     },
+     "h3": "Conversaciones sin prejuicios",
+     "badge": "Activo recientemente"
+    }
+   ]
+  },
+  "rooms": {
+   "section": {
+    "w": 592,
+    "h": 290,
+    "left": 112,
+    "top": 1490
+   },
+   "rows": 3
+  },
+  "news": {
+   "section": {
+    "w": 592,
+    "h": 290,
+    "left": 736,
+    "top": 1490
+   },
+   "rows": 0
+  },
+  "docH": 1812,
+  "imgs": 26,
+  "sub": "Tienes 4 conversaciones esperándote."
+ },
+ "v2": {
+  "continue": {
+   "section": {
+    "w": 860,
+    "h": 342,
+    "left": 112,
+    "top": 195
+   },
+   "items": [
+    {
+     "w": 405,
+     "h": 72,
+     "left": 133,
+     "top": 263,
+     "text": "En líneaDiego¿Conversamos después del trabajo?hace 8"
+    },
+    {
+     "w": 405,
+     "h": 72,
+     "left": 546,
+     "top": 263,
+     "text": "En líneaJoaquínTe vi en Santiago Centro.hace 32 minS"
+    },
+    {
+     "w": 405,
+     "h": 72,
+     "left": 133,
+     "top": 343,
+     "text": "En líneaCamila¿Te tinca el café que dijiste en OPIN?"
+    },
+    {
+     "w": 405,
+     "h": 72,
+     "left": 546,
+     "top": 343,
+     "text": "En líneaValentinaNos juntamos el sábado.Ayer"
+    }
+   ]
+  },
+  "available": {
+   "section": {
+    "w": 340,
+    "h": 342,
+    "left": 988,
+    "top": 195
+   },
+   "display": "block",
+   "linkDir": "row",
+   "items": [
+    {
+     "w": 298,
+     "h": 82,
+     "left": 1009,
+     "top": 257,
+     "text": "En líneaMatíasLibre este sábado"
+    },
+    {
+     "w": 298,
+     "h": 82,
+     "left": 1009,
+     "top": 343,
+     "text": "En líneaCamilaFines de semana"
+    },
+    {
+     "w": 298,
+     "h": 82,
+     "left": 1009,
+     "top": 429,
+     "text": "En líneaDiegoMañanas"
+    }
+   ]
+  },
+  "essences": {
+   "section": {
+    "w": 1216,
+    "h": 348,
+    "left": 112,
+    "top": 568
+   },
+   "cards": [
+    {
+     "w": 383,
+     "h": 136,
+     "left": 133,
+     "top": 631,
+     "dashed": true,
+     "text": "Tu esenciaComparte algo de hoy"
+    },
+    {
+     "w": 383,
+     "h": 136,
+     "left": 528,
+     "top": 631,
+     "dashed": false,
+     "text": "Tu esenciahace 4 minUn café tranquilo y "
+    },
+    {
+     "w": 383,
+     "h": 136,
+     "left": 924,
+     "top": 631,
+     "dashed": false,
+     "text": "Camilahace 18 minBusco panoramas simples"
+    },
+    {
+     "w": 383,
+     "h": 112,
+     "left": 133,
+     "top": 779,
+     "dashed": false,
+     "text": "Diegohace 42 minLa mejor playlist para c"
+    },
+    {
+     "w": 383,
+     "h": 112,
+     "left": 528,
+     "top": 779,
+     "dashed": false,
+     "text": "Valentinahace 1 h¿Quién se suma a una es"
+    },
+    {
+     "w": 383,
+     "h": 112,
+     "left": 924,
+     "top": 779,
+     "dashed": false,
+     "text": "Joaquínhace 2 hDomingo de cerro, sol y c"
+    }
+   ]
+  },
+  "opin": {
+   "section": {
+    "w": 1216,
+    "h": 892,
+    "left": 112,
+    "top": 940
+   },
+   "gtc": "394.656px 394.672px 394.656px",
+   "cards": [
+    {
+     "w": 395,
+     "h": 419,
+     "left": 112,
+     "top": 977,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 196,
+      "left": 113,
+      "top": 978
+     },
+     "h3": "Un café y una buena charla",
+     "badge": "Panorama"
+    },
+    {
+     "w": 395,
+     "h": 419,
+     "left": 523,
+     "top": 977,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 196,
+      "left": 524,
+      "top": 978
+     },
+     "h3": "¿Qué serie están viendo?",
+     "badge": "Series"
+    },
+    {
+     "w": 395,
+     "h": 419,
+     "left": 933,
+     "top": 977,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 196,
+      "left": 934,
+      "top": 978
+     },
+     "h3": "Planes simples para hoy",
+     "badge": "Conversación"
+    },
+    {
+     "w": 395,
+     "h": 419,
+     "left": 112,
+     "top": 1412,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 196,
+      "left": 113,
+      "top": 1413
+     },
+     "h3": "Trekking cerca de Santiago",
+     "badge": "Aire libre"
+    },
+    {
+     "w": 395,
+     "h": 419,
+     "left": 523,
+     "top": 1412,
+     "imgs": 2,
+     "img": {
+      "w": 393,
+      "h": 196,
+      "left": 524,
+      "top": 1413
+     },
+     "h3": "La canción que no saco de la cabeza",
+     "badge": "Música"
+    }
+   ]
+  },
+  "rooms": {
+   "section": {
+    "w": 596,
+    "h": 260,
+    "left": 112,
+    "top": 1856
+   },
+   "rows": 3
+  },
+  "news": {
+   "section": {
+    "w": 596,
+    "h": 260,
+    "left": 732,
+    "top": 1856
+   },
+   "rows": 3
+  },
+  "docH": 2147,
+  "imgs": 26,
+  "sub": "Tienes 3 conversaciones esperándote."
+ }
+}

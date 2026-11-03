@@ -1,0 +1,511 @@
+{
+  "task": "CHACTIVO_V2_R2_SHARED_PRIVACY_INTEGRITY_REVIEW",
+  "mode": "READ_ONLY_SECURITY_REVIEW",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "contract_version": "2.0.0-design.2",
+  "capture": {
+    "database": "postgres",
+    "isolation": "read committed",
+    "captured_at": "2026-10-22T19:54:33.585004+00:00",
+    "session_user": "supabase_read_only_user",
+    "execution_role": "supabase_read_only_user",
+    "server_version_num": "170006",
+    "transaction_read_only": "on"
+  },
+  "catalog_sha256": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+  "risk_definitions": {
+    "CRITICAL": "Cross-user write, identity impersonation, private data access, or bypass of block/consent controls",
+    "HIGH": "Unauthorized read/write within a user-to-user domain",
+    "MEDIUM": "Integrity mismatch with bounded privacy impact",
+    "LOW": "Hardening/documentation without immediate cross-user exposure"
+  },
+  "b01_two_uuid": {
+    "status": "PRESERVED_CERTIFIED_LOGIC_RLS",
+    "definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+    "production_actor_transport_qa": "DEFERRED_NOT_EXECUTED_IN_R2"
+  },
+  "findings": [
+    {
+      "id": "R2-N01",
+      "priority": "P0",
+      "risk": "CRITICAL",
+      "packet": "R2_1",
+      "objects": [
+        "public.notifications",
+        "policy Anyone can create notifications"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "anon/authenticated: effective INSERT=true; INSERT PUBLIC PERMISSIVE WITH CHECK true; no column ACL and no validating application INSERT trigger.",
+      "impact": "Caller chooses recipient/content/actor/resource subject to ordinary constraints. FK is not event authorization; public.users itself permits client INSERT.",
+      "remediation_proposal": "Drop only that policy; revoke only INSERT from PUBLIC/anon/authenticated. Preserve trusted producers and read/update/delete.",
+      "test_plan": [
+        "Reject anon and authenticated direct INSERT for own and other recipients",
+        "Reject explicit-column INSERT",
+        "Run real server producer with canonical recipient in authorized environment",
+        "Read own and mark is_read unchanged"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-M01",
+      "priority": "P0",
+      "risk": "CRITICAL",
+      "packet": "R2_2",
+      "objects": [
+        "public.is_conversation_member(uuid)",
+        "four dependent policies"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "SQL STABLE DEFINER postgres, source lacks left_at; direct dependencies: conversations_member_read, conversation_members_member_read, private_messages_member_read, private_messages_own_update. Prior isolated runtime demonstrated departed L reads, not rerun here.",
+      "impact": "Departed member retains conversation/message read via legacy membership.",
+      "remediation_proposal": "Add active-self left_at IS NULL to one-UUID helper only; preserve B01 two-UUID helper.",
+      "test_plan": [
+        "A/B active true",
+        "C outsider false",
+        "L departed false",
+        "NULL UID/conversation false",
+        "Compare B01 exact definition/source/ACL"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-M02",
+      "priority": "P0",
+      "risk": "CRITICAL",
+      "packet": "R2_2",
+      "objects": [
+        "conversations_member_read",
+        "conversation_members_member_read",
+        "private_message_receipts_member_select"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Additional permissive branches created_by=auth.uid(), user_id=auth.uid(), and receipts own user OR member remain even after a helper-only fix.",
+      "impact": "Creator/own-row/own-receipt read may survive departure; helper-only change is insufficient.",
+      "remediation_proposal": "Change exactly three SELECT USING expressions to require active membership. Keep other policy attributes and all grants.",
+      "test_plan": [
+        "Creator without membership loses active read",
+        "L own membership/receipt no longer bypass",
+        "Four positive and negative SELECT paths",
+        "No claim of specific optimizer OR branch"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-N02",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_3",
+      "objects": [
+        "notifications_user_id_fkey",
+        "public.users",
+        "auth.users",
+        "public.profiles"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "notifications.user_id nullable FK to public.users(id) ON DELETE CASCADE; no canonical FK on public.users.id; profiles.id FK auth.users.",
+      "impact": "Canonical producer can fail without legacy row; a legacy row alone does not prove recipient identity.",
+      "remediation_proposal": "Authorized data reconciliation then canonical Auth FK, explicit handling of unmapped/NULL rows; no fake mirror.",
+      "test_plan": [
+        "Recipient without public.users succeeds after migration",
+        "Ambiguous/unmapped recipients never delivered",
+        "Preserve writes and notification IDs"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-N03",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_3",
+      "objects": [
+        "notification UPDATE policies",
+        "notification columns"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Own-row UPDATE with broad table/column privileges; no field allowlist. Client can alter non-read content of its own row, subject to constraints and owner checks.",
+      "impact": "Server-origin fields mutable by recipient; ownership does not make their content authoritative.",
+      "remediation_proposal": "Only mark-read own is_read through actual column privileges or bounded server writer; immutable recipient/actor/resource/body.",
+      "test_plan": [
+        "Reject key/actor/content/type/resource edits",
+        "Mark one/all own rows",
+        "Other-user update denied",
+        "No false success on zero-row mutation"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-N04",
+      "priority": "P1",
+      "risk": "MEDIUM",
+      "packet": "R2_3",
+      "objects": [
+        "notifications.read/is_read",
+        "notifications.message/body",
+        "notification_preferences"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Separate columns with divergent defaults; captured SQL producers and reviewed V1 callers use message/is_read. notification_preferences absent.",
+      "impact": "Wrong transport mapping can produce blank content, stale unread counts or false mark-all assumptions.",
+      "remediation_proposal": "Version exact transport mapping and reconcile writers/data before retiring columns; use existing settings deliberately.",
+      "test_plan": [
+        "Old/new notifications render same intended content",
+        "NULL is_read treatment explicit",
+        "Mark-all confirms scope/result"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-C01",
+      "priority": "P1",
+      "risk": "CRITICAL",
+      "packet": "R2_4/R4",
+      "objects": [
+        "get_or_create_direct_conversation(uuid)"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "No request/accepted or allow_private_requests predicate; upserts both members and sets left_at=NULL; block bilateral present.",
+      "impact": "Direct RPC can create/reactivate relationship without acceptance.",
+      "remediation_proposal": "Atomic trusted consent writer and factory refactor together with respond ordering; block shortcut and uncontrolled reactivation.",
+      "test_plan": [
+        "No relation without legitimate acceptance",
+        "Departed membership not silently revived",
+        "Inverse/concurrent requests",
+        "Factory direct alternative rejected"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-C02",
+      "priority": "P1",
+      "risk": "CRITICAL",
+      "packet": "R2_4/R4",
+      "objects": [
+        "private_requests INSERT/UPDATE"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Client DML true; INSERT checks sender only, participant UPDATE does not protect keys/status/conversation_id.",
+      "impact": "Client can fabricate accepted evidence and mutate relationship keys; no guarantee consent from row existence.",
+      "remediation_proposal": "Close alternate DML after compatible trusted transition writers exist; immutable actor/target/thread keys.",
+      "test_plan": [
+        "Reject initial accepted",
+        "Reject participant/key/thread mutation",
+        "Only recipient accept/reject",
+        "Cancel/accept concurrency"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-C03",
+      "priority": "P1",
+      "risk": "CRITICAL",
+      "packet": "R2_4/R4",
+      "objects": [
+        "private_messages INSERT/UPDATE/DELETE"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Authenticated DML remains. INSERT checks sender+membership, not author identity/block/acceptance; UPDATE permits broad fields through permissive author/sender branches.",
+      "impact": "Authorship and context integrity can be bypassed through direct DML subject to FK/checks.",
+      "remediation_proposal": "Constrain immutable actor/keys/media/reply and consent/block across all writers; no Step2 re-run.",
+      "test_plan": [
+        "Reject foreign author/sender",
+        "Reject thread/key move",
+        "Compare RPC and direct DML gates",
+        "Block both directions"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-C04",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_4/R2_5",
+      "objects": [
+        "send_private_request",
+        "user_preferences.allow_private_requests"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "RPC checks bilateral block but never reads allow_private_requests; request DML also ignores it.",
+      "impact": "Recipient opt-out does not stop server contact creation.",
+      "remediation_proposal": "Server privacy decision under trusted scope, atomically checked with request/acceptance; no client preference read as authority.",
+      "test_plan": [
+        "Preference off prevents all alternative sends",
+        "Concurrent preference change",
+        "Blocked peers and bootstrap"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-C05",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_4/R4",
+      "objects": [
+        "send_private_message",
+        "mark_private_message_receipts"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Missing accepted/status proof; author_id omission, partial ON CONFLICT inference, payload retry/reply/media checks incomplete; receipts no block guard.",
+      "impact": "Integrity/runtime faults do not constitute authorization barriers; replay/media/reply/receipt correctness unproven.",
+      "remediation_proposal": "R4 coordinated writer/idempotence/context certification, protected object and reply lookup; no changes in this review.",
+      "test_plan": [
+        "Same-ID same/different payload",
+        "Real reply parent and media ownership",
+        "Monotonic receipts over actual visible IDs",
+        "No false success"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-C06",
+      "priority": "P1",
+      "risk": "MEDIUM",
+      "packet": "R4",
+      "objects": [
+        "private_requests_status_check",
+        "private_requests_message_check",
+        "respond_private_request",
+        "send_private_request"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "CHECK supports declined while RPC rejection writes rejected; DB message max300 versus RPC/wrapper truncation500.",
+      "impact": "Expected rejection/long request can fail; error may be misrepresented by caller.",
+      "remediation_proposal": "Record only; explicit R4 state and length normalization packet.",
+      "test_plan": [
+        "Real reject matches CHECK/DTO",
+        "300 boundary and published rules",
+        "No fake notification on failed transaction"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-P01",
+      "priority": "P0",
+      "risk": "CRITICAL",
+      "packet": "R2_5",
+      "objects": [
+        "public.users.email",
+        "public.users SELECT/INSERT policies"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "PUBLIC SELECT USING true and INSERT CHECK true, effective anon/auth SELECT/INSERT; no canonical identity FK.",
+      "impact": "Email legacy rows are queryable under captured policies and clients can create legacy identity rows. No auth.users data exposure inferred.",
+      "remediation_proposal": "Bounded containment and compatible removal from client identity surfaces; no fabricated mirrors.",
+      "test_plan": [
+        "Anon/other cannot read email",
+        "Reject legacy user fabrication",
+        "Canonical profile and producers still function"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-P02",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_5",
+      "objects": [
+        "profiles_public_read",
+        "profiles columns",
+        "public_views"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Anon/auth read active profiles with all-column grant; no profile_visible/discovery/block predicate; no public product view.",
+      "impact": "Profile/presence metadata exposed contrary to privacy choices; UI filtering insufficient.",
+      "remediation_proposal": "Authorized safe projection and uniform privacy/block decision for table/API/realtime; preserve own bootstrap.",
+      "test_plan": [
+        "Hidden profile",
+        "Discovery off",
+        "Bilateral block",
+        "No private columns or original paths"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-P03",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_5/R3",
+      "objects": [
+        "profiles mutation",
+        "protect_profile_system_fields",
+        "profile_private_settings"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Own-row policies and INVOKER trigger protect only role/is_premium/verified, not all server fields such as verified_state/is_guest/is_active/profile_role; age/policy settings self-write.",
+      "impact": "Editable data cannot certify V2 eligibility/onboarding. Owner-id CHECK still prevents arbitrary other-user id.",
+      "remediation_proposal": "Column allowlist, protected server requirements/receipts and dedicated own bootstrap.",
+      "test_plan": [
+        "All privileged fields rejected",
+        "Own intended edits work",
+        "Avatar/metadata does not complete onboarding"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-P04",
+      "priority": "P1",
+      "risk": "CRITICAL",
+      "packet": "R2_5",
+      "objects": [
+        "room_presence policies",
+        "room_presence.in_private_with",
+        "supabase_realtime"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Authenticated SELECT with UID not NULL OR restricted online/TTL policy; preference subquery under own-only RLS coalesces invisible setting to true; all13 columns published.",
+      "impact": "Private partner/presence accessible through broad read composition despite privacy choices; actual realtime delivery not tested.",
+      "remediation_proposal": "Replace broad read with compatible authorized projection, trusted preference decision, no private partner exposure; stream reauthorization.",
+      "test_plan": [
+        "Preference off/TTL expired",
+        "Bilateral block",
+        "No in_private_with for third party",
+        "Realtime negative case and cleanup"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-P05",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_5",
+      "objects": [
+        "room_presence own writes"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Policies bind user_id to UID but allow own presence/timestamps/room/in_private_with edits; no certified server lease. V1 offline value conflicts with physical CHECK.",
+      "impact": "No direct impersonation of another user_id via these policies, but own online/partner assertion is untrusted.",
+      "remediation_proposal": "Authorized server lease/context and compatible status mapping; leave private thread and room scopes separately.",
+      "test_plan": [
+        "Other user_id rejected",
+        "Forged timestamps/partner rejected or excluded from projection",
+        "Heartbeat/expiry/reconnect"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-BLOCK01",
+      "priority": "P1",
+      "risk": "CRITICAL",
+      "packet": "R2_4/R2_5/R5",
+      "objects": [
+        "blocks",
+        "profile/private SELECT policies",
+        "media_objects"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Bilateral checks present in factory/request/send RPCs, absent from profile/presence/private read policies and media audience; no application block trigger cascades.",
+      "impact": "Block can be bypassed by alternate read/write paths; byte-level protected photo authorization not established.",
+      "remediation_proposal": "Apply block decision consistently and invalidate requests/reveal/scopes atomically by domain; no original-byte readiness claimed.",
+      "test_plan": [
+        "Both block directions over SELECT/DML/RPC/stream",
+        "Pending invalidation",
+        "Future byte requests revoked by viewer/version"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-G01",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_4/R2_5",
+      "objects": [
+        "public table grants",
+        "default_acl"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Broad TRUNCATE/REFERENCES/TRIGGER/MAINTAIN persist; defaults public/global for object creators grant broad table/function/sequence access.",
+      "impact": "RLS does not govern TRUNCATE/REFERENCES. No assertion that PostgREST exposes TRUNCATE.",
+      "remediation_proposal": "Separate least-privilege allowlist of actual SQL/API operations and object-creator defaults, preserving platform internals.",
+      "test_plan": [
+        "Effective table/column/function privileges and inheritance",
+        "New object ACL verification",
+        "No unrelated platform revoke"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    },
+    {
+      "id": "R2-P06",
+      "priority": "P1",
+      "risk": "HIGH",
+      "packet": "R2_5",
+      "objects": [
+        "reports.moderator_notes",
+        "reports_auth_insert",
+        "media_objects metadata"
+      ],
+      "verification": "VERIFIED_FRESH_CATALOG_AND_STATIC_ANALYSIS",
+      "proof": "Report own SELECT includes moderator_notes; INSERT checks reporter only. Media owner writes visibility/moderation_status; no protected-photo pipeline proven.",
+      "impact": "Administrative report/media data cannot be trusted as server decisions; potential note exposure to report author.",
+      "remediation_proposal": "Minimal report receipt and immutable moderation fields; R5 authoritative processing/byte authorization.",
+      "test_plan": [
+        "No moderator_notes in reporter DTO",
+        "No administrative INSERT values",
+        "No client-approved/ready photo"
+      ],
+      "runtime_executed": false,
+      "status": "OPEN_NOT_REMEDIATED"
+    }
+  ],
+  "sql_status": "DRAFT_ONLY_UNCONDITIONAL_EXECUTION_LATCH_NOT_COMPILED_OR_EXECUTED",
+  "packets": [
+    {
+      "id": "R2_1",
+      "name": "NOTIFICATIONS_CLIENT_INSERT_LOCKDOWN",
+      "sql_draft": true
+    },
+    {
+      "id": "R2_2",
+      "name": "MEMBERSHIP_AND_LEFT_AT_PRIVACY",
+      "sql_draft": true
+    },
+    {
+      "id": "R2_3",
+      "name": "CANONICAL_NOTIFICATION_IDENTITY",
+      "sql_draft": false,
+      "reason": "Requires separately authorized data preflight"
+    },
+    {
+      "id": "R2_4",
+      "name": "DIRECT_DML_AND_CONSENT_HARDENING",
+      "sql_draft": false,
+      "reason": "Trusted writers and R4 composition must be designed/certified"
+    },
+    {
+      "id": "R2_5",
+      "name": "PROFILE_PRESENCE_BLOCK_PRIVACY",
+      "sql_draft": false,
+      "reason": "Bounded callers/projections/compatibility packets needed"
+    }
+  ],
+  "limitations": [
+    "No business rows, Storage bytes, user sessions or runtime tests inspected/executed",
+    "No deployed Edge/worker or traffic inventory",
+    "Catalog proves structural permissions, not an executed HTTP exploit",
+    "Prior isolated/runtime evidence is historical, separate",
+    "Draft SQL is not syntax/runtime-certified and does not authorize apply"
+  ],
+  "mutations_executed": 0,
+  "runtime_tests_executed": 0,
+  "states": [
+    "R2_PRIVACY_INTEGRITY_REVIEW_COMPLETE",
+    "READY_FOR_R2_1_EXPLICIT_AUTHORIZATION_REVIEW"
+  ]
+}

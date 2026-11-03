@@ -1,0 +1,19 @@
+{
+  "status": "PARTIAL_READ_ONLY_REVIEW",
+  "production_mutations": 0,
+  "catalog_capture": "PASS",
+  "isolated_runtime": "NOT_EXECUTED",
+  "findings": [
+    "profiles SELECT overexposes columns and ignores profile_visible",
+    "room_presence has permissive authenticated SELECT policy bypassing strict policy",
+    "presence own write may accept caller-supplied last_seen_at/in_private_with",
+    "blocks ownership is self-only but effects are not composed into profile/presence policies"
+  ],
+  "product_decisions_required": [
+    "whether blocks hide profiles",
+    "whether blocks hide presence",
+    "whether existing conversation visibility is removed",
+    "whether last_seen is coarse or exact"
+  ],
+  "production_apply": false
+}

@@ -1,0 +1,1362 @@
+{
+  "id": "CH01_A5_2_PRE_STATE_MANIFEST_CAPTURE",
+  "sections": {
+    "rls": [
+      {
+        "table": "conversation_members",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      },
+      {
+        "table": "conversations",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      },
+      {
+        "table": "message_reactions",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      },
+      {
+        "table": "messages",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      },
+      {
+        "table": "notifications",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      },
+      {
+        "table": "private_message_receipts",
+        "exists": false,
+        "forced": false,
+        "schema": "public",
+        "enabled": false
+      },
+      {
+        "table": "private_messages",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      },
+      {
+        "table": "room_presence",
+        "exists": true,
+        "forced": false,
+        "schema": "public",
+        "enabled": true
+      }
+    ],
+    "tables": [
+      {
+        "name": "private_message_receipts",
+        "exists": false,
+        "schema": "public",
+        "replicaIdentity": null
+      }
+    ],
+    "columns": [
+      {
+        "name": "left_at",
+        "table": "conversation_members",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "muted",
+        "table": "conversation_members",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "direct_key",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "kind",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "last_message_at",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "last_message_id",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "last_message_preview",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "last_message_sender_id",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "last_message_type",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "client_id",
+        "table": "messages",
+        "exists": true,
+        "schema": "public",
+        "default": null,
+        "notNull": false,
+        "definition": "text"
+      },
+      {
+        "name": "deleted_at",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "edited_at",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_bucket",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_mime",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_path",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_size",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "client_id",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "deleted_at",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "edited_at",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_bucket",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_mime",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_path",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "media_size",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "reply_to",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "sender_id",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "conversation_id",
+        "table": "private_requests",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "is_premium",
+        "table": "profiles",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "profile_visible",
+        "table": "profiles",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "role",
+        "table": "profiles",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      },
+      {
+        "name": "verified",
+        "table": "profiles",
+        "exists": false,
+        "schema": "public",
+        "default": null,
+        "notNull": null,
+        "definition": null
+      }
+    ],
+    "indexes": [
+      {
+        "name": "conversation_members_user_idx",
+        "table": "conversation_members",
+        "exists": true,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": "CREATE INDEX conversation_members_user_idx ON public.conversation_members USING btree (user_id, joined_at DESC)"
+      },
+      {
+        "name": "conversations_direct_key_uidx",
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": null
+      },
+      {
+        "name": "messages_author_created_idx",
+        "table": "messages",
+        "exists": true,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": "CREATE INDEX messages_author_created_idx ON public.messages USING btree (author_id, created_at DESC)"
+      },
+      {
+        "name": "messages_room_author_client_uidx",
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": null
+      },
+      {
+        "name": "messages_room_created_idx",
+        "table": "messages",
+        "exists": true,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": "CREATE INDEX messages_room_created_idx ON public.messages USING btree (room_id, created_at DESC)"
+      },
+      {
+        "name": "private_message_receipts_user_idx",
+        "table": "private_message_receipts",
+        "exists": false,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": null
+      },
+      {
+        "name": "private_messages_conversation_created_idx",
+        "table": "private_messages",
+        "exists": true,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": "CREATE INDEX private_messages_conversation_created_idx ON public.private_messages USING btree (conversation_id, created_at DESC)"
+      },
+      {
+        "name": "private_messages_conversation_sender_client_uidx",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": null
+      },
+      {
+        "name": "private_messages_sender_created_idx",
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": null
+      },
+      {
+        "name": "private_requests_open_pair_idx",
+        "table": "private_requests",
+        "exists": false,
+        "schema": "public",
+        "unique": false,
+        "predicate": null,
+        "definition": null
+      }
+    ],
+    "traffic": {
+      "source": "PENDIENTE: telemetría / audit log / WAL (no es un count(*) actual)",
+      "evidence": "UNSET",
+      "cutoverAt": null,
+      "receiptsEvidence": null,
+      "newBusinessWrites": null,
+      "receiptsTableBusinessData": null
+    },
+    "policies": [
+      {
+        "name": "conversation_members_member_select",
+        "roles": null,
+        "table": "conversation_members",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "conversation_members_self_insert",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversation_members",
+        "using": null,
+        "exists": true,
+        "schema": "public",
+        "command": "INSERT",
+        "withCheck": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))))",
+        "permissive": "PERMISSIVE"
+      },
+      {
+        "name": "conversation_members_self_update",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversation_members",
+        "using": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))))",
+        "exists": true,
+        "schema": "public",
+        "command": "UPDATE",
+        "withCheck": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))))",
+        "permissive": "PERMISSIVE"
+      },
+      {
+        "name": "conversations_create_self",
+        "roles": null,
+        "table": "conversations",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "conversations_member_select",
+        "roles": null,
+        "table": "conversations",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "conversations_owner_update",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversations",
+        "using": "(created_by = auth.uid())",
+        "exists": true,
+        "schema": "public",
+        "command": "UPDATE",
+        "withCheck": "(created_by = auth.uid())",
+        "permissive": "PERMISSIVE"
+      },
+      {
+        "name": "message_reactions_owner",
+        "roles": null,
+        "table": "message_reactions",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "message_reactions_select_public",
+        "roles": null,
+        "table": "message_reactions",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "messages_delete_self",
+        "roles": null,
+        "table": "messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "messages_insert_self",
+        "roles": null,
+        "table": "messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "messages_select_public",
+        "roles": null,
+        "table": "messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "messages_update_self",
+        "roles": null,
+        "table": "messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "notifications_owner_select",
+        "roles": null,
+        "table": "notifications",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "notifications_owner_update",
+        "roles": null,
+        "table": "notifications",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "private_message_receipts_member_select",
+        "roles": null,
+        "table": "private_message_receipts",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "private_messages_member_insert",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": null,
+        "exists": true,
+        "schema": "public",
+        "command": "INSERT",
+        "withCheck": "((author_id = auth.uid()) AND is_conversation_member(conversation_id))",
+        "permissive": "PERMISSIVE"
+      },
+      {
+        "name": "private_messages_member_select",
+        "roles": null,
+        "table": "private_messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "private_messages_sender_delete",
+        "roles": null,
+        "table": "private_messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "private_messages_sender_update",
+        "roles": null,
+        "table": "private_messages",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "room_presence_owner",
+        "roles": null,
+        "table": "room_presence",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      },
+      {
+        "name": "room_presence_select_public",
+        "roles": null,
+        "table": "room_presence",
+        "using": null,
+        "exists": false,
+        "schema": "public",
+        "command": null,
+        "withCheck": null,
+        "permissive": null
+      }
+    ],
+    "realtime": [
+      {
+        "table": "message_reactions",
+        "exists": false,
+        "schema": "public"
+      },
+      {
+        "table": "messages",
+        "exists": true,
+        "schema": "public"
+      },
+      {
+        "table": "notifications",
+        "exists": false,
+        "schema": "public"
+      },
+      {
+        "table": "private_message_receipts",
+        "exists": false,
+        "schema": "public"
+      },
+      {
+        "table": "private_messages",
+        "exists": true,
+        "schema": "public"
+      },
+      {
+        "table": "room_presence",
+        "exists": false,
+        "schema": "public"
+      }
+    ],
+    "triggers": [
+      {
+        "name": "profiles_protect_system_fields",
+        "table": "profiles",
+        "exists": false,
+        "schema": "public",
+        "definition": null
+      }
+    ],
+    "functions": [
+      {
+        "name": "get_or_create_direct_conversation",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid"
+      },
+      {
+        "name": "is_conversation_member",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid, uuid"
+      },
+      {
+        "name": "mark_private_conversation_read",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid"
+      },
+      {
+        "name": "mark_private_message_receipts",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid, uuid[], boolean"
+      },
+      {
+        "name": "protect_profile_system_fields",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": ""
+      },
+      {
+        "name": "respond_private_request",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid, boolean"
+      },
+      {
+        "name": "send_private_message",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid, text, text, text, text, text, text, integer"
+      },
+      {
+        "name": "send_private_message",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid, text, text, text, text, text, text, integer, jsonb"
+      },
+      {
+        "name": "send_private_request",
+        "owner": null,
+        "exists": false,
+        "grants": [],
+        "schema": "public",
+        "definition": null,
+        "securityMode": null,
+        "identityArguments": "uuid, text"
+      }
+    ],
+    "constraints": [
+      {
+        "name": "conversations_last_message_sender_id_fkey",
+        "type": null,
+        "table": "conversations",
+        "exists": false,
+        "schema": "public",
+        "definition": null
+      },
+      {
+        "name": "messages_author_id_fkey",
+        "type": null,
+        "table": "messages",
+        "exists": false,
+        "schema": "public",
+        "definition": null
+      },
+      {
+        "name": "private_messages_sender_id_fkey",
+        "type": null,
+        "table": "private_messages",
+        "exists": false,
+        "schema": "public",
+        "definition": null
+      }
+    ],
+    "tableGrants": [
+      {
+        "owner": "postgres",
+        "table": "conversation_members",
+        "exists": true,
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          }
+        ],
+        "schema": "public"
+      },
+      {
+        "owner": "postgres",
+        "table": "conversations",
+        "exists": true,
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          }
+        ],
+        "schema": "public"
+      },
+      {
+        "owner": "postgres",
+        "table": "messages",
+        "exists": true,
+        "grants": [
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "postgres",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "anon",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "authenticated",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "INSERT"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "SELECT"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "UPDATE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "DELETE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantee": "service_role",
+            "grantable": false,
+            "privilege": "MAINTAIN"
+          }
+        ],
+        "schema": "public"
+      },
+      {
+        "owner": null,
+        "table": "private_message_receipts",
+        "exists": false,
+        "grants": [],
+        "schema": "public"
+      }
+    ]
+  },
+  "migration": "supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql",
+  "capturedAt": "2026-10-20T14:56:57.14425+00:00",
+  "projectRef": "uvggszuvxdrdbaaedqyr",
+  "capturePhase": "pre_step2",
+  "captureSource": "supabase/preflight/ch01_a52_pre_state_manifest.sql",
+  "manifestVersion": 1
+}

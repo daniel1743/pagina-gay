@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "adapter_raw_fallback": false,
+  "remaining_supported_raw_dependencies": [
+    "src/services/userService.js",
+    "src/services/supabasePresenceService.js",
+    "src/services/supabasePrivateChatService.js",
+    "src/services/supabaseChatService.js",
+    "src/services/topParticipantsService.js"
+  ],
+  "forbidden_patterns_remaining": true,
+  "reason": "Central adapter exists, but supported callers are not wired and raw reads remain."
+}

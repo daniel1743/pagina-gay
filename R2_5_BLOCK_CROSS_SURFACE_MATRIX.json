@@ -1,0 +1,14 @@
+{
+  "status": "STRUCTURAL_PLUS_R2_4_CROSS_GATE",
+  "block_policy": "self-only blocker_id=auth.uid(); blocked_id <> blocker_id",
+  "surfaces": {
+    "profiles": "NO_BLOCK_FILTER",
+    "presence": "NO_BLOCK_FILTER",
+    "discovery": "NO_UNIVERSAL_BLOCK_FILTER",
+    "private_requests": "R2_4 RPC CHECKS BIDIRECTIONAL BLOCK",
+    "private_messages": "R2_4 RPC CHECKS BIDIRECTIONAL BLOCK"
+  },
+  "history": "preserve; no delete/membership rewrite",
+  "unblock": "does not resurrect requests or interactions",
+  "isolated_runtime": "NOT_EXECUTED"
+}

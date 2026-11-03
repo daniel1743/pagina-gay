@@ -1,0 +1,16 @@
+{
+ "generatedAt": "2026-10-30T15:41:08.238Z",
+ "zipPath": "C:/Users/Lenovo/Downloads/153402f9-85c7-42cb-8795-d1f302b1e31c.zip",
+ "zipSha256": "c4d20d794802eb43aebdcf412f66c2b7087c41eb5677e802fee6b448c69085fe",
+ "zipFileCount": 149,
+ "zipVsDevDiffs": [],
+ "zipVsRefDiffs": [
+  {
+   "file": "package.json",
+   "zip": "4859af2bb4273c21b91d8f6c27c6d1bca4633a3d763b45a0a5e34259409444f0",
+   "ref": "29fc205b58802fe4d058bde9af6996b0daa85961ccce5ff4adc1f7c9a172eaaa"
+  }
+ ],
+ "devExtraBeyondZip": [],
+ "method": "sha256 per file over the 149 ZIP entries; dev = unzipped copy actually served at :5210; ref = v2-integration/.magic-reference-codex-r1"
+}

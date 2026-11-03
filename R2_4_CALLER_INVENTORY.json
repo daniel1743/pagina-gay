@@ -1,0 +1,52 @@
+{
+  "captured_at": "2026-10-23T14:36:54.678763+00:00",
+  "callers": {
+    "request_creation": {
+      "path": "src/services/supabasePrivateChatService.js:289",
+      "classification": "TRUSTED_RPC",
+      "call": "rpc('send_private_request')"
+    },
+    "request_accept_decline": {
+      "path": "src/services/supabasePrivateChatService.js:301",
+      "classification": "TRUSTED_RPC",
+      "call": "rpc('respond_private_request')"
+    },
+    "conversation_creation": {
+      "path": "src/services/supabasePrivateChatService.js:142",
+      "classification": "TRUSTED_RPC",
+      "call": "rpc('get_or_create_direct_conversation')"
+    },
+    "message_sending": {
+      "path": "src/services/supabasePrivateChatService.js:171",
+      "classification": "TRUSTED_RPC",
+      "call": "rpc('send_private_message')"
+    },
+    "receipt_marking": {
+      "path": "src/services/supabasePrivateChatService.js:249",
+      "classification": "TRUSTED_RPC",
+      "call": "rpc('mark_private_message_receipts')"
+    },
+    "roster_reads": {
+      "path": "src/services/supabasePrivateChatService.js:90",
+      "classification": "DIRECT_POSTGREST_READ_ONLY",
+      "call": "from('conversation_members').select"
+    },
+    "receipt_reads": {
+      "path": "src/services/supabasePrivateChatService.js:112,227,236",
+      "classification": "DIRECT_POSTGREST_READ_ONLY",
+      "call": "from('private_message_receipts').select / realtime"
+    },
+    "request_reads": {
+      "path": "src/services/supabasePrivateChatService.js:407",
+      "classification": "DIRECT_POSTGREST_READ_ONLY",
+      "call": "from('private_requests').select"
+    },
+    "legacy_adapter": {
+      "path": "src/services/socialService.js:1968",
+      "classification": "LEGACY_V1_OR_ADAPTER",
+      "call": "send_private_request stage"
+    }
+  },
+  "direct_client_write_calls_found_in_src": [],
+  "conclusion": "Supported client writes use RPC; database grants are broader bypass surfaces."
+}

@@ -1,0 +1,1323 @@
+{
+ "task": "CHACTIVO_V2_R2_3_EXECUTABLE_CONTAINMENT_DESIGN",
+ "owner": "Daniel",
+ "project_ref": "uvggszuvxdrdbaaedqyr",
+ "phase": "R2_3",
+ "lane": "NOTIFICATION_IDENTITY",
+ "mode": "READ_ONLY_PLUS_LOCAL_EXECUTABLE_PREFLIGHT",
+ "states_in": [
+  "R2_2_APPLIED",
+  "R2_2_POSTSTATE_PASS",
+  "R2_2_LEFT_MEMBER_PRIVACY_CLOSED",
+  "R2_3_REVIEW_COMPLETE",
+  "R2_3_F1_PROFILE_IDENTITY_BRIDGE_PASS",
+  "R2_3_READY_FOR_EXECUTABLE_CONTAINMENT_DESIGN"
+ ],
+ "capture": {
+  "isolation": "repeatable read",
+  "transaction_read_only": "on",
+  "captured_at": "2026-10-23T13:02:08.365743+00:00",
+  "supplement_captured_at": "2026-10-23T13:02:59.333005+00:00",
+  "current_user": "postgres",
+  "binding": {
+   "database": "postgres",
+   "database_oid": "5",
+   "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+   "server_port": 5432,
+   "cluster_name": "main",
+   "server_version_num": "170006",
+   "target_oid": "17529"
+  },
+  "catalog_sha256": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f",
+  "unrelated_catalog_invariant_sha256": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+  "footer": {
+   "completed": true,
+   "trigger_count": 265,
+   "function_count": 23,
+   "root_table_count": 16,
+   "business_rows_read": 0,
+   "fk_closure_table_count": 19
+  },
+  "note": "The full catalog snapshot covers 16 root tables and their FK closure plus every public trigger/function. Business rows read: 0."
+ },
+ "continuity": {
+  "r2_2_poststate_catalog_sha256": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f",
+  "r2_2_poststate_matches_r2_3_capture": true,
+  "r2_2_poststate_source": "R2_2_PRODUCTION_POSTSTATE.json (after_catalog_server_JSONB_text_sha256)",
+  "r2_2_candidate_sha256": "b9fac2e596aff2bbce09c3ea565089866960761e3437a6bce59d62aeb4f424bb",
+  "r2_2_helper_sha256": {
+   "policies": [
+    {
+     "name": "conversation_members_member_read",
+     "table": "conversation_members",
+     "using": "is_conversation_member(conversation_id)"
+    },
+    {
+     "name": "conversations_member_read",
+     "table": "conversations",
+     "using": "is_conversation_member(id)"
+    },
+    {
+     "name": "private_message_receipts_member_select",
+     "table": "private_message_receipts",
+     "using": "(EXISTS ( SELECT 1\n   FROM private_messages pm\n  WHERE ((pm.id = private_message_receipts.private_message_id) AND is_conversation_member(pm.conversation_id, auth.uid()))))"
+    }
+   ],
+   "one_uuid_definition_sha256": "ada4886b2058be12e5cadf6a33377874a9380eeef050d7d38c043beaf7fb3422",
+   "two_uuid_definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"
+  },
+  "r2_1_candidate_sha256": "5dd4dafcb3962fd47a9e153aa3f2c8c0e965e8e21e0d70b6770617e5a0e3028d",
+  "b01_two_argument_helper_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+  "note": "R2_2 invariant (731dd626...) uses a different normalization scope than the R2_3 unrelated-catalog invariant (469ac3ad...); the two is not comparable numerically. Continuity is proven by the full catalog hash, which is identical."
+ },
+ "notifications": {
+  "oid": "17529",
+  "schema": "public",
+  "name": "notifications",
+  "owner": "postgres",
+  "kind": "r",
+  "rls": true,
+  "force_rls": false,
+  "replica_identity": "d",
+  "acl": [
+   "postgres=arwdDxtm/postgres",
+   "anon=rwdDxtm/postgres",
+   "authenticated=rwdDxtm/postgres",
+   "service_role=arwdDxtm/postgres"
+  ],
+  "columns": [
+   {
+    "num": 1,
+    "name": "id",
+    "type": "uuid",
+    "default": "gen_random_uuid()",
+    "identity": "",
+    "not_null": true,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 2,
+    "name": "user_id",
+    "type": "uuid",
+    "default": null,
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 3,
+    "name": "title",
+    "type": "text",
+    "default": null,
+    "identity": "",
+    "not_null": true,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 4,
+    "name": "message",
+    "type": "text",
+    "default": null,
+    "identity": "",
+    "not_null": true,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 5,
+    "name": "type",
+    "type": "text",
+    "default": "'info'::text",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 6,
+    "name": "read",
+    "type": "boolean",
+    "default": "false",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 7,
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "default": "now()",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 8,
+    "name": "actor_id",
+    "type": "uuid",
+    "default": null,
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 9,
+    "name": "notification_type",
+    "type": "text",
+    "default": "'system'::text",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 10,
+    "name": "body",
+    "type": "text",
+    "default": "''::text",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 11,
+    "name": "resource_type",
+    "type": "text",
+    "default": null,
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 12,
+    "name": "resource_id",
+    "type": "uuid",
+    "default": null,
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 13,
+    "name": "is_read",
+    "type": "boolean",
+    "default": "false",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   }
+  ],
+  "column_count": 13,
+  "column_acl_nonnull": [],
+  "constraints": [
+   {
+    "oid": "17539",
+    "name": "notifications_pkey",
+    "type": "p",
+    "deferred": false,
+    "validated": true,
+    "deferrable": false,
+    "definition": "PRIMARY KEY (id)",
+    "referenced_table": null,
+    "referenced_schema": null
+   },
+   {
+    "oid": "17540",
+    "name": "notifications_user_id_fkey",
+    "type": "f",
+    "deferred": false,
+    "validated": true,
+    "deferrable": false,
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+    "referenced_table": "users",
+    "referenced_schema": "public"
+   }
+  ],
+  "indexes": [
+   {
+    "oid": "17538",
+    "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+   },
+   {
+    "oid": "17547",
+    "definition": "CREATE INDEX idx_notifications_user_read ON public.notifications USING btree (user_id, read)"
+   },
+   {
+    "oid": "18426",
+    "definition": "CREATE INDEX notifications_user_unread_idx ON public.notifications USING btree (user_id, is_read, created_at DESC)"
+   }
+  ],
+  "rules": null,
+  "triggers": [
+   {
+    "oid": "17543",
+    "name": "RI_ConstraintTrigger_c_17543",
+    "table": "notifications",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17543\" AFTER INSERT ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+    "function_oid": "1644"
+   },
+   {
+    "oid": "17544",
+    "name": "RI_ConstraintTrigger_c_17544",
+    "table": "notifications",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17544\" AFTER UPDATE ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+    "function_oid": "1645"
+   }
+  ],
+  "policies": [
+   {
+    "oid": "17556",
+    "name": "Users can read own notifications",
+    "check": null,
+    "roles": [
+     "PUBLIC"
+    ],
+    "table": "notifications",
+    "using": "(auth.uid() = user_id)",
+    "schema": "public",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "17558",
+    "name": "Users can update own notifications",
+    "check": null,
+    "roles": [
+     "PUBLIC"
+    ],
+    "table": "notifications",
+    "using": "(auth.uid() = user_id)",
+    "schema": "public",
+    "command": "w",
+    "permissive": true
+   },
+   {
+    "oid": "18477",
+    "name": "notifications_own_read",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "table": "notifications",
+    "using": "(user_id = auth.uid())",
+    "schema": "public",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "18478",
+    "name": "notifications_own_update",
+    "check": "(user_id = auth.uid())",
+    "roles": [
+     "authenticated"
+    ],
+    "table": "notifications",
+    "using": "(user_id = auth.uid())",
+    "schema": "public",
+    "command": "w",
+    "permissive": true
+   },
+   {
+    "oid": "18479",
+    "name": "notifications_own_delete",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "table": "notifications",
+    "using": "(user_id = auth.uid())",
+    "schema": "public",
+    "command": "d",
+    "permissive": true
+   },
+   {
+    "oid": "25812",
+    "name": "notifications_owner_select",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "table": "notifications",
+    "using": "(user_id = auth.uid())",
+    "schema": "public",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "25813",
+    "name": "notifications_owner_update",
+    "check": "(user_id = auth.uid())",
+    "roles": [
+     "authenticated"
+    ],
+    "table": "notifications",
+    "using": "(user_id = auth.uid())",
+    "schema": "public",
+    "command": "w",
+    "permissive": true
+   }
+  ],
+  "policies_total": 7,
+  "policies_insert": 0,
+  "not_null_columns": [
+   "id",
+   "title",
+   "message"
+  ],
+  "defaults": {
+   "id": "gen_random_uuid()",
+   "body": "''::text",
+   "read": "false",
+   "type": "'info'::text",
+   "is_read": "false",
+   "created_at": "now()",
+   "notification_type": "'system'::text"
+  },
+  "effective_relation_privileges": [
+   {
+    "role": "anon",
+    "table": "notifications",
+    "DELETE": true,
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "schema": "public",
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "DELETE": true,
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "schema": "public",
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "schema": "public",
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   }
+  ],
+  "effective_column_privileges": [
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "user_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "user_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "user_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "title",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "title",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "title",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "message",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "message",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "message",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "read",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "read",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "read",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "created_at",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "created_at",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "created_at",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "actor_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "actor_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "actor_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "notification_type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "notification_type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "notification_type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "body",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "body",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "body",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "resource_type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "resource_type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "resource_type",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "resource_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "resource_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "resource_id",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "anon",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "is_read",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "table": "notifications",
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "is_read",
+    "schema": "public",
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "table": "notifications",
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "column": "is_read",
+    "schema": "public",
+    "REFERENCES": true
+   }
+  ],
+  "row_count": 0
+ },
+ "identity_bridge": {
+  "profiles_table": {
+   "oid": "17608",
+   "rls": true,
+   "force_rls": false,
+   "acl": [
+    "postgres=arwdDxtm/postgres",
+    "anon=arwdDxtm/postgres",
+    "authenticated=arwdDxtm/postgres",
+    "service_role=arwdDxtm/postgres"
+   ],
+   "constraints": [
+    {
+     "oid": "17617",
+     "name": "profiles_username_check",
+     "type": "c",
+     "deferred": false,
+     "validated": true,
+     "deferrable": false,
+     "definition": "CHECK (((char_length(username) >= 2) AND (char_length(username) <= 40)))",
+     "referenced_table": null,
+     "referenced_schema": null
+    },
+    {
+     "oid": "17618",
+     "name": "profiles_bio_check",
+     "type": "c",
+     "deferred": false,
+     "validated": true,
+     "deferrable": false,
+     "definition": "CHECK (((bio IS NULL) OR (char_length(bio) <= 500)))",
+     "referenced_table": null,
+     "referenced_schema": null
+    },
+    {
+     "oid": "17619",
+     "name": "profiles_verified_state_check",
+     "type": "c",
+     "deferred": false,
+     "validated": true,
+     "deferrable": false,
+     "definition": "CHECK ((verified_state = ANY (ARRAY['none'::text, 'email'::text, 'photo_reviewed'::text, 'moderator'::text, 'ai_assistant'::text])))",
+     "referenced_table": null,
+     "referenced_schema": null
+    },
+    {
+     "oid": "17623",
+     "name": "profiles_pkey",
+     "type": "p",
+     "deferred": false,
+     "validated": true,
+     "deferrable": false,
+     "definition": "PRIMARY KEY (id)",
+     "referenced_table": null,
+     "referenced_schema": null
+    },
+    {
+     "oid": "17624",
+     "name": "profiles_id_fkey",
+     "type": "f",
+     "deferred": false,
+     "validated": true,
+     "deferrable": false,
+     "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+     "referenced_table": "users",
+     "referenced_schema": "auth"
+    },
+    {
+     "oid": "25737",
+     "name": "profiles_role_check",
+     "type": "c",
+     "deferred": false,
+     "validated": true,
+     "deferrable": false,
+     "definition": "CHECK ((role = ANY (ARRAY['user'::text, 'moderator'::text, 'admin'::text])))",
+     "referenced_table": null,
+     "referenced_schema": null
+    }
+   ],
+   "column_count": 23
+  },
+  "profiles_pk": "PRIMARY KEY (id)",
+  "profiles_fks": [
+   {
+    "name": "profiles_id_fkey",
+    "validated": true,
+    "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+   }
+  ],
+  "profiles_policies": [
+   {
+    "name": "profiles_insert_own",
+    "command": "a"
+   },
+   {
+    "name": "profiles_public_read",
+    "command": "r"
+   },
+   {
+    "name": "profiles_update_own",
+    "command": "w"
+   }
+  ],
+  "profiles_delete_or_all_policies": 0,
+  "profile_creation_trigger": [
+   {
+    "name": "on_auth_user_created_profile",
+    "enabled": "O",
+    "definition": "CREATE TRIGGER on_auth_user_created_profile AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user_profile()"
+   }
+  ],
+  "profile_creation_triggers_present": [
+   {
+    "oid": "17627",
+    "name": "RI_ConstraintTrigger_c_17627",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17627\" AFTER INSERT ON public.profiles FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+    "function_oid": "1644"
+   },
+   {
+    "oid": "17628",
+    "name": "RI_ConstraintTrigger_c_17628",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17628\" AFTER UPDATE ON public.profiles FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+    "function_oid": "1645"
+   },
+   {
+    "oid": "17675",
+    "name": "profiles_set_updated_at",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": false,
+    "definition": "CREATE TRIGGER profiles_set_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+    "function_oid": "17607"
+   },
+   {
+    "oid": "25756",
+    "name": "RI_ConstraintTrigger_a_25756",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25756\" AFTER DELETE ON public.profiles FROM private_message_receipts NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+    "function_oid": "1646"
+   },
+   {
+    "oid": "25757",
+    "name": "RI_ConstraintTrigger_a_25757",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25757\" AFTER UPDATE ON public.profiles FROM private_message_receipts NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+    "function_oid": "1655"
+   },
+   {
+    "oid": "25764",
+    "name": "profiles_protect_system_fields",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": false,
+    "definition": "CREATE TRIGGER profiles_protect_system_fields BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION protect_profile_system_fields()",
+    "function_oid": "25763"
+   },
+   {
+    "oid": "25767",
+    "name": "RI_ConstraintTrigger_a_25767",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25767\" AFTER DELETE ON public.profiles FROM messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+    "function_oid": "1646"
+   },
+   {
+    "oid": "25768",
+    "name": "RI_ConstraintTrigger_a_25768",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25768\" AFTER UPDATE ON public.profiles FROM messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+    "function_oid": "1655"
+   },
+   {
+    "oid": "25772",
+    "name": "RI_ConstraintTrigger_a_25772",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25772\" AFTER DELETE ON public.profiles FROM private_messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+    "function_oid": "1646"
+   },
+   {
+    "oid": "25773",
+    "name": "RI_ConstraintTrigger_a_25773",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25773\" AFTER UPDATE ON public.profiles FROM private_messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+    "function_oid": "1655"
+   },
+   {
+    "oid": "25777",
+    "name": "RI_ConstraintTrigger_a_25777",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25777\" AFTER DELETE ON public.profiles FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_setnull_del\"()",
+    "function_oid": "1650"
+   },
+   {
+    "oid": "25778",
+    "name": "RI_ConstraintTrigger_a_25778",
+    "table": "profiles",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25778\" AFTER UPDATE ON public.profiles FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+    "function_oid": "1655"
+   }
+  ],
+  "handle_new_user_profile": {
+   "owner": "postgres",
+   "proconfig": [
+    "search_path=public"
+   ],
+   "security_definer": true,
+   "definition_sha256": "a350bb64c059c0fb39dfbd041024deeb6d9b4720ab17859a2307e096c7476830",
+   "source_mentions_exception_keyword": false
+  },
+  "functions_writing_profiles": [
+   "public.handle_new_user_profile"
+  ],
+  "functions_deleting_auth_users": [],
+  "profile_count": 4,
+  "auth_user_count": 4
+ },
+ "public_users": {
+  "columns": [
+   {
+    "num": 1,
+    "name": "id",
+    "type": "uuid",
+    "default": "gen_random_uuid()",
+    "identity": "",
+    "not_null": true,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 2,
+    "name": "email",
+    "type": "text",
+    "default": null,
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 3,
+    "name": "username",
+    "type": "text",
+    "default": null,
+    "identity": "",
+    "not_null": true,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 4,
+    "name": "avatar",
+    "type": "text",
+    "default": null,
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 5,
+    "name": "role",
+    "type": "text",
+    "default": "'user'::text",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 6,
+    "name": "is_premium",
+    "type": "boolean",
+    "default": "false",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 7,
+    "name": "verified",
+    "type": "boolean",
+    "default": "false",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 8,
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "default": "now()",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   },
+   {
+    "num": 9,
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "default": "now()",
+    "identity": "",
+    "not_null": false,
+    "generated": "",
+    "column_acl": null
+   }
+  ],
+  "column_count": 9,
+  "policies": [],
+  "row_count": 0,
+  "referencing_constraints": [
+   "messages.messages_user_id_fkey",
+   "notifications.notifications_user_id_fkey"
+  ],
+  "triggers": [
+   {
+    "oid": "17525",
+    "name": "RI_ConstraintTrigger_a_17525",
+    "table": "users",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_17525\" AFTER DELETE ON public.users FROM messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_setnull_del\"()",
+    "function_oid": "1650"
+   },
+   {
+    "oid": "17526",
+    "name": "RI_ConstraintTrigger_a_17526",
+    "table": "users",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_17526\" AFTER UPDATE ON public.users FROM messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+    "function_oid": "1655"
+   },
+   {
+    "oid": "17541",
+    "name": "RI_ConstraintTrigger_a_17541",
+    "table": "users",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_17541\" AFTER DELETE ON public.users FROM notifications NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+    "function_oid": "1646"
+   },
+   {
+    "oid": "17542",
+    "name": "RI_ConstraintTrigger_a_17542",
+    "table": "users",
+    "schema": "public",
+    "enabled": "O",
+    "internal": true,
+    "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_17542\" AFTER UPDATE ON public.users FROM notifications NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+    "function_oid": "1655"
+   }
+  ],
+  "note": "public.users holds 0 rows. It is the current FK target of notifications.user_id and of messages.user_id. R2_3 does not repopulate it and does not migrate messages.user_id."
+ },
+ "trusted_producers": {
+  "send_private_request(target_user_id uuid, request_message text)": {
+   "owner": "postgres",
+   "proconfig": [
+    "search_path=public, auth, pg_temp"
+   ],
+   "source_sha256": "cefec8f0dd2980ba897bbcc7e17a8154014fac6d1b3aa475a0d2ac94b03321f0",
+   "security_definer": true,
+   "definition_sha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30",
+   "mentions_profiles_existence_check": true
+  },
+  "respond_private_request(target_request_id uuid, accept_request boolean)": {
+   "owner": "postgres",
+   "proconfig": [
+    "search_path=public, auth, pg_temp"
+   ],
+   "source_sha256": "94b17775034c2e5fadd1ea043a0ceea80668e3d6726924c8a224489295c940d1",
+   "security_definer": true,
+   "definition_sha256": "3a0082aed379fb8a1a19e18ec4c81d8ffe4d01377134f67a1e88466d76e0ae02",
+   "mentions_profiles_existence_check": false
+  },
+  "send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)": {
+   "owner": "postgres",
+   "proconfig": [
+    "search_path=public, auth, pg_temp"
+   ],
+   "source_sha256": "3c29dca6bf6a369db1db3a184ac5a514e5676be714004c7942b0ad41bb0262ef",
+   "security_definer": true,
+   "definition_sha256": "9674b085b2dff304c1bf4f1bdd006b3cb3f9ff0a004bd1858019e068abd20517",
+   "mentions_profiles_existence_check": false
+  },
+  "insert_policy_on_notifications": 0,
+  "client_insert_privilege": {
+   "anon": false,
+   "authenticated": false,
+   "service_role": true
+  },
+  "note": "Recipients reach notifications through SECURITY DEFINER functions owned by postgres with search_path=public, auth, pg_temp. No INSERT policy exists on notifications and neither anon nor authenticated holds table INSERT."
+ },
+ "counts_and_orphans": {
+  "counts": {
+   "profiles": 4,
+   "auth_users": 4,
+   "public_users": 0,
+   "conversations": 0,
+   "notifications": 0,
+   "private_messages": 0,
+   "private_requests": 0,
+   "conversation_members": 0,
+   "conversation_members_left_at": 0
+  },
+  "orphans": {
+   "cm_without_auth": 0,
+   "cm_without_profile": 0,
+   "auth_without_profile": 0,
+   "pr_from_without_auth": 0,
+   "profile_without_auth": 0,
+   "pr_to_without_profile": 0,
+   "pr_from_without_profile": 0,
+   "notifications_without_auth": 0,
+   "notifications_without_profile": 0
+  },
+  "orphan_note": "All nine identity-orphan counters are 0 in production at capture time."
+ },
+ "known_debts_not_fixed": {
+  "producer_runtime_42702": [
+   {
+    "function": "public.get_or_create_direct_conversation",
+    "error": "column reference \"conversation_id\" is ambiguous",
+    "sqlstate": "42702"
+   },
+   {
+    "function": "public.respond_private_request(target_request_id uuid, accept_request boolean)",
+    "error": "column reference \"conversation_id\" is ambiguous",
+    "sqlstate": "42702",
+    "when": "accept_request = true"
+   },
+   {
+    "function": "public.send_private_message(...)",
+    "error": "column reference \"client_id\" is ambiguous",
+    "sqlstate": "42702"
+   }
+  ],
+  "policy": "PRESERVE_UNCHANGED. The packet forbids 42702 fixes. The candidate asserts the definition hash of each producer, so a fix would be refused as prestate drift."
+ },
+ "governance": {
+  "production_mutation_authorized": false,
+  "production_sql_applied": false,
+  "production_rollback_executed": false,
+  "production_mutations": 0,
+  "connections": "read-only metadata capture and supplement only; no product rows read"
+ },
+ "artifacts_certified_by_this_prestate": {
+  "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE.sql": {
+   "bytes": 63570,
+   "sha256": "adf35ff5144b2fc9457506cff29b2a76ad9fd57b2c851e7dec7a85d91bf61286"
+  },
+  "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE_ROLLBACK.sql": {
+   "bytes": 53362,
+   "sha256": "abf11b83b3f8a45408000c1765b5090d721a797d0fa59cfea7d66233ad2d950d"
+  }
+ },
+ "checked_at": "2026-10-23T13:18:56.167315+00:00"
+}

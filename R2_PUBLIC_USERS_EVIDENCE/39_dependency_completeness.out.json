@@ -1,0 +1,118 @@
+{
+    "realtime": [
+    ],
+    "captured_at": "2026-10-22T22:59:19.409476+00:00",
+    "schema_grants": [
+        {
+            "grantee": "postgres",
+            "privilege": "USAGE"
+        },
+        {
+            "grantee": "anon",
+            "privilege": "USAGE"
+        },
+        {
+            "grantee": "authenticated",
+            "privilege": "USAGE"
+        },
+        {
+            "grantee": "service_role",
+            "privilege": "USAGE"
+        }
+    ],
+    "pg_depend_on_users": [
+        {
+            "obj": "constraint messages_user_id_fkey on table messages",
+            "class": "pg_constraint",
+            "objid": "17524"
+        },
+        {
+            "obj": "constraint notifications_user_id_fkey on table notifications",
+            "class": "pg_constraint",
+            "objid": "17540"
+        },
+        {
+            "obj": "constraint users_email_key on table users",
+            "class": "pg_constraint",
+            "objid": "17499"
+        },
+        {
+            "obj": "constraint users_pkey on table users",
+            "class": "pg_constraint",
+            "objid": "17497"
+        },
+        {
+            "obj": "default value for column created_at of table users",
+            "class": "pg_attrdef",
+            "objid": "17492"
+        },
+        {
+            "obj": "default value for column id of table users",
+            "class": "pg_attrdef",
+            "objid": "17488"
+        },
+        {
+            "obj": "default value for column is_premium of table users",
+            "class": "pg_attrdef",
+            "objid": "17490"
+        },
+        {
+            "obj": "default value for column role of table users",
+            "class": "pg_attrdef",
+            "objid": "17489"
+        },
+        {
+            "obj": "default value for column updated_at of table users",
+            "class": "pg_attrdef",
+            "objid": "17493"
+        },
+        {
+            "obj": "default value for column verified of table users",
+            "class": "pg_attrdef",
+            "objid": "17491"
+        },
+        {
+            "obj": "index idx_users_email",
+            "class": "pg_class",
+            "objid": "17548"
+        },
+        {
+            "obj": "policy Anyone can create user on table users",
+            "class": "pg_policy",
+            "objid": "17551"
+        },
+        {
+            "obj": "policy Users can read all profiles on table users",
+            "class": "pg_policy",
+            "objid": "17549"
+        },
+        {
+            "obj": "policy Users can update own profile on table users",
+            "class": "pg_policy",
+            "objid": "17550"
+        },
+        {
+            "obj": "toast table pg_toast.pg_toast_17485",
+            "class": "pg_class",
+            "objid": "17494"
+        },
+        {
+            "obj": "type users",
+            "class": "pg_type",
+            "objid": "17487"
+        }
+    ],
+    "views_any_reference": [
+    ],
+    "policies_any_users_word": [
+    ],
+    "triggers_any_users_word": [
+        {
+            "def": "CREATE TRIGGER on_auth_user_created_profile AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user_profile()",
+            "table": "auth.users",
+            "trigger": "on_auth_user_created_profile"
+        }
+    ],
+    "functions_any_users_word": [
+    ]
+}

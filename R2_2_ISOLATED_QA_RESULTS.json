@@ -1,0 +1,752 @@
+{
+  "task": "CHACTIVO_V2_R2_2_MEMBERSHIP_LEFT_AT_PRIVACY_PREFLIGHT",
+  "status": "PASS",
+  "source_capture": "2026-10-22T23:35:08.555193+00:00",
+  "source_catalog_hash": "8551ecfa1a87ca1ab72612c94b5d70bccf22793ca69f9efe3aca77b9b176954d",
+  "isolated_environment": {
+    "task": "CHACTIVO_V2_R2_2_MEMBERSHIP_LEFT_AT_PRIVACY_PREFLIGHT",
+    "host": "127.0.0.1",
+    "port": 62202,
+    "database": "r2_2_isolated",
+    "cluster": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-2-membership-preflight-20261022\\pgdata",
+    "bootstrap_user": "r2_2_qa_bootstrap",
+    "source_production_version": "17.6 /170006",
+    "local_version": "postgres (PostgreSQL) 17.11",
+    "postgres_executable_sha256": "4125c1e963072d929f6468a449ad184b26d3be7d97cae3181c3d613dace49c8d",
+    "production_connections_in_local_processes": false,
+    "auth": "loopback trust only bootstrap; all other connections rejected",
+    "bootstrap_is_runtime_actor": false,
+    "started_at": "2026-10-22T23:37:26.068678+00:00",
+    "running": false,
+    "stopped_at": "2026-10-22T23:45:51.438646+00:00"
+  },
+  "production_vs_local": {
+    "rows": [
+      {
+        "kind": "table",
+        "object": "auth.users",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.blocks",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.conversation_members",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.conversations",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.media_objects",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.messages",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.notifications",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.opin_comments",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.opin_posts",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.private_message_receipts",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.private_messages",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.private_requests",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.profile_private_settings",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.profiles",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.reports",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.room_presence",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.rooms",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.user_preferences",
+        "match": true
+      },
+      {
+        "kind": "table",
+        "object": "public.users",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "auth.jwt.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "auth.uid.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.get_or_create_direct_conversation.target_user_id uuid",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.handle_new_user_profile.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.is_conversation_member.p_conversation_id uuid",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.is_conversation_member.target_conversation_id uuid, target_user_id uuid",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.mark_private_conversation_read.target_conversation_id uuid",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.mark_private_message_receipts.target_conversation_id uuid, target_message_ids uuid[], mark_read boolean",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.protect_profile_system_fields.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.record_opin_profile_click.p_post_id uuid",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.record_opin_view.p_post_id uuid",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.respond_private_request.target_request_id uuid, accept_request boolean",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.send_private_message.target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.send_private_request.target_user_id uuid, request_message text",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.set_updated_at.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.set_user_migration_map_updated_at.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.sync_opin_comment_counters.",
+        "match": true
+      },
+      {
+        "kind": "function",
+        "object": "public.sync_opin_like_counter.",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.Anyone can read messages",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.Authenticated and anonymous can create messages",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.Users can update own messages",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.Users can delete own messages",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.Users can read own notifications",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.Users can update own notifications",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.rooms.Anyone can read rooms",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.profiles.profiles_public_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.profiles.profiles_insert_own",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.profiles.profiles_update_own",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.profile_private_settings.profile_private_settings_own_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.profile_private_settings.profile_private_settings_own_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.profile_private_settings.profile_private_settings_own_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.user_preferences.user_preferences_own_all",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.rooms.rooms_public_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_public_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_auth_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_own_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_own_delete",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversations.conversations_member_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversations.conversations_owner_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversation_members.conversation_members_member_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_member_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_own_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_own_delete",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_requests.private_requests_participant_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_requests.private_requests_sender_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_requests.private_requests_participant_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.room_presence.room_presence_public_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.room_presence.room_presence_own_write",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.blocks.blocks_involved_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.blocks.blocks_own_write",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.reports.reports_own_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.reports.reports_auth_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.notifications_own_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.notifications_own_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.notifications_own_delete",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.media_objects.media_objects_own_read",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.media_objects.media_objects_own_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.media_objects.media_objects_own_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.media_objects.media_objects_own_delete",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_select_public",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_insert_self",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_update_self",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.messages.messages_delete_self",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversations.conversations_member_select",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversations.conversations_create_self",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversations.conversations_owner_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversation_members.conversation_members_member_select",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversation_members.conversation_members_self_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.conversation_members.conversation_members_self_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_member_select",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_member_insert",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_sender_update",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_messages.private_messages_sender_delete",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.private_message_receipts.private_message_receipts_member_select",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.room_presence.room_presence_select_public",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.room_presence.room_presence_owner",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.notifications_owner_select",
+        "match": true
+      },
+      {
+        "kind": "policy",
+        "object": "public.notifications.notifications_owner_update",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "users.on_auth_user_created_profile",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "profiles.profiles_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "profile_private_settings.profile_private_settings_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "user_preferences.user_preferences_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "rooms.rooms_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "opin_comments.opin_comments_counter_insert",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "opin_comments.opin_comments_counter_delete",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "messages.messages_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "conversations.conversations_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "private_messages.private_messages_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "private_requests.private_requests_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "opin_comments.opin_comments_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "room_presence.room_presence_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "reports.reports_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "media_objects.media_objects_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "opin_posts.opin_posts_set_updated_at",
+        "match": true
+      },
+      {
+        "kind": "trigger",
+        "object": "profiles.profiles_protect_system_fields",
+        "match": true
+      },
+      {
+        "kind": "role",
+        "object": "anon",
+        "match": true
+      },
+      {
+        "kind": "role",
+        "object": "authenticated",
+        "match": true
+      },
+      {
+        "kind": "role",
+        "object": "postgres",
+        "match": true
+      },
+      {
+        "kind": "role",
+        "object": "service_role",
+        "match": true
+      },
+      {
+        "kind": "privileges",
+        "object": "effective_relation_privileges",
+        "match": true
+      },
+      {
+        "kind": "privileges",
+        "object": "effective_column_privileges",
+        "match": true
+      }
+    ],
+    "all_pass": true,
+    "limitations": [
+      "Instance OIDs excluded, exact SQL/prosrc kept",
+      "Platform role memberships and external services not fully cloned; no client elevation memberships",
+      "Publication delivery not cloned or certified"
+    ]
+  },
+  "runtime_checks": 314,
+  "main_matrix_checks": 304,
+  "supplemental_blind_update_checks": 10,
+  "phases": {
+    "before": {
+      "status": "PASS",
+      "checks": 152,
+      "fixtures_committed": false
+    },
+    "after": {
+      "status": "PASS",
+      "checks": 76,
+      "fixtures_committed": false
+    },
+    "restored": {
+      "status": "PASS",
+      "checks": 76,
+      "fixtures_committed": false
+    }
+  },
+  "helper_only_counterexample_tested": true,
+  "negative_controls": {
+    "draft_latch": "PASS",
+    "production_destination_on_local_owner_context": "PASS",
+    "unrelated_profile_policy_drift_blocks_rollback_before_target_mutation": "PASS",
+    "rollback_on_original_state": "PASS"
+  },
+  "local_setup_guard_incident": "Initial isolated candidate invocation as bootstrap correctly aborted before mutation; isolated launcher set ROLE postgres and reran. Exact SQL guards unchanged.",
+  "local_apply_successes": 1,
+  "local_rollback_successes": 1,
+  "local_aborted_bootstrap_invocations": 1,
+  "rollback": {
+    "status": "PASS",
+    "exact_catalog_restored": true,
+    "original_definition_CRLF_restored": true,
+    "owner_ACL_preserved": true,
+    "B01_unchanged": true,
+    "production_rollback_executed": false,
+    "negative_drift_rejected_before_target_mutation": true,
+    "wrong_rollback_state_rejected": true
+  },
+  "exact_four_object_delta": {
+    "exact_four_object_delta_only": true,
+    "B01_unchanged": true,
+    "notifications_public_users_all_other_objects_unchanged": true,
+    "before_catalog_file_sha256": "06996833efab44685420ce532ec318eb5db88666f2e3e9533b3992abb94bd781",
+    "after_catalog_file_sha256": "9217754293df3a2ab0c2f32e1c60e8c17b9196aa66ceaa21a49fe3270bf1c3d4"
+  },
+  "all_19_tables_empty": {
+    "auth.users": 0,
+    "public.rooms": 0,
+    "public.users": 0,
+    "public.blocks": 0,
+    "public.reports": 0,
+    "public.messages": 0,
+    "public.profiles": 0,
+    "public.opin_posts": 0,
+    "public.conversations": 0,
+    "public.media_objects": 0,
+    "public.notifications": 0,
+    "public.opin_comments": 0,
+    "public.room_presence": 0,
+    "public.private_messages": 0,
+    "public.private_requests": 0,
+    "public.user_preferences": 0,
+    "public.conversation_members": 0,
+    "public.private_message_receipts": 0,
+    "public.profile_private_settings": 0
+  },
+  "cluster_stopped": true,
+  "harness_adjustments": [
+    {
+      "stage": "before any runtime/candidate QA",
+      "issue": "Initial generation of Python builder had a quoting SyntaxError; no SQL sent; replaced with a valid generator file"
+    },
+    {
+      "stage": "source vs local comparison",
+      "issue": "Replica identity FULL on private_message_receipts omitted by prior reusable reproducer",
+      "action": "Reproduced exact source replica identity in isolated cluster and generator; no source/expected policy or function was changed",
+      "production_mutations": 0
+    },
+    {
+      "stage": "first isolated apply precondition",
+      "issue": "QA launcher invoked guarded candidate as bootstrap, not reproduced postgres owner; destination/current_user guard correctly aborted before mutation",
+      "action": "Set current role postgres in isolated launcher only; candidate guard unchanged; runtime actors remain authenticated/anon",
+      "first_local_attempt_committed": false
+    }
+  ],
+  "local_binding": {
+    "changes": "Isolated-only copies remove draft latch and rebind destination, full/invariant hashes, object metadata OIDs; same mutation/assertion logic",
+    "production_drafts_executed": false
+  },
+  "draft_hashes": {
+    "R2_2_MEMBERSHIP_PRIVACY_PROPOSAL.sql": {
+      "sha256": "e49b610ea41e4a956cc506bb50fa4445c28c9ab2c8718676d5c15d9820f71289",
+      "bytes": 37376,
+      "mode": "DRAFT_ONLY",
+      "production_executed": false
+    },
+    "R2_2_MEMBERSHIP_PRIVACY_ROLLBACK.sql": {
+      "sha256": "526634c71c1f07feee63d9c9ee0cbca1ca6b948f42d760dc1c45bc4ac9de33b2",
+      "bytes": 37369,
+      "mode": "DRAFT_ONLY",
+      "production_executed": false
+    }
+  },
+  "production_final_recheck": {
+    "production_mutations": 0,
+    "initial_capture": "2026-10-22T23:35:08.555193+00:00",
+    "final_capture": "2026-10-22T23:45:54.215802+00:00",
+    "initial_hash": "8551ecfa1a87ca1ab72612c94b5d70bccf22793ca69f9efe3aca77b9b176954d",
+    "final_hash": "8551ecfa1a87ca1ab72612c94b5d70bccf22793ca69f9efe3aca77b9b176954d",
+    "exact_catalog_match": true,
+    "B01_R2_1_public_users_unchanged": true,
+    "no_target_locks_or_DDL_observed": true
+  },
+  "production_mutations": 0,
+  "HTTP_Auth_JWT": "NOT_EXECUTED",
+  "release_or_runtime_product_certification": false
+}

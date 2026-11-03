@@ -11,7 +11,7 @@ const GuestBanner = () => {
   };
 
   return (
-    <div className="bg-blue-900/50 border-t border-b border-blue-800 text-white p-3 flex items-center justify-between gap-4">
+    <div className="bg-blue-900/50 border-t border-b border-blue-800 text-ink p-3 flex items-center justify-between gap-4">
       <div className="flex items-center">
         <Info className="w-6 h-6 mr-3 text-cyan-400 flex-shrink-0" />
         <p className="text-sm">

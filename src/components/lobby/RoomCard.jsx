@@ -25,13 +25,13 @@ const RoomCard = ({
 
   // Colores por sala (matching con rooms config)
   const colorMap = {
-    teal: 'from-teal-500 to-cyan-500',
-    cyan: 'from-cyan-500 to-blue-500',
-    violet: 'from-violet-500 to-purple-500',
-    red: 'from-red-500 to-pink-500',
-    green: 'from-green-500 to-emerald-500',
-    blue: 'from-blue-500 to-indigo-500',
-    purple: 'from-purple-500 to-fuchsia-500',
+    teal: 'from-[#15803D] to-[#0E50D0]',
+    cyan: 'from-[#0E50D0] to-[#0E50D0]',
+    violet: 'from-[#0D47B8] to-[#0D47B8]',
+    red: 'from-[#D92D20] to-[#1560EF]',
+    green: 'from-[#15803D] to-[#15803D]',
+    blue: 'from-[#0E50D0] to-[#0D47B8]',
+    purple: 'from-[#0D47B8] to-[#1560EF]',
   };
 
   const gradientClass = colorMap[room.color] || colorMap.teal;

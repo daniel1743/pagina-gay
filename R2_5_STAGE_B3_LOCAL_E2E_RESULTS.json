@@ -1,0 +1,11 @@
+{
+  "status":"PARTIAL_E2E_BLOCKED",
+  "safe_profile_detail":"PASS local adapter and migrated getPublicProfileById contract",
+  "safe_list":"PASS isolated gateway QA",
+  "presence":"BLOCKED raw caller/realtime contract",
+  "people_discovery":"BLOCKED remaining raw list callers",
+  "top_participants":"BLOCKED product ranking contract",
+  "private_history":"BLOCKED historical author contract",
+  "own_profile":"PASS self-only preserved",
+  "production_data":"not used"
+}

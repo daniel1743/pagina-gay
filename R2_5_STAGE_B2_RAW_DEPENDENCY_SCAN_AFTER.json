@@ -1,0 +1,7 @@
+{
+  "status":"BLOCKED_BY_REMAINING_RAW_CALLERS",
+  "safe_list_adapter_raw_fallback":false,
+  "remaining_blocking_files":["src/services/userService.js","src/services/supabasePresenceService.js","src/services/supabasePrivateChatService.js","src/services/supabaseChatService.js","src/services/topParticipantsService.js"],
+  "raw_reads_retired":false,
+  "production_mutations":0
+}

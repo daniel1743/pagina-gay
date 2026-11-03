@@ -1,0 +1,86 @@
+{
+  "source_roots": [
+    "src/services",
+    "v2-integration/approved/src",
+    "functions",
+    "supabase/functions"
+  ],
+  "observed": [
+    {
+      "surface": "private_requests INSERT",
+      "callers": [
+        "supabasePrivateChatService.js -> rpc(send_private_request)",
+        "supabasePrivateChatService.js -> rpc(respond_private_request)"
+      ],
+      "classification": "REQUIRED_SUPPORTED_CALLER",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "private_requests UPDATE",
+      "callers": [
+        "no direct workspace caller; trusted RPC internal update"
+      ],
+      "classification": "UNUSED_DIRECT_DML",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "private_requests DELETE",
+      "callers": [
+        "no direct workspace caller"
+      ],
+      "classification": "UNUSED_DIRECT_DML",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "private_messages INSERT",
+      "callers": [
+        "supabasePrivateChatService.js -> rpc(send_private_message)"
+      ],
+      "classification": "REQUIRED_SUPPORTED_CALLER",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "private_messages UPDATE",
+      "callers": [
+        "no direct workspace caller; edit path absent in reviewed service"
+      ],
+      "classification": "UNUSED_DIRECT_DML",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "private_messages DELETE",
+      "callers": [
+        "no direct workspace caller; delete path absent in reviewed service"
+      ],
+      "classification": "UNUSED_DIRECT_DML",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "conversations INSERT",
+      "callers": [
+        "rpc(get_or_create_direct_conversation)"
+      ],
+      "classification": "REQUIRED_SUPPORTED_CALLER",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "conversation_members INSERT",
+      "callers": [
+        "trusted RPC only"
+      ],
+      "classification": "REQUIRED_SUPPORTED_CALLER",
+      "direct_workspace_calls": 0
+    },
+    {
+      "surface": "private_message_receipts INSERT/UPDATE",
+      "callers": [
+        "rpc(mark_private_message_receipts); send RPC internal"
+      ],
+      "classification": "REQUIRED_SUPPORTED_CALLER",
+      "direct_workspace_calls": 0
+    }
+  ],
+  "unknown_callers": [],
+  "method": "rg workspace scan plus service review",
+  "production_mutations": 0
+}

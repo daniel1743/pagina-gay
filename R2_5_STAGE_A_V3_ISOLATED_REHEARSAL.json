@@ -1,0 +1,19 @@
+{
+  "status": "R2_5_STAGE_A_V3_ISOLATED_REHEARSAL_PASS",
+  "postgres": "17.11",
+  "candidate_apply_count": 1,
+  "rollback_count": 1,
+  "fixtures_committed": false,
+  "cluster_stopped": true,
+  "checks": {
+    "safe_profile_city_nullable": true,
+    "profile_visible": true,
+    "bilateral_block": true,
+    "derived_presence_states": true,
+    "forbidden_fields_absent": true,
+    "raw_reads_preserved": true,
+    "R2_4_regression_pass": true,
+    "complete_matrix_pass": true,
+    "prestate_restored": true
+  }
+}

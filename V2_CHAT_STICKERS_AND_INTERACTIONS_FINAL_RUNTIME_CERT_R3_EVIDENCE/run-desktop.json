@@ -1,0 +1,49 @@
+{
+ "hover": {
+  "before": "0",
+  "after": {
+   "wrapOpacity": "1",
+   "btnOpacity": "1",
+   "display": "flex",
+   "rect": {
+    "l": 500.3,
+    "t": 291,
+    "w": 44,
+    "h": 44
+   },
+   "liHover": true
+  }
+ },
+ "buttonReply": {
+  "active": false,
+  "text": null,
+  "dialog": false
+ },
+ "drag80": {
+  "dx": 80,
+  "mid": "matrix(1, 0, 0, 1, 80, 0)",
+  "active": true,
+  "text": "Respondiendo a Matías",
+  "dialog": false
+ },
+ "drag40": {
+  "dx": 40,
+  "mid": "none",
+  "active": false,
+  "text": null,
+  "dialog": false
+ },
+ "selectionVertical": {
+  "len": 95,
+  "text": "Recuerden: buena onda y respeto, como siempre. Si alguien ll",
+  "dialog": false,
+  "replyActive": true
+ },
+ "selectionHorizontal30": {
+  "len": 0,
+  "text": "",
+  "dialog": false,
+  "replyActive": false
+ },
+ "logs": []
+}

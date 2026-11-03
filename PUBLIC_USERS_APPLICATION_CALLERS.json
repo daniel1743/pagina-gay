@@ -1,0 +1,86 @@
+{
+  "deliverable": "PUBLIC_USERS_APPLICATION_CALLERS",
+  "task": "CHACTIVO_V2_R2_PUBLIC_USERS_LEGACY_CONTAINMENT_PREFLIGHT",
+  "scope": "workspace C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\gay chat",
+  "critical_distinction": "The repository contains TWO unrelated 'users' stores. Firestore (Firebase) has a `users` collection used pervasively by the legacy app. Supabase Postgres has `public.users`, which nothing in the application references. Conflating them would produce a false 'legacy dependency' and block a safe containment.",
+
+  "summary": {
+    "supabase_public_users_callers": 0,
+    "firestore_users_collection_callers": 39,
+    "firestore_files_in_src": 25,
+    "firestore_lines_in_src": 85,
+    "firebase_functions_lines": 14,
+    "canonical_v2_frontend_references": 0,
+    "rpc_or_server_producers": 0,
+    "conclusion": "No application code reads, inserts, updates or upserts public.users."
+  },
+
+  "callers": [
+    {
+      "surface": "src/** (legacy React app)",
+      "pattern": "doc(db, 'users', uid), collection(db, 'users'), addDoc/updateDoc/getDoc",
+      "store": "FIREBASE_FIRESTORE",
+      "table": "Firestore collection `users`",
+      "classification": "LEGACY_ONLY",
+      "evidence": "25 files, 85 occurrences; representative: src/pages/AdminPage.jsx:287, src/contexts/AuthContext.jsx:702, src/services/socialService.js:523, src/services/adminService.js:136",
+      "touches_supabase_public_users": false
+    },
+    {
+      "surface": "functions/index.js (Firebase Cloud Functions)",
+      "pattern": "db.collection(\"users\")",
+      "store": "FIREBASE_FIRESTORE",
+      "table": "Firestore collection `users`",
+      "classification": "SERVER_TRUSTED",
+      "server_trusted_for": "Firestore only; has no Postgres client and no public.users access",
+      "evidence": "14 occurrences; representative lines 417, 498, 722, 1859, 3127",
+      "touches_supabase_public_users": false
+    },
+    {
+      "surface": "v2-integration/approved (canonical frontend 2.0.0-design.2)",
+      "pattern": "supabase.from('users') / public.users",
+      "store": "SUPABASE_POSTGRES",
+      "classification": "DEAD_CODE",
+      "evidence": "0 matches for .from('users'), .from(\"users\") or public.users in source. The only 'users' strings are generated icon chunk names (users-BC0NRJgc.js) in .output/public/assets.",
+      "touches_supabase_public_users": false
+    },
+    {
+      "surface": "src/services/*.js Supabase services",
+      "pattern": "supabase.from('profiles' | 'messages' | 'notifications' | 'message_reactions' | 'message_receipts')",
+      "store": "SUPABASE_POSTGRES",
+      "classification": "CLIENT_DIRECT_READ / CLIENT_DIRECT_INSERT / CLIENT_DIRECT_UPDATE",
+      "target": "public.profiles, public.messages, public.notifications",
+      "touches_supabase_public_users": false,
+      "note": "These are the real V2 surfaces. profiles is the canonical identity; messages is written through author_id, never user_id."
+    },
+    {
+      "surface": "supabase/migrations and supabase/functions",
+      "pattern": "public.users / insert into users",
+      "store": "SUPABASE_POSTGRES",
+      "classification": "DEAD_CODE",
+      "evidence": "No migration creates or alters public.users; no edge function references it. The table predates the migration set and is unmanaged by it.",
+      "touches_supabase_public_users": false
+    },
+    {
+      "surface": "database bootstrap path",
+      "pattern": "handle_new_user_profile (SECURITY DEFINER, AFTER INSERT ON auth.users)",
+      "store": "SUPABASE_POSTGRES",
+      "classification": "SERVER_TRUSTED",
+      "target": "public.profiles",
+      "touches_supabase_public_users": false,
+      "evidence": "functions_any_users_word query returned zero functions mentioning the users relation anywhere in public/auth/storage"
+    }
+  ],
+
+  "searched_patterns": [
+    ".from('users')", ".from(\"users\")", "public.users",
+    "insert into public.users", "upsert public.users", "update public.users",
+    "select email from users", "bootstrap", "signup",
+    "Firebase migration", "notification recipient creation", "message sender lookup"
+  ],
+
+  "negative_proof": {
+    "method": "ripgrep over src, v2-integration/approved, supabase/functions, functions, scripts, tests with a code-file glob, excluding generated bundles and node_modules",
+    "result": "0 Supabase-chained 'users' references",
+    "limit": "A dynamically constructed table name would not be caught by a literal search. Mitigating evidence: the table has 0 rows after months of operation with 4 real auth accounts, and no function in the database mentions it."
+  }
+}

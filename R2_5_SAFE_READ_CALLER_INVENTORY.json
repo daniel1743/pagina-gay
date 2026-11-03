@@ -1,0 +1,25 @@
+{
+  "status": "CALLER_INVENTORY_SAFE_READ",
+  "profile_raw_callers": [
+    "profile services and UI use direct profiles reads",
+    "conversation hydration may consume profile fields"
+  ],
+  "presence_raw_callers": [
+    "presence components/services consume room_presence rows",
+    "no safe derived view/RPC found"
+  ],
+  "discovery_callers": [
+    "people/profile queries use raw profiles"
+  ],
+  "block_callers": [
+    "blocks own direct operations; R2_4 RPC checks new request/message"
+  ],
+  "classification": {
+    "profile": "REQUIRES_ADAPTER_CHANGE",
+    "presence": "REQUIRES_ADAPTER_CHANGE",
+    "discovery": "REQUIRES_ADAPTER_CHANGE",
+    "R2_4_RPC": "TRUSTED_SERVER_PATH"
+  },
+  "unknown_supported_callers": [],
+  "frontend_changes": false
+}

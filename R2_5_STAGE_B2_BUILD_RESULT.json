@@ -1,0 +1,10 @@
+{
+  "status":"FAIL_BASELINE_OR_ENVIRONMENT",
+  "command":"npm run build",
+  "secret_guard":"PASS",
+  "modules_transformed":9472,
+  "failure_phase":"rendering chunks",
+  "error":"JavaScript heap out of memory / VirtualAlloc errno=1455",
+  "typecheck":"TYPECHECK_NOT_AVAILABLE_ROOT_SCRIPT",
+  "candidate_regression_attributable":false
+}

@@ -1,0 +1,199 @@
+{
+  "gate": "V2_MAGIC_PHASE2_REQUESTS_ACCEPTED_STATE_EVIDENCE_RECON_R1",
+  "agent": "AGENTE 1 CIAN",
+  "role": "INDEPENDENT VISUAL QA",
+  "mode": "READ_ONLY_STATE_SPECIFIC_RECON",
+  "canonical": "v2-integration/approved",
+  "date": "2026-10-30",
+  "inputs": [
+    "V2_MAGIC_PHASE2_REQUESTS_TARGETED_REMEDIATION_SPEC_R1.md",
+    "V2_MAGIC_PHASE2_REQUESTS_TARGETED_REMEDIATION_SPEC_R1_EVIDENCE/requests-spec.json",
+    "V2_MAGIC_PHASE2_REQUESTS_ROOMS_PRIVADOS_OWNER_VISUAL_PROOF_R1.md",
+    "V2_MAGIC_PHASE2_REQUESTS_ROOMS_PRIVADOS_OWNER_VISUAL_PROOF_R1_EVIDENCE/parity-register.json"
+  ],
+  "phaseA": {
+    "ACCEPTED_STATE_EXISTS_IN_MODEL": "YES",
+    "ACCEPTED_STATE_EXISTS_IN_RUNTIME": "NO",
+    "CHAT_DESTINATION_EXISTS": "YES",
+    "CTA_HANDLER_EXISTS": "YES",
+    "modelEvidence": {
+      "statusEnum": "src/contracts/models.ts:85",
+      "conversationId": "src/contracts/models.ts:87"
+    },
+    "runtimeBlockers": [
+      { "layer": "fixture", "file": "src/review/fixtures.ts:138-142", "detail": "request() fija status:'pending', expiresAt:null, conversationId:null; requests.list devuelve sólo solicitudes pendientes" },
+      { "layer": "capabilities", "file": "src/contracts/capabilities.json", "detail": "requests.list/send/respond/cancel y privateChat.* = AVAILABLE_AFTER_BOUNDED_FIX · available=false · BACKEND_NOT_READY" },
+      { "layer": "test-only", "file": "src/test/request-actions.test.tsx:32", "detail": "único sitio del repo que construye { status:'accepted', conversationId:'server-conversation' } — aserción de DOM, sin píxeles" }
+    ],
+    "destinationEvidence": {
+      "route": "src/routes/_app/chat/privados/$threadId.tsx",
+      "reReads": "línea 57 — useOp('privateChat.open', { conversationId: threadId })",
+      "harnessResolves": "src/review/fixtures.ts:181 — privateChat.open devuelve conversación para cualquier id"
+    },
+    "handlerEvidence": "src/components/v2/RequestActions.tsx:17 — <Link to=\"/chat/privados/$threadId\" params={{ threadId: r.conversationId }}>",
+    "capabilityGate": "src/components/v2/RequestActions.tsx:9 — useCapability('privateChat.open').allowed",
+    "premiseCorrection": "El gate afirmaba que V2 muestra un enlace y Magic un botón. Ambos existen en código, pero ninguna de las dos fixtures produce el estado: Magic (src/data/inbox.ts:65-69) siembra r1/r2 recibidas pendientes, r3 enviada pendiente, r4 rechazada y r5 expirada. Ninguna captura del Gate 3 contuvo el CTA."
+  },
+  "phaseB": {
+    "FIXTURE_STATE_AVAILABLE": "NO",
+    "fixtureCreated": false,
+    "temporaryInstrumentationUsed": false,
+    "reviewParams": ["plan", "res", "photo", "notif", "stage", "photoOp", "chat", "audit", "deny", "assistant", "embed", "path"],
+    "stateReader": "src/review/fixtures.ts:24-41 readReviewState()",
+    "rejectedPaths": [
+      { "path": "nuevo parámetro en src/review/fixtures.ts", "why": "toca approved/ y es el fixture persistente prohibido; además está en la lista de prohibidos del Gate 4" },
+      { "path": "punto de entrada React ad-hoc fuera de approved/", "why": "requiere servidor de desarrollo (prohibido reiniciar) y crea artefacto persistente; no reproduciría la tarjeta dentro de RequestsPane" },
+      { "path": "src/qa/fixtures.ts:113", "why": "mismo status:'pending' y conversationId:null que la fixture visual" }
+    ],
+    "MEASURED_LIVE": "NO",
+    "EVIDENCE_KIND": "SOURCE_DERIVED"
+  },
+  "phaseC": {
+    "tokens": {
+      "file": "src/styles.css:125-166",
+      "brand": "rgb(23,98,240)",
+      "fg": "rgb(17,22,35)",
+      "surface": "rgb(255,255,255)",
+      "surfaceMuted": "rgb(239,241,246)",
+      "line": "rgb(226,229,237)",
+      "lineStrong": "rgb(200,205,216)",
+      "focusRing": "src/styles.css:214 — outline 2px brand, offset 3px"
+    },
+    "magic": {
+      "label": "Ir al chat",
+      "source": "magic src/components/chat/RequestsList.tsx:146-150",
+      "element": "button",
+      "variant": "secondary",
+      "size": "sm",
+      "heightPx": 36,
+      "paddingInlinePx": 14,
+      "radiusPx": 12,
+      "font": "14/600",
+      "color": "rgb(17,22,35)",
+      "surface": "rgb(255,255,255)",
+      "border": "1px rgb(226,229,237)",
+      "textDecoration": "none",
+      "icon": null,
+      "widthPx": "UNMEASURED — fórmula: texto + 28 + 2",
+      "hover": "bg-surface-muted + border-line-strong",
+      "active": "scale-98",
+      "focus": "ring 2px brand, offset 2",
+      "position": "pie mt-3 flex justify-between dentro de card p-3.5; extremo derecho; badge de estado a la izquierda",
+      "dataGuard": "pinta ante cualquier status==='accepted' y fabrica la conversación con social.ensureConversation(r.personId)"
+    },
+    "v2": {
+      "label": "Abrir conversación",
+      "source": "src/components/v2/RequestActions.tsx:17",
+      "element": "a (TanStack Link, SPA)",
+      "heightPx": 20,
+      "paddingInlinePx": 0,
+      "radiusPx": 0,
+      "font": "14/600",
+      "color": "rgb(23,98,240)",
+      "surface": "transparente sobre tarjeta blanca",
+      "border": "none",
+      "textDecoration": "underline",
+      "icon": null,
+      "widthPx": "UNMEASURED — ancho del texto",
+      "hover": null,
+      "active": null,
+      "focus": "outline global 2px brand, offset 3",
+      "position": "fila propia flex flex-wrap gap-2 px-4 pb-3; extremo izquierdo",
+      "dataGuard": "exige conversationId != null; si falta, no pinta nada (cubierto por src/test/request-actions.test.tsx:27)"
+    },
+    "rows": [
+      { "n": 1, "attribute": "ELEMENT", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 2, "attribute": "LABEL", "classification": "OWNER_DECISION" },
+      { "n": 3, "attribute": "HEIGHT", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 4, "attribute": "WIDTH", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 5, "attribute": "PADDING_INLINE", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 6, "attribute": "FONT", "classification": "NOT_A_DELTA" },
+      { "n": 7, "attribute": "TEXT_COLOR", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 8, "attribute": "UNDERLINE", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 9, "attribute": "SURFACE", "classification": "NOT_A_DELTA", "reason": "ambas componen blanco sobre tarjeta blanca" },
+      { "n": 10, "attribute": "BORDER", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 11, "attribute": "RADIUS", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 12, "attribute": "ICON", "classification": "NOT_A_DELTA" },
+      { "n": 13, "attribute": "POSITION", "classification": "VISUAL_CORRECTABLE_NOW", "dependsOn": ["RQ-03", "RQ-11"] },
+      { "n": 14, "attribute": "MOBILE_BEHAVIOR", "classification": "NOT_A_DELTA" },
+      { "n": 15, "attribute": "KEYBOARD", "classification": "NOT_A_DELTA", "reason": "el gate prohíbe cambiar ancla por botón; Espacio no activa un ancla por diseño" },
+      { "n": 16, "attribute": "HOVER_ACTIVE", "classification": "VISUAL_CORRECTABLE_NOW" },
+      { "n": 17, "attribute": "DATA_GUARD", "classification": "NOT_A_DELTA", "flag": "MUST_NOT_REGRESS", "reason": "V2 exige conversationId del servidor; Magic fabrica el id en cliente" }
+    ],
+    "counts": {
+      "rows": 17,
+      "visualCorrectableNow": 10,
+      "ownerDecision": 1,
+      "notADelta": 6,
+      "blockedByContract": 0,
+      "blockedByData": 0,
+      "unclassified": 0
+    }
+  },
+  "rq22": {
+    "RQ22_REQUIRED": "YES",
+    "id": "RQ-22_ACCEPTED_CHAT_CTA",
+    "severity": "MEDIUM",
+    "classification": "VISUAL_CORRECTABLE_NOW",
+    "exactTarget": "hijo único de la fila de acciones de la tarjeta cuando status === 'accepted'",
+    "exactFile": "src/components/v2/RequestActions.tsx:17",
+    "dataRequired": "NO",
+    "contractRequired": "NO",
+    "ownerDecisionRequired": "YES",
+    "ownerDecisionScope": "texto del botón: «Ir al chat» (Magic) vs «Abrir conversación» (V2)",
+    "dependsOn": ["RQ-03", "RQ-11"],
+    "testImpact": "src/test/request-actions.test.tsx líneas 19, 29 y 33 afirman el literal; sólo cambian si se adopta «Ir al chat»",
+    "mustNotRegress": "la guarda conversationId != null no se relaja",
+    "verificationEvidenceRequires": "autorización para extender src/review/fixtures.ts"
+  },
+  "integration": {
+    "REQUESTS_CORRECTABLE_BEFORE": 11,
+    "REQUESTS_CORRECTABLE_AFTER": 12,
+    "requestsSpecEffect": {
+      "summary.total": "21 → 22",
+      "summary.correctableNow": "11 → 12 (se añade RQ-22)",
+      "files.modify": "sin cambios (RequestActions.tsx ya está en la lista)",
+      "files.create": "sigue vacío",
+      "guards.tests": "se anota la dependencia del literal si se adopta el copy de Magic"
+    },
+    "verificationOptions": [
+      { "id": "A", "cost": "1 parámetro dev-only en fixtures.ts", "gain": "evidencia visual del estado" },
+      { "id": "B", "cost": "0 archivos nuevos", "gain": "prueba de DOM; sin píxeles" },
+      { "id": "C", "cost": "0", "gain": "implementación sin captura; hueco documentado" }
+    ]
+  },
+  "integrity": {
+    "requestSlice": [
+      "src/components/v2/RequestsPane.tsx",
+      "src/components/v2/RequestActions.tsx",
+      "src/components/v2/views.tsx",
+      "src/components/v2/ChatParts.tsx",
+      "src/components/v2/ChatShell.tsx",
+      "src/components/v2/ui/SegmentedTabs.tsx",
+      "src/components/v2/ui/Badge.tsx",
+      "src/components/v2/ui/Button.tsx",
+      "src/components/v2/ui/OperationalButton.tsx",
+      "src/components/v2/chat-format.ts",
+      "src/contracts/models.ts"
+    ],
+    "sliceMethod": "sha256sum <11 archivos en orden> | sha256sum",
+    "REQUEST_SLICE_SHA256_BEFORE": "4396cd4a1eba3cbde8ba230e86e51b8f1fec606d42a29e32011ce5ed9b2b19f7",
+    "REQUEST_SLICE_SHA256_AFTER": "4396cd4a1eba3cbde8ba230e86e51b8f1fec606d42a29e32011ce5ed9b2b19f7",
+    "REQUEST_SLICE_CHANGED_DURING_RECON": "NO",
+    "SOURCE_HASH_CONTEXT": "bfc4d9ec3730037ebd89b8ce59041f2fa3799500828ce26e5f734392fadba982",
+    "SOURCE_FILES": 798,
+    "outsideSliceChangedByOtherSession": [
+      { "file": "src/routes/_app/ajustes/$section.tsx", "sha256": "168387a1543ad3e6ac60e83bfcd8abe1299cbbdb4cc59a768c717b3d38e183e4", "mtime": "2026-10-30T15:41" },
+      { "file": "src/components/v2/ProfileHeader.tsx", "sha256": "920db51e4c8a005474e7876fe32b8cdae0cb34bda0d9d5b8e32fd3829126b753", "note": "sin cambios desde el sellado del spec R1" },
+      { "file": "src/routes/_app/perfil.tsx", "sha256": "4a79686440bb2243e59b33498a418cebe441254a2de9de4762a63a4f2cde44a6", "note": "sin cambios desde el sellado del spec R1" }
+    ],
+    "CODE_CHANGED": "NO",
+    "APPROVED_CHANGED_BY_THIS_GATE": "NO",
+    "BACKEND_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "FIXTURE_CREATED": "NO",
+    "PREVIEW_SERVER_STATUS": "STOPPED"
+  },
+  "verdict": "V2_MAGIC_PHASE2_REQUESTS_ACCEPTED_STATE_EVIDENCE_RECON_READY"
+}

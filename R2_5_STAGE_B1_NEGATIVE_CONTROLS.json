@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL_PASS_BLOCKED",
+  "adapter_rpc_error_no_raw_fallback": "PASS",
+  "adapter_forbidden_fields": "PASS",
+  "raw_profile_callers": "FAIL_EXPECTED",
+  "raw_presence_callers": "FAIL_EXPECTED",
+  "client_profile_visible_filter": "REMAINS_IN_LEGACY_CALLER",
+  "bilateral_block_server_enforcement": "NOT_CERTIFIED_FOR_CALLERS",
+  "realtime_delivery": "DEFERRED"
+}

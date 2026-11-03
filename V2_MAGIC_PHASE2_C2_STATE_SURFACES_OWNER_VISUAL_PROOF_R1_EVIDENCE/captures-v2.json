@@ -1,0 +1,1504 @@
+{
+ "side": "v2",
+ "base": "http://127.0.0.1:4390",
+ "capturedAt": "2026-10-30T19:40:48.334Z",
+ "viewports": [
+  [
+   390,
+   844,
+   true
+  ],
+  [
+   430,
+   932,
+   true
+  ],
+  [
+   768,
+   1024,
+   false
+  ],
+  [
+   1280,
+   800,
+   false
+  ],
+  [
+   1440,
+   900,
+   false
+  ]
+ ],
+ "rows": [
+  {
+   "side": "v2",
+   "viewport": "390x844",
+   "surface": "soporte",
+   "kind": "support",
+   "file": "v2-soporte-390x844.png",
+   "path": "/__review",
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 41,
+     "y": 201,
+     "w": 308,
+     "h": 56,
+     "right": 349
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 16,
+      "y": 80,
+      "w": 358,
+      "h": 402,
+      "right": 374
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 358,
+     "h": 402,
+     "right": 374
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 16,
+    "rightGap": 16,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 41,
+     "y": 201,
+     "w": 308,
+     "h": 120,
+     "right": 349
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H1",
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de la co",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 102,
+      "y": 337,
+      "w": 186,
+      "h": 44,
+      "right": 288
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 102,
+      "y": 389,
+      "w": 187,
+      "h": 44,
+      "right": 288
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    }
+   ],
+   "actionRowWrap": true,
+   "clipped": [],
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "390x844",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "v2-legal-normas-390x844.png",
+   "path": "/__review",
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 16,
+     "y": 188,
+     "w": 358,
+     "h": 96,
+     "right": 374
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "ls": -0.8,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 16,
+      "y": 308,
+      "w": 358,
+      "h": 330,
+      "right": 374
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 16,
+     "y": 308,
+     "w": 358,
+     "h": 330,
+     "right": 374
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 16,
+    "rightGap": 16,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 41,
+     "y": 429,
+     "w": 308,
+     "h": 160,
+     "right": 349
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Inicio",
+     "tag": "A",
+     "box": {
+      "x": 318,
+      "y": 22,
+      "w": 56,
+      "h": 20,
+      "right": 374
+     },
+     "font": {
+      "size": 14,
+      "weight": "500",
+      "lh": 20,
+      "ls": null,
+      "color": "oklab(1 0 5.96046e-8 / 0.8)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 0,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px"
+     }
+    }
+   ],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "430x932",
+   "surface": "soporte",
+   "kind": "support",
+   "file": "v2-soporte-430x932.png",
+   "path": "/__review",
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 41,
+     "y": 201,
+     "w": 348,
+     "h": 56,
+     "right": 389
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 16,
+      "y": 80,
+      "w": 398,
+      "h": 402,
+      "right": 414
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 398,
+     "h": 402,
+     "right": 414
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 16,
+    "rightGap": 16,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 41,
+     "y": 201,
+     "w": 348,
+     "h": 120,
+     "right": 389
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H1",
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de la co",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 122,
+      "y": 337,
+      "w": 186,
+      "h": 44,
+      "right": 308
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 122,
+      "y": 389,
+      "w": 187,
+      "h": 44,
+      "right": 308
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    }
+   ],
+   "actionRowWrap": true,
+   "clipped": [],
+   "docW": 430,
+   "innerW": 430,
+   "docH": 932,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "430x932",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "v2-legal-normas-430x932.png",
+   "path": "/__review",
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 16,
+     "y": 188,
+     "w": 398,
+     "h": 48,
+     "right": 414
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "ls": -0.8,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 16,
+      "y": 260,
+      "w": 398,
+      "h": 282,
+      "right": 414
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 16,
+     "y": 260,
+     "w": 398,
+     "h": 282,
+     "right": 414
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 16,
+    "rightGap": 16,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 41,
+     "y": 381,
+     "w": 348,
+     "h": 112,
+     "right": 389
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Inicio",
+     "tag": "A",
+     "box": {
+      "x": 358,
+      "y": 22,
+      "w": 56,
+      "h": 20,
+      "right": 414
+     },
+     "font": {
+      "size": 14,
+      "weight": "500",
+      "lh": 20,
+      "ls": null,
+      "color": "oklab(1 0 5.96046e-8 / 0.8)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 0,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px"
+     }
+    }
+   ],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 430,
+   "innerW": 430,
+   "docH": 932,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "768x1024",
+   "surface": "soporte",
+   "kind": "support",
+   "file": "v2-soporte-768x1024.png",
+   "path": "/__review",
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 192,
+     "y": 209,
+     "w": 384,
+     "h": 56,
+     "right": 576
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 96,
+      "y": 88,
+      "w": 576,
+      "h": 330,
+      "right": 672
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 96,
+     "y": 88,
+     "w": 576,
+     "h": 330,
+     "right": 672
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 96,
+    "rightGap": 96,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 192,
+     "y": 209,
+     "w": 384,
+     "h": 100,
+     "right": 576
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H1",
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de la co",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 194,
+      "y": 325,
+      "w": 186,
+      "h": 44,
+      "right": 380
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 388,
+      "y": 325,
+      "w": 187,
+      "h": 44,
+      "right": 574
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    }
+   ],
+   "actionRowWrap": false,
+   "clipped": [],
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1024,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "768x1024",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "v2-legal-normas-768x1024.png",
+   "path": "/__review",
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 24,
+     "y": 188,
+     "w": 720,
+     "h": 48,
+     "right": 744
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "ls": -0.8,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 96,
+      "y": 260,
+      "w": 576,
+      "h": 282,
+      "right": 672
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 96,
+     "y": 260,
+     "w": 576,
+     "h": 282,
+     "right": 672
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 96,
+    "rightGap": 96,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 192,
+     "y": 381,
+     "w": 384,
+     "h": 112,
+     "right": 576
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Inicio",
+     "tag": "A",
+     "box": {
+      "x": 688,
+      "y": 22,
+      "w": 56,
+      "h": 20,
+      "right": 744
+     },
+     "font": {
+      "size": 14,
+      "weight": "500",
+      "lh": 20,
+      "ls": null,
+      "color": "oklab(1 0 5.96046e-8 / 0.8)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 0,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px"
+     }
+    }
+   ],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1024,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "1280x800",
+   "surface": "soporte",
+   "kind": "support",
+   "file": "v2-soporte-1280x800.png",
+   "path": "/__review",
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 448,
+     "y": 217,
+     "w": 384,
+     "h": 56,
+     "right": 832
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 352,
+      "y": 96,
+      "w": 576,
+      "h": 330,
+      "right": 928
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 352,
+     "y": 96,
+     "w": 576,
+     "h": 330,
+     "right": 928
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 352,
+    "rightGap": 352,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 448,
+     "y": 217,
+     "w": 384,
+     "h": 100,
+     "right": 832
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H1",
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de la co",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 450,
+      "y": 333,
+      "w": 186,
+      "h": 44,
+      "right": 636
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 644,
+      "y": 333,
+      "w": 187,
+      "h": 44,
+      "right": 830
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    }
+   ],
+   "actionRowWrap": false,
+   "clipped": [],
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "1280x800",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "v2-legal-normas-1280x800.png",
+   "path": "/__review",
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 280,
+     "y": 188,
+     "w": 720,
+     "h": 48,
+     "right": 1000
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "ls": -0.8,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 352,
+      "y": 260,
+      "w": 576,
+      "h": 282,
+      "right": 928
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 352,
+     "y": 260,
+     "w": 576,
+     "h": 282,
+     "right": 928
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 96,
+    "rightGap": 96,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 448,
+     "y": 381,
+     "w": 384,
+     "h": 112,
+     "right": 832
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Inicio",
+     "tag": "A",
+     "box": {
+      "x": 1200,
+      "y": 22,
+      "w": 56,
+      "h": 20,
+      "right": 1256
+     },
+     "font": {
+      "size": 14,
+      "weight": "500",
+      "lh": 20,
+      "ls": null,
+      "color": "oklab(1 0 5.96046e-8 / 0.8)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 0,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px"
+     }
+    }
+   ],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "1440x900",
+   "surface": "soporte",
+   "kind": "support",
+   "file": "v2-soporte-1440x900.png",
+   "path": "/__review",
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 528,
+     "y": 217,
+     "w": 384,
+     "h": 56,
+     "right": 912
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 432,
+      "y": 96,
+      "w": 576,
+      "h": 330,
+      "right": 1008
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 432,
+     "y": 96,
+     "w": 576,
+     "h": 330,
+     "right": 1008
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 432,
+    "rightGap": 432,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 528,
+     "y": 217,
+     "w": 384,
+     "h": 100,
+     "right": 912
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H1",
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de la co",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 530,
+      "y": 333,
+      "w": 186,
+      "h": 44,
+      "right": 716
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 724,
+      "y": 333,
+      "w": 187,
+      "h": 44,
+      "right": 910
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px 20px"
+     }
+    }
+   ],
+   "actionRowWrap": false,
+   "clipped": [],
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "v2",
+   "viewport": "1440x900",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "v2-legal-normas-1440x900.png",
+   "path": "/__review",
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 360,
+     "y": 188,
+     "w": 720,
+     "h": 48,
+     "right": 1080
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "ls": -0.8,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 1,
+   "cards": [
+    {
+     "box": {
+      "x": 432,
+      "y": 260,
+      "w": 576,
+      "h": 282,
+      "right": 1008
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "maxW": "576px",
+      "pad": "0px"
+     },
+     "tag": "DIV",
+     "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 432,
+     "y": 260,
+     "w": 576,
+     "h": 282,
+     "right": 1008
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "maxW": "576px",
+     "pad": "0px"
+    },
+    "leftGap": 96,
+    "rightGap": 96,
+    "centered": true
+   },
+   "stateBody": {
+    "box": {
+     "x": 528,
+     "y": 381,
+     "w": 384,
+     "h": 112,
+     "right": 912
+    },
+    "maxW": "384px"
+   },
+   "panelTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "ls": -0.4,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "panelDesc": {
+    "text": "Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "actions": [
+    {
+     "text": "Inicio",
+     "tag": "A",
+     "box": {
+      "x": 1360,
+      "y": 22,
+      "w": 56,
+      "h": 20,
+      "right": 1416
+     },
+     "font": {
+      "size": 14,
+      "weight": "500",
+      "lh": 20,
+      "ls": null,
+      "color": "oklab(1 0 5.96046e-8 / 0.8)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 0,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "0px"
+     }
+    }
+   ],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false
+  }
+ ]
+}

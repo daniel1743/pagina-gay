@@ -1,0 +1,195 @@
+{
+ "gate": "V2_VERCEL_BUILD_MIGRATION_R1_READONLY_PREFLIGHT / redirect coverage",
+ "checkedAt": "2026-10-31T14:14:55.252Z",
+ "vercelRedirectCount": 21,
+ "covered": 21,
+ "rows": [
+  {
+   "vercelSource": "/:path*",
+   "vercelDest": "https://chactivo.com/:path*",
+   "type": "HOST",
+   "covered": true,
+   "appImplementation": "legacyHostRedirect() src/v2/legacy-routes.ts:77-82"
+  },
+  {
+   "vercelSource": "/chat/hablar-primero",
+   "vercelDest": "/chat/principal",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/hablar-primero",
+   "appDest": "/chat/salas",
+   "destinationDiffers": true
+  },
+  {
+   "vercelSource": "/chat/hablar-primero/",
+   "vercelDest": "/chat/principal",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/hablar-primero",
+   "appDest": "/chat/salas",
+   "destinationDiffers": true
+  },
+  {
+   "vercelSource": "/chat/mas-30",
+   "vercelDest": "/mas-30",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/mas-30",
+   "appDest": "/mas-30",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/mas-30/",
+   "vercelDest": "/mas-30",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/mas-30",
+   "appDest": "/mas-30",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/santiago",
+   "vercelDest": "/santiago",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/santiago",
+   "appDest": "/santiago",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/santiago/",
+   "vercelDest": "/santiago",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/santiago",
+   "appDest": "/santiago",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/es-main",
+   "vercelDest": "/es",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/es-main",
+   "appDest": "/es",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/es-main/",
+   "vercelDest": "/es",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/es-main",
+   "appDest": "/es",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/br-main",
+   "vercelDest": "/br",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/br-main",
+   "appDest": "/br",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/br-main/",
+   "vercelDest": "/br",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/br-main",
+   "appDest": "/br",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/mx-main",
+   "vercelDest": "/mx",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/mx-main",
+   "appDest": "/mx",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/mx-main/",
+   "vercelDest": "/mx",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/mx-main",
+   "appDest": "/mx",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/ar-main",
+   "vercelDest": "/ar",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/ar-main",
+   "appDest": "/ar",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat/ar-main/",
+   "vercelDest": "/ar",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat/ar-main",
+   "appDest": "/ar",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat-gay-santiago-centro",
+   "vercelDest": "/santiago",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat-gay-santiago-centro",
+   "appDest": "/santiago",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/chat-gay-santiago-centro/",
+   "vercelDest": "/santiago",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/chat-gay-santiago-centro",
+   "appDest": "/santiago",
+   "destinationDiffers": false
+  },
+  {
+   "vercelSource": "/anonymous-forum",
+   "vercelDest": "/chat/principal",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/anonymous-forum",
+   "appDest": "/chat/salas",
+   "destinationDiffers": true
+  },
+  {
+   "vercelSource": "/anonymous-forum/",
+   "vercelDest": "/chat/principal",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/anonymous-forum",
+   "appDest": "/chat/salas",
+   "destinationDiffers": true
+  },
+  {
+   "vercelSource": "/foro-gay",
+   "vercelDest": "/chat/principal",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/foro-gay",
+   "appDest": "/chat/salas",
+   "destinationDiffers": true
+  },
+  {
+   "vercelSource": "/foro-gay/",
+   "vercelDest": "/chat/principal",
+   "type": "PATH",
+   "covered": true,
+   "appSource": "/foro-gay",
+   "appDest": "/chat/salas",
+   "destinationDiffers": true
+  }
+ ]
+}

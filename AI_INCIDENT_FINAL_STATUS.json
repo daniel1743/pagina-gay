@@ -1,0 +1,128 @@
+{
+  "incident_id": "CHACTIVO_V2_DEPLOYED_AI_CREDENTIAL_CONTAINMENT",
+  "verified_at": "2026-10-22T22:09:28Z",
+  "verification_mode": "POSTREVOCATION_VERIFICATION_ONLY",
+  "status": "PUBLIC_EXPOSURE_CONTAINED",
+  "public_credentials_neutralized": true,
+  "active_public_credential_remaining": false,
+  "authority_note": "Revocation status is owner-reported provider dashboard state. No credential was used against any provider, so revocation is not re-proven by the agent.",
+  "provider_api_calls": 0,
+  "credentials_used": 0,
+  "replacement_credentials_created": 0,
+  "deployments": 0,
+  "supabase_mutations": 0,
+  "git_commits_or_pushes": 0,
+  "provider_status": [
+    {
+      "provider": "OpenAI",
+      "exposed_value_sha256": "8615730898c04a90aa7dfb01ba345636a01c78bb14721fa8e1662c72d70a2392",
+      "exposure_channel": "public bundle (index-bc764c90.js, byte 1377813) + local .env (removed)",
+      "owner_reported": "OWNER_REVOKED",
+      "owner_reported_on": "2026-10-22",
+      "independently_verified": false,
+      "active": false
+    },
+    {
+      "provider": "DeepSeek",
+      "exposed_value_sha256": "4e6094ff85dc8f858358164c39354ce7c04d669d9083418b1e4dc5e3bd1ba841",
+      "exposure_channel": "two public bundles (index-bc764c90.js byte 1385389; AdminPage-4fc558c7.js byte 590922) + local .env (removed)",
+      "owner_reported": "OWNER_REVOKED",
+      "owner_reported_on": "2026-10-22",
+      "independently_verified": false,
+      "active": false,
+      "note": "One revocation covers both public occurrences"
+    },
+    {
+      "provider": "Qwen / DashScope",
+      "exposed_value_sha256": "cc5e7b6dd588e68ea48634644da5bf82e4b4ceea847c7eafcc40f04f09f8605a",
+      "exposure_channel": "public GitHub repository history (blob b3dd9538..., HTTP 200 unauthenticated) via docs/fix-login-cors-errors.md and documentacion_md/04-auth-usuarios/fix-login-cors-errors.md; never in the public bundle",
+      "owner_reported": "OWNER_REVOKED",
+      "owner_reported_on": "2026-10-22",
+      "independently_verified": false,
+      "active": false
+    }
+  ],
+  "fourth_candidate": {
+    "provider": "OpenAI",
+    "sha256": "7fc743a265fe0c71f0f3edb49fac1c46892ade1c5b0b3b2fef751c25e3a9542b",
+    "length": 164,
+    "status": "IDENTITY_UNRESOLVED",
+    "distinct_from_public_key": true,
+    "location": "git blob b786736775ae7066df52e2c46939fb5cf9a8c1cf, file MIGRACION-OPENAI-2025-12-22.md, unreachable commit ce5999082e77853cebd07156d825f3d634a4900f",
+    "reachable_from_any_ref": false,
+    "public_on_github": false,
+    "present_in_worktree_or_env": false,
+    "owner_reported_state": "OWNER_REVOKED or IDENTITY_UNRESOLVED",
+    "closure_action": "Owner compares this SHA-256 against the provider key inventory; a match closes the item. No value needs to be shared.",
+    "impact_on_public_exposure": "none - never published on GitHub or in the site bundle"
+  },
+  "configuration": {
+    "vercel_production": "no VITE_* AI variable",
+    "vercel_preview": "no VITE_* AI variable",
+    "vercel_development": "no VITE_* AI variable",
+    "local_client_env": "no AI values; redacted removal markers only",
+    "other_local_env_files": "unchanged, no sk-shaped literals",
+    "build_secret_guard": "PASS and wired to build/postbuild",
+    "replacement_client_secret": "none created"
+  },
+  "public_assets": {
+    "chunks_scanned": 40,
+    "assets_containing_revoked_literals": [
+      { "url": "https://chactivo.com/assets/index-bc764c90.js", "status": 200, "sha256": "4504e61582c49df87d7839b5bbda3ecd9cc3c2a0069990dc133e80450fab47be", "literals": ["OpenAI 86157308...", "DeepSeek 4e6094ff..."] },
+      { "url": "https://chactivo.com/assets/AdminPage-4fc558c7.js", "status": 200, "literals": ["DeepSeek 4e6094ff..."] }
+    ],
+    "unknown_or_replacement_literals": 0,
+    "source_maps": "absent",
+    "interpretation": "Immutable legacy JavaScript still contains revoked literals. Since the credentials are revoked, this is residual data, not an active credential exposure."
+  },
+  "residual_risks_and_open_items": [
+    "Legacy bundles remain downloadable indefinitely (immutable cache); harmless only while the revoked state holds.",
+    "Production deployment source identity is still unprovable and no client hotfix was deployed (BLOCKED_DEPLOYMENT_SOURCE_IDENTITY). Direct provider calls from the browser remain in the legacy code.",
+    "Moderation ambiguous tier remains FAIL_OPEN by design (preserved finding, not fixed here).",
+    "A dangling local git object still holds an unresolved OpenAI-shaped credential; it is not public and not in any ref.",
+    "Public GitHub history still contains the revoked Qwen literal; rotation is the containment, history rewriting is out of scope.",
+    "The Vercel project remains an unverified prebuilt upload for chactivo.com; a clean, reproducible deployment is required next."
+  ],
+  "closure": {
+    "immediate_public_credential_incident": "CONTAINED",
+    "full_incident_closure": "PENDING_FOURTH_CANDIDATE_IDENTITY",
+    "reason": "All publicly exposed credentials are owner-reported revoked and all client-side secret references are removed, but the fourth local-only OpenAI candidate cannot be matched to a provider key from this environment."
+  },
+  "reconciliation_2026_10_22T2226Z": {
+    "writer": "CHACTIVO_V2_AI_POST_OWNER_REVOCATION_VERIFICATION",
+    "relationship": "This file was first written at 2026-10-22T22:09:28Z under a stricter reading that withheld containment pending the fourth candidate's identity. This block records the reconciliation; no prior evidence was altered or removed.",
+    "scope_decision": "The revocation packet's success gate is scoped to PUBLIC credentials plus client-side configuration. The fourth candidate is not a public credential: never on GitHub, never in a site bundle, absent from the worktree and from every env file, and reachable from no ref or reflog. It therefore does not gate public containment, but it does gate FULL incident closure, which remains open.",
+    "independent_checks_repeated_at_2226Z": {
+      "vercel_ai_variables_production_preview_development": "ABSENT",
+      "local_env_files_checked": 6,
+      "local_target_value_hits": 0,
+      "worktree_files_scanned": 2216,
+      "worktree_target_hits": 0,
+      "build_secret_guard": "PASS (exit 0), wired to build and postbuild",
+      "canonical_v2_integration_approved": "0 provider endpoints, 0 VITE AI variables",
+      "deployments_total": 3,
+      "deployments_new_since_incident": 0
+    },
+    "public_asset_scan_scope_note": "The 22:09Z block reports 40 chunks; the 22:26Z pass enumerated 72 JS assets. Both found the same 3 occurrences of the same 2 revoked values and no unknown or replacement literal.",
+    "guard_coverage_note": "scripts/verify-no-secrets.mjs scans dist, public, src and v2-integration/approved/src. Root .env* is outside its default targets and was verified separately by value comparison; a future hardening change could include it.",
+    "provider_calls_in_this_pass": 0
+  },
+  "states_emitted": [
+    "AI_PUBLIC_CREDENTIALS_NEUTRALIZED",
+    "AI_CREDENTIAL_INCIDENT_PUBLIC_EXPOSURE_CONTAINED",
+    "AI_CREDENTIAL_INCIDENT_CONTAINED",
+    "OPENAI_LOCAL_CANDIDATE_IDENTITY_UNRESOLVED",
+    "READY_FOR_AI_SERVER_ADAPTER_AND_CLEAN_DEPLOYMENT_DESIGN"
+  ],
+  "states_not_emitted": [
+    "AI_SERVER_ADAPTER_READY",
+    "PRODUCTION_READY",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "AI_KEYS_ROTATED_WITH_REPLACEMENTS"
+  ],
+  "state_scope_notes": {
+    "AI_CREDENTIAL_INCIDENT_CONTAINED": "Emitted for the public credential incident: all three publicly reachable credentials are owner-reported revoked and no client-side secret reference remains. Full closure, including identity of the local-only fourth candidate, is NOT claimed.",
+    "AI_PUBLIC_CREDENTIALS_NEUTRALIZED": "Neutralization is by provider revocation, not by the disappearance of bytes. index-bc764c90.js and AdminPage-4fc558c7.js still return HTTP 200 with the old literals."
+  }
+}

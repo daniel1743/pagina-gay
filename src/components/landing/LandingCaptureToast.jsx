@@ -131,7 +131,7 @@ const LandingCaptureToast = ({ onEnterClick, autoCloseDelay = 15000, initialDela
             {/* CTA Button */}
             <button
               onClick={handleEnterClick}
-              className="w-full mt-3 px-4 py-2.5 sm:py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-sm sm:text-base rounded-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-purple-500/50 flex items-center justify-center gap-2"
+              className="w-full mt-3 px-4 py-2.5 sm:py-3 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white font-bold text-sm sm:text-base rounded-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-lg hover:shadow-purple-500/50 flex items-center justify-center gap-2"
             >
               <span>Entrar ahora</span>
               <svg

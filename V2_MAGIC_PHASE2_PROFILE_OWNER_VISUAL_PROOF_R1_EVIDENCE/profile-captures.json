@@ -1,0 +1,4067 @@
+{
+ "magicBase": "http://127.0.0.1:5210",
+ "v2Base": "http://127.0.0.1:4390",
+ "capturedAt": "2026-10-30T17:25:05.352Z",
+ "rows": [
+  {
+   "side": "MAGIC",
+   "viewport": "390x844",
+   "file": "magic-perfil-390x844.png",
+   "path": "/perfil",
+   "title": "Chatactivo — Conecta a tu manera",
+   "h1": "Daniel, 28",
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 16,
+    "y": 196,
+    "w": 358,
+    "h": 36
+   },
+   "card": {
+    "x": 0,
+    "y": 56,
+    "w": 390,
+    "h": 1461
+   },
+   "cardSurface": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(229, 231, 235)",
+    "radius": 0,
+    "shadow": "none",
+    "pad": "0px 0px 76px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 16,
+    "y": 620,
+    "w": 173,
+    "h": 173
+   },
+   "avatarRadius": 16,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": null,
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 16,
+     "y": 236,
+     "w": 358,
+     "h": 44
+    },
+    "maxW": "none"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 16,
+      "y": 425,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 167,
+      "y": 425,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 20,
+      "y": 505,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Comentarios3",
+     "disabled": false,
+     "box": {
+      "x": 85,
+      "y": 505,
+      "w": 140,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 225,
+      "y": 505,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 315,
+      "y": 505,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 147,
+      "y": 626,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 332,
+      "y": 626,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 147,
+      "y": 811,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Agregar fotoJPG, PNG o HEIC · hasta 10 M",
+     "disabled": false,
+     "box": {
+      "x": 202,
+      "y": 806,
+      "w": 171,
+      "h": 184
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "28px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "PrivacidadQuién ve tu perfil, fotos y pr",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1062,
+      "w": 356,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "NotificacionesPush, correo y qué te avis",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1133,
+      "w": 356,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Personas bloqueadasRevisa o desbloquea",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1204,
+      "w": 356,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Seguridad y verificaciónContraseña, sesi",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1275,
+      "w": 356,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Eliminar cuentaPeriodo de gracia y datos",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1346,
+      "w": 356,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 20,
+      "y": 505,
+      "w": 65,
+      "h": 36
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 225,
+      "y": 505,
+      "w": 90,
+      "h": 36
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 17,
+     "y": 1062,
+     "w": 356,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 1,
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 358,
+     "h": 1337
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px 0px 76px"
+   },
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1517,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2",
+   "viewport": "390x844",
+   "file": "v2-perfil-390x844.png",
+   "path": "/__review?embed=1&path=%2Fperfil&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "h1": "Daniel",
+   "h1Font": {
+    "size": 28,
+    "weight": "800",
+    "lh": 35,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 37,
+    "y": 231,
+    "w": 83,
+    "h": 35
+   },
+   "card": {
+    "x": 16,
+    "y": 80,
+    "w": 358,
+    "h": 370
+   },
+   "cardSurface": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 24,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+    "pad": "20px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 37,
+    "y": 101,
+    "w": 108,
+    "h": 114
+   },
+   "avatarRadius": 24,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": {
+    "text": "Valparaíso",
+    "font": {
+     "size": 13,
+     "weight": "400",
+     "lh": 19.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 84,
+     "y": 1350,
+     "w": 11,
+     "h": 20
+    }
+   },
+   "bio": {
+    "text": "Me gusta el cine, el café y conversar sin apuro.",
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 24.4,
+     "ls": null,
+     "color": "rgb(17, 22, 35)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 37,
+     "y": 299,
+     "w": 316,
+     "h": 49
+    },
+    "maxW": "576px"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 37,
+      "y": 385,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 188,
+      "y": 385,
+      "w": 161,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 20,
+      "y": 478,
+      "w": 60,
+      "h": 32
+     }
+    },
+    {
+     "label": "Comentarios",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 84,
+      "y": 478,
+      "w": 108,
+      "h": 32
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 196,
+      "y": 478,
+      "w": 84,
+      "h": 32
+     }
+    },
+    {
+     "label": "Reacciones",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 284,
+      "y": 478,
+      "w": 100,
+      "h": 32
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 17,
+     "y": 1906,
+     "w": 356,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 1,
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 358,
+     "h": 2261
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px 0px 76px"
+   },
+   "docW": 390,
+   "innerW": 390,
+   "docH": 2441,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2REAL",
+   "viewport": "390x844",
+   "file": "v2-real-perfil-390x844.png",
+   "metrics": {
+    "path": "/perfil",
+    "text": "Chactivo\nConecta a tu manera\nInicio",
+    "h1": null
+   }
+  },
+  {
+   "side": "MAGIC",
+   "viewport": "430x932",
+   "file": "magic-perfil-430x932.png",
+   "path": "/perfil",
+   "title": "Chatactivo — Conecta a tu manera",
+   "h1": "Daniel, 28",
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 16,
+    "y": 196,
+    "w": 398,
+    "h": 36
+   },
+   "card": {
+    "x": 0,
+    "y": 56,
+    "w": 430,
+    "h": 1464
+   },
+   "cardSurface": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(229, 231, 235)",
+    "radius": 0,
+    "shadow": "none",
+    "pad": "0px 0px 76px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 16,
+    "y": 596,
+    "w": 193,
+    "h": 193
+   },
+   "avatarRadius": 16,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": null,
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 16,
+     "y": 236,
+     "w": 398,
+     "h": 20
+    },
+    "maxW": "none"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 16,
+      "y": 401,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 167,
+      "y": 401,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 20,
+      "y": 481,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Comentarios3",
+     "disabled": false,
+     "box": {
+      "x": 85,
+      "y": 481,
+      "w": 140,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 225,
+      "y": 481,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 315,
+      "y": 481,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 167,
+      "y": 602,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 372,
+      "y": 602,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 167,
+      "y": 807,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Agregar fotoJPG, PNG o HEIC · hasta 10 M",
+     "disabled": false,
+     "box": {
+      "x": 222,
+      "y": 802,
+      "w": 191,
+      "h": 184
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "28px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "PrivacidadQuién ve tu perfil, fotos y pr",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1065,
+      "w": 396,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "NotificacionesPush, correo y qué te avis",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1136,
+      "w": 396,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Personas bloqueadasRevisa o desbloquea",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1207,
+      "w": 396,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Seguridad y verificaciónContraseña, sesi",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1278,
+      "w": 396,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Eliminar cuentaPeriodo de gracia y datos",
+     "disabled": false,
+     "box": {
+      "x": 17,
+      "y": 1349,
+      "w": 396,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 20,
+      "y": 481,
+      "w": 65,
+      "h": 36
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 225,
+      "y": 481,
+      "w": 90,
+      "h": 36
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 17,
+     "y": 1065,
+     "w": 396,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 1,
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 398,
+     "h": 1340
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px 0px 76px"
+   },
+   "docW": 430,
+   "innerW": 430,
+   "docH": 1520,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2",
+   "viewport": "430x932",
+   "file": "v2-perfil-430x932.png",
+   "path": "/__review?embed=1&path=%2Fperfil&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "h1": "Daniel",
+   "h1Font": {
+    "size": 28,
+    "weight": "800",
+    "lh": 35,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 37,
+    "y": 231,
+    "w": 83,
+    "h": 35
+   },
+   "card": {
+    "x": 16,
+    "y": 80,
+    "w": 398,
+    "h": 345
+   },
+   "cardSurface": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 24,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+    "pad": "20px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 37,
+    "y": 101,
+    "w": 108,
+    "h": 114
+   },
+   "avatarRadius": 24,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": {
+    "text": "Valparaíso",
+    "font": {
+     "size": 13,
+     "weight": "400",
+     "lh": 19.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 84,
+     "y": 1346,
+     "w": 51,
+     "h": 20
+    }
+   },
+   "bio": {
+    "text": "Me gusta el cine, el café y conversar sin apuro.",
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 24.4,
+     "ls": null,
+     "color": "rgb(17, 22, 35)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 37,
+     "y": 299,
+     "w": 356,
+     "h": 24
+    },
+    "maxW": "576px"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 37,
+      "y": 360,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 188,
+      "y": 360,
+      "w": 161,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 20,
+      "y": 453,
+      "w": 60,
+      "h": 32
+     }
+    },
+    {
+     "label": "Comentarios",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 84,
+      "y": 453,
+      "w": 108,
+      "h": 32
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 196,
+      "y": 453,
+      "w": 84,
+      "h": 32
+     }
+    },
+    {
+     "label": "Reacciones",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 284,
+      "y": 453,
+      "w": 100,
+      "h": 32
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 17,
+     "y": 1901,
+     "w": 396,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 1,
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 398,
+     "h": 2238
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px 0px 76px"
+   },
+   "docW": 430,
+   "innerW": 430,
+   "docH": 2418,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "MAGIC",
+   "viewport": "768x1024",
+   "file": "magic-perfil-768x1024.png",
+   "path": "/perfil",
+   "title": "Chatactivo — Conecta a tu manera",
+   "h1": "Daniel, 28",
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 140,
+    "y": 88,
+    "w": 604,
+    "h": 36
+   },
+   "card": {
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 1244
+   },
+   "cardSurface": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(229, 231, 235)",
+    "radius": 0,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 24,
+    "y": 444,
+    "w": 232,
+    "h": 232
+   },
+   "avatarRadius": 16,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": null,
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 140,
+     "y": 128,
+     "w": 604,
+     "h": 20
+    },
+    "maxW": "none"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 24,
+      "y": 269,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 175,
+      "y": 269,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 28,
+      "y": 349,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Comentarios3",
+     "disabled": false,
+     "box": {
+      "x": 93,
+      "y": 349,
+      "w": 140,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 233,
+      "y": 349,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 323,
+      "y": 349,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 214,
+      "y": 450,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 458,
+      "y": 450,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 702,
+      "y": 450,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Agregar fotoJPG, PNG o HEIC · hasta 10 M",
+     "disabled": false,
+     "box": {
+      "x": 25,
+      "y": 689,
+      "w": 230,
+      "h": 168
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "28px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "PrivacidadQuién ve tu perfil, fotos y pr",
+     "disabled": false,
+     "box": {
+      "x": 25,
+      "y": 929,
+      "w": 718,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "NotificacionesPush, correo y qué te avis",
+     "disabled": false,
+     "box": {
+      "x": 25,
+      "y": 1000,
+      "w": 718,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Personas bloqueadasRevisa o desbloquea",
+     "disabled": false,
+     "box": {
+      "x": 25,
+      "y": 1071,
+      "w": 718,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Seguridad y verificaciónContraseña, sesi",
+     "disabled": false,
+     "box": {
+      "x": 25,
+      "y": 1142,
+      "w": 718,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Eliminar cuentaPeriodo de gracia y datos",
+     "disabled": false,
+     "box": {
+      "x": 25,
+      "y": 1213,
+      "w": 718,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 28,
+      "y": 349,
+      "w": 65,
+      "h": 36
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 233,
+      "y": 349,
+      "w": 90,
+      "h": 36
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 25,
+     "y": 929,
+     "w": 718,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 1,
+    "box": {
+     "x": 24,
+     "y": 88,
+     "w": 720,
+     "h": 1196
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px"
+   },
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1308,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2",
+   "viewport": "768x1024",
+   "file": "v2-perfil-768x1024.png",
+   "path": "/__review?embed=1&path=%2Fperfil&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "h1": "Daniel",
+   "h1Font": {
+    "size": 32,
+    "weight": "800",
+    "lh": 40,
+    "ls": -0.8,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 177,
+    "y": 113,
+    "w": 95,
+    "h": 40
+   },
+   "card": {
+    "x": 24,
+    "y": 88,
+    "w": 720,
+    "h": 245
+   },
+   "cardSurface": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 24,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+    "pad": "24px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 49,
+    "y": 113,
+    "w": 108,
+    "h": 114
+   },
+   "avatarRadius": 24,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": {
+    "text": "Valparaíso",
+    "font": {
+     "size": 13,
+     "weight": "400",
+     "lh": 19.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 92,
+     "y": 1254,
+     "w": 373,
+     "h": 20
+    }
+   },
+   "bio": {
+    "text": "Me gusta el cine, el café y conversar sin apuro.",
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 24.4,
+     "ls": null,
+     "color": "rgb(17, 22, 35)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 177,
+     "y": 186,
+     "w": 542,
+     "h": 24
+    },
+    "maxW": "576px"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 49,
+      "y": 264,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 200,
+      "y": 264,
+      "w": 161,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 28,
+      "y": 361,
+      "w": 60,
+      "h": 32
+     }
+    },
+    {
+     "label": "Comentarios",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 92,
+      "y": 361,
+      "w": 108,
+      "h": 32
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 204,
+      "y": 361,
+      "w": 84,
+      "h": 32
+     }
+    },
+    {
+     "label": "Reacciones",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 292,
+      "y": 361,
+      "w": 100,
+      "h": 32
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 25,
+     "y": 1809,
+     "w": 718,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 1,
+    "box": {
+     "x": 24,
+     "y": 88,
+     "w": 720,
+     "h": 2138
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px"
+   },
+   "docW": 768,
+   "innerW": 768,
+   "docH": 2250,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "MAGIC",
+   "viewport": "1280x800",
+   "file": "magic-perfil-1280x800.png",
+   "path": "/perfil",
+   "title": "Chatactivo — Conecta a tu manera",
+   "h1": "Daniel, 28",
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 212,
+    "y": 96,
+    "w": 620,
+    "h": 36
+   },
+   "card": {
+    "x": 0,
+    "y": 64,
+    "w": 1280,
+    "h": 736
+   },
+   "cardSurface": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(229, 231, 235)",
+    "radius": 0,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 96,
+    "y": 452,
+    "w": 175,
+    "h": 186
+   },
+   "avatarRadius": 16,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": null,
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 212,
+     "y": 136,
+     "w": 620,
+     "h": 20
+    },
+    "maxW": "none"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 96,
+      "y": 277,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 247,
+      "y": 277,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 100,
+      "y": 357,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Comentarios3",
+     "disabled": false,
+     "box": {
+      "x": 165,
+      "y": 357,
+      "w": 140,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 305,
+      "y": 357,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 395,
+      "y": 357,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 229,
+      "y": 458,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 416,
+      "y": 458,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 603,
+      "y": 458,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Agregar fotoJPG, PNG o HEIC · hasta 10 M",
+     "disabled": false,
+     "box": {
+      "x": 658,
+      "y": 453,
+      "w": 173,
+      "h": 184
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "28px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "PrivacidadQuién ve tu perfil, fotos y pr",
+     "disabled": false,
+     "box": {
+      "x": 865,
+      "y": 135,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "NotificacionesPush, correo y qué te avis",
+     "disabled": false,
+     "box": {
+      "x": 865,
+      "y": 206,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Personas bloqueadasRevisa o desbloquea",
+     "disabled": false,
+     "box": {
+      "x": 865,
+      "y": 277,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Seguridad y verificaciónContraseña, sesi",
+     "disabled": false,
+     "box": {
+      "x": 865,
+      "y": 348,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Eliminar cuentaPeriodo de gracia y datos",
+     "disabled": false,
+     "box": {
+      "x": 865,
+      "y": 419,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 100,
+      "y": 357,
+      "w": 65,
+      "h": 36
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 305,
+      "y": 357,
+      "w": 90,
+      "h": 36
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 865,
+     "y": 135,
+     "w": 318,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 2,
+    "box": {
+     "x": 96,
+     "y": 96,
+     "w": 1088,
+     "h": 542
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px"
+   },
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2",
+   "viewport": "1280x800",
+   "file": "v2-perfil-1280x800.png",
+   "path": "/__review?embed=1&path=%2Fperfil&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "h1": "Daniel",
+   "h1Font": {
+    "size": 32,
+    "weight": "800",
+    "lh": 40,
+    "ls": -0.8,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 249,
+    "y": 121,
+    "w": 95,
+    "h": 40
+   },
+   "card": {
+    "x": 96,
+    "y": 96,
+    "w": 736,
+    "h": 245
+   },
+   "cardSurface": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 24,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+    "pad": "24px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 121,
+    "y": 121,
+    "w": 108,
+    "h": 114
+   },
+   "avatarRadius": 24,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": {
+    "text": "Valparaíso",
+    "font": {
+     "size": 13,
+     "weight": "400",
+     "lh": 19.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 164,
+     "y": 1205,
+     "w": 389,
+     "h": 20
+    }
+   },
+   "bio": {
+    "text": "Me gusta el cine, el café y conversar sin apuro.",
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 24.4,
+     "ls": null,
+     "color": "rgb(17, 22, 35)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 249,
+     "y": 194,
+     "w": 558,
+     "h": 24
+    },
+    "maxW": "576px"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 121,
+      "y": 272,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 272,
+      "y": 272,
+      "w": 161,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 100,
+      "y": 369,
+      "w": 60,
+      "h": 32
+     }
+    },
+    {
+     "label": "Comentarios",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 164,
+      "y": 369,
+      "w": 108,
+      "h": 32
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 276,
+      "y": 369,
+      "w": 84,
+      "h": 32
+     }
+    },
+    {
+     "label": "Reacciones",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 364,
+      "y": 369,
+      "w": 100,
+      "h": 32
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 865,
+     "y": 139,
+     "w": 318,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 2,
+    "box": {
+     "x": 96,
+     "y": 96,
+     "w": 1088,
+     "h": 1594
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px"
+   },
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 1722,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "MAGIC",
+   "viewport": "1440x900",
+   "file": "magic-perfil-1440x900.png",
+   "path": "/perfil",
+   "title": "Chatactivo — Conecta a tu manera",
+   "h1": "Daniel, 28",
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 292,
+    "y": 96,
+    "w": 620,
+    "h": 36
+   },
+   "card": {
+    "x": 0,
+    "y": 64,
+    "w": 1440,
+    "h": 836
+   },
+   "cardSurface": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(229, 231, 235)",
+    "radius": 0,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 176,
+    "y": 452,
+    "w": 175,
+    "h": 186
+   },
+   "avatarRadius": 16,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": null,
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 292,
+     "y": 136,
+     "w": 620,
+     "h": 20
+    },
+    "maxW": "none"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 176,
+      "y": 277,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 327,
+      "y": 277,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 180,
+      "y": 357,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Comentarios3",
+     "disabled": false,
+     "box": {
+      "x": 245,
+      "y": 357,
+      "w": 140,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 385,
+      "y": 357,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 475,
+      "y": 357,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 309,
+      "y": 458,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 496,
+      "y": 458,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "",
+     "disabled": false,
+     "box": {
+      "x": 683,
+      "y": 458,
+      "w": 36,
+      "h": 36
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(24, 32, 47, 0.55)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 9999,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Agregar fotoJPG, PNG o HEIC · hasta 10 M",
+     "disabled": false,
+     "box": {
+      "x": 738,
+      "y": 453,
+      "w": 173,
+      "h": 184
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "28px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "PrivacidadQuién ve tu perfil, fotos y pr",
+     "disabled": false,
+     "box": {
+      "x": 945,
+      "y": 135,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "NotificacionesPush, correo y qué te avis",
+     "disabled": false,
+     "box": {
+      "x": 945,
+      "y": 206,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Personas bloqueadasRevisa o desbloquea",
+     "disabled": false,
+     "box": {
+      "x": 945,
+      "y": 277,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Seguridad y verificaciónContraseña, sesi",
+     "disabled": false,
+     "box": {
+      "x": 945,
+      "y": 348,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Eliminar cuentaPeriodo de gracia y datos",
+     "disabled": false,
+     "box": {
+      "x": 945,
+      "y": 419,
+      "w": 318,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 180,
+      "y": 357,
+      "w": 65,
+      "h": 36
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 385,
+      "y": 357,
+      "w": 90,
+      "h": 36
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 945,
+     "y": 135,
+     "w": 318,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 2,
+    "box": {
+     "x": 176,
+     "y": 96,
+     "w": 1088,
+     "h": 542
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px"
+   },
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2",
+   "viewport": "1440x900",
+   "file": "v2-perfil-1440x900.png",
+   "path": "/__review?embed=1&path=%2Fperfil&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "h1": "Daniel",
+   "h1Font": {
+    "size": 32,
+    "weight": "800",
+    "lh": 40,
+    "ls": -0.8,
+    "color": "rgb(17, 22, 35)",
+    "family": "Inter"
+   },
+   "h1Box": {
+    "x": 329,
+    "y": 121,
+    "w": 95,
+    "h": 40
+   },
+   "card": {
+    "x": 176,
+    "y": 96,
+    "w": 736,
+    "h": 245
+   },
+   "cardSurface": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 24,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+    "pad": "24px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "avatar": {
+    "x": 201,
+    "y": 121,
+    "w": 108,
+    "h": 114
+   },
+   "avatarRadius": 24,
+   "presence": {
+    "present": true,
+    "where": true
+   },
+   "city": {
+    "text": "Valparaíso",
+    "font": {
+     "size": 13,
+     "weight": "400",
+     "lh": 19.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 244,
+     "y": 1205,
+     "w": 389,
+     "h": 20
+    }
+   },
+   "bio": {
+    "text": "Me gusta el cine, el café y conversar sin apuro.",
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 24.4,
+     "ls": null,
+     "color": "rgb(17, 22, 35)",
+     "family": "Inter"
+    },
+    "box": {
+     "x": 329,
+     "y": 194,
+     "w": 558,
+     "h": 24
+    },
+    "maxW": "576px"
+   },
+   "buttons": [
+    {
+     "text": "Editar perfil",
+     "disabled": false,
+     "box": {
+      "x": 201,
+      "y": 272,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "disabled": false,
+     "box": {
+      "x": 352,
+      "y": 272,
+      "w": 161,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(17, 22, 35)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 180,
+      "y": 369,
+      "w": 60,
+      "h": 32
+     }
+    },
+    {
+     "label": "Comentarios",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 244,
+      "y": 369,
+      "w": 108,
+      "h": 32
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 356,
+      "y": 369,
+      "w": 84,
+      "h": 32
+     }
+    },
+    {
+     "label": "Reacciones",
+     "disabled": true,
+     "font": {
+      "size": 13.5,
+      "weight": "600",
+      "lh": 20.3,
+      "ls": null,
+      "color": "rgb(80, 89, 108)",
+      "family": "Inter"
+     },
+     "box": {
+      "x": 444,
+      "y": 369,
+      "w": 100,
+      "h": 32
+     }
+    }
+   ],
+   "settings": {
+    "box": {
+     "x": 945,
+     "y": 139,
+     "w": 318,
+     "h": 70
+    },
+    "surface": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "label": "PrivacidadQuién ve tu perfil, fotos y pr"
+   },
+   "grid": {
+    "cols": 2,
+    "box": {
+     "x": 176,
+     "y": 96,
+     "w": 1088,
+     "h": 1594
+    },
+    "gap": "32px",
+    "n": 2
+   },
+   "page": {
+    "containerMaxW": "1152px",
+    "mainPad": "0px"
+   },
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1722,
+   "overflow": false,
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ]
+  },
+  {
+   "side": "V2REAL",
+   "viewport": "1440x900",
+   "file": "v2-real-perfil-1440x900.png",
+   "metrics": {
+    "path": "/perfil",
+    "text": "Chactivo\nConecta a tu manera\n\nConversa, conoce, comparte.\n\nSalas en vivo, chat privado y personas reales.\n\nSalas en vivo\n\nConversaciones en tiempo real por tema.\n\nPersonas\n\nAquí se conversa con personas, no con perfiles inventados.\n\nTu priv",
+    "h1": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "workspace_source_typecheck": {
+    "command": "npm run typecheck",
+    "cwd": "v2-integration",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "local_adapter_tests": {
+    "command": "node --test safe-adapter.test.mjs",
+    "tests": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "local_sql_safe_surface": {
+    "install": "PASS",
+    "matrix": "PASS",
+    "cleanup": "PASS; all fixture table counts zero"
+  },
+  "production_source_changes": 0,
+  "unrelated_baseline_failures": [],
+  "full_repository_pass_claimed": false,
+  "blocker": "city required by supported callers but absent from approved safe payload",
+  "workspace_tests": {
+    "command": "npm test",
+    "cwd": "v2-integration",
+    "exit_code": 0,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "contract_change": "city added only to local safe profile projection and adapter"
+}

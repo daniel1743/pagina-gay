@@ -1,0 +1,1371 @@
+{
+  "artifact": "R2_5_STAGE_B_V2_CLEAN_RELEASE_COMMIT_PUSH_EVIDENCE",
+  "task": "R2_5_STAGE_B_V2_CLEAN_COMMIT_PUSH_AND_PREVIEW",
+  "owner": "Daniel",
+  "mode": "EXPLICIT_CLEAN_RELEASE_COMMIT_PUSH_AND_PREVIEW_ONLY",
+  "generated_at": "2026-10-25T01:45:56.499Z",
+  "preconditions": {
+    "regenerated_release_manifest": true,
+    "release_file_count": 180,
+    "release_member_counts": {
+      "REQUIRED_FOR_V2_RELEASE": 166,
+      "REQUIRED_DEPENDENCY_OF_STAGE_B": 14
+    },
+    "classification_drift": [],
+    "release_hash_drift": [],
+    "paths_entering_release_set": [],
+    "excluded_category_leaks": [],
+    "stage_b": {
+      "aggregate": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+      "certificado": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+      "matched_files": 25,
+      "mismatched": []
+    },
+    "module_graph": {
+      "reachable": 273,
+      "unreachable": 90,
+      "unresolved": 0
+    },
+    "checks_passed": 14,
+    "checks_failed": []
+  },
+  "release_aggregate": {
+    "method": "sha256 over \"path\\0sha256\\n\" records sorted bytewise by path",
+    "working_tree_aggregate_sha256": "ff15f1577813ef79b3b9414803507120518e5148e3e912c2caa64a2e666257f4",
+    "committed_blob_aggregate_sha256": "a2ce133aeadc2d1dd6e180df842ecd20dbb7b89c2ac2fb7cdc61eb79ffd53166",
+    "files_identical_to_baseline": 122,
+    "files_eol_normalized": 58,
+    "files_with_content_difference": 0,
+    "eol_explanation": "core.autocrlf=true: 58 release files sit on disk with CRLF while the repository stores LF. After CRLF→LF normalization the committed blobs are byte-identical to the frozen baseline. A pre-existing committed file (src/config/authProvider.js) shows the same pattern, so this is repository configuration, not a release change. The content that is built and deployed is identical to the one that was validated.",
+    "staged_set_equals_frozen_manifest": true,
+    "staged_count": 180,
+    "staged_extras": [],
+    "staged_missing": [],
+    "per_file": [
+      {
+        "path": ".env.example",
+        "working_tree_sha256": "c85da468bfe92369dfa5eddc642dd3bba1c32b5c4767c10af28c9d0f08396aef",
+        "committed_blob_sha256": "edd58bc0d6f8b13a4d8f38b7354e8afad937905ef44edda9a31e5b34083d894e",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": ".gitignore",
+        "working_tree_sha256": "f7b218a2e302310e69f3138c161f7396efaa0bda10452790afd901dca01c27b9",
+        "committed_blob_sha256": "bf1f6d432fc369899590548501f486e5882a33d513671ce3b21c6c419c0b97df",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "index.html",
+        "working_tree_sha256": "32707a9afc249efaf133c927048114f8746f11ae687cbe2cd8db0d45fefb106e",
+        "committed_blob_sha256": "76a5f69ea3c44c5b8f19197e67f12c93bb9747757d50f752185e912ad1d38ed9",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "package.json",
+        "working_tree_sha256": "035af078c9e0fb5a5f5f65d65e32ef78dc24f3e66540b4df6b3cc21ac3c55f2d",
+        "committed_blob_sha256": "c095db0d8e841aa4ea52eac39f917c95fa5eae6bd1dce683248c302716f5c2af",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "public/apple-touch-icon.png",
+        "working_tree_sha256": "999d6ccb18111dc9b539043d53ef4fb6180d71be7203f7689642f641ad034670",
+        "committed_blob_sha256": "999d6ccb18111dc9b539043d53ef4fb6180d71be7203f7689642f641ad034670",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/avatar-anonymous.svg",
+        "working_tree_sha256": "a9bc531f2b487ce6fe5f67732f2576b03673ec8e4fa8350c1cd0997c20766b77",
+        "committed_blob_sha256": "a9bc531f2b487ce6fe5f67732f2576b03673ec8e4fa8350c1cd0997c20766b77",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/avatar-default.svg",
+        "working_tree_sha256": "8c14c089673ddaa27f1147607d7c381b630814dd58838dceb9fed9afbc6f65e0",
+        "committed_blob_sha256": "8c14c089673ddaa27f1147607d7c381b630814dd58838dceb9fed9afbc6f65e0",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/avatar-deleted.svg",
+        "working_tree_sha256": "ce2e6b2462203d281eb0d1aab9d2bdd27f3e62530d4cc312c2c58669b5193ffe",
+        "committed_blob_sha256": "ce2e6b2462203d281eb0d1aab9d2bdd27f3e62530d4cc312c2c58669b5193ffe",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/avatar-system.svg",
+        "working_tree_sha256": "7658be00dde1152d344f74567ae93bfd10a8083a86d39c9b673fc3475445335e",
+        "committed_blob_sha256": "7658be00dde1152d344f74567ae93bfd10a8083a86d39c9b673fc3475445335e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/chactivo-logo-inverse.svg",
+        "working_tree_sha256": "b3d787d27a86255a254010b18ebdac5a98b41db0036fda7f161f3dd4c39094f7",
+        "committed_blob_sha256": "b3d787d27a86255a254010b18ebdac5a98b41db0036fda7f161f3dd4c39094f7",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/chactivo-logo-primary.svg",
+        "working_tree_sha256": "d847a4be35fc7b9aa1b4ce1c0af822a749614fb2f7bed4b895bc244acbc281db",
+        "committed_blob_sha256": "d847a4be35fc7b9aa1b4ce1c0af822a749614fb2f7bed4b895bc244acbc281db",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/favicon_chativo.svg",
+        "working_tree_sha256": "d69a1342f49f234b5f0c74a585cb23e896ca15b76ab76b941c9f6065a86f148e",
+        "committed_blob_sha256": "d69a1342f49f234b5f0c74a585cb23e896ca15b76ab76b941c9f6065a86f148e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/favicon-16x16.png",
+        "working_tree_sha256": "9bbd3b453bf7c820cf0edbf708bd2123522497bc75422e8c10cc2b649319ffde",
+        "committed_blob_sha256": "9bbd3b453bf7c820cf0edbf708bd2123522497bc75422e8c10cc2b649319ffde",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/favicon-32x32.png",
+        "working_tree_sha256": "cd2f282724603a5dae479ff770b949df3dbc0f2ac4071418a43a49ecb9c30244",
+        "committed_blob_sha256": "cd2f282724603a5dae479ff770b949df3dbc0f2ac4071418a43a49ecb9c30244",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/favicon-chactivo.svg",
+        "working_tree_sha256": "d69a1342f49f234b5f0c74a585cb23e896ca15b76ab76b941c9f6065a86f148e",
+        "committed_blob_sha256": "d69a1342f49f234b5f0c74a585cb23e896ca15b76ab76b941c9f6065a86f148e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-144.png",
+        "working_tree_sha256": "fddfb9539a5d2b47727615c5b79e8a6c21e2a0b79c332a5b6fa64ffddf088637",
+        "committed_blob_sha256": "fddfb9539a5d2b47727615c5b79e8a6c21e2a0b79c332a5b6fa64ffddf088637",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-192.png",
+        "working_tree_sha256": "33b543b4eca86b9d92a8bf66a5594d869ce9c3c078b855426d1e6ea41045abce",
+        "committed_blob_sha256": "33b543b4eca86b9d92a8bf66a5594d869ce9c3c078b855426d1e6ea41045abce",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-384.png",
+        "working_tree_sha256": "5d69f7c248d48bb75a87df34c39cdcc0c7f93575088d8116050ecf2adf9d98e7",
+        "committed_blob_sha256": "5d69f7c248d48bb75a87df34c39cdcc0c7f93575088d8116050ecf2adf9d98e7",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-48.png",
+        "working_tree_sha256": "afe91a23fa8ae9bdf0cb2730962290ea3fb7aedf547ebb96893e70cec6363a64",
+        "committed_blob_sha256": "afe91a23fa8ae9bdf0cb2730962290ea3fb7aedf547ebb96893e70cec6363a64",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-512.png",
+        "working_tree_sha256": "fd2a4ecb6758a5beb5669a6162f4f8ec10864643fe46a67e288fd17dc214b791",
+        "committed_blob_sha256": "fd2a4ecb6758a5beb5669a6162f4f8ec10864643fe46a67e288fd17dc214b791",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-72.png",
+        "working_tree_sha256": "123ef662da89279b262214898cdc72b9fe283bf4592f30521e7b53dafc5b3d48",
+        "committed_blob_sha256": "123ef662da89279b262214898cdc72b9fe283bf4592f30521e7b53dafc5b3d48",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/icon-96.png",
+        "working_tree_sha256": "508cc1f9e6f536c934a19ec27e0d62fce98765c718a277925f362fa249609eed",
+        "committed_blob_sha256": "508cc1f9e6f536c934a19ec27e0d62fce98765c718a277925f362fa249609eed",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/manifest.json",
+        "working_tree_sha256": "40792ba38ceddabc05b085b0ebf9818173eeb2591fab4d5beb6804f3d60ba622",
+        "committed_blob_sha256": "c891248949e0fc51a49d726a7457362ccf0f0538d443738ea543e0650fdf9aed",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "public/pwa-maskable-192.png",
+        "working_tree_sha256": "3b9132cb9322caf62cfb027901185f255bee5f146aec131a2def73d7b7a09e4c",
+        "committed_blob_sha256": "3b9132cb9322caf62cfb027901185f255bee5f146aec131a2def73d7b7a09e4c",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "public/pwa-maskable-512.png",
+        "working_tree_sha256": "016f245a853f9ea77a7c678221837d3251edb23b0adb2edef0dfb4c530e69103",
+        "committed_blob_sha256": "016f245a853f9ea77a7c678221837d3251edb23b0adb2edef0dfb4c530e69103",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "scripts/verify-no-secrets.mjs",
+        "working_tree_sha256": "93ef12969e518a9c2c4a05277cf3ba366af7ce76b8354130bd22d02498a5eebb",
+        "committed_blob_sha256": "410652f5f58a0822f637b3e9ec41797bea36a137001627f0c7cc7a78c743a822",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/App.jsx",
+        "working_tree_sha256": "4e03c7ad2462d216bd09abaf6cfa7ea8e0cac32e7d6bfeaec0dcb08ed12af0ac",
+        "committed_blob_sha256": "6a1841d98dd3199a05c2913134edbdd5eda989432cfb24de97c3d0967bda9f84",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/admin/ActiveUsersCounter.jsx",
+        "working_tree_sha256": "4a3a627518dd9fef3028547d1bd1fc9afc85a1034318a826d45936a4bda61974",
+        "committed_blob_sha256": "4a3a627518dd9fef3028547d1bd1fc9afc85a1034318a826d45936a4bda61974",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/admin/AdminEventosPanel.jsx",
+        "working_tree_sha256": "30a45dfef058466a79fd428d70c42c4e9a991b2b5864df8675ec10161dd3e3bc",
+        "committed_blob_sha256": "92f8df2e04db6fb52373ef046038af229b4e2edecf30b6d534fbc9aa12db605e",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/admin/AdminOpinRepliesPanel.jsx",
+        "working_tree_sha256": "cba2bb9579a3f8d4f0fc8ddf7afcdad0ff227f66c4be2e21cd0063b04338182b",
+        "committed_blob_sha256": "cba2bb9579a3f8d4f0fc8ddf7afcdad0ff227f66c4be2e21cd0063b04338182b",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/admin/AdminTopParticipantsPanel.jsx",
+        "working_tree_sha256": "51a242dd323e80378da32310a1e4c3b0b7e0e6cee5fad87caa5152805d9cadab",
+        "committed_blob_sha256": "51a242dd323e80378da32310a1e4c3b0b7e0e6cee5fad87caa5152805d9cadab",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/admin/ConversionFunnelPanel.jsx",
+        "working_tree_sha256": "0350fbfd655e9c14ed8f50f8556752b67666603169c13167be45e81986280b49",
+        "committed_blob_sha256": "0350fbfd655e9c14ed8f50f8556752b67666603169c13167be45e81986280b49",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/admin/ModerationAlerts.jsx",
+        "working_tree_sha256": "970cb5a8bc37a58d6929c26669fb96e5f5fdb6d29e942733c34a5dd94d265b68",
+        "committed_blob_sha256": "bdd20d3c0385567ed0dd56681113ac892282c2e7afcc6463cb82f69b4b87c6bc",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/admin/RestoreIdentityButton.jsx",
+        "working_tree_sha256": "e3db15da762638a3ebfabe1d1b4632bded236a962544f39f4c158a832e8e2b66",
+        "committed_blob_sha256": "e3db15da762638a3ebfabe1d1b4632bded236a962544f39f4c158a832e8e2b66",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/auth/AuthModal.jsx",
+        "working_tree_sha256": "109dfa05ae4f54260d73a089b68083121c8c5e0fb2a5170a20c86910da9a3789",
+        "committed_blob_sha256": "109dfa05ae4f54260d73a089b68083121c8c5e0fb2a5170a20c86910da9a3789",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/auth/GuestUsernameModal.jsx",
+        "working_tree_sha256": "268753b65122cd5d2b11e85578625dad996d7beab226e2d24dd45fdfc96dc37b",
+        "committed_blob_sha256": "268753b65122cd5d2b11e85578625dad996d7beab226e2d24dd45fdfc96dc37b",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/auth/QuickSignupModal.jsx",
+        "working_tree_sha256": "77d64cfb2c32d2555edaec202b56a8e4c964e04b250e4c327444ead30acc752a",
+        "committed_blob_sha256": "77d64cfb2c32d2555edaec202b56a8e4c964e04b250e4c327444ead30acc752a",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/auth/RegistrationRequiredModal.jsx",
+        "working_tree_sha256": "9b78e82eb435469efa737deda7d658ffeb3e1c23db1826c4c25280448009bce4",
+        "committed_blob_sha256": "9b78e82eb435469efa737deda7d658ffeb3e1c23db1826c4c25280448009bce4",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/ActividadFeed.jsx",
+        "working_tree_sha256": "cf7cf1eada56ff1963b14c9b573b64139eb3cdb3b849bb19f71d14aaabd3c193",
+        "committed_blob_sha256": "cf7cf1eada56ff1963b14c9b573b64139eb3cdb3b849bb19f71d14aaabd3c193",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/BaulSection.jsx",
+        "working_tree_sha256": "1237bc0e73391585ea5a5638a6b4bddf119d0e5c3501a07f48e6a596bc05283e",
+        "committed_blob_sha256": "7013a21d59b00fbcf38c6bf278eab7585ddf25bb74a8069acbafd630ced5c2dc",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/baul/MatchesList.jsx",
+        "working_tree_sha256": "7eb81fb63b87a8dd8b3986d0f86953ffc46a2e42815ca5f4a6c307c7decf9830",
+        "committed_blob_sha256": "7eb81fb63b87a8dd8b3986d0f86953ffc46a2e42815ca5f4a6c307c7decf9830",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/MatchModal.jsx",
+        "working_tree_sha256": "c37fb4f53b6fbe6df481f6559692e87881f27ec2be8791edab56c543bb65a563",
+        "committed_blob_sha256": "c37fb4f53b6fbe6df481f6559692e87881f27ec2be8791edab56c543bb65a563",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/MensajeTarjetaModal.jsx",
+        "working_tree_sha256": "3880463ac3a30bb5fba7e858c22bf339f8c51ba75c1dfb92e3261577ea5c0308",
+        "committed_blob_sha256": "3880463ac3a30bb5fba7e858c22bf339f8c51ba75c1dfb92e3261577ea5c0308",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/MetricasTarjetaPanel.jsx",
+        "working_tree_sha256": "95fe984f9f66fa46992ee59eb48cc728047c7bac6950c55a6a07ab358735426a",
+        "committed_blob_sha256": "95fe984f9f66fa46992ee59eb48cc728047c7bac6950c55a6a07ab358735426a",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/TarjetaEditor.jsx",
+        "working_tree_sha256": "784e73a0a803a6c65961644294982dd86377ad6ff7feb4b4b8e83ce57c26afa3",
+        "committed_blob_sha256": "784e73a0a803a6c65961644294982dd86377ad6ff7feb4b4b8e83ce57c26afa3",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/brand/BrandLoader.jsx",
+        "working_tree_sha256": "a4ab18bba8f78d89253df499a0b7e1dfcb74709084f2fc65e595b7658dcc3833",
+        "committed_blob_sha256": "18486f260005f8c91e4e1bea4ccd799abba3b314c15d3120ff45aa87fafe92ec",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/BubbleMark.jsx",
+        "working_tree_sha256": "a9ac946d8731acab183a24bb1a90af43190d8403b8e66de40a62a76c7d6359a4",
+        "committed_blob_sha256": "b612d94b47e6fe02cf9ee016c7a6c0fec2adfa831dc752f0a5a88237ef11fa7c",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/ChactivoLogo.jsx",
+        "working_tree_sha256": "d82025d7e29b50310d29c045ff028e62784433a6a5b8377274de8129a19d0c9e",
+        "committed_blob_sha256": "bc941d620bf9e57f1594b52eccf5cc01badeda580516a4ae62b331983e698fbe",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/ChactivoSymbol.jsx",
+        "working_tree_sha256": "64118b5188d29e19d8d2b8ae4338f5917eaa0bbf0f7e5905c60339a113dcfba4",
+        "committed_blob_sha256": "67ed071acec06b822bc692c361b2dbed1bd3730c054302591106904c269eef6e",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/ConnectionState.jsx",
+        "working_tree_sha256": "0847f41f5032a772d171c79d53568cedf60a2eddea6bfe9015aa70d89a5b7dda",
+        "committed_blob_sha256": "0c1f621b752547c035968c821829f18a38487103120ec6aefbf1ee75beb69db0",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/DotsLoader.jsx",
+        "working_tree_sha256": "2bec307a5eb0c3a9c18409a96971b9ae9834fed379572927975473e148673fc7",
+        "committed_blob_sha256": "f4d25edc6419bff4a231019c5119a3aa9d49be57970e0b0a45ed5f6305b0a4b1",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/SuccessMark.jsx",
+        "working_tree_sha256": "e27daff546ba9e69ac16a9a7d67333fa0d6d821d1070dbd3ed2e12e40e551300",
+        "committed_blob_sha256": "ab0c6f87e30df832dc69923f37558e002bc0e3be1de9ff35362395c4a757dbf2",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/brand/WaitingReply.jsx",
+        "working_tree_sha256": "9e1db40d24d221588af7c91fae71acbe5b16d63a45dba44f01fed56eaad18261",
+        "committed_blob_sha256": "1842eee5f3ba786eb6960d7dc9c7557f851efc4e6723d135068e3cf21644a39d",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/components/chat/AgeVerificationModal.jsx",
+        "working_tree_sha256": "4e0dc0c4c1fff554a5263dd063b143ec9024c04bbbac7639c67308bee5ff7197",
+        "committed_blob_sha256": "4e0dc0c4c1fff554a5263dd063b143ec9024c04bbbac7639c67308bee5ff7197",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatBottomNav.jsx",
+        "working_tree_sha256": "c194344149219b9f9d05d87803a34d9c3c3a9d99081668b9cc668c6440848259",
+        "committed_blob_sha256": "c194344149219b9f9d05d87803a34d9c3c3a9d99081668b9cc668c6440848259",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatHeader.jsx",
+        "working_tree_sha256": "b5f751b8967aaedd2582e6c70e64b440c42c9913b9a7793271b6bf2fed34aaed",
+        "committed_blob_sha256": "b5f751b8967aaedd2582e6c70e64b440c42c9913b9a7793271b6bf2fed34aaed",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatInput.jsx",
+        "working_tree_sha256": "0371fbefd737d22462f0ad80b2041f81723e990383a64a5c4af0edd37e08e46e",
+        "committed_blob_sha256": "0371fbefd737d22462f0ad80b2041f81723e990383a64a5c4af0edd37e08e46e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatLandingPage.jsx",
+        "working_tree_sha256": "c4faa731ad521a463f85f04dc7551c5c333e9438c3cbae70c6387f499d610eb0",
+        "committed_blob_sha256": "c4faa731ad521a463f85f04dc7551c5c333e9438c3cbae70c6387f499d610eb0",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatMessages.css",
+        "working_tree_sha256": "7840286e441d7b9ce48977de513d6ade39d96ae59ba47dff5b26c5bb2be439fa",
+        "committed_blob_sha256": "7840286e441d7b9ce48977de513d6ade39d96ae59ba47dff5b26c5bb2be439fa",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatMessages.jsx",
+        "working_tree_sha256": "21d00cc2861afe7f49700d23ee1194a4edd60c1847f2d96ea9df78a50eb8cace",
+        "committed_blob_sha256": "21d00cc2861afe7f49700d23ee1194a4edd60c1847f2d96ea9df78a50eb8cace",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatRulesModal.jsx",
+        "working_tree_sha256": "8e248912479ff609e381abd27ba9b85739e57f6295e814a5057f2d1d8fa0c465",
+        "committed_blob_sha256": "8e248912479ff609e381abd27ba9b85739e57f6295e814a5057f2d1d8fa0c465",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ChatSidebar.jsx",
+        "working_tree_sha256": "5bfce71d32a99581650b1e32d3136155ca44342a91e3fbd25a40940be5b09efa",
+        "committed_blob_sha256": "5bfce71d32a99581650b1e32d3136155ca44342a91e3fbd25a40940be5b09efa",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/LoadingMessagesPrompt.jsx",
+        "working_tree_sha256": "46bcd1ce50cab06a33ab456739b9614d0de31a3de60a110ef081ee01b83cc520",
+        "committed_blob_sha256": "46bcd1ce50cab06a33ab456739b9614d0de31a3de60a110ef081ee01b83cc520",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/NewMessagesDivider.jsx",
+        "working_tree_sha256": "c6e8bc223963c62d98c6196a88e527a388b6d726d91b010be1a538ab5c32aaf7",
+        "committed_blob_sha256": "c6e8bc223963c62d98c6196a88e527a388b6d726d91b010be1a538ab5c32aaf7",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/PremiumWelcomeModal.jsx",
+        "working_tree_sha256": "05a80b46bf1337266e3b82cdb712e0c0eb208da0746353cbf958c80cfeb96e1e",
+        "committed_blob_sha256": "05a80b46bf1337266e3b82cdb712e0c0eb208da0746353cbf958c80cfeb96e1e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/PrivateChatDirectMessageToast.jsx",
+        "working_tree_sha256": "861addbc33cba9bba82671535af0d0b106419635753fadb54e638fef8ab872d5",
+        "committed_blob_sha256": "861addbc33cba9bba82671535af0d0b106419635753fadb54e638fef8ab872d5",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/PrivateChatInviteToast.jsx",
+        "working_tree_sha256": "2175d1b6f16049a40a6af839fababa64efee6f19f8a155a08933c8f33d36f7cc",
+        "committed_blob_sha256": "2175d1b6f16049a40a6af839fababa64efee6f19f8a155a08933c8f33d36f7cc",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/PrivateChatRequestModal.jsx",
+        "working_tree_sha256": "8d07a69c029c1bacea8c524d0299cd23285cb208e89ef0f87fded5ae2de8f7f2",
+        "committed_blob_sha256": "8d07a69c029c1bacea8c524d0299cd23285cb208e89ef0f87fded5ae2de8f7f2",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/PrivateChatWindowV2.jsx",
+        "working_tree_sha256": "4afa9d6cb2c8a397c57886d19838a2c017491c505b09e1f8483d18a6bb520dca",
+        "committed_blob_sha256": "4afa9d6cb2c8a397c57886d19838a2c017491c505b09e1f8483d18a6bb520dca",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ReportModal.jsx",
+        "working_tree_sha256": "e6692cd5e71a4eb9ba26294ad862eec0a65ce5c5bcbc27581dda66f87563be35",
+        "committed_blob_sha256": "e6692cd5e71a4eb9ba26294ad862eec0a65ce5c5bcbc27581dda66f87563be35",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/RulesBanner.jsx",
+        "working_tree_sha256": "da40b00d3e198300e6de9e2d79ea5063eba6553a7e1a5fcbe15c49193401d90d",
+        "committed_blob_sha256": "da40b00d3e198300e6de9e2d79ea5063eba6553a7e1a5fcbe15c49193401d90d",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/ScreenSaver.jsx",
+        "working_tree_sha256": "ed59986a2535c9d574fa3c64d9f03e997e522c6777f6a38d926573255469efdf",
+        "committed_blob_sha256": "ed59986a2535c9d574fa3c64d9f03e997e522c6777f6a38d926573255469efdf",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/TypingIndicator.jsx",
+        "working_tree_sha256": "bb8a70c1571b9bf4d8c0d28c568a31debd4046e6337ec6d67ba48607e3630d0c",
+        "committed_blob_sha256": "bb8a70c1571b9bf4d8c0d28c568a31debd4046e6337ec6d67ba48607e3630d0c",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/UserActionsModal.jsx",
+        "working_tree_sha256": "37ef52d626c8671cb20fd81337b809cc37e3f8479ad4f8cf5c1a3ee47b4e1558",
+        "committed_blob_sha256": "37ef52d626c8671cb20fd81337b809cc37e3f8479ad4f8cf5c1a3ee47b4e1558",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/UserProfileModal.jsx",
+        "working_tree_sha256": "c57e73c8fa25900cf2b8ef08b8ec2cb506797ad22ee43ea75fd2150d00500596",
+        "committed_blob_sha256": "c57e73c8fa25900cf2b8ef08b8ec2cb506797ad22ee43ea75fd2150d00500596",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/chat/VerificationModal.jsx",
+        "working_tree_sha256": "bb84343dab533d4a2c801b27de7eb7797bba23b32b468550ca203c34471a5360",
+        "committed_blob_sha256": "bb84343dab533d4a2c801b27de7eb7797bba23b32b468550ca203c34471a5360",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/dashboard/ActivityDashboardModal.jsx",
+        "working_tree_sha256": "e4f03458e1d16b9d88fda5b3c645db6f9436b2e3b31e668e996dc0a88b311db5",
+        "committed_blob_sha256": "e4f03458e1d16b9d88fda5b3c645db6f9436b2e3b31e668e996dc0a88b311db5",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/events/EventsCalendar.jsx",
+        "working_tree_sha256": "cfb13648f42d20f2d8215b1ea67c1f009f2aacde7876004f623c8f3b5c3a0c27",
+        "committed_blob_sha256": "cfb13648f42d20f2d8215b1ea67c1f009f2aacde7876004f623c8f3b5c3a0c27",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/featured/FeaturedChannelCard.jsx",
+        "working_tree_sha256": "3e174fa5c26fdf28003d5715eb1bd2e531fb335c73c29b33617f45383f90f3af",
+        "committed_blob_sha256": "3e174fa5c26fdf28003d5715eb1bd2e531fb335c73c29b33617f45383f90f3af",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/landing/ChatDemo.jsx",
+        "working_tree_sha256": "bb96a452a7b1db0017f8e683cca996679145b1e8fa35a3a165927c32fea64d6c",
+        "committed_blob_sha256": "bb96a452a7b1db0017f8e683cca996679145b1e8fa35a3a165927c32fea64d6c",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/layout/Header.jsx",
+        "working_tree_sha256": "6423db993a345f77e22dbe2f2ae47f3bd7cbe7c03cd925dc87f136811314deac",
+        "committed_blob_sha256": "6423db993a345f77e22dbe2f2ae47f3bd7cbe7c03cd925dc87f136811314deac",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/lobby/AdCarousel.jsx",
+        "working_tree_sha256": "51167883e54b611b7941e3857b77f82b21f07e597afe804b8091490432cb0e0e",
+        "committed_blob_sha256": "51167883e54b611b7941e3857b77f82b21f07e597afe804b8091490432cb0e0e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/lobby/AjustesModal.jsx",
+        "working_tree_sha256": "def1fee18bd387102a2ddac57b1ee992f9c5466f0e7ddcee2740acb4e5f48065",
+        "committed_blob_sha256": "def1fee18bd387102a2ddac57b1ee992f9c5466f0e7ddcee2740acb4e5f48065",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/lobby/DenunciaModal.jsx",
+        "working_tree_sha256": "5dac43d94e1c7aaec828af592006dd2a7686d7d12b8ba39f89bc91e9244f69d6",
+        "committed_blob_sha256": "5dac43d94e1c7aaec828af592006dd2a7686d7d12b8ba39f89bc91e9244f69d6",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/lobby/SaludMentalModal.jsx",
+        "working_tree_sha256": "93843db10de4d38a7d26c629de9049bfc9a243ff9d642b3e3fe3145208a4d55e",
+        "committed_blob_sha256": "93843db10de4d38a7d26c629de9049bfc9a243ff9d642b3e3fe3145208a4d55e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/notifications/NotificationBell.jsx",
+        "working_tree_sha256": "6160f02df3fb5f1ea71c39e21a0236e852157d84b827cc904d45775b22b7a994",
+        "committed_blob_sha256": "6160f02df3fb5f1ea71c39e21a0236e852157d84b827cc904d45775b22b7a994",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/notifications/NotificationsPanel.jsx",
+        "working_tree_sha256": "e29fb3fde06d074cb384ff5b808f82f099c055238db58271c32aab83c2be74dd",
+        "committed_blob_sha256": "e29fb3fde06d074cb384ff5b808f82f099c055238db58271c32aab83c2be74dd",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/notifications/SystemNotificationsPanel.jsx",
+        "working_tree_sha256": "38fd20ba81e19b4168a7c309bd83459e84f542382feda088b2ed95ece514c65c",
+        "committed_blob_sha256": "38fd20ba81e19b4168a7c309bd83459e84f542382feda088b2ed95ece514c65c",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/opin/OpinCard.jsx",
+        "working_tree_sha256": "f9fd6a9e69f22caa3bd8134e4521363d483b52cedee5f9fa733ca4e40d353ced",
+        "committed_blob_sha256": "f9fd6a9e69f22caa3bd8134e4521363d483b52cedee5f9fa733ca4e40d353ced",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/opin/OpinCardSkeleton.jsx",
+        "working_tree_sha256": "5e08e98512820cf7a4c21cca21ee55ce2150230fcb3eaab3e770d482f5d26391",
+        "committed_blob_sha256": "5e08e98512820cf7a4c21cca21ee55ce2150230fcb3eaab3e770d482f5d26391",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/opin/OpinCommentsModal.jsx",
+        "working_tree_sha256": "2406ec1b7fa6e7e9b90c5891a12049996ce5a289f27008ed7f2fee90dd2bbc31",
+        "committed_blob_sha256": "2406ec1b7fa6e7e9b90c5891a12049996ce5a289f27008ed7f2fee90dd2bbc31",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/opin/OpinNavbarControls.jsx",
+        "working_tree_sha256": "6aa06a267ce5b0b3502077ea559b0bb0c424fd5122f44c87c58b19030993b6d1",
+        "committed_blob_sha256": "6aa06a267ce5b0b3502077ea559b0bb0c424fd5122f44c87c58b19030993b6d1",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/PerformanceSummaryButton.jsx",
+        "working_tree_sha256": "ab0c9b9bad63821a8c63486fbcbc28c51848ab78bc34a60a03b4993c93a01e21",
+        "committed_blob_sha256": "ab0c9b9bad63821a8c63486fbcbc28c51848ab78bc34a60a03b4993c93a01e21",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/policy/CommunityPolicyCompactNotice.jsx",
+        "working_tree_sha256": "38336db74903e69103fe5d73ef114a6bc1715da20d75412fa24a05c74d0fb4a8",
+        "committed_blob_sha256": "38336db74903e69103fe5d73ef114a6bc1715da20d75412fa24a05c74d0fb4a8",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/profile/AvatarSelector.jsx",
+        "working_tree_sha256": "3e22f06af3946be430c8325c836ff440b244c3bfa3110e4aa88a4fab6997fa05",
+        "committed_blob_sha256": "3e22f06af3946be430c8325c836ff440b244c3bfa3110e4aa88a4fab6997fa05",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/profile/PhotoUploadModal.jsx",
+        "working_tree_sha256": "5270b41e74d04ba3e5c8c4b271aaf092acad16a548ca7660f6c7cb9db4cd6439",
+        "committed_blob_sha256": "5270b41e74d04ba3e5c8c4b271aaf092acad16a548ca7660f6c7cb9db4cd6439",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/profile/ProfileComments.jsx",
+        "working_tree_sha256": "1ca38e82532d9439893c3f71143080b8a83cd1b4d9094fc3fb46c40f926b55aa",
+        "committed_blob_sha256": "1ca38e82532d9439893c3f71143080b8a83cd1b4d9094fc3fb46c40f926b55aa",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/profile/PublicProfileView.jsx",
+        "working_tree_sha256": "bbf541db56449eb1d040a3fd64e4a3018a40c72ef32ed20af8eaa21bef36cce7",
+        "committed_blob_sha256": "bbf541db56449eb1d040a3fd64e4a3018a40c72ef32ed20af8eaa21bef36cce7",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/pwa/PWASplashScreen.jsx",
+        "working_tree_sha256": "13fd88152c45d3d38145604f686fb7bcec6adf90136e73ef18c185da7fedd331",
+        "committed_blob_sha256": "13fd88152c45d3d38145604f686fb7bcec6adf90136e73ef18c185da7fedd331",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/rewards/ProCongratsModal.jsx",
+        "working_tree_sha256": "4589b2f7ac3a2bd7a3484801c26fe2581d71928ae99871e500f9ad100d8b613e",
+        "committed_blob_sha256": "4589b2f7ac3a2bd7a3484801c26fe2581d71928ae99871e500f9ad100d8b613e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/rewards/RewardReceivedModal.jsx",
+        "working_tree_sha256": "8bc59d3874d2411ac666d6bc9b2c8969a79891734c02c44354e0bfb4b327c76e",
+        "committed_blob_sha256": "8bc59d3874d2411ac666d6bc9b2c8969a79891734c02c44354e0bfb4b327c76e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/ComingSoonModal.jsx",
+        "working_tree_sha256": "797c53ab2ef9f3830c28818cbc3e3b81942402a4e8c38ef860d80ce7e50de35f",
+        "committed_blob_sha256": "797c53ab2ef9f3830c28818cbc3e3b81942402a4e8c38ef860d80ce7e50de35f",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/dialog.jsx",
+        "working_tree_sha256": "ff8938309fc0227c8b22f2f95d1c72c6a5c1c884b01f6ef86e2ca450fc0d0f87",
+        "committed_blob_sha256": "ff8938309fc0227c8b22f2f95d1c72c6a5c1c884b01f6ef86e2ca450fc0d0f87",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/LoadingOverlay.jsx",
+        "working_tree_sha256": "8240a921466840dcfeefa6f7ebb23b85d8f925dd3017125e2403dcc0b04cd3fd",
+        "committed_blob_sha256": "8240a921466840dcfeefa6f7ebb23b85d8f925dd3017125e2403dcc0b04cd3fd",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/OfflineNotice.jsx",
+        "working_tree_sha256": "8ca93ec96be8eb787dc280ece9e676bea55292d2ecb35c5ac0d2a772d90304d0",
+        "committed_blob_sha256": "8ca93ec96be8eb787dc280ece9e676bea55292d2ecb35c5ac0d2a772d90304d0",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/PageLoader.jsx",
+        "working_tree_sha256": "a37c6d00d4408257e2fba051500cb16563af665c495d2a74fcd4bdbdf650c4c3",
+        "committed_blob_sha256": "a37c6d00d4408257e2fba051500cb16563af665c495d2a74fcd4bdbdf650c4c3",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/PWAInstallBanner.jsx",
+        "working_tree_sha256": "b87577927dedb4f0249d55bc94f2fe3914ea3f63abb52ef763d3f3767dae6397",
+        "committed_blob_sha256": "b87577927dedb4f0249d55bc94f2fe3914ea3f63abb52ef763d3f3767dae6397",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/Skeleton.jsx",
+        "working_tree_sha256": "5ed51e1e96e27495efab6bd4fb195bcfc4a7216bce1a506ecb3512e9b69766c9",
+        "committed_blob_sha256": "5ed51e1e96e27495efab6bd4fb195bcfc4a7216bce1a506ecb3512e9b69766c9",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/TelegramBanner.jsx",
+        "working_tree_sha256": "e4ec10ad98e4faafb32efe2ab55892a17afe2d6e502b5944500fd789e6adacd4",
+        "committed_blob_sha256": "e4ec10ad98e4faafb32efe2ab55892a17afe2d6e502b5944500fd789e6adacd4",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/toast.jsx",
+        "working_tree_sha256": "b362529d936ce4d0b572d7b67d63fc574d1da4e32482b9ea5ed6072d7665d88f",
+        "committed_blob_sha256": "b362529d936ce4d0b572d7b67d63fc574d1da4e32482b9ea5ed6072d7665d88f",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/ui/toaster.jsx",
+        "working_tree_sha256": "e96f2e2c4560bb05a73859355f634e16a49e2eaf4b64cbd05089f251d57089cf",
+        "committed_blob_sha256": "e96f2e2c4560bb05a73859355f634e16a49e2eaf4b64cbd05089f251d57089cf",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/config/authProvider.js",
+        "working_tree_sha256": "d67b91a74927b4dae9b4c7beee01da1dfe41db14fc61aac9188d97b9e55ab2a0",
+        "committed_blob_sha256": "cc9539bd016269a9799a52e45e592bd6d8150bb38b9f1d6e65b9230542d8ef04",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/config/supabase.js",
+        "working_tree_sha256": "103508f3c1cbb2a35166762fcb7b2629a108ca09a5889f5743ac5e9cb7a61cdd",
+        "committed_blob_sha256": "062b8981d4ebc5abf4d3030ea3aa1f4594383a3f28c91324c295f8fc998b7d43",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/contexts/OpinFiltersContext.jsx",
+        "working_tree_sha256": "4739e1172cdaf7c53c6e16e99c975d45f7a0b89582db35995e3becc28fe1e652",
+        "committed_blob_sha256": "f20ce8c235cc325abb2d3b54540bdfc0d0522ffe9d96abcbdc6ec280168d0661",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/contexts/ThemeContext.jsx",
+        "working_tree_sha256": "e2c75050dcc2878dffb8b50469e67c3633b3518f4ea2d803fed3f16be29d4e7e",
+        "committed_blob_sha256": "2c30ead97185936bfd334cb054e2739c5866cefb9913c0c792d895b46763a315",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/index.css",
+        "working_tree_sha256": "ea2e9b5b437a499a53d8a6924421f64dd584a0f20b2db56fb4ca035f8fc76e1d",
+        "committed_blob_sha256": "ea2e9b5b437a499a53d8a6924421f64dd584a0f20b2db56fb4ca035f8fc76e1d",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/AdminPage.jsx",
+        "working_tree_sha256": "2ff837828017707a9d10298eed24012d60b6913ffeaedd825f49f73c0a7219a2",
+        "committed_blob_sha256": "2ff837828017707a9d10298eed24012d60b6913ffeaedd825f49f73c0a7219a2",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/AdminTicketsPage.jsx",
+        "working_tree_sha256": "58a7c72761e0f93a068322f67097924c19eb4402ff9501355a7ef923683d6041",
+        "committed_blob_sha256": "58a7c72761e0f93a068322f67097924c19eb4402ff9501355a7ef923683d6041",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/AnonymousChatPage.jsx",
+        "working_tree_sha256": "fb3ffc172ee3b03b6ab72ce5e5579d47840e6425155ea588f2632b7278808a43",
+        "committed_blob_sha256": "fb3ffc172ee3b03b6ab72ce5e5579d47840e6425155ea588f2632b7278808a43",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/AuthPage.jsx",
+        "working_tree_sha256": "a073731b4650c0c90105b72c47b77c84017d7342621c05ecf10b5284bef0e56c",
+        "committed_blob_sha256": "a073731b4650c0c90105b72c47b77c84017d7342621c05ecf10b5284bef0e56c",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/ChatPage.jsx",
+        "working_tree_sha256": "d1fcca46382f036658da2e738e893693e5ac88244d70732e21dcacdc0cc5cd45",
+        "committed_blob_sha256": "d1fcca46382f036658da2e738e893693e5ac88244d70732e21dcacdc0cc5cd45",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/FAQPage.jsx",
+        "working_tree_sha256": "add1dec89de47a8782ae0e9a6ab8e72649047fa05bcdbe820960501cf836e5ed",
+        "committed_blob_sha256": "add1dec89de47a8782ae0e9a6ab8e72649047fa05bcdbe820960501cf836e5ed",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/HeteroLandingPage.jsx",
+        "working_tree_sha256": "33165dc60479cecdb0cf86911ec3bf0d25342f63c34a3d85026749172c0f83e1",
+        "committed_blob_sha256": "33165dc60479cecdb0cf86911ec3bf0d25342f63c34a3d85026749172c0f83e1",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/LobbyPage.jsx",
+        "working_tree_sha256": "4f9f25c3c0f8a0ed379298700ca52e9b4b0b2bf1728958fa214d2a8872bf3245",
+        "committed_blob_sha256": "4f9f25c3c0f8a0ed379298700ca52e9b4b0b2bf1728958fa214d2a8872bf3245",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/Mas30LandingPage.jsx",
+        "working_tree_sha256": "ca565107780f99db67412b177a650b30bf243d1c1a94f32f1c35f2f0a3dcba28",
+        "committed_blob_sha256": "ca565107780f99db67412b177a650b30bf243d1c1a94f32f1c35f2f0a3dcba28",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/OpinComposerPage.jsx",
+        "working_tree_sha256": "866e47fbbc7e0ab7a51b2be90f9f91f4a49940f1aa2930fe8fee4f65da8199ea",
+        "committed_blob_sha256": "0f3e68142ef192ce7b7a995110dd3791d495f097f704e73b96c6eff886307448",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/pages/OpinFeedPage.jsx",
+        "working_tree_sha256": "0f2a9c4b953011369ee50a44f662b4d34511366949a8590292937e7b339ee271",
+        "committed_blob_sha256": "0f2a9c4b953011369ee50a44f662b4d34511366949a8590292937e7b339ee271",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/PremiumPage.jsx",
+        "working_tree_sha256": "2b97dde2f3d7a60d3173e557707a7cac28121538e3595c929c0eff319824ae07",
+        "committed_blob_sha256": "2b97dde2f3d7a60d3173e557707a7cac28121538e3595c929c0eff319824ae07",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/ProfilePage.jsx",
+        "working_tree_sha256": "da86c44e2586179482d044ee009f81f4c6aacef88dd30517b45c351188e18dec",
+        "committed_blob_sha256": "da86c44e2586179482d044ee009f81f4c6aacef88dd30517b45c351188e18dec",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/SantiagoLandingPage.jsx",
+        "working_tree_sha256": "178cb4001508eabea4a17b254288e63f5fc5bb7c3d4df71aa706b59a7123b514",
+        "committed_blob_sha256": "178cb4001508eabea4a17b254288e63f5fc5bb7c3d4df71aa706b59a7123b514",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/pages/TestModalPage.jsx",
+        "working_tree_sha256": "de999e330737ac36b11df0a104d3e0cd9eb41aa2a25ccdb3c5f5f1fe944ade29",
+        "committed_blob_sha256": "de999e330737ac36b11df0a104d3e0cd9eb41aa2a25ccdb3c5f5f1fe944ade29",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/routing/authGuard.js",
+        "working_tree_sha256": "f2f530ea6ae82a3edf119dddccd1f4e48143550c67e452cf428eb5a31460b7a1",
+        "committed_blob_sha256": "82fa84694c177009caeb15c24176491a2ccac40031eb0a4a0a2f384176ba766c",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/analyticsService.js",
+        "working_tree_sha256": "8e2f1e979d79284fadda4bf9f1211c8cb3d2fd4f7ca6f2fe084aff50f441da2a",
+        "committed_blob_sha256": "29177ca26fe69f3b8c24999022a761379144b2d09db5fa3d39b5f2467c186600",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/badgeService.js",
+        "working_tree_sha256": "5883e0d48b2afa1721c23d95112e572f333a090772a3ea7ae064bd271aa0f3ff",
+        "committed_blob_sha256": "4250d18d8fd696166e30f4675e55886cb485bbb22ac2797bb1fe89c29e21c639",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/eventosService.js",
+        "working_tree_sha256": "0e810d3502a8c1c1772ed84de9e8813e18144bc5af300a56b570aacc505a474e",
+        "committed_blob_sha256": "2816db51d07b0f9adc3016f695c2082d2fcd658f3be32367eac1e6629746974f",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/moderationAIService.js",
+        "working_tree_sha256": "d4459397d816e12b5d35fa01b0d9d0afc1cc1b06d14c980de3863df2467fd5b2",
+        "committed_blob_sha256": "ce95a12f2ad44d7aeb6ee3223c80f0d414cd653bfbcbb91e7f25e351dd46ee49",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/opinService.js",
+        "working_tree_sha256": "aa8bdf362cd472e2332ab513ccaa051992b2274689351c53f59ff6eb38dbee9f",
+        "committed_blob_sha256": "aa8bdf362cd472e2332ab513ccaa051992b2274689351c53f59ff6eb38dbee9f",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/services/r25SafeReadService.js",
+        "working_tree_sha256": "83e91a4472b7756644e6de3a7b4c6a8149939dc115833abae345f10f89a2cf58",
+        "committed_blob_sha256": "83e91a4472b7756644e6de3a7b4c6a8149939dc115833abae345f10f89a2cf58",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/services/reportService.js",
+        "working_tree_sha256": "6f601958d9b29d7d073afeb13f8d4aa4ecd37fab85ebde3b794f71dd643dd452",
+        "committed_blob_sha256": "91a27549a7adf9fd2e98926dd297222a42c08b15c4c4a4f5afa54d035ebc9ac4",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/socialService.js",
+        "working_tree_sha256": "46d8b259dad28d11b6270a0099e76da093fe486627f1df6af130140cf9f00491",
+        "committed_blob_sha256": "e534da4ef99cb93746982f31a3cb8e96fa327fba7c0cd2a1436f3d75d5b6fb94",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/supabaseBaulService.js",
+        "working_tree_sha256": "4284dee6636a3eeb6bdfcb1d8c7bc973376125a973c249b62b6c3fdf103eccb1",
+        "committed_blob_sha256": "7c10e25a218e63566fefa4d23c177b7a0b63da8660241f36e3bf369ae211b07c",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/supabaseChatService.js",
+        "working_tree_sha256": "aba0935e1471731364df90ed077b0cf99a6a68cb4e2e986ca9cf56df33f592e0",
+        "committed_blob_sha256": "030295d549994caa1fc2ae0263a5368ead175192b90eb8e57d8fda0a19287836",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/supabaseMediaService.js",
+        "working_tree_sha256": "d6a1939b10e9a09423eb3cf7e7842971e219a1aea09e5df47992638aa6c57ffa",
+        "committed_blob_sha256": "4f020b639dcd3874a530125c4527bd77c97853a3bebb9bec10099c863ed9c997",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/supabaseOpinService.js",
+        "working_tree_sha256": "59af77f925bb1d2147170868fc40762bea4756812eb25b30c7f1070a3f406704",
+        "committed_blob_sha256": "602a06287d64ba39cb036b4918dae8fb6fa2c8c14760abeae7b4da998bc8cdae",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/supabasePresenceService.js",
+        "working_tree_sha256": "fc64b1522ea8953bcc51d696c928d06ac3c09a38329dca569e16abb01a9ea286",
+        "committed_blob_sha256": "fc64b1522ea8953bcc51d696c928d06ac3c09a38329dca569e16abb01a9ea286",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/services/supabasePrivateChatService.js",
+        "working_tree_sha256": "33ba3e354085d9854ee3417bbfa45ec40273e8ad6570f19ea97a59a992589060",
+        "committed_blob_sha256": "f98011e185dba3bf3fcb78372d4ea160196c1dade4856cdad8f4fcb3e049fd6c",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/supabaseProfileService.js",
+        "working_tree_sha256": "850b967175cf58497cf7ce5d5a55dc3cd6361637291d9a1945f24cb8602f0eff",
+        "committed_blob_sha256": "7cff2138c12318bbf9344df1b3c032f8349c5bb354d6b144e272fed6097a6b1b",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/systemNotificationsService.js",
+        "working_tree_sha256": "6855b6a9fcf9feecf3f98ec453315eab3277a214040aebf6da074e63902edb64",
+        "committed_blob_sha256": "9f6318bd1e283f0d5fa0c3eb8e166ff2ec491919a2414140407dff64277216d5",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/topParticipantsService.js",
+        "working_tree_sha256": "16e0334037352a909cf0b3521ddae565b2f6d7788a0e50ca390b5b6d35fff181",
+        "committed_blob_sha256": "a8713ffdae2223c886e76aab5ccca1484feb27bad3bc35483f432e8442ad3544",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/userNotificationDispatchService.js",
+        "working_tree_sha256": "a0f7a2d46f2ec7fe76698410fae6f4deb3cd9f5098a44189aa9e785f8147deb1",
+        "committed_blob_sha256": "68bf8452980a5ebddf04ac5436e1b4b32d53ae4298588e7500a235f02e27e2e7",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/userService.js",
+        "working_tree_sha256": "e5e5e7a929fb71bb4e48c8f6bcb5df2c00b7b514005889de5519c39f96fcd2f8",
+        "committed_blob_sha256": "a789fd71dbc36bd31eba7a97f6dfbba99f03940f7fb86dcf32570ad0a011b9f9",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/utils/brandSvg.js",
+        "working_tree_sha256": "376993263c7ad5446d3951bd078c861744a907a74d41a45596218963928dcb33",
+        "committed_blob_sha256": "10991975a9f2cc5eff71720dcdc6e893eba411785631b47ee9b70565750c68ce",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/utils/performanceMonitor.js",
+        "working_tree_sha256": "a7335b7c0ac9daddec5004ba91493afebd5984f0d36117b809a01e6dd1d8752e",
+        "committed_blob_sha256": "a7335b7c0ac9daddec5004ba91493afebd5984f0d36117b809a01e6dd1d8752e",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/core.ts",
+        "working_tree_sha256": "9ecce9b717b4f6eeec4e919e79506dc24791e6bcd7ac667160a3921c6b4f8775",
+        "committed_blob_sha256": "0fe1f1cdc49fee514c99d6f96a71f21c9e4417b9c4419f7390aebbe9e09d652b",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/index.ts",
+        "working_tree_sha256": "e4d41c86f5d0de18e49bbf7e09c362afb4ab8ffd018669bf2f934828d9fdffc7",
+        "committed_blob_sha256": "c34ca11e30fc3810d436276cc16346e15de5ddd60d5e980d5767d08423189d4d",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/rate_limit.sql",
+        "working_tree_sha256": "7965d9cf223bdeadb6c235db6c05dfb3be5cc9ae3f99ac96de4194582265fdc0",
+        "committed_blob_sha256": "1a3919f11a844ce2c12e896125f9c107436e3eb08b5bd58a51776001f90cd013",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/README.md",
+        "working_tree_sha256": "5db6b43b00e81a8d7b25e35ec48ca4e86f8e5b9ec0b52f3ccf3b4b8b043f9da1",
+        "committed_blob_sha256": "d053ebd004af73b2ef50ab97f59d836b581ecd1cc2ea6c9a8a6d95cc7ee51574",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tailwind.config.js",
+        "working_tree_sha256": "9f12b9183ba9397985869076b33c785df4482cd5e0c50d9f31d937c40e63c6c7",
+        "committed_blob_sha256": "9f12b9183ba9397985869076b33c785df4482cd5e0c50d9f31d937c40e63c6c7",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "tests/ai-server-adapter.local.test.js",
+        "working_tree_sha256": "ef5ad3a236912c68338e30c873e3867b6d62e014b4624b80dbb2e16fec7ab0a7",
+        "committed_blob_sha256": "ecc923eaab715187d18ff2ebf898f30d5ba5dfd89e00821f4ccac40419c67f3f",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/avatar-and-media-contract.test.js",
+        "working_tree_sha256": "d01e282d5d6abcd3c666cb9f454a7460a40a1433e9b0005373167036cfbb38cb",
+        "committed_blob_sha256": "557ca2e7850e39b24041dec786d7cd527e0e86f689c852a2bc42fa5492cb5953",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/backend-configuration-contract.test.js",
+        "working_tree_sha256": "2d66342a821d1c79a746bdf330bba2312ce694e386e4e94c5d7ac9916e8cb71c",
+        "committed_blob_sha256": "c7b24847ae6d4d8300498e1b8be0430ce8ad430f45162d994b2e217ed00fc9eb",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/private-chat-supabase-contract.test.js",
+        "working_tree_sha256": "18f7dafbb7cd1e64bf996b397eb2bef3440ab06b03e208a89d5344c0397002db",
+        "committed_blob_sha256": "692cfeecd3701e4f60a131557ab30d4922f59334d40766e8a32ba6cce4926976",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/protected-route-contract.test.js",
+        "working_tree_sha256": "b2de4c578bb81b7b246d68a2daaeeb127abb16288468cb02ab97d5501b0541a9",
+        "committed_blob_sha256": "658cc210b71b59fbb383f2ca7109e14b46b22ffe98a7a36c0c8fc11ca64c0c35",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/public-chat-realtime-receive-contract.test.js",
+        "working_tree_sha256": "2ef85a09682f988f36c47163f98a2a1e17f3194774f51d2704d1f37d8e1020bc",
+        "committed_blob_sha256": "e2155b79aac5a53dc1d7c8b93afdeb18458a8d37b9048569ccdb4a9911f509ed",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/public-chat-send-contract.test.js",
+        "working_tree_sha256": "8d09548aacbe348310ba6d8328bf9d40536edbf58205d154974db4ba3f69dfea",
+        "committed_blob_sha256": "d4da8582913890a7b00d3dfcaf721116767aa9279aa99dd5b7cfaca500f9169b",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/public-surface-contract.test.js",
+        "working_tree_sha256": "280417f5237af5d1a8db91027343d2be58473983b0af6c47ccfa1fdda43366a9",
+        "committed_blob_sha256": "6f6985756209caaf6e61fba38aeefccc77f7f7e172ae1646b5cc1096a8be5567",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "R2_5_STAGE_B4_SAFE_TOP_PARTICIPANTS_LOCAL.sql",
+        "working_tree_sha256": "d44ad275be8beffdbe5b18af0987f8ad9c681c154fe1efb8407136517f563a1a",
+        "committed_blob_sha256": "d44ad275be8beffdbe5b18af0987f8ad9c681c154fe1efb8407136517f563a1a",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "scripts/r25-b4-negative-controls.mjs",
+        "working_tree_sha256": "ece06340d2738964edf6ba55e7c4d5dce94afb243015cec3aa3d760bcb5ee019",
+        "committed_blob_sha256": "ece06340d2738964edf6ba55e7c4d5dce94afb243015cec3aa3d760bcb5ee019",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "scripts/r25-b4-parity-harness.mjs",
+        "working_tree_sha256": "6f7665a7e204081877047c943b24c8b1c3333e3787624a3041415197fe2c80f5",
+        "committed_blob_sha256": "5bbc4f3af11d000e2ddc867d151a997a4212c488a0685f83cd3bf58fa805db76",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "scripts/r25-b4-raw-dependency-scan.mjs",
+        "working_tree_sha256": "7260ce7d965876ce684ba27a1fa4118a4767878b7eb71058b8c3d8b5cbcc275a",
+        "committed_blob_sha256": "7260ce7d965876ce684ba27a1fa4118a4767878b7eb71058b8c3d8b5cbcc275a",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/components/baul/BaulPromoCard.jsx",
+        "working_tree_sha256": "6e2ddfaa0cadac8ba1ddd4731722ad65501ad1c255c8db34bcde8c18d45485c3",
+        "committed_blob_sha256": "6e2ddfaa0cadac8ba1ddd4731722ad65501ad1c255c8db34bcde8c18d45485c3",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "src/services/chatStatesService.js",
+        "working_tree_sha256": "c4e8ab7aace728ed0f63ad06b6ee2f128ee22261d99a893fe6586ef17ffd6b11",
+        "committed_blob_sha256": "3936d3e5b158b9511dc552b45ab6cd60b1a124cdc3a8c7e812f656e94c6571ec",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "src/services/esenciasService.js",
+        "working_tree_sha256": "095c3686ef9d0967ea07d39268dddf7f018b9823ed45c67bf35358ada6ca102e",
+        "committed_blob_sha256": "da616d854391c604e69565222b5f596c75b2f6eb3f287821c32078856977332d",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/r25-safe-list-adapter.test.js",
+        "working_tree_sha256": "6fec55e595f4deb33a65e7e8a36671d8e5f4feef7d61145c86676653fc939759",
+        "committed_blob_sha256": "6fec55e595f4deb33a65e7e8a36671d8e5f4feef7d61145c86676653fc939759",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "tests/r25-safe-polling-registry.test.js",
+        "working_tree_sha256": "0f60186958935ceae2bd56f1700dbf9c4f018b72186673aa5e905432e86e57ba",
+        "committed_blob_sha256": "64d2d95af23edb6303eda886b5b0f70ee3f0e071309ef671cbb6c6950b13364c",
+        "comparison": "EOL_NORMALIZED"
+      },
+      {
+        "path": "tests/r25-safe-read-adapter.test.js",
+        "working_tree_sha256": "899bd86f0d9c15e63ff9c264df4ac36f3463b5c64060929e228d9b88ec172e91",
+        "committed_blob_sha256": "899bd86f0d9c15e63ff9c264df4ac36f3463b5c64060929e228d9b88ec172e91",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "tests/r25-stage-b4-caller-migration-contract.test.js",
+        "working_tree_sha256": "fb34960db8d5998e52f942788c8e8eadb306ccdcb3e5d602c2b82b4c2bab09d2",
+        "committed_blob_sha256": "fb34960db8d5998e52f942788c8e8eadb306ccdcb3e5d602c2b82b4c2bab09d2",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "tests/r25-stage-b4-contract.test.js",
+        "working_tree_sha256": "eb0f180acd69867617484575cc5d9e1b4445ac628d524ad21a86721997b0cb85",
+        "committed_blob_sha256": "eb0f180acd69867617484575cc5d9e1b4445ac628d524ad21a86721997b0cb85",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "tests/r25-stage-b4-local-e2e.test.js",
+        "working_tree_sha256": "c7c670e6b5ca7803084ec782a2a33f2ad9c2f9bf041dd807c6b3d842bcaab777",
+        "committed_blob_sha256": "c7c670e6b5ca7803084ec782a2a33f2ad9c2f9bf041dd807c6b3d842bcaab777",
+        "comparison": "IDENTICAL"
+      },
+      {
+        "path": "tests/supabase-migration-contract.test.js",
+        "working_tree_sha256": "63a1f69a778b8053179d5c244054a212827f2ae84ffec093c4ff729a98f357b6",
+        "committed_blob_sha256": "f1ac84993be12c3e87e43e8b73e3ca690c0a996a90f1f8954642c5298f7f4dba",
+        "comparison": "EOL_NORMALIZED"
+      }
+    ]
+  },
+  "commit": {
+    "sha": "8796d7fb0d1ef1d81394435de2c12fe566a9c301",
+    "parent_sha": "8796d7fb0d1ef1d81394435de2c12fe566a9c301",
+    "branch": "integrar-cambios",
+    "message": "release: Chactivo V2 Stage B safe-read baseline",
+    "files_changed": 180,
+    "insertions": 6423,
+    "deletions": 2039,
+    "staging_method": "git --literal-pathspecs add --pathspec-from-file=<180 paths, NUL separated>; no git add . / -A",
+    "excluded_categories_untouched": [
+      "GENERATED_OR_LOCAL_ONLY",
+      "UNFINISHED_OR_UNCERTIFIED",
+      "UNRELATED_WORK",
+      "LEGACY_FIREBASE_ONLY",
+      "SAFE_TO_EXCLUDE_FROM_RELEASE"
+    ]
+  },
+  "push": {
+    "remote": "origin https://github.com/daniel1743/pagina-gay.git",
+    "branch": "integrar-cambios",
+    "remote_sha": "8796d7fb0d1ef1d81394435de2c12fe566a9c301",
+    "matches_local": true,
+    "force": false,
+    "note": "The branch did not exist on the remote; it was created by this push. TLS used the Windows certificate store (http.sslBackend=schannel) because the bundled OpenSSL CA path failed verification; certificate verification was NOT disabled."
+  },
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0,
+    "duration": "1m24s",
+    "secret_guard": "PASS",
+    "seo_routes_generated": 12,
+    "dist_aggregate_sha256": "88bcb2fccb82a6c386039f705738394eb6d47f0f568e062f3a233f0ce47ab0d5",
+    "note": "The local dist is built from the working tree; the Preview is built by Vercel from the committed tree. Both were validated; their chunk hashes differ only because Vercel builds without the Supabase variables that exist only in the Production scope."
+  },
+  "tests": {
+    "total_passing": 132,
+    "gates": [
+      {
+        "name": "package test gate",
+        "runner": "vitest",
+        "files": 7,
+        "tests": 70,
+        "failed": 0
+      },
+      {
+        "name": "Stage B node contract",
+        "runner": "node --test",
+        "files": 1,
+        "tests": 3,
+        "failed": 0
+      },
+      {
+        "name": "Stage B safe adapters + polling",
+        "runner": "node --test",
+        "files": 3,
+        "tests": 10,
+        "failed": 0
+      },
+      {
+        "name": "Stage B caller migration + local E2E",
+        "runner": "vitest",
+        "files": 2,
+        "tests": 12,
+        "failed": 0
+      },
+      {
+        "name": "shipped-module contract tests",
+        "runner": "vitest",
+        "files": 5,
+        "tests": 37,
+        "failed": 0
+      }
+    ],
+    "raw_dependency_scan": {
+      "result": "RAW_DEPENDENCY_SCAN_PASS",
+      "cross_user_raw_references": 0,
+      "raw_realtime_subscriptions": 0,
+      "raw_cross_user_reads": 0,
+      "self_only_references": 8
+    },
+    "stale_tests_excluded": [
+      "tests/realtime-notification-registry.test.js",
+      "tests/supabase-schema-contract.test.js"
+    ],
+    "stale_tests_treatment": "Recorded as follow-up technical debt; not rewritten in this authorization."
+  },
+  "preview": {
+    "platform": "Vercel",
+    "project_id": "prj_oKQg9eRLMkkySlPU4HGLr0Gg23bk",
+    "deployment_id": "dpl_EBkJ2gNeDYdVzP9LTy3Ko2hp32oZ",
+    "url": "https://pagina-gay-n45wctvkg-daniels-projects-29fb139e.vercel.app",
+    "target": "preview",
+    "ready_state": "READY",
+    "build_duration": "1m",
+    "production_alias_assigned": false,
+    "deployed_from": "materialised committed tree (886 tracked files) via `vercel deploy --yes`; not --prod",
+    "deployment_protection": "Vercel Authentication is enabled on previews; `vercel curl` minted a protection bypass token for the project to read the artifact.",
+    "environment_in_preview": {
+      "VITE_AUTH_PROVIDER": "absent (identity stays firebase)",
+      "VITE_ENABLE_SUPABASE": "absent — scoped to Production only",
+      "VITE_SUPABASE_URL": "absent — scoped to Production only",
+      "VITE_SUPABASE_ANON_KEY": "absent — scoped to Production only",
+      "firebase_vite_vars": "present in Development, Preview and Production",
+      "production_variables_modified": false
+    },
+    "bundle_markers": {
+      "supabase": 65,
+      "r25_safe_profile_read": 1,
+      "r25_safe_profile_list": 1,
+      "r25_safe_presence_read": 2,
+      "r25_safe_top_participants": 0,
+      "room_presence": 5
+    },
+    "certification": {
+      "functional": {
+        "boots_without_fatal_errors": {
+          "pass": true,
+          "detail": "load 1.2s, app-loaded 1.5s, no fatal overlay, 0 page errors"
+        },
+        "primary_navigation": {
+          "pass": true,
+          "detail": "landing CTA click → /chat/principal; 8 routes load and hydrate on direct navigation"
+        },
+        "login_surface": {
+          "pass": true,
+          "detail": "/auth renders and hydrates"
+        },
+        "public_chat_surface": {
+          "pass": true,
+          "detail": "/chat/principal renders room, composer and 10 connected users"
+        },
+        "people_profile_discovery": {
+          "pass": true,
+          "detail": "connected-users rail populated; /profile hydrates"
+        },
+        "stage_b_callers_via_safe_adapter": {
+          "pass": false,
+          "reason": "not exercisable: the Preview has no Supabase client and VITE_AUTH_PROVIDER is absent, so every migrated caller takes its Firebase branch by design"
+        },
+        "r25_safe_profile_list_path": {
+          "pass": false,
+          "reason": "the call site ships in the bundle but cannot run without a Supabase identity"
+        },
+        "r25_safe_top_participants_path": {
+          "pass": false,
+          "reason": "not only unexercisable — the string is tree-shaken out of the bundle because its only consumer is an unreachable admin panel"
+        },
+        "no_forbidden_raw_fallback": {
+          "pass": true,
+          "detail": "RAW_DEPENDENCY_SCAN_PASS: 0 cross-user raw references, 0 raw realtime subscriptions"
+        }
+      },
+      "visual": {
+        "v2_visual_system_loads": {
+          "pass": true
+        },
+        "desktop_no_blocking_breakage": {
+          "pass": true,
+          "detail": "1440x900 on 8 routes, no horizontal overflow, no broken images"
+        },
+        "mobile_no_blocking_breakage": {
+          "pass": true,
+          "detail": "390x844 on 8 routes, scrollWidth == innerWidth"
+        },
+        "screens_without_missing_assets": {
+          "pass": true,
+          "detail": "0 broken images across 16 route/viewport captures"
+        },
+        "no_css_collision_blocks_usage": {
+          "pass": true,
+          "detail": "usage is not blocked, but see the finding below"
+        },
+        "finding": "The hero H1 renders white on a white/near-white card and is effectively invisible on desktop and mobile, on the landing page and on the historical-route notice. Non-blocking; consistent with a legacy/V2 CSS collision in the new visual system."
+      },
+      "privacy": {
+        "no_raw_last_seen_or_is_online_in_dom": {
+          "pass": true,
+          "detail": "DOM scan for last_seen_at, lastSeenAt, is_online, isOnline, room_presence, presence_state, last_seen returned 0 matches"
+        },
+        "no_raw_room_presence_subscription": {
+          "pass": true,
+          "detail": "no Supabase host contacted; 0 raw realtime subscriptions in source"
+        },
+        "bilateral_block_enforced": {
+          "pass": "not_observable_in_preview",
+          "detail": "requires an authenticated session; covered by the shipped contract tests"
+        },
+        "inactive_profiles_excluded": {
+          "pass": "not_observable_in_preview",
+          "detail": "same; covered by the safe-adapter contract tests"
+        }
+      },
+      "runtime": {
+        "no_fatal_console_errors": {
+          "pass": true,
+          "detail": "0 console errors, 0 page errors across 16 route/viewport loads"
+        },
+        "no_unhandled_rejections": {
+          "pass": true,
+          "detail": "0 page errors"
+        },
+        "no_auth_identity_cutover": {
+          "pass": true,
+          "detail": "no supabase host contacted; no supabase token in localStorage; provider absent"
+        },
+        "no_production_database_mutation_required": {
+          "pass": true,
+          "detail": "the test performed reads only; no write action was taken by the harness"
+        }
+      }
+    },
+    "runtime_pass_claimable": false,
+    "runtime_pass_blocked_by": [
+      "supported Stage B callers resolve through the safe-read adapter",
+      "r25_safe_profile_list path works",
+      "r25_safe_top_participants path works"
+    ]
+  },
+  "production_guard": {
+    "chactivo_com_entry_asset_before": "/assets/index-bc764c90.js",
+    "chactivo_com_entry_asset_after": "/assets/index-bc764c90.js",
+    "production_alias_changed": false,
+    "production_deployment_created": false,
+    "production_env_modified": false,
+    "database_ddl": false,
+    "database_dml": false,
+    "stage_c": false,
+    "raw_read_retirement": false,
+    "firebase_cleanup": false,
+    "supabase_auth_cutover": false
+  },
+  "emitted_states": [
+    "R2_5_STAGE_B_V2_CLEAN_RELEASE_COMMITTED",
+    "R2_5_STAGE_B_V2_PREVIEW_DEPLOYED"
+  ],
+  "not_emitted": [
+    "R2_5_STAGE_B_V2_PREVIEW_RUNTIME_PASS",
+    "READY_FOR_EXPLICIT_CHactivo_V2_PRODUCTION_DEPLOY_AUTHORIZATION",
+    "R2_5_STAGE_B_CALLER_MIGRATION_DEPLOYED",
+    "R2_5_STAGE_B_RUNTIME_PASS",
+    "READY_FOR_R2_5_STAGE_C_PREPARATION",
+    "R2_5_COMPLETE",
+    "PRODUCTION_READY"
+  ]
+}

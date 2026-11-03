@@ -1,0 +1,368 @@
+{
+  "packet": "CHACTIVO_V2_R2_3_NOTIFICATION_IDENTITY_PREFLIGHT",
+  "project": "CHACTIVO_V2",
+  "lane": "NOTIFICATION_IDENTITY",
+  "phase": "R2",
+  "mode": "STRICT_READ_ONLY_PARALLEL_REVIEW",
+  "owner": "Daniel",
+  "produced_at": "2026-10-22T23:52:00Z",
+  "state": "R2_3_REVIEW_COMPLETE",
+  "design_state": "R2_3_DESIGN_READY_FOR_POST_R2_2_REVIEW",
+
+  "target": {
+    "supabase_ref": "uvggszuvxdrdbaaedqyr",
+    "confirmed_by": "GET /v1/projects/uvggszuvxdrdbaaedqyr",
+    "observed_id": "uvggszuvxdrdbaaedqyr",
+    "observed_ref": "uvggszuvxdrdbaaedqyr",
+    "project_status": "ACTIVE_HEALTHY",
+    "database": "postgres",
+    "server_version_num": "170006",
+    "session_user": "supabase_read_only_user",
+    "current_user": "supabase_read_only_user",
+    "transaction_read_only": "on",
+    "isolation": "read committed",
+    "endpoint": "POST /v1/projects/{ref}/database/query/read-only",
+    "authentication_source": "existing Supabase CLI default profile / native credential store",
+    "credential_exported": false,
+    "credential_enumeration": false,
+    "roles_created": 0,
+    "tls_verified": true,
+    "redirects_allowed": false
+  },
+
+  "capture_receipts": [
+    {
+      "id": "R2_3_MAIN",
+      "captured_at": "2026-10-22T23:45:36.410031+00:00",
+      "http_status": 201,
+      "response_bytes": 102419,
+      "sql_sha256": "569a41383cd48fba1f713a468406478714c41bfed62b814a3fc6d415e4e2ed0b",
+      "request_sha256": "ccf2ca101ba59220c6f7997ec5c6e6cb504a26011ef39b7cf56f82c981f97657",
+      "response_sha256": "59d53aa5ef429d33c46355f480b8c0e70848a9e3ee05271c3e8adf2f4a7933c7",
+      "cf_ray": "a4ec6069085a6339-SCL",
+      "scope": [
+        "public.notifications",
+        "public.profile_private_settings",
+        "public.users",
+        "public.profiles",
+        "auth.users"
+      ],
+      "catalog_objects": "columns, defaults, constraints, indexes, triggers, RLS flags, policies, table privileges, column privileges, target function definitions, function existence, notification-referencing function list, aggregate counts",
+      "business_rows_read": 0,
+      "sql_mutations": 0
+    },
+    {
+      "id": "R2_3_SUPPLEMENT",
+      "captured_at": "2026-10-22T23:48:44.061989+00:00",
+      "http_status": 201,
+      "response_bytes": 8400,
+      "sql_sha256": "4140ef4bad7b754652406b2e86336ec3f83864cec9d80262f3524aef2a0325c7",
+      "request_sha256": "581b3190255e4cb1975bfe37adf9850091fb39a5a7acb109d89562fbd7565d52",
+      "response_sha256": "1703f1c9432e4677cba9bd556c2aadef308ea9f0aab69f68089068a814cdc0b8",
+      "cf_ray": "a4ec64fe1e59408a-SCL",
+      "scope": [
+        "public.user_preferences",
+        "public.audit_events",
+        "public.reports",
+        "public.is_admin_user (existence)"
+      ],
+      "reason": "Verify whether producers/readers can rely on preference, audit, or admin helper surfaces referenced by the never-applied notifications migration.",
+      "business_rows_read": 0,
+      "sql_mutations": 0
+    }
+  ],
+
+  "notifications": {
+    "schema": "public",
+    "name": "notifications",
+    "oid": "17529",
+    "kind": "r",
+    "owner": "postgres",
+    "rls": true,
+    "force_rls": false,
+    "acl": [
+      "postgres=arwdDxtm/postgres",
+      "anon=rwdDxtm/postgres",
+      "authenticated=rwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "comment": null,
+    "columns": [
+      {"num": 1, "name": "id", "type": "uuid", "not_null": true, "default": "gen_random_uuid()"},
+      {"num": 2, "name": "user_id", "type": "uuid", "not_null": false, "default": null},
+      {"num": 3, "name": "title", "type": "text", "not_null": true, "default": null},
+      {"num": 4, "name": "message", "type": "text", "not_null": true, "default": null},
+      {"num": 5, "name": "type", "type": "text", "not_null": false, "default": "'info'::text"},
+      {"num": 6, "name": "read", "type": "boolean", "not_null": false, "default": "false"},
+      {"num": 7, "name": "created_at", "type": "timestamp with time zone", "not_null": false, "default": "now()"},
+      {"num": 8, "name": "actor_id", "type": "uuid", "not_null": false, "default": null},
+      {"num": 9, "name": "notification_type", "type": "text", "not_null": false, "default": "'system'::text"},
+      {"num": 10, "name": "body", "type": "text", "not_null": false, "default": "''::text"},
+      {"num": 11, "name": "resource_type", "type": "text", "not_null": false, "default": null},
+      {"num": 12, "name": "resource_id", "type": "uuid", "not_null": false, "default": null},
+      {"num": 13, "name": "is_read", "type": "boolean", "not_null": false, "default": "false"}
+    ],
+    "constraints": [
+      {"name": "notifications_pkey", "type": "p", "definition": "PRIMARY KEY (id)", "referenced_schema": null, "referenced_table": null},
+      {"name": "notifications_user_id_fkey", "type": "f", "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE", "referenced_schema": "public", "referenced_table": "users"}
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)",
+      "CREATE INDEX idx_notifications_user_read ON public.notifications USING btree (user_id, read)",
+      "CREATE INDEX notifications_user_unread_idx ON public.notifications USING btree (user_id, is_read, created_at DESC)"
+    ],
+    "triggers": [
+      {"name": "RI_ConstraintTrigger_c_17543", "enabled": "O", "internal": true, "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17543\" AFTER INSERT ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"},
+      {"name": "RI_ConstraintTrigger_c_17544", "enabled": "O", "internal": true, "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17544\" AFTER UPDATE ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"}
+    ],
+    "non_internal_triggers": 0,
+    "policies": [
+      {"oid": "17556", "name": "Users can read own notifications", "command": "r", "permissive": true, "roles": ["PUBLIC"], "using": "(auth.uid() = user_id)", "check": null},
+      {"oid": "17558", "name": "Users can update own notifications", "command": "w", "permissive": true, "roles": ["PUBLIC"], "using": "(auth.uid() = user_id)", "check": null},
+      {"oid": "18477", "name": "notifications_own_read", "command": "r", "permissive": true, "roles": ["authenticated"], "using": "(user_id = auth.uid())", "check": null},
+      {"oid": "18478", "name": "notifications_own_update", "command": "w", "permissive": true, "roles": ["authenticated"], "using": "(user_id = auth.uid())", "check": "(user_id = auth.uid())"},
+      {"oid": "18479", "name": "notifications_own_delete", "command": "d", "permissive": true, "roles": ["authenticated"], "using": "(user_id = auth.uid())", "check": null},
+      {"oid": "25812", "name": "notifications_owner_select", "command": "r", "permissive": true, "roles": ["authenticated"], "using": "(user_id = auth.uid())", "check": null},
+      {"oid": "25813", "name": "notifications_owner_update", "command": "w", "permissive": true, "roles": ["authenticated"], "using": "(user_id = auth.uid())", "check": "(user_id = auth.uid())"}
+    ],
+    "policy_summary": {
+      "total": 7,
+      "select_policies": 3,
+      "update_policies": 3,
+      "delete_policies": 1,
+      "insert_policies": 0,
+      "insert_reachable_by_client": false,
+      "broadest_update_policy": "Users can update own notifications (role PUBLIC, USING only, no WITH CHECK)"
+    },
+    "effective_table_privileges": {
+      "anon": {"SELECT": true, "INSERT": false, "UPDATE": true, "DELETE": true, "TRUNCATE": true, "REFERENCES": true, "TRIGGER": true, "MAINTAIN": true},
+      "authenticated": {"SELECT": true, "INSERT": false, "UPDATE": true, "DELETE": true, "TRUNCATE": true, "REFERENCES": true, "TRIGGER": true, "MAINTAIN": true},
+      "service_role": {"SELECT": true, "INSERT": true, "UPDATE": true, "DELETE": true, "TRUNCATE": true, "REFERENCES": true, "TRIGGER": true, "MAINTAIN": true},
+      "postgres": {"SELECT": true, "INSERT": true, "UPDATE": true, "DELETE": true, "TRUNCATE": true, "REFERENCES": true, "TRIGGER": true, "MAINTAIN": true}
+    },
+    "column_privileges": {
+      "anon": {"SELECT": "all 13 columns", "INSERT": "none", "UPDATE": "all 13 columns", "REFERENCES": "all 13 columns"},
+      "authenticated": {"SELECT": "all 13 columns", "INSERT": "none", "UPDATE": "all 13 columns", "REFERENCES": "all 13 columns"},
+      "service_role": {"SELECT": "all 13 columns", "INSERT": "all 13 columns", "UPDATE": "all 13 columns", "REFERENCES": "all 13 columns"}
+    }
+  },
+
+  "identity_tables": {
+    "public.users": {
+      "oid": "17485",
+      "rls": true,
+      "force_rls": false,
+      "acl": ["postgres=arwdDxtm/postgres", "service_role=arwdDxtm/postgres"],
+      "columns": ["id", "email", "username", "avatar", "role", "is_premium", "verified", "created_at", "updated_at"],
+      "constraints": ["PRIMARY KEY (id)", "UNIQUE (email)"],
+      "policies": [],
+      "row_count": 0,
+      "containment_state": "R2_PUBLIC_USERS_P0 CLOSED — anon/authenticated: all privileges false; 0 policies; service_role retained",
+      "writable_by": ["postgres", "service_role"]
+    },
+    "public.profiles": {
+      "oid": "17608",
+      "rls": true,
+      "force_rls": false,
+      "columns": ["id", "username", "display_name", "avatar_url", "pronouns", "age_range", "profile_role", "city", "comuna", "intention", "availability", "bio", "interests", "is_guest", "verified_state", "is_active", "last_seen_at", "created_at", "updated_at", "is_premium", "verified", "role", "profile_visible"],
+      "constraints": [
+        "PRIMARY KEY (id)",
+        "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "CHECK username length 2..40",
+        "CHECK bio null or <= 500",
+        "CHECK verified_state in (none,email,photo_reviewed,moderator,ai_assistant)",
+        "CHECK role in (user,moderator,admin)"
+      ],
+      "policies": [
+        {"name": "profiles_public_read", "command": "r", "roles": ["anon", "authenticated"], "using": "(is_active = true)"},
+        {"name": "profiles_insert_own", "command": "a", "roles": ["authenticated"], "check": "(id = auth.uid())"},
+        {"name": "profiles_update_own", "command": "w", "roles": ["authenticated"], "using": "(id = auth.uid())", "check": "(id = auth.uid())"}
+      ],
+      "row_count": 4
+    },
+    "auth.users": {
+      "oid": "16499",
+      "rls": true,
+      "force_rls": false,
+      "acl": ["supabase_auth_admin=arwdDxtm/supabase_auth_admin", "dashboard_user=arwdDxtm/supabase_auth_admin", "postgres=ar*wdDxtm/supabase_auth_admin"],
+      "policies": [],
+      "row_count": 4,
+      "client_privileges": "anon/authenticated: none",
+      "trigger": "on_auth_user_created_profile AFTER INSERT ... EXECUTE FUNCTION public.handle_new_user_profile()"
+    },
+    "public.profile_private_settings": {
+      "oid": "17632",
+      "rls": true,
+      "force_rls": false,
+      "columns": ["user_id", "birth_year", "age_gate_accepted", "age_gate_accepted_at", "community_policy_accepted", "community_policy_version", "email_notifications", "push_notifications", "location_enabled", "created_at", "updated_at"],
+      "constraints": [
+        "PRIMARY KEY (user_id)",
+        "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "CHECK birth_year null or 1900..current year"
+      ],
+      "policies": [
+        {"name": "profile_private_settings_own_read", "command": "r", "roles": ["authenticated"], "using": "(user_id = auth.uid())"},
+        {"name": "profile_private_settings_own_insert", "command": "a", "roles": ["authenticated"], "check": "(user_id = auth.uid())"},
+        {"name": "profile_private_settings_own_update", "command": "w", "roles": ["authenticated"], "using": "(user_id = auth.uid())", "check": "(user_id = auth.uid())"}
+      ],
+      "row_count": 0,
+      "notification_preference_columns": {
+        "email_notifications": {"type": "boolean", "default": "true"},
+        "push_notifications": {"type": "boolean", "default": "false"},
+        "location_enabled": {"type": "boolean", "default": "false"}
+      }
+    }
+  },
+
+  "counts": {
+    "notifications_total": 0,
+    "notifications_user_id_null": 0,
+    "notifications_user_id_not_in_public_users": 0,
+    "notifications_user_id_not_in_profiles": 0,
+    "notifications_user_id_not_in_auth_users": 0,
+    "notifications_read_null": 0,
+    "notifications_is_read_null": 0,
+    "notifications_read_is_read_diverge": 0,
+    "notifications_read_true": 0,
+    "notifications_is_read_true": 0,
+    "notifications_message_null": 0,
+    "notifications_body_null": 0,
+    "notifications_message_body_diverge": 0,
+    "notifications_message_empty": 0,
+    "notifications_body_empty": 0,
+    "public_users_total": 0,
+    "profiles_total": 4,
+    "auth_users_total": 4,
+    "profile_private_settings_total": 0,
+    "auth_users_missing_from_public_users": 4,
+    "auth_users_missing_from_profiles": 0,
+    "profiles_missing_from_auth_users": 0,
+    "profile_private_settings_missing_from_auth_users": 0,
+    "user_preferences_total": 0,
+    "audit_events_total": 0,
+    "reports_total": 0
+  },
+
+  "counts_reading": {
+    "notifications_total": "The table is empty. Zero divergence counts are vacuous, not proof of health.",
+    "auth_users_missing_from_public_users": "All 4 live accounts are absent from public.users. The legacy mirror is not a recipient population.",
+    "auth_users_missing_from_profiles": "0 — the canonical projection is complete today."
+  },
+
+  "function_existence": {
+    "create_system_notification": false,
+    "admin_broadcast_system_notification": false,
+    "notification_preferences_table": false,
+    "is_admin_user": false
+  },
+
+  "trusted_producers": {
+    "send_private_request": {
+      "oid": "captured",
+      "identity_arguments": "target_user_id uuid, request_message text",
+      "language": "plpgsql",
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public, auth, pg_temp"],
+      "client_execute": {"anon": true, "authenticated": true, "service_role": true},
+      "notification_insert_columns": ["user_id", "actor_id", "type", "title", "message", "resource_type", "resource_id", "is_read"],
+      "notification_recipient": "target_user_id (validated to exist in public.profiles)",
+      "notification_actor": "auth.uid()",
+      "writes_legacy_read": false,
+      "writes_body": false,
+      "writes_notification_type": false
+    },
+    "respond_private_request": {
+      "identity_arguments": "target_request_id uuid, accept_request boolean",
+      "language": "plpgsql",
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public, auth, pg_temp"],
+      "client_execute": {"anon": true, "authenticated": true, "service_role": true},
+      "notification_insert_columns": ["user_id", "actor_id", "type", "title", "message", "resource_type", "resource_id", "is_read"],
+      "notification_recipient": "request_row.from_user_id",
+      "notification_actor": "auth.uid()",
+      "writes_legacy_read": false,
+      "writes_body": false,
+      "writes_notification_type": false
+    },
+    "send_private_message": {
+      "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb",
+      "language": "plpgsql",
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public, auth, pg_temp"],
+      "client_execute": {"anon": true, "authenticated": true, "service_role": true},
+      "notification_insert_columns": ["user_id", "actor_id", "type", "title", "message", "resource_type", "resource_id", "is_read"],
+      "notification_recipient": "conversation_members.user_id where left_at is null and user_id <> actor",
+      "notification_actor": "auth.uid()",
+      "writes_legacy_read": false,
+      "writes_body": false,
+      "writes_notification_type": false
+    },
+    "handle_new_user_profile": {
+      "identity_arguments": "",
+      "language": "plpgsql",
+      "security_definer": true,
+      "owner": "postgres",
+      "config": ["search_path=public"],
+      "client_execute": {"anon": true, "authenticated": true, "service_role": true},
+      "writes_table": "public.profiles",
+      "writes_public_users": false,
+      "relevance": "Proves the canonical projection is produced by auth.users inserts, not by public.users."
+    }
+  },
+
+  "notification_referencing_functions": [
+    {"schema": "public", "name": "respond_private_request", "security_definer": true, "owner": "postgres"},
+    {"schema": "public", "name": "send_private_message", "security_definer": true, "owner": "postgres"},
+    {"schema": "public", "name": "send_private_request", "security_definer": true, "owner": "postgres"}
+  ],
+  "notification_referencing_function_count": 3,
+  "excluded_from_inventory": {
+    "public.is_conversation_member": "Excluded by packet collision rule (owned by Cleaner / R2_2). Not inspected, not modified, not designed against."
+  },
+
+  "supplement_facts": {
+    "public.user_preferences": {
+      "columns": ["user_id", "theme", "language", "hidden_from_discovery", "show_online_status", "allow_private_requests", "created_at", "updated_at"],
+      "policies": [{"name": "user_preferences_own_all", "command": "*", "roles": ["authenticated"]}],
+      "has_preferences_jsonb": false,
+      "row_count": 0
+    },
+    "public.audit_events": {
+      "columns": ["id", "actor_id", "event_name", "resource_type", "resource_id", "metadata", "created_at"],
+      "has_event_type": false,
+      "has_entity_type": false,
+      "row_count": 0
+    },
+    "public.reports": {
+      "columns": ["id", "reporter_id", "target_user_id", "target_message_id", "target_private_message_id", "target_opin_post_id", "target_opin_comment_id", "category", "details", "status", "moderator_notes", "created_at", "updated_at"],
+      "policies": ["reports_own_read (r, authenticated)", "reports_auth_insert (a, authenticated)"],
+      "row_count": 0
+    }
+  },
+
+  "limitations": [
+    "Snapshot at 2026-10-22T23:45:36Z and 2026-10-22T23:48:44Z. This is not a continuous drift certification.",
+    "Aggregate counts only; no business rows were read.",
+    "No RPC was invoked. All producer behavior is derived from pg_get_functiondef plus catalog.",
+    "Client callers are classified from repository source; runtime reachability depends on isSupabaseAuthEnabled() in the deployed bundle, which this read-only lane did not evaluate.",
+    "The empty notifications table makes every divergence counter trivially zero. Duplicate-field and identity risk is established structurally, not by data.",
+    "public.is_conversation_member and all conversation/membership/private-message policies were excluded per collision rule; their state is unknown to this lane by design."
+  ],
+
+  "forbidden_actions_assertion": {
+    "production_mutation": "none",
+    "sql_apply": "none",
+    "notification_policy_mutation": "none",
+    "r2_1_changes": "none",
+    "public_users_changes": "none",
+    "r2_2_surfaces_touched": "none",
+    "r2_4_implementation": "none",
+    "r2_5_implementation": "none",
+    "frontend_changes": "none",
+    "git_commit": "none",
+    "git_push": "none"
+  }
+}

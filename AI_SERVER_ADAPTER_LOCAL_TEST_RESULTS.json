@@ -1,0 +1,40 @@
+{
+  "task": "CHACTIVO_V2_AI_SERVER_ADAPTER_AND_CLEAN_DEPLOYMENT_PREFLIGHT",
+  "suite": "tests/ai-server-adapter.local.test.js",
+  "runner": "vitest 1.6.1",
+  "command": "npx vitest run tests/ai-server-adapter.local.test.js tests/safety-and-local-services.test.js",
+  "executed_at": "2026-10-22T22:41:14Z",
+  "environment": { "node": "v24.21.0", "network_provider_calls": 0, "providers_mocked": true, "real_credentials_used": false },
+  "result": { "test_files_passed": 2, "tests_passed": 19, "tests_failed": 0, "exit_code": 0, "duration_seconds": 3.87 },
+  "required_test_coverage": [
+    { "requirement": "endpoint rejects unauthenticated request", "test": "rejects unauthenticated requests with 401 and does not call any provider", "status": "PASS", "assertion": "HTTP 401 + zero provider calls + audit log entry" },
+    { "requirement": "authenticated bounded request accepted with mocked provider", "test": "accepts an authenticated bounded request with a mocked provider", "status": "PASS", "assertion": "HTTP 200, decision allow, provider deepseek, body text absent from logs" },
+    { "requirement": "malformed payload rejected", "test": "rejects malformed payloads with 400 and specific reason codes", "status": "PASS", "assertion": "7 cases: invalid_json, body_not_object, unknown_field, text_empty, invalid_context_type, invalid_client_request_id, text_not_string" },
+    { "requirement": "oversized payload rejected", "test": "rejects oversized text and oversized bodies", "status": "PASS", "assertion": "400 text_too_long + 413 payload_too_large, no provider call" },
+    { "requirement": "rate limit enforced", "test": "enforces the rate limit with 429 and Retry-After", "status": "PASS", "assertion": "third call 429 with Retry-After > 0; window reset restores 200" },
+    { "requirement": "provider timeout handled", "test": "handles provider timeout safely without leaking provider bodies or secrets", "status": "PASS", "assertion": "review_required, degraded true, provider_used null" },
+    { "requirement": "provider 429 handled", "test": "handles provider 429 safely without leaking provider bodies or secrets", "status": "PASS", "assertion": "same degraded contract" },
+    { "requirement": "provider 5xx handled", "test": "handles provider 5xx safely without leaking provider bodies or secrets", "status": "PASS", "assertion": "same degraded contract" },
+    { "requirement": "provider 401 handled", "test": "handles provider 401 safely without leaking provider bodies or secrets", "status": "PASS", "assertion": "same degraded contract" },
+    { "requirement": "malformed provider response handled", "test": "handles provider malformed safely without leaking provider bodies or secrets", "status": "PASS", "assertion": "same degraded contract" },
+    { "requirement": "fallback behaviour deterministic", "test": "falls back from DeepSeek to OpenAI and reports the provider used", "status": "PASS", "assertion": "deepseek 500 -> openai block/harassment, exactly 2 calls in order" },
+    { "requirement": "all providers unavailable matches approved degradation", "test": "returns review_required when credentials are absent (no network call)", "status": "PASS", "assertion": "review_required + degraded + no fetch" },
+    { "requirement": "response schema normalization", "test": "normalizes an allow decision to reason_code none and a block to an allowlisted code", "status": "PASS", "assertion": "allow->none; unknown code->other" },
+    { "requirement": "no provider detail/stack leak", "test": "never returns provider error details or stack traces to the caller", "status": "PASS", "assertion": "response has exactly the 5 allowed fields" },
+    { "requirement": "non-POST rejected", "test": "rejects non-POST methods", "status": "PASS", "assertion": "HTTP 405" }
+  ],
+  "static_client_assertions": [
+    { "requirement": "browser bundle contains no provider secret", "where": "AI_BUILD_SECURITY_GATE_RESULTS.json", "status": "PASS" },
+    { "requirement": "browser bundle contains no direct OpenAI endpoint", "where": "AI_BUILD_SECURITY_GATE_RESULTS.json", "status": "PASS" },
+    { "requirement": "browser bundle contains no direct DeepSeek endpoint", "where": "AI_BUILD_SECURITY_GATE_RESULTS.json", "status": "PASS" },
+    { "requirement": "no provider Authorization Bearer construction", "where": "AI_BUILD_SECURITY_GATE_RESULTS.json", "status": "PASS (no provider domain present; the only Bearer constructions are Firebase/Supabase internal)" },
+    { "requirement": "no service_role JWT in any chunk", "where": "AI_BUILD_SECURITY_GATE_RESULTS.json", "status": "PASS (decoded JWT roles in dist: anon only)" }
+  ],
+  "regression_check": { "suite": "tests/safety-and-local-services.test.js", "tests": 4, "status": "PASS" },
+  "side_effects": ["vitest loads vite.config.js, which regenerates public/version.json (generated artifact, no secret)"],
+  "not_covered_locally": [
+    "Deno runtime execution of index.ts (requires Supabase CLI + runtime; deferred to preview)",
+    "Real provider contract and latency (deferred; no provider calls allowed)",
+    "Supabase session availability in production identity flow"
+  ]
+}

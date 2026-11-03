@@ -1,0 +1,52 @@
+{
+  "stage": "R2_5_STAGE_B4",
+  "mode": "LOCAL_TEST_RUN",
+  "result": "PASS",
+  "vitest": {
+    "command": "npx vitest run tests/safety-and-local-services.test.js tests/firestore.rules.static.test.js tests/avatar-and-media-contract.test.js tests/cards-service-contract.test.js tests/supabase-migration-contract.test.js tests/public-surface-contract.test.js tests/backend-configuration-contract.test.js tests/r25-stage-b4-local-e2e.test.js tests/r25-stage-b4-caller-migration-contract.test.js",
+    "testFiles": 9,
+    "passedFiles": 9,
+    "tests": 82,
+    "passed": 82,
+    "failed": 0,
+    "durationMs": 2470,
+    "includes": {
+      "baseline": [
+        "tests/safety-and-local-services.test.js",
+        "tests/firestore.rules.static.test.js",
+        "tests/avatar-and-media-contract.test.js",
+        "tests/cards-service-contract.test.js",
+        "tests/supabase-migration-contract.test.js",
+        "tests/public-surface-contract.test.js",
+        "tests/backend-configuration-contract.test.js"
+      ],
+      "new": [
+        "tests/r25-stage-b4-local-e2e.test.js",
+        "tests/r25-stage-b4-caller-migration-contract.test.js"
+      ]
+    }
+  },
+  "nodeTest": {
+    "command": "node --test tests/r25-stage-b4-contract.test.js tests/r25-safe-polling-registry.test.js",
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "durationMs": 3920,
+    "covers": [
+      "safe top exposes derived state only",
+      "historical blocked author is unavailable",
+      "polling cleans up",
+      "shared registry keeps one timer per key and reuses the snapshot",
+      "a slow load never overlaps the next tick",
+      "unsubscribe is idempotent and stops subsequent loads",
+      "errors reach the error listener without killing the poller",
+      "safe presence list keeps the strongest state per user"
+    ]
+  },
+  "totals": {
+    "tests": 90,
+    "passed": 90,
+    "failed": 0
+  },
+  "productionTouched": false
+}

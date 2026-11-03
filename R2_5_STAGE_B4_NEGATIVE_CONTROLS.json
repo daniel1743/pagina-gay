@@ -1,0 +1,94 @@
+{
+  "stage": "R2_5_STAGE_B4",
+  "mode": "LOCAL_NEGATIVE_CONTROLS",
+  "generatedAt": "2026-10-24T14:44:47.663Z",
+  "controls": [
+    {
+      "control": "nc1-raw-columns-stripped-from-safe-response",
+      "status": "PASS",
+      "evidence": {
+        "leaked": [],
+        "topRow": {
+          "id": "peer-1",
+          "userId": "peer-1",
+          "username": "Ana",
+          "avatar": "a.png",
+          "city": "Santiago",
+          "messagesCount": 5,
+          "activityScore": 5,
+          "presenceState": "ACTIVE_NOW",
+          "isActive": true
+        },
+        "presenceRow": {
+          "userId": "peer-1",
+          "state": "ACTIVE_NOW"
+        }
+      }
+    },
+    {
+      "control": "nc2-rpc-failure-fails-closed-without-raw-fallback",
+      "status": "PASS",
+      "evidence": {
+        "rawAccess": 0,
+        "author": {
+          "id": "peer-1",
+          "name": "Usuario no disponible",
+          "avatar": null,
+          "available": false
+        }
+      }
+    },
+    {
+      "control": "nc3-hidden-author-placeholder-without-presence",
+      "status": "PASS",
+      "evidence": {
+        "author": {
+          "id": "blocked-1",
+          "name": "Usuario no disponible",
+          "avatar": null,
+          "available": false
+        },
+        "presenceCalls": 0
+      }
+    },
+    {
+      "control": "nc4-unauthenticated-viewer-gets-nothing",
+      "status": "PASS",
+      "evidence": {
+        "top": 0,
+        "presence": 0,
+        "calls": 0
+      }
+    },
+    {
+      "control": "nc5-unknown-presence-degrades-to-no-status",
+      "status": "PASS",
+      "evidence": {
+        "state": "NO_STATUS"
+      }
+    },
+    {
+      "control": "nc6-no-raw-realtime-subscription",
+      "status": "PASS",
+      "evidence": {
+        "violations": []
+      }
+    },
+    {
+      "control": "nc7-sql-level-controls-from-parity-harness",
+      "status": "PASS",
+      "evidence": {
+        "missing": [],
+        "anonExecute": false,
+        "verdict": "PARITY_PASS"
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "verdict": "NEGATIVE_CONTROLS_PASS"
+  },
+  "productionTouched": false
+}

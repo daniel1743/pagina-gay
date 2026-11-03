@@ -1,0 +1,106 @@
+{
+  "id": "CH01_B01_RLS_HOTFIX_EXPECTED_DELTA",
+  "version": "1.0",
+  "project": "CHACTIVO",
+  "front": "CH-01",
+  "phase": "B01-RLS-HOTFIX-PREP",
+  "projectRef": "uvggszuvxdrdbaaedqyr",
+  "baseline": {
+    "file": "CH01_A52_POST_STEP2_MANIFEST.json",
+    "sha256": "CBFB8E48FB912CD596A25B6B6A7EE7074BE47C37EAA3BA20FA93E2C6047DBC0C",
+    "capturedAt": "2026-10-20T11:54:01.10862-03:00",
+    "capturePhase": "post_step2"
+  },
+  "expectedChangedSections": {
+    "functions": {
+      "count": 1,
+      "objects": [
+        {
+          "object": "public.is_conversation_member(uuid, uuid)",
+          "identityArguments": "uuid, uuid",
+          "owner": "postgres",
+          "before": {
+            "securityMode": "invoker",
+            "searchPath": "public",
+            "bodySha256": "04115580A13C829BF36CCC0E538C76E5617367011DB4ADC8E2F5F534984C44B6",
+            "executeGrantees": ["PUBLIC", "anon", "authenticated", "postgres", "service_role"]
+          },
+          "after": {
+            "securityMode": "definer",
+            "searchPath": "public, pg_temp",
+            "bodySha256": "CFF13AB3741A8282F35A18527141F672A4A417E83DBD95339AFC365BE538F6FE",
+            "executeGrantees": ["authenticated", "postgres", "service_role"]
+          },
+          "changedAttributes": ["prosecdef", "proconfig", "prosrc", "proacl"]
+        }
+      ]
+    }
+  },
+  "expectedUnchangedSections": {
+    "tables": { "expectedDifferences": 0, "baselineObjects": 1 },
+    "columns": { "expectedDifferences": 0, "baselineObjects": 30 },
+    "constraints": { "expectedDifferences": 0, "baselineObjects": 3 },
+    "indexes": { "expectedDifferences": 0, "baselineObjects": 10 },
+    "policies": { "expectedDifferences": 0, "baselineObjects": 21, "note": "the hotfix must not touch any policy" },
+    "rls": { "expectedDifferences": 0, "baselineObjects": 8 },
+    "realtime": { "expectedDifferences": 0, "baselineObjects": 6 },
+    "tableGrants": { "expectedDifferences": 0, "baselineObjects": 4 },
+    "triggers": { "expectedDifferences": 0, "baselineObjects": 1 }
+  },
+  "expectedTotals": {
+    "changedObjects": 1,
+    "unexpectedDifferences": 0,
+    "policyChanges": 0,
+    "tableGrantChanges": 0,
+    "tableChanges": 0,
+    "dataRows": 0,
+    "storageObjects": 0
+  },
+  "outOfScopeObjectsThatMustNotChange": [
+    "public.is_conversation_member(p_conversation_id uuid) — legacy overload",
+    "public.send_private_message(uuid,text,text,text,text,text,text,integer,jsonb)",
+    "public.get_or_create_direct_conversation(uuid)",
+    "public.mark_private_message_receipts(uuid,uuid[],boolean)",
+    "public.mark_private_conversation_read(uuid)",
+    "public.send_private_request(uuid,text)",
+    "public.respond_private_request(uuid,boolean)"
+  ],
+  "postApplyVerification": {
+    "readOnlyChecks": [
+      "select prosecdef, proconfig from pg_proc where oid = 'public.is_conversation_member(uuid,uuid)'::regprocedure  -- expect true / {search_path=public, pg_temp}",
+      "select has_function_privilege('anon', 'public.is_conversation_member(uuid,uuid)', 'EXECUTE')  -- expect false",
+      "select has_function_privilege('authenticated', 'public.is_conversation_member(uuid,uuid)', 'EXECUTE')  -- expect true",
+      "select has_function_privilege('service_role', 'public.is_conversation_member(uuid,uuid)', 'EXECUTE')  -- expect true",
+      "select count(*) from pg_policies where schemaname = 'public'  -- expect unchanged (21 in delta scope)",
+      "scripts/ch01-a52-post-verify.mjs --expected-ref=uvggszuvxdrdbaaedqyr  -- expect VERIFIED_READ_ONLY, 45/45"
+    ],
+    "manifestComparison": "compare-manifest --expected=CH01_A52_POST_STEP2_MANIFEST.json --actual=<post_apply_capture>  -- expect exactly 1 function diff and 0 elsewhere",
+    "stopIf": [
+      "any policy/rls/tableGrants/trigger difference",
+      "more than one function difference",
+      "post-verify regression",
+      "function body differs from CH01_B01_RLS_RECURSION_HOTFIX.sql"
+    ]
+  },
+  "rollbackExpectation": {
+    "file": "CH01_B01_RLS_RECURSION_HOTFIX_ROLLBACK.sql",
+    "sha256": "A8C76FD0644C9BC01FF5D88348A13E74BB49C41D55C87DE38B5B90D75EFA4FD7",
+    "restores": {
+      "securityMode": "invoker",
+      "searchPath": "public",
+      "bodySha256": "04115580A13C829BF36CCC0E538C76E5617367011DB4ADC8E2F5F534984C44B6",
+      "executeGrantees": ["PUBLIC", "anon", "authenticated", "postgres", "service_role"]
+    },
+    "expectedDiffAfterRollback": 0
+  },
+  "localCertification": {
+    "engine": "PostgreSQL 17.11",
+    "preHotfixRecursionReproduced": true,
+    "postHotfixProbes": "4/4 PASS",
+    "antiOracle": "PASS",
+    "anonExecuteRevoked": "PASS",
+    "policyChanges": 0,
+    "rollbackFingerprintRestored": true
+  },
+  "remoteMutations": 0
+}

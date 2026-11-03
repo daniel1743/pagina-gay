@@ -1,0 +1,8 @@
+{
+  "status": "LOCAL_E2E_QA_NOT_EXECUTED",
+  "production_mutations": 0,
+  "safe_surface_sql": "DESIGN_ONLY",
+  "caller_adapters": "DESIGN_ONLY",
+  "required_cases": ["profile visibility", "mutual block", "derived presence", "historical chat", "R2 regressions"],
+  "reason": "Throwaway harness surfaces and adapter migration require execution in a dedicated local cluster; no production data or Auth transport used"
+}

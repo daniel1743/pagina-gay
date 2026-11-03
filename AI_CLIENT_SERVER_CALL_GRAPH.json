@@ -1,0 +1,151 @@
+{
+  "task": "CHACTIVO_V2_DEPLOYED_AI_CREDENTIAL_CONTAINMENT_REVIEW",
+  "artifact": "AI_CLIENT_SERVER_CALL_GRAPH",
+  "owner": "Daniel",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "method": "Static analysis of the live public bundle (fetched unauthenticated, hashed), of every referenced public JS chunk, of local repository source, of git history and of the Supabase/Firebase function inventory. Vercel was consulted read-only (names/metadata only). No provider request was made and no browser runtime was executed.",
+  "reporting_rule": "No secret value is present in this file. Credentials are identified only by SHA-256.",
+  "observed_deployment": {
+    "origin": "https://chactivo.com",
+    "primary_asset": "https://chactivo.com/assets/index-bc764c90.js",
+    "primary_asset_sha256": "4504e61582c49df87d7839b5bbda3ecd9cc3c2a0069990dc133e80450fab47be",
+    "primary_asset_bytes": 1668196,
+    "secondary_asset": "https://chactivo.com/assets/AdminPage-4fc558c7.js",
+    "secondary_asset_sha256": "f5ca3350a3fc0d04a749dcd7ea6deca13aa08601cc5a1f0220374f8aa379fb4b",
+    "secondary_asset_bytes": 686905,
+    "http_status_unauthenticated": 200,
+    "source_maps": "absent (404/403, no sourceMappingURL)",
+    "version_json": "buildDate 2026-08-28T03:34:50.782Z, gitHash unknown",
+    "vercel_deployment": {
+      "id": "dpl_Bco8wHbMJrLudAuQTf6UVUm8w95Z",
+      "created_at": "2026-08-28T03:34:38.938Z",
+      "target": "production",
+      "aliases": ["chactivo.com", "www.chactivo.com", "pagina-gay.vercel.app"],
+      "git_metadata": "absent",
+      "created_by": "CLI user jesslol1743-8242"
+    }
+  },
+  "nodes": [
+    {
+      "id": "browser_app",
+      "kind": "client",
+      "label": "Chactivo SPA running in the visitor browser",
+      "trust": "UNTRUSTED",
+      "secrets_embedded": ["OpenAI (164 chars)", "DeepSeek (35 chars, in 2 assets)", "Firebase Web API key (public by design)", "Supabase anon JWT (public by design)"]
+    },
+    {
+      "id": "moderation_chain",
+      "kind": "client_module",
+      "label": "Browser moderation chain (evaluateMessage -> provider fallbacks) in index-bc764c90.js",
+      "trust": "UNTRUSTED",
+      "evidence": "minified helper dv(url, key, model, messages) invoked three times in sequence"
+    },
+    {
+      "id": "admin_assistant",
+      "kind": "client_module",
+      "label": "Admin page AI assistant in AdminPage-4fc558c7.js",
+      "trust": "UNTRUSTED",
+      "evidence": "independent module literals for key (YD), model (XD) and provider URL; fetch with Authorization: Bearer ${DEEPSEEK_API_KEY}",
+      "source": "src/services/chactivoAssistantService.js @ 66256f3b^"
+    },
+    { "id": "openai_api", "kind": "provider", "label": "api.openai.com", "auth": "Authorization: Bearer <key> built in browser" },
+    { "id": "deepseek_api", "kind": "provider", "label": "api.deepseek.com", "auth": "Authorization: Bearer <key> built in browser, from two independent modules" },
+    { "id": "dashscope_api", "kind": "provider", "label": "dashscope.aliyuncs.com (compatible-mode)", "auth": "key constant empty at build; call short-circuited" },
+    { "id": "supabase_edge", "kind": "server", "label": "Supabase Edge Function exchange-firebase-token (only deployed function)", "ai_capability": "NONE" },
+    { "id": "firebase_functions", "kind": "server", "label": "functions/index.js (Firebase Functions bundle, 120966 bytes)", "ai_capability": "NONE (no provider references)" },
+    { "id": "supabase_db", "kind": "server", "label": "Supabase project uvggszuvxdrdbaaedqyr", "ai_capability": "NONE" }
+  ],
+  "edges": [
+    { "from": "moderation_chain", "to": "deepseek_api", "carries_secret": true, "direction": "direct", "observed": true, "asset": "index-bc764c90.js", "byte_offset": 1385389, "endpoint_occurrences": 1, "model": "deepseek-chat", "role": "primary" },
+    { "from": "moderation_chain", "to": "openai_api", "carries_secret": true, "direction": "direct", "observed": true, "asset": "index-bc764c90.js", "byte_offset": 1377813, "endpoint_occurrences": 1, "model": "gpt-4o-mini", "role": "fallback_2" },
+    { "from": "moderation_chain", "to": "dashscope_api", "carries_secret": true, "direction": "direct", "observed": true, "asset": "index-bc764c90.js", "endpoint_occurrences": 1, "model": "qwen2.5-7b-instruct", "role": "fallback_3_dead", "note": "guarded by empty build-time constant; no credential present in the deployed bundle" },
+    { "from": "admin_assistant", "to": "deepseek_api", "carries_secret": true, "direction": "direct", "observed": true, "asset": "AdminPage-4fc558c7.js", "byte_offset": 590922, "endpoint_occurrences": 1, "model": "deepseek-chat", "role": "independent_second_path" },
+    { "from": "browser_app", "to": "supabase_edge", "carries_secret": false, "direction": "direct", "observed": false, "note": "no reference in bundle" },
+    { "from": "browser_app", "to": "firebase_functions", "carries_secret": false, "direction": "direct", "observed": false, "note": "no AI endpoint call in bundle" },
+    { "from": "supabase_edge", "to": "openai_api", "carries_secret": true, "direction": "server_side", "observed": false },
+    { "from": "firebase_functions", "to": "deepseek_api", "carries_secret": true, "direction": "server_side", "observed": false }
+  ],
+  "classifications": {
+    "OpenAI": "CLIENT_DIRECT_WITH_SECRET",
+    "DeepSeek": "CLIENT_DIRECT_WITH_SECRET (duplicated across 2 public assets)",
+    "Qwen/DashScope": "CLIENT_DIRECT_WITH_SECRET (dead in deployed build; credential committed to a PUBLIC repository's history)",
+    "existing_server_ai_path": "SERVER_SIDE_ONLY_NOT_PRESENT (no AI proxy exists yet)",
+    "legacy_client_code": "DEAD_LEGACY_CODE in current HEAD/origin-main; LIVE in the deployed build and in local branch main (7 files)"
+  },
+  "env_var_exposure_map": {
+    "client_exposed_prefix_mechanism": "Vite inlines import.meta.env.VITE_* into bundle bytes at build time",
+    "VITE_OPENAI_API_KEY": { "scope": "client", "present_in_env": true, "inlined_in_live_bundle": true, "vercel_scopes": ["Production", "Preview", "Development"], "sha256": "8615730898c04a90aa7dfb01ba345636a01c78bb14721fa8e1662c72d70a2392" },
+    "VITE_DEEPSEEK_API_KEY": { "scope": "client", "present_in_env": true, "inlined_in_live_bundle": true, "vercel_scopes": ["Development", "Preview", "Production"], "sha256": "4e6094ff85dc8f858358164c39354ce7c04d669d9083418b1e4dc5e3bd1ba841" },
+    "VITE_QWEN_API_KEY": { "scope": "client", "present_in_env": true, "inlined_in_live_bundle": false, "vercel_scopes": [], "sha256": "cc5e7b6dd588e68ea48634644da5bf82e4b4ceea847c7eafcc40f04f09f8605a" },
+    "VITE_SUPABASE_ANON_KEY": { "scope": "client", "intended": "public", "inlined_in_live_bundle": true, "sha256": "40b39895e8abd339db1751056cb574916c145f27aa363b07374f6aecd45c21be" },
+    "SUPABASE_SERVICE_ROLE_KEY": { "scope": "server", "inlined_in_live_bundle": false, "files": [".env.local", ".env.qa.local"] },
+    "OPENAI_API_KEY_and_DEEPSEEK_API_KEY_server_names": { "scope": "server", "status": "NOT_CONFIGURED_ANYWHERE_TODAY" }
+  },
+  "bundle_string_evidence": {
+    "primary_asset": {
+      "api.openai.com": 1,
+      "api.deepseek.com": 1,
+      "dashscope.aliyuncs.com": 1,
+      "chat/completions": 3,
+      "Authorization": 3,
+      "Bearer": 2,
+      "client_side_bearer_header_constructions": 1,
+      "functions/v1": 0,
+      "supabase.co/functions": 0,
+      "VITE_OPENAI_API_KEY_identifier": 0,
+      "VITE_DEEPSEEK_API_KEY_identifier": 0,
+      "VITE_QWEN_API_KEY_identifier": 1
+    },
+    "secondary_asset": {
+      "deepseek_literal_occurrences": 1,
+      "authorization_bearer_header_construction": 1,
+      "provider_url_is_module_literal": true
+    },
+    "public_asset_enumeration": {
+      "js_assets_fetched": 72,
+      "credential_occurrences": 3,
+      "unique_credential_values": 2
+    }
+  },
+  "source_provenance": {
+    "deployed_build_marker": "version.json buildDate 2026-08-28T03:34:50.782Z, gitHash unknown",
+    "client_direct_ai_added": "0d62d394 (2026-02-15)",
+    "security_cleanup_commit_a": "a5f70786 (2026-08-27T03:58Z) removed bot services",
+    "client_direct_ai_removed": "66256f3b (2026-08-27T07:25Z) removed chat/completions and VITE_* AI references from src/services/moderationAIService.js",
+    "HEAD": "4634076a - clean of AI provider calls",
+    "origin/main": "c6cbad65 - clean of AI provider calls",
+    "local_branch_main": "a7f1c9e0 (2026-09-27) - still contains client-direct AI in 7 files: moderationAIService.js, openAIBotService.js, chactivoAssistantService.js, companionAIService.js, multiProviderAIConversation.js, nicoBot.js, moderationService.js",
+    "canonical_v2_integration_approved": "0 AI provider references",
+    "conclusion": "The deployed artifact matches pre-removal (legacy) code, not HEAD or origin/main. Production was rebuilt on 2026-08-28 (after the cleanup commits) from a tree that still contained the legacy modules, so the sanitized source has never been deployed."
+  },
+  "historical_exposure": {
+    "repository": "https://github.com/daniel1743/pagina-gay",
+    "visibility": "public",
+    "openai_literal_in_history": false,
+    "deepseek_literal_in_history": false,
+    "qwen_literal_in_history": true,
+    "qwen_blob": "b3dd95383d12cba9c8450c7dbc915b3dd235f74b",
+    "qwen_document": "documentacion_md/04-auth-usuarios/fix-login-cors-errors.md",
+    "qwen_blob_publicly_retrievable": "GitHub API GET /repos/daniel1743/pagina-gay/git/blobs/b3dd9538... -> HTTP 200",
+    "dangling_local_object": {
+      "blob": "b786736775ae7066df52e2c46939fb5cf9a8c1cf",
+      "value_sha256": "7fc743a265fe0c71f0f3edb49fac1c46892ade1c5b0b3b2fef751c25e3a9542b",
+      "length": 164,
+      "path": "MIGRACION-OPENAI-2025-12-22.md",
+      "unreachable_commit": "ce5999082e77853cebd07156d825f3d634a4900f",
+      "date": "2025-12-22",
+      "reachable": false,
+      "public_on_github": false,
+      "classification": "LOCAL_DANGLING_OBJECT_NOT_PUBLIC",
+      "note": "distinct from the deployed OpenAI key"
+    },
+    "consequence": "public history makes the Qwen credential externally obtainable without any deployment; the second OpenAI-formatted value is local-only today"
+  },
+  "limits": [
+    "The deployment's exact source revision cannot be proven: the Vercel deployment carries no git metadata. Provenance is inferred from the build date, the served bundle contents and the branch comparison.",
+    "Minification and indirect dispatch can hide additional call sites; counts are literal occurrences in the two public chunks where credentials were found, plus the 72-asset enumeration.",
+    "No runtime browser execution, no provider request and no credential validity test was performed.",
+    "Web archive enumeration of older bundles failed (HTTP 503); historical bundle URLs could not be enumerated.",
+    "The full all-git-blob scan was launched; the Qwen blob was independently verified by direct cat-file, which is sufficient for the exposure conclusion."
+  ]
+}

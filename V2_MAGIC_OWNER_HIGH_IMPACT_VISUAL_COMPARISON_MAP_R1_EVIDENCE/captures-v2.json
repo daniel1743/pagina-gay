@@ -1,0 +1,607 @@
+{
+ "side": "v2",
+ "base": "http://127.0.0.1:4390",
+ "capturedAt": "2026-10-30T20:05:24.518Z",
+ "rows": [
+  {
+   "side": "v2",
+   "area": "ahora",
+   "viewport": "390x844",
+   "file": "v2-ahora-390x844.png",
+   "path": "/__review",
+   "h1": "Hola, Daniel",
+   "headings": [
+    "H1:Hola, Daniel",
+    "H2:Continuar donde ibas",
+    "H2:Disponibles ahora",
+    "H2:Salas con conversación"
+   ],
+   "navs": [
+    "Chactivo1",
+    "Hola, DanielTienes 3 conversaciones esperándote.",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 3,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1200,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1Hola, DanielTienes 3 conversaciones esperándote.Continuar donde ibasVer chatContenido no disponibleDiego quiere conversar22 octSolicitudContenid"
+  },
+  {
+   "side": "v2",
+   "area": "personas",
+   "viewport": "390x844",
+   "file": "v2-personas-390x844.png",
+   "path": "/__review",
+   "h1": "Personas",
+   "headings": [
+    "H1:Personas"
+   ],
+   "navs": [
+    "Chactivo1",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 0,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1414,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1PersonasGente real con la que podrías tener una buena conversación.TodosEn líneaInterés mutuoFavoritosSiguiendoBuscar personasSólo mostramos la "
+  },
+  {
+   "side": "v2",
+   "area": "perfil",
+   "viewport": "390x844",
+   "file": "v2-perfil-390x844.png",
+   "path": "/__review",
+   "h1": "Daniel",
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ],
+   "navs": [
+    "Chactivo1",
+    "AjustesPrivacidadQuién ve tu perfil, fotos y presenciaNotificacionesPush, correo y qué te avisamosAparienciaTema claro, oscuro o el del sist",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 2417,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1Contenido no disponibleDanielSantiagoMe gusta el cine, el café y conversar sin apuro.Editar perfilVer como otrosFotosComentariosMis OPINReaccion"
+  },
+  {
+   "side": "v2",
+   "area": "solicitudes",
+   "viewport": "390x844",
+   "file": "v2-solicitudes-390x844.png",
+   "path": "/__review",
+   "h1": "Solicitudes",
+   "headings": [
+    "H1:Solicitudes",
+    "H2:Chat"
+   ],
+   "navs": [
+    "Chactivo1",
+    "ChatSalasPrivados1Solicitudes2Recibidas2EnviadasDDiegohace 8 díasConcepciónPendienteRechazarAceptarVValentinahace 8 díasSantiagoPendienteRec",
+    "SalasPrivados1Solicitudes2",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 0,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1SolicitudesChatSalasPrivados1Solicitudes2Recibidas2EnviadasDDiegohace 8 díasConcepciónPendienteRechazarAceptarVValentinahace 8 díasSantiagoPendi"
+  },
+  {
+   "side": "v2",
+   "area": "salas",
+   "viewport": "390x844",
+   "file": "v2-salas-390x844.png",
+   "path": "/__review",
+   "h1": "Salas",
+   "headings": [
+    "H1:Salas",
+    "H2:Chat"
+   ],
+   "navs": [
+    "Chactivo1",
+    "ChatSalasPrivados1Solicitudes2Chat PrincipalSala abierta para conversar en vivo.SantiagoSala abierta para conversar en vivo.Conocer genteSal",
+    "SalasPrivados1Solicitudes2",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 0,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1SalasChatSalasPrivados1Solicitudes2Chat PrincipalSala abierta para conversar en vivo.SantiagoSala abierta para conversar en vivo.Conocer genteSa"
+  },
+  {
+   "side": "v2",
+   "area": "notificaciones",
+   "viewport": "390x844",
+   "file": "v2-notificaciones-390x844.png",
+   "path": "/__review",
+   "h1": "Notificaciones",
+   "headings": [
+    "H1:Notificaciones",
+    "H2:Hoy",
+    "H3:Solicitudes de chat",
+    "H3:OPIN",
+    "H2:Antes",
+    "H3:Foto y revelados"
+   ],
+   "navs": [
+    "Chactivo1",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 2,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 962,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1NotificacionesPermiso del navegador activoEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda "
+  },
+  {
+   "side": "v2",
+   "area": "legal",
+   "viewport": "390x844",
+   "file": "v2-legal-390x844.png",
+   "path": "/__review",
+   "h1": "Normas de la comunidad",
+   "headings": [
+    "H1:Normas de la comunidad",
+    "H3:La versión definitiva está en preparación"
+   ],
+   "navs": [
+    "ChactivoConecta a tu manera Inicio",
+    "Términos de usoPolítica de privacidadNormas de la comunidadCentro de seguridad"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChactivoConecta a tu manera InicioTérminos de usoPolítica de privacidadNormas de la comunidadCentro de seguridadEn preparaciónNormas de la comunidadLa versión definitiva está en preparaciónAntes de participar tendrás acceso a las normas vig"
+  },
+  {
+   "side": "v2",
+   "area": "ajustes",
+   "viewport": "390x844",
+   "file": "v2-ajustes-390x844.png",
+   "path": "/__review",
+   "h1": "Ajustes",
+   "headings": [
+    "H1:Ajustes",
+    "H2:Privacidad"
+   ],
+   "navs": [
+    "Chactivo1",
+    "AjustesPrivacidadNotificacionesBloqueosApariencia",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1AjustesPrivacidadNotificacionesBloqueosAparienciaPrivacidadTú decides qué compartes, quién lo ve y quién puede ponerse en contacto contigo.Ocult"
+  },
+  {
+   "side": "v2",
+   "area": "landing",
+   "viewport": "390x844",
+   "file": "v2-landing-390x844.png",
+   "path": "/__review",
+   "h1": "Conecta, conversa y comparte.",
+   "headings": [
+    "H1:Conecta, conversa y comparte."
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraEntrarCrear cuenta",
+    "EntrarCrear cuenta",
+    "© 2026 ChactivoTérminosPrivacidadNormasSeguridad"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChactivoChactivoConecta a tu maneraEntrarCrear cuentaConecta, conversa y comparte.Salas en vivo, chat privado y personas reales.Aquí se conversa con personas, no con perfiles inventados. Por eso cada cuenta tiene una foto.Tu foto se ve dese"
+  },
+  {
+   "side": "v2",
+   "area": "notfound",
+   "viewport": "390x844",
+   "file": "v2-notfound-390x844.png",
+   "path": "/__review",
+   "h1": "404",
+   "headings": [
+    "H1:404",
+    "H2:Página no encontrada"
+   ],
+   "navs": [],
+   "cards": 0,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "404Página no encontradaLa página que buscas no existe o cambió de lugar.Ir al inicio"
+  },
+  {
+   "side": "v2",
+   "area": "faq",
+   "viewport": "390x844",
+   "file": "v2-faq-390x844.png",
+   "path": "/__review",
+   "h1": "Preguntas frecuentes",
+   "headings": [
+    "H1:Preguntas frecuentes",
+    "H2:Dudas frecuentes",
+    "H2:Sigue leyendo"
+   ],
+   "navs": [
+    "ChactivoConecta a tu maneraChactivoFAQNormasEntrarIniciar sesiónCrear cuenta",
+    "FAQNormasEntrarIniciar sesiónCrear cuenta",
+    "© 2026 ChactivoPreguntas frecuentesNormasTérminosPrivacidadSeguridad"
+   ],
+   "cards": 2,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 2477,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar a preguntas frecuentesChactivoConecta a tu maneraChactivoFAQNormasEntrarIniciar sesiónCrear cuentaAyudaPreguntas frecuentesRespuestas claras sobre privacidad, registro, costo, moderación y seguridad en Chactivo.Crear cuenta gratisIni"
+  },
+  {
+   "side": "v2",
+   "area": "support",
+   "viewport": "390x844",
+   "file": "v2-support-390x844.png",
+   "path": "/__review",
+   "h1": "El envío de mensajes de soporte todavía no está habilitado.",
+   "headings": [
+    "H1:El envío de mensajes de soporte todavía no está habilitado."
+   ],
+   "navs": [
+    "Chactivo1",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1El envío de mensajes de soporte todavía no está habilitado.Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de "
+  },
+  {
+   "side": "v2",
+   "area": "ahora",
+   "viewport": "1440x900",
+   "file": "v2-ahora-1440x900.png",
+   "path": "/__review",
+   "h1": "Hola, Daniel",
+   "headings": [
+    "H1:Hola, Daniel",
+    "H2:Continuar donde ibas",
+    "H2:Disponibles ahora",
+    "H2:Salas con conversación"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil",
+    "Hola, DanielTienes 3 conversaciones esperándote."
+   ],
+   "cards": 3,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1Hola, DanielTienes 3 conversaciones esperándote.Continuar donde ibasVer chatContenido no disponibleDiego quiere conversar22 octSolicitudContenid"
+  },
+  {
+   "side": "v2",
+   "area": "personas",
+   "viewport": "1440x900",
+   "file": "v2-personas-1440x900.png",
+   "path": "/__review",
+   "h1": "Personas",
+   "headings": [
+    "H1:Personas"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1261,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1PersonasGente real con la que podrías tener una buena conversación.TodosEn líneaInterés mutuoFavoritosSiguiendoBuscar personasSólo mostramos la "
+  },
+  {
+   "side": "v2",
+   "area": "perfil",
+   "viewport": "1440x900",
+   "file": "v2-perfil-1440x900.png",
+   "path": "/__review",
+   "h1": "Daniel",
+   "headings": [
+    "H1:Daniel",
+    "H2:Permisos de foto",
+    "H2:Ajustes"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil",
+    "AjustesPrivacidadQuién ve tu perfil, fotos y presenciaNotificacionesPush, correo y qué te avisamosAparienciaTema claro, oscuro o el del sist"
+   ],
+   "cards": 1,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1680,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1Contenido no disponibleDanielSantiagoMe gusta el cine, el café y conversar sin apuro.Editar perfilVer como otrosFotosComentariosMis OPINReaccion"
+  },
+  {
+   "side": "v2",
+   "area": "solicitudes",
+   "viewport": "1440x900",
+   "file": "v2-solicitudes-1440x900.png",
+   "path": "/__review",
+   "h1": "Solicitudes",
+   "headings": [
+    "H1:Solicitudes",
+    "H2:Chat",
+    "H2:Así funcionan las solicitudes"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil",
+    "ChatSalasPrivados1Solicitudes2Recibidas2EnviadasDDiegohace 8 díasConcepciónPendienteRechazarAceptarVValentinahace 8 díasSantiagoPendienteRec",
+    "SalasPrivados1Solicitudes2"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1SolicitudesChatSalasPrivados1Solicitudes2Recibidas2EnviadasDDiegohace 8 díasConcepciónPendienteRechazarAceptarVValentinahace 8 díasSantiagoPendi"
+  },
+  {
+   "side": "v2",
+   "area": "salas",
+   "viewport": "1440x900",
+   "file": "v2-salas-1440x900.png",
+   "path": "/__review",
+   "h1": "Salas",
+   "headings": [
+    "H1:Salas",
+    "H2:Chat",
+    "H2:Elige una sala"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil",
+    "ChatSalasPrivados1Solicitudes2Chat PrincipalSala abierta para conversar en vivo.SantiagoSala abierta para conversar en vivo.Conocer genteSal",
+    "SalasPrivados1Solicitudes2"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1SalasChatSalasPrivados1Solicitudes2Chat PrincipalSala abierta para conversar en vivo.SantiagoSala abierta para conversar en vivo.Conocer genteSa"
+  },
+  {
+   "side": "v2",
+   "area": "notificaciones",
+   "viewport": "1440x900",
+   "file": "v2-notificaciones-1440x900.png",
+   "path": "/__review",
+   "h1": "Notificaciones",
+   "headings": [
+    "H1:Notificaciones",
+    "H2:Hoy",
+    "H3:Solicitudes de chat",
+    "H3:OPIN",
+    "H2:Antes",
+    "H3:Foto y revelados"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 2,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1NotificacionesPermiso del navegador activoEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda "
+  },
+  {
+   "side": "v2",
+   "area": "legal",
+   "viewport": "1440x900",
+   "file": "v2-legal-1440x900.png",
+   "path": "/__review",
+   "h1": "Normas de la comunidad",
+   "headings": [
+    "H1:Normas de la comunidad",
+    "H3:La versión definitiva está en preparación"
+   ],
+   "navs": [
+    "ChactivoConecta a tu manera Inicio",
+    "Términos de usoPolítica de privacidadNormas de la comunidadCentro de seguridad"
+   ],
+   "cards": 1,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChactivoConecta a tu manera InicioTérminos de usoPolítica de privacidadNormas de la comunidadCentro de seguridadEn preparaciónNormas de la comunidadLa versión definitiva está en preparaciónAntes de participar tendrás acceso a las normas vig"
+  },
+  {
+   "side": "v2",
+   "area": "ajustes",
+   "viewport": "1440x900",
+   "file": "v2-ajustes-1440x900.png",
+   "path": "/__review",
+   "h1": "Ajustes",
+   "headings": [
+    "H1:Ajustes",
+    "H2:Privacidad"
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil",
+    "AjustesPrivacidadNotificacionesBloqueosApariencia"
+   ],
+   "cards": 1,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1AjustesPrivacidadNotificacionesBloqueosAparienciaPrivacidadTú decides qué compartes, quién lo ve y quién puede ponerse en contacto contigo.Ocult"
+  },
+  {
+   "side": "v2",
+   "area": "landing",
+   "viewport": "1440x900",
+   "file": "v2-landing-1440x900.png",
+   "path": "/__review",
+   "h1": "Conecta, conversa y comparte.",
+   "headings": [
+    "H1:Conecta, conversa y comparte."
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraEntrarCrear cuenta",
+    "EntrarCrear cuenta",
+    "© 2026 ChactivoTérminosPrivacidadNormasSeguridad"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChactivoChactivoConecta a tu maneraEntrarCrear cuentaConecta, conversa y comparte.Salas en vivo, chat privado y personas reales.Aquí se conversa con personas, no con perfiles inventados. Por eso cada cuenta tiene una foto.Tu foto se ve dese"
+  },
+  {
+   "side": "v2",
+   "area": "notfound",
+   "viewport": "1440x900",
+   "file": "v2-notfound-1440x900.png",
+   "path": "/__review",
+   "h1": "404",
+   "headings": [
+    "H1:404",
+    "H2:Página no encontrada"
+   ],
+   "navs": [],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "404Página no encontradaLa página que buscas no existe o cambió de lugar.Ir al inicio"
+  },
+  {
+   "side": "v2",
+   "area": "faq",
+   "viewport": "1440x900",
+   "file": "v2-faq-1440x900.png",
+   "path": "/__review",
+   "h1": "Preguntas frecuentes",
+   "headings": [
+    "H1:Preguntas frecuentes",
+    "H2:Dudas frecuentes",
+    "H2:Sigue leyendo"
+   ],
+   "navs": [
+    "ChactivoConecta a tu maneraChactivoFAQNormasEntrarIniciar sesiónCrear cuenta",
+    "FAQNormasEntrarIniciar sesiónCrear cuenta",
+    "© 2026 ChactivoPreguntas frecuentesNormasTérminosPrivacidadSeguridad"
+   ],
+   "cards": 2,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 2126,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar a preguntas frecuentesChactivoConecta a tu maneraChactivoFAQNormasEntrarIniciar sesiónCrear cuentaAyudaPreguntas frecuentesRespuestas claras sobre privacidad, registro, costo, moderación y seguridad en Chactivo.Crear cuenta gratisIni"
+  },
+  {
+   "side": "v2",
+   "area": "support",
+   "viewport": "1440x900",
+   "file": "v2-support-1440x900.png",
+   "path": "/__review",
+   "h1": "El envío de mensajes de soporte todavía no está habilitado.",
+   "headings": [
+    "H1:El envío de mensajes de soporte todavía no está habilitado."
+   ],
+   "navs": [
+    "ChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuenta",
+    "AhoraChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChactivoChactivoConecta a tu maneraAhoraChatPersonasPerfil1Mi cuentaChactivo1El envío de mensajes de soporte todavía no está habilitado.Mientras tanto, puedes revisar las preguntas frecuentes y el estado de las normas de "
+  }
+ ]
+}

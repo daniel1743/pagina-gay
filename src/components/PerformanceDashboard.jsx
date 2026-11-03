@@ -268,7 +268,7 @@ export default function PerformanceDashboard() {
             setRecentStats(null);
             setIssues([]);
           }}
-          className="flex-1 bg-gray-700 hover:bg-gray-600 text-white text-xs py-2 px-3 rounded transition-colors"
+          className="flex-1 bg-primary hover:bg-primary-hover text-white text-xs py-2 px-3 rounded transition-colors"
         >
           Resetear
         </button>

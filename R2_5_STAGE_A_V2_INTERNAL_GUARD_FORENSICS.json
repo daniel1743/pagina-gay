@@ -1,0 +1,25 @@
+{
+  "status": "V2_INTERNAL_GUARD_FORENSICS_COMPLETE",
+  "v1_v2_preserved": true,
+  "v1": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V1.sql",
+    "bytes": 6632,
+    "sha256": "058216b1035e0cef9ab10e9b8d86cc67e24e1f95d499ef8149e319f534f440b9"
+  },
+  "v2": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+    "bytes": 8032,
+    "sha256": "f707d012597e878c6162061c61f1463349b501187b8b3439c05fdf106fa2dc49"
+  },
+  "root_cause": "CANDIDATE_INTERNAL_GUARD_STALE_REFERENCE",
+  "embedded_v2_values": {
+    "respond": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba"
+  },
+  "current_certified_values": {
+    "respond": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "message": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "send_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "first_mutation": "CREATE FUNCTION after all guards and table lock"
+}

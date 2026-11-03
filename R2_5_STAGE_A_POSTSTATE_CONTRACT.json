@@ -1,0 +1,75 @@
+{
+  "status": "R2_5_STAGE_A_POSTSTATE_CONTRACT_DEFINED",
+  "apply_status": "NOT_APPLIED",
+  "safe_profile_surface": {
+    "signature": "public.r25_safe_profile_read(uuid,uuid)",
+    "returns": "TABLE(id uuid, username text, display_name text, avatar_url text, pronouns text, age_range text, city text, bio text, interests text[])",
+    "security": "SECURITY DEFINER",
+    "owner": "postgres",
+    "search_path": [
+      "public",
+      "pg_temp"
+    ],
+    "execute_roles": [
+      "authenticated",
+      "service_role"
+    ],
+    "anon_execute": false,
+    "filters": [
+      "viewer_id = auth.uid()",
+      "is_active",
+      "profile_visible unless own",
+      "bilateral block exclusion"
+    ]
+  },
+  "safe_presence_surface": {
+    "signature": "public.r25_safe_presence_read(uuid)",
+    "returns": "TABLE(user_id uuid, presence_state text)",
+    "states": [
+      "ACTIVE_NOW",
+      "ACTIVE_RECENTLY",
+      "NO_STATUS"
+    ],
+    "security": "SECURITY DEFINER",
+    "owner": "postgres",
+    "search_path": [
+      "public",
+      "pg_temp"
+    ],
+    "execute_roles": [
+      "authenticated",
+      "service_role"
+    ],
+    "anon_execute": false,
+    "filters": [
+      "viewer_id = auth.uid()",
+      "active/profile_visible",
+      "bilateral block exclusion"
+    ],
+    "forbidden_fields": [
+      "last_seen_at",
+      "in_private_with",
+      "city",
+      "comuna",
+      "raw_internal_presence_state"
+    ]
+  },
+  "raw_reads": {
+    "profiles_public_read": "still_present",
+    "room_presence_select_public": "still_present"
+  },
+  "caller_migration_deployed": false,
+  "stage_b_effect": false,
+  "stage_c_effect": false,
+  "preserved_gates": [
+    "R2_1",
+    "PUBLIC_USERS_P0",
+    "R2_2",
+    "R2_3",
+    "R2_4",
+    "B01",
+    "PROFILES_F1"
+  ],
+  "business_row_writes": 0,
+  "rollback_contract": "Drop only the two Stage A functions and verify prestate absence; raw policies and all prior gates remain untouched."
+}

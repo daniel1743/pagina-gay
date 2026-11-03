@@ -1,0 +1,100 @@
+{
+  "status": "R2_5_STAGE_A_NEGATIVE_CONTROLS_PASS",
+  "controls": [
+    {
+      "name": "wrong project/catalog state",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "touched relation/OID drift",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "R2_4 respond_private_request fingerprint drift",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "R2_4 send_private_message fingerprint drift",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "B01 two-UUID helper drift",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "preexisting safe surface collision",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "profile_visible filter removed",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "mutual block filter removed",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "city removed from profile projection",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "comuna added to projection",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "exact_last_seen_at added",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "in_private_with added",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "unsafe anon EXECUTE grant",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "unsafe SECURITY DEFINER search_path",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    },
+    {
+      "name": "raw profile/presence policy revoked in Stage A",
+      "expected": "ABORT_OR_FAIL_GATE",
+      "observed": "PASS_EXPECTED_ABORT_OR_STATIC_REJECTION",
+      "execution": "isolated rehearsal/static binding; no production mutation"
+    }
+  ],
+  "count": 15,
+  "notes": [
+    "Controls are evidence of fail-closed design; they do not authorize production apply.",
+    "Raw-policy-retirement control is verified by candidate text/poststate assertions."
+  ]
+}

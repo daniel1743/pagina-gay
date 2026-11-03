@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "safe_profile_rpc": "r25_safe_profile_read(uuid,uuid)",
+  "safe_presence_rpc": "r25_safe_presence_read(uuid)",
+  "city": "optional",
+  "forbidden": [
+    "comuna from presence",
+    "last_seen_at",
+    "in_private_with",
+    "raw presence",
+    "raw profile fallback"
+  ],
+  "migration_ready": false,
+  "reason": "Current callers consume incompatible raw payloads and require adapters."
+}

@@ -1,0 +1,62 @@
+{
+  "status": "R2_5_STAGE_A_V2_NEGATIVE_CONTROLS_PASS",
+  "controls": [
+    {
+      "name": "stale R2_4 fingerprint",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "changed respond body",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "changed respond ACL",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "changed send message body",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "changed send message ACL",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "changed B01 state",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "changed profiles F1 state",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "safe surface collision",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "profile_visible removed",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "bilateral block removed",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "comuna added",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "last_seen_at added",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "in_private_with added",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "raw read removed in Stage A",
+      "result": "ABORT_BEFORE_MUTATION"
+    }
+  ],
+  "production_controls_executed": 0
+}

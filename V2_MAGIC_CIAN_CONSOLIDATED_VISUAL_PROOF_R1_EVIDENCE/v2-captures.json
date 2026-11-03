@@ -1,0 +1,101 @@
+{
+  "base": "http://127.0.0.1:4390",
+  "shots": {
+    "V2_AHORA_MOBILE": {
+      "path": "/ahora",
+      "viewport": "390x844",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Hola, Daniel",
+        "scrollH": 1200,
+        "docW": 390
+      }
+    },
+    "V2_AHORA_DESKTOP": {
+      "path": "/ahora",
+      "viewport": "1440x900",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Hola, Daniel",
+        "scrollH": 900,
+        "docW": 1440
+      }
+    },
+    "V2_PERSONAS_MOBILE": {
+      "path": "/personas",
+      "viewport": "390x844",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Personas",
+        "scrollH": 1414,
+        "docW": 390
+      }
+    },
+    "V2_PERSONAS_DESKTOP": {
+      "path": "/personas",
+      "viewport": "1440x900",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Personas",
+        "scrollH": 1261,
+        "docW": 1440
+      }
+    },
+    "V2_SOLICITUDES_MOBILE": {
+      "path": "/chat/solicitudes",
+      "viewport": "390x844",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Solicitudes",
+        "scrollH": 844,
+        "docW": 390
+      }
+    },
+    "V2_SOLICITUDES_DESKTOP": {
+      "path": "/chat/solicitudes",
+      "viewport": "1440x900",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Solicitudes",
+        "scrollH": 900,
+        "docW": 1440
+      }
+    },
+    "V2_SALAS_MOBILE": {
+      "path": "/chat/salas",
+      "viewport": "390x844",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Salas",
+        "scrollH": 844,
+        "docW": 390
+      }
+    },
+    "V2_SALAS_DESKTOP": {
+      "path": "/chat/salas",
+      "viewport": "1440x900",
+      "sliceBefore": "a61464425c62fef3",
+      "sliceAfter": "a61464425c62fef3",
+      "sliceStable": true,
+      "probe": {
+        "h1": "Salas",
+        "scrollH": 900,
+        "docW": 1440
+      }
+    }
+  }
+}

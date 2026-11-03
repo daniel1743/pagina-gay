@@ -172,8 +172,8 @@ export default function EventoBanner({ currentRoomId, onEventoActivoConRecordato
           exit={{ opacity: 0, y: -10 }}
           className={`relative mx-2 mt-2 mb-1 rounded-xl border overflow-hidden ${
             esActivo
-              ? 'bg-gradient-to-r from-red-500/15 via-orange-500/10 to-red-500/15 border-red-500/30'
-              : 'bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-blue-500/10 border-blue-500/30'
+              ? 'bg-gradient-to-r from-[#D92D20]/15 via-[#B45309]/10 to-[#D92D20]/15 border-red-500/30'
+              : 'bg-gradient-to-r from-[#0E50D0]/10 via-[#0D47B8]/10 to-[#0E50D0]/10 border-blue-500/30'
           }`}
         >
           <div className="flex items-center gap-3 px-3 py-2.5">
@@ -276,8 +276,8 @@ export default function EventoBanner({ currentRoomId, onEventoActivoConRecordato
               {/* Header con gradiente */}
               <div className={`px-5 pt-5 pb-4 ${
                 esActivo
-                  ? 'bg-gradient-to-br from-red-500/20 via-orange-500/10 to-transparent'
-                  : 'bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-transparent'
+                  ? 'bg-gradient-to-br from-[#D92D20]/20 via-[#B45309]/10 to-transparent'
+                  : 'bg-gradient-to-br from-[#0E50D0]/20 via-[#0D47B8]/10 to-transparent'
               }`}>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2 mb-3">

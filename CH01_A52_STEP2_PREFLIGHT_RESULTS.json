@@ -1,0 +1,823 @@
+{
+  "steps": {
+    "preFidelity": {
+      "diffs": 0
+    },
+    "migration": {
+      "status": 0,
+      "stderr": "608270040_ch01_legacy_schema_reconciliation.sql:706: NOTICE:  policy \"messages_insert_self\" for relation \"public.messages\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:711: NOTICE:  policy \"messages_update_self\" for relation \"public.messages\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:717: NOTICE:  policy \"messages_delete_self\" for relation \"public.messages\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:722: NOTICE:  policy \"message_reactions_select_public\" for relation \"public.message_reactions\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:727: NOTICE:  policy \"message_reactions_owner\" for relation \"public.message_reactions\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:734: NOTICE:  policy \"conversations_member_select\" for relation \"public.conversations\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:739: NOTICE:  policy \"conversations_create_self\" for relation \"public.conversations\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:750: NOTICE:  policy \"conversation_members_member_select\" for relation \"public.conversation_members\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:772: NOTICE:  policy \"private_messages_member_select\" for relation \"public.private_messages\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:782: NOTICE:  policy \"private_messages_sender_update\" for relation \"public.private_messages\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:788: NOTICE:  policy \"private_messages_sender_delete\" for relation \"public.private_messages\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:793: NOTICE:  policy \"private_message_receipts_member_select\" for relation \"public.private_message_receipts\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:806: NOTICE:  policy \"room_presence_select_public\" for relation \"public.room_presence\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:811: NOTICE:  policy \"room_presence_owner\" for relation \"public.room_presence\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:817: NOTICE:  policy \"notifications_owner_select\" for relation \"public.notifications\" does not exist, skipping\r\npsql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql:821: NOTICE:  policy \"notifications_owner_update\" for relation \"public.notifications\" does not exist, skipping\r\n",
+      "stdout": ""
+    }
+  },
+  "checks": {
+    "total": 18,
+    "passed": 18,
+    "failed": []
+  },
+  "injection": {
+    "total": 7,
+    "passed": 7,
+    "failed": []
+  },
+  "rollback": {
+    "plan": {
+      "status": 0,
+      "stderr": "",
+      "stdout": "rt\"\n    ],\n    \"policiesUnchanged\": [\n      \"conversations.conversations_owner_update\"\n    ],\n    \"indexesDropped\": [\n      \"public.private_messages_sender_created_idx\",\n      \"public.private_message_receipts_user_idx\",\n      \"public.messages_room_author_client_uidx\",\n      \"public.private_messages_conversation_sender_client_uidx\",\n      \"public.conversations_direct_key_uidx\",\n      \"public.private_requests_open_pair_idx\"\n    ],\n    \"indexesRestored\": [],\n    \"constraintsDropped\": [\n      \"messages.messages_author_id_fkey\",\n      \"private_messages.private_messages_sender_id_fkey\",\n      \"conversations.conversations_last_message_sender_id_fkey\"\n    ],\n    \"constraintsRestored\": [],\n    \"rlsRestored\": [],\n    \"columnsDropped\": [],\n    \"columnsForwardFix\": [\n      \"messages.deleted_at\",\n      \"messages.edited_at\",\n      \"messages.media_path\",\n      \"messages.media_bucket\",\n      \"messages.media_mime\",\n      \"messages.media_size\",\n      \"profiles.is_premium\",\n      \"profiles.verified\",\n      \"profiles.role\",\n      \"profiles.profile_visible\",\n      \"conversations.kind\",\n      \"conversations.direct_key\",\n      \"conversations.last_message_id\",\n      \"conversations.last_message_at\",\n      \"conversations.last_message_preview\",\n      \"conversations.last_message_type\",\n      \"conversations.last_message_sender_id\",\n      \"conversation_members.left_at\",\n      \"conversation_members.muted\",\n      \"private_messages.sender_id\",\n      \"private_messages.client_id\",\n      \"private_messages.reply_to\",\n      \"private_messages.deleted_at\",\n      \"private_messages.edited_at\",\n      \"private_messages.media_path\",\n      \"private_messages.media_bucket\",\n      \"private_messages.media_mime\",\n      \"private_messages.media_size\",\n      \"private_requests.conversation_id\"\n    ],\n    \"columnsAttributesRestored\": [],\n    \"tableDropped\": null,\n    \"tableForwardFix\": \"public.private_message_receipts\",\n    \"grantsRestored\": [\n      \"public.conversations\",\n      \"public.conversation_members\"\n    ]\n  }\n}\n"
+    },
+    "apply": {
+      "status": 0,
+      "stderr": ""
+    }
+  },
+  "diff": {
+    "total": 32,
+    "forwardFixAllowed": 32,
+    "unexpected": 0,
+    "unexpectedDetail": [],
+    "detail": {
+      "rls": [
+        {
+          "object": "public.private_message_receipts.",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "enabled": {
+              "owner": false,
+              "clone": true
+            }
+          }
+        }
+      ],
+      "tables": [
+        {
+          "object": "public..private_message_receipts",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "replicaIdentity": {
+              "owner": null,
+              "clone": "f"
+            }
+          }
+        }
+      ],
+      "columns": [
+        {
+          "object": "public.conversation_members.left_at",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "timestamp with time zone"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.conversation_members.muted",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "boolean"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            },
+            "default": {
+              "owner": null,
+              "clone": "false"
+            }
+          }
+        },
+        {
+          "object": "public.conversations.direct_key",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.conversations.kind",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            },
+            "default": {
+              "owner": null,
+              "clone": "'direct'::text"
+            }
+          }
+        },
+        {
+          "object": "public.conversations.last_message_at",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "timestamp with time zone"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.conversations.last_message_id",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "uuid"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.conversations.last_message_preview",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.conversations.last_message_sender_id",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "uuid"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.conversations.last_message_type",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.messages.deleted_at",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "timestamp with time zone"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.messages.edited_at",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "timestamp with time zone"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.messages.media_bucket",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.messages.media_mime",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.messages.media_path",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.messages.media_size",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "integer"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.client_id",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.deleted_at",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "timestamp with time zone"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.edited_at",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "timestamp with time zone"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.media_bucket",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.media_mime",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.media_path",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.media_size",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "integer"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.reply_to",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "jsonb"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.private_messages.sender_id",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "uuid"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            }
+          }
+        },
+        {
+          "object": "public.private_requests.conversation_id",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "uuid"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": false
+            }
+          }
+        },
+        {
+          "object": "public.profiles.is_premium",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "boolean"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            },
+            "default": {
+              "owner": null,
+              "clone": "false"
+            }
+          }
+        },
+        {
+          "object": "public.profiles.profile_visible",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "boolean"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            },
+            "default": {
+              "owner": null,
+              "clone": "true"
+            }
+          }
+        },
+        {
+          "object": "public.profiles.role",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "text"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            },
+            "default": {
+              "owner": null,
+              "clone": "'user'::text"
+            }
+          }
+        },
+        {
+          "object": "public.profiles.verified",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "definition": {
+              "owner": null,
+              "clone": "boolean"
+            },
+            "notNull": {
+              "owner": null,
+              "clone": true
+            },
+            "default": {
+              "owner": null,
+              "clone": "false"
+            }
+          }
+        }
+      ],
+      "indexes": [],
+      "policies": [],
+      "functions": [],
+      "constraints": [],
+      "tableGrants": [
+        {
+          "object": "public.private_message_receipts.",
+          "issue": "FIELD_DIFF",
+          "fields": {
+            "owner": {
+              "owner": null,
+              "clone": "postgres"
+            },
+            "exists": {
+              "owner": false,
+              "clone": true
+            },
+            "grants": {
+              "owner": [],
+              "clone": [
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "INSERT"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "SELECT"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "UPDATE"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "DELETE"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "TRUNCATE"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "REFERENCES"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "TRIGGER"
+                },
+                {
+                  "grantee": "postgres",
+                  "grantable": false,
+                  "privilege": "MAINTAIN"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "INSERT"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "SELECT"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "UPDATE"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "DELETE"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "TRUNCATE"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "REFERENCES"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "TRIGGER"
+                },
+                {
+                  "grantee": "anon",
+                  "grantable": false,
+                  "privilege": "MAINTAIN"
+                },
+                {
+                  "grantee": "authenticated",
+                  "grantable": false,
+                  "privilege": "SELECT"
+                },
+                {
+                  "grantee": "authenticated",
+                  "grantable": false,
+                  "privilege": "TRUNCATE"
+                },
+                {
+                  "grantee": "authenticated",
+                  "grantable": false,
+                  "privilege": "REFERENCES"
+                },
+                {
+                  "grantee": "authenticated",
+                  "grantable": false,
+                  "privilege": "TRIGGER"
+                },
+                {
+                  "grantee": "authenticated",
+                  "grantable": false,
+                  "privilege": "MAINTAIN"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "INSERT"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "SELECT"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "UPDATE"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "DELETE"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "TRUNCATE"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "REFERENCES"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "TRIGGER"
+                },
+                {
+                  "grantee": "service_role",
+                  "grantable": false,
+                  "privilege": "MAINTAIN"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "realtime": [],
+      "triggers": []
+    }
+  },
+  "certification": {
+    "d1": {
+      "canonical": true,
+      "arguments": "target_conversation_id uuid, target_user_id uuid",
+      "defaultActor": false,
+      "legacyOneArgPresent": true,
+      "migrationOneArgCalls": 0,
+      "migrationTwoArgCalls": 12,
+      "clientCalls": 0
+    },
+    "d2": {
+      "messages": {
+        "insert": true,
+        "update": true,
+        "delete_at": true,
+        "client_id": true
+      },
+      "privateMessagesAclUnchanged": true
+    }
+  },
+  "privilege": {
+    "total": 11,
+    "passed": 11,
+    "failed": []
+  },
+  "fingerprints": {
+    "pre": "7DD8F387D868FA9B5E76F7F79D7AD54A3BECD553D2515C72789AB96F2B2361FD",
+    "post": "C103E07B4E831EC49BDD4D931006E951A44339AC031D55D02801F936B926FC16"
+  },
+  "finishedAt": "2026-10-20T14:54:30.489Z"
+}

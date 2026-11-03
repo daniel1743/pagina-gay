@@ -1,0 +1,273 @@
+{
+ "url": "http://127.0.0.1:4390/__review?embed=1&path=%2Fchat%2Fsalas%2Fr0&audit=full&theme=light&notif=denied",
+ "checks": {
+  "sticker": {
+   "liText": "VAMOS | 11:19 a. m.",
+   "timeCount": 1,
+   "timeTexts": [
+    "11:19 a. m."
+   ],
+   "bubbleClass": "min-w-0 max-w-full text-[15px] leading-[1.38] overflow-visible",
+   "bubbleBg": "rgba(0, 0, 0, 0)",
+   "bubbleRadius": "0px",
+   "bubbleShadow": "none",
+   "stickerRect": {
+    "l": 254,
+    "t": 267,
+    "r": 378,
+    "b": 391,
+    "w": 124,
+    "h": 124
+   },
+   "stickerTimeOverlay": {
+    "rect": {
+     "l": 323,
+     "t": 382.9,
+     "r": 382,
+     "b": 400.7,
+     "w": 59,
+     "h": 17.8
+    },
+    "bg": "oklab(0.243233 -0.00400348 -0.0308861 / 0.6)",
+    "position": "absolute"
+   },
+   "own": true
+  },
+  "picker360": {
+   "error": "picker did not open"
+  },
+  "picker390": {
+   "error": "picker did not open"
+  },
+  "picker430": {
+   "error": "picker did not open"
+  },
+  "sheet": {
+   "title": "Personas en la sala",
+   "panel": {
+    "l": 0,
+    "t": 208,
+    "r": 390,
+    "b": 844,
+    "w": 390,
+    "h": 636
+   },
+   "closeRect": {
+    "l": 340,
+    "t": 234,
+    "r": 376,
+    "b": 270,
+    "w": 36,
+    "h": 36
+   },
+   "closeLabel": "Cerrar",
+   "pbSafe": null,
+   "copyAction": false,
+   "bodyOverflow": "hidden",
+   "buttons": [
+    "Cerrar"
+   ],
+   "modalBottomGap": 0
+  },
+  "safeArea": {
+   "error": "Emulation.setSafeAreaInsets: 'Emulation.setSafeAreaInsets' wasn't found"
+  },
+  "copyText": {
+   "copy": true,
+   "buttons": [
+    "❤️",
+    "😂",
+    "😮",
+    "🔥",
+    "👏",
+    "😈",
+    "Copiar mensaje",
+    "Ver perfil",
+    "Más"
+   ],
+   "notice": null
+  },
+  "copySticker": {
+   "copy": false,
+   "buttons": [
+    "❤️",
+    "😂",
+    "😮",
+    "🔥",
+    "👏",
+    "😈",
+    "Eliminar para todos"
+   ],
+   "notice": null
+  },
+  "copyMedia": {
+   "copy": true,
+   "buttons": [
+    "❤️",
+    "😂",
+    "😮",
+    "🔥",
+    "👏",
+    "😈",
+    "Copiar mensaje",
+    "Eliminar para todos"
+   ],
+   "notice": null
+  },
+  "swipeReceived": {
+   "label": "received +80",
+   "dx": 80,
+   "dy": 0,
+   "midTransform": "matrix(1, 0, 0, 1, 67, 0)",
+   "reply": {
+    "active": true,
+    "text": "Respondiendo a Matías",
+    "cancel": true
+   },
+   "scrollBefore": 0,
+   "scrollAfter": 0,
+   "dialogOpen": false
+  },
+  "swipeOwn": {
+   "label": "own +80",
+   "dx": 80,
+   "dy": 0,
+   "midTransform": "matrix(1, 0, 0, 1, 67, 0)",
+   "reply": {
+    "active": true,
+    "text": "Respondiendo a Daniel",
+    "cancel": true
+   },
+   "scrollBefore": 677,
+   "scrollAfter": 740,
+   "dialogOpen": false
+  },
+  "swipeShort": {
+   "label": "received +40",
+   "dx": 40,
+   "dy": 0,
+   "midTransform": "matrix(1, 0, 0, 1, 40, 0)",
+   "reply": {
+    "active": false,
+    "text": null,
+    "cancel": false
+   },
+   "scrollBefore": 0,
+   "scrollAfter": 0,
+   "dialogOpen": false
+  },
+  "swipe57": {
+   "label": "received +57",
+   "dx": 57,
+   "dy": 0,
+   "midTransform": "matrix(1, 0, 0, 1, 57, 0)",
+   "reply": {
+    "active": true,
+    "text": "Respondiendo a Matías",
+    "cancel": true
+   },
+   "scrollBefore": 0,
+   "scrollAfter": 0,
+   "dialogOpen": false
+  },
+  "swipeLeft": {
+   "label": "received -80",
+   "dx": -80,
+   "dy": 0,
+   "midTransform": "none",
+   "reply": {
+    "active": false,
+    "text": null,
+    "cancel": false
+   },
+   "scrollBefore": 0,
+   "scrollAfter": 0,
+   "dialogOpen": false
+  },
+  "swipeVertical": {
+   "label": "received vertical -120",
+   "dx": 0,
+   "dy": -120,
+   "midTransform": "none",
+   "reply": {
+    "active": false,
+    "text": null,
+    "cancel": false
+   },
+   "scrollBefore": 0,
+   "scrollAfter": 105,
+   "dialogOpen": false
+  },
+  "desktop": {
+   "present": true,
+   "rect": {
+    "l": 500.3,
+    "t": 291,
+    "r": 544.3,
+    "b": 335,
+    "w": 44,
+    "h": 44
+   },
+   "display": "flex",
+   "opacity": "1",
+   "media": true
+  },
+  "desktopHover": {
+   "wrapOpacity": "0",
+   "btnVisible": true
+  },
+  "pointerDrag": {
+   "label": "pointer +80",
+   "dx": 80,
+   "dy": 0,
+   "midTransform": "matrix(1, 0, 0, 1, 80, 0)",
+   "reply": {
+    "active": true,
+    "text": "Respondiendo a Matías",
+    "cancel": true
+   },
+   "dialogOpen": false
+  },
+  "pointerDragShort": {
+   "label": "pointer +40",
+   "dx": 40,
+   "dy": 0,
+   "midTransform": "none",
+   "reply": {
+    "active": false,
+    "text": null,
+    "cancel": false
+   },
+   "dialogOpen": false
+  },
+  "selection": {
+   "text": "Co",
+   "dialog": false,
+   "reply": {
+    "active": true,
+    "text": "Respondiendo a Matías",
+    "cancel": true
+   }
+  }
+ },
+ "raw": {
+  "booted": true,
+  "bootWaitSeconds": null,
+  "picker360": {
+   "error": "picker did not open"
+  },
+  "picker390": {
+   "error": "picker did not open"
+  },
+  "picker430": {
+   "error": "picker did not open"
+  },
+  "sheetOpen": {
+   "clicked": true
+  },
+  "noticeAfterSheet": null,
+  "noticeCopyText": null,
+  "anyFalseCopied": false,
+  "logs": []
+ }
+}

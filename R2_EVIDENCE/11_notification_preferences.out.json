@@ -1,0 +1,399 @@
+{
+    "transaction_read_only": "on",
+    "notification_like_grants": [
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "DELETE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "TRIGGER"
+        },
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "DELETE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "TRIGGER"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "DELETE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "TRIGGER"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "DELETE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "TRIGGER"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "table": "notifications",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        }
+    ],
+    "notification_like_columns": [
+        {
+            "name": "id",
+            "type": "uuid",
+            "table": "notifications",
+            "default": "gen_random_uuid()",
+            "nullable": "NO",
+            "position": 1
+        },
+        {
+            "name": "user_id",
+            "type": "uuid",
+            "table": "notifications",
+            "default": null,
+            "nullable": "YES",
+            "position": 2
+        },
+        {
+            "name": "title",
+            "type": "text",
+            "table": "notifications",
+            "default": null,
+            "nullable": "NO",
+            "position": 3
+        },
+        {
+            "name": "message",
+            "type": "text",
+            "table": "notifications",
+            "default": null,
+            "nullable": "NO",
+            "position": 4
+        },
+        {
+            "name": "type",
+            "type": "text",
+            "table": "notifications",
+            "default": "'info'::text",
+            "nullable": "YES",
+            "position": 5
+        },
+        {
+            "name": "read",
+            "type": "boolean",
+            "table": "notifications",
+            "default": "false",
+            "nullable": "YES",
+            "position": 6
+        },
+        {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "table": "notifications",
+            "default": "now()",
+            "nullable": "YES",
+            "position": 7
+        },
+        {
+            "name": "actor_id",
+            "type": "uuid",
+            "table": "notifications",
+            "default": null,
+            "nullable": "YES",
+            "position": 8
+        },
+        {
+            "name": "notification_type",
+            "type": "text",
+            "table": "notifications",
+            "default": "'system'::text",
+            "nullable": "YES",
+            "position": 9
+        },
+        {
+            "name": "body",
+            "type": "text",
+            "table": "notifications",
+            "default": "''::text",
+            "nullable": "YES",
+            "position": 10
+        },
+        {
+            "name": "resource_type",
+            "type": "text",
+            "table": "notifications",
+            "default": null,
+            "nullable": "YES",
+            "position": 11
+        },
+        {
+            "name": "resource_id",
+            "type": "uuid",
+            "table": "notifications",
+            "default": null,
+            "nullable": "YES",
+            "position": 12
+        },
+        {
+            "name": "is_read",
+            "type": "boolean",
+            "table": "notifications",
+            "default": "false",
+            "nullable": "YES",
+            "position": 13
+        }
+    ],
+    "notification_like_policies": [
+        {
+            "cmd": "INSERT",
+            "name": "Anyone can create notifications",
+            "qual": null,
+            "roles": [
+                "public"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": "true"
+        },
+        {
+            "cmd": "SELECT",
+            "name": "Users can read own notifications",
+            "qual": "(auth.uid() = user_id)",
+            "roles": [
+                "public"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": null
+        },
+        {
+            "cmd": "UPDATE",
+            "name": "Users can update own notifications",
+            "qual": "(auth.uid() = user_id)",
+            "roles": [
+                "public"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": null
+        },
+        {
+            "cmd": "DELETE",
+            "name": "notifications_own_delete",
+            "qual": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": null
+        },
+        {
+            "cmd": "SELECT",
+            "name": "notifications_own_read",
+            "qual": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": null
+        },
+        {
+            "cmd": "UPDATE",
+            "name": "notifications_own_update",
+            "qual": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": "(user_id = auth.uid())"
+        },
+        {
+            "cmd": "SELECT",
+            "name": "notifications_owner_select",
+            "qual": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": null
+        },
+        {
+            "cmd": "UPDATE",
+            "name": "notifications_owner_update",
+            "qual": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "notifications",
+            "permissive": "PERMISSIVE",
+            "with_check": "(user_id = auth.uid())"
+        }
+    ],
+    "notification_like_relations": [
+        {
+            "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+            "rls": true,
+            "name": "notifications",
+            "owner": "postgres",
+            "schema": "public",
+            "relkind": "r",
+            "force_rls": false
+        },
+        {
+            "acl": null,
+            "rls": false,
+            "name": "notifications_pkey",
+            "owner": "postgres",
+            "schema": "public",
+            "relkind": "i",
+            "force_rls": false
+        },
+        {
+            "acl": null,
+            "rls": false,
+            "name": "notifications_user_unread_idx",
+            "owner": "postgres",
+            "schema": "public",
+            "relkind": "i",
+            "force_rls": false
+        }
+    ],
+    "notification_preferences_exists": false
+}

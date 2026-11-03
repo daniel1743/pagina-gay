@@ -132,8 +132,8 @@ const PremiumCTA = ({
           className="mb-6 flex justify-center"
         >
           <div className="relative inline-block">
-            <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-emerald-500/20 blur-xl animate-pulse" />
-            <div className={`relative bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-2 border-green-500/50 rounded-full ${size.badge}`}>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#15803D]/20 to-[#15803D]/20 blur-xl animate-pulse" />
+            <div className={`relative bg-gradient-to-r from-[#15803D]/10 to-[#15803D]/10 border-2 border-green-500/50 rounded-full ${size.badge}`}>
               <span className="font-extrabold text-green-400 drop-shadow-[0_0_10px_rgba(34,197,94,0.5)]">
                 {copy.badge}
               </span>
@@ -150,15 +150,15 @@ const PremiumCTA = ({
       >
         <div className="relative inline-block">
           {/* Glow effect */}
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 blur-2xl opacity-50 animate-pulse" />
+          <div className="absolute inset-0 bg-[#0E50D0] blur-2xl opacity-50 animate-pulse" />
 
           {/* Badge principal */}
-          <div className="relative bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 p-1 rounded-2xl animate-gradient">
+          <div className="relative bg-gradient-to-r from-[#0E50D0] via-[#0E50D0] to-[#0D47B8] p-1 rounded-2xl animate-gradient">
             <div className="bg-background px-8 py-4 rounded-xl">
               <div className="flex items-center gap-3">
                 <Shield className="w-6 h-6 text-cyan-400 animate-pulse" />
                 <div className="text-left">
-                  <p className={`font-black bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent ${size.title}`}>
+                  <p className={`font-black bg-gradient-to-r from-[#0E50D0] via-[#0E50D0] to-[#0D47B8] bg-clip-text text-transparent ${size.title}`}>
                     {copy.title}
                   </p>
                   {copy.subtitle && (
@@ -242,7 +242,7 @@ const PremiumCTA = ({
                 repeat: Infinity,
                 repeatDelay: 0.5
               }}
-              className="absolute w-2 h-2 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full pointer-events-none"
+              className="absolute w-2 h-2 bg-gradient-to-r from-[#0E50D0] to-[#0D47B8] rounded-full pointer-events-none"
               style={{
                 left: '50%',
                 top: '50%',
@@ -252,20 +252,20 @@ const PremiumCTA = ({
         </AnimatePresence>
 
         {/* Glow effect del botón */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#E4007C] via-purple-600 to-cyan-500 blur-2xl opacity-50 group-hover:opacity-75 transition-opacity rounded-2xl" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1560EF] via-[#0D47B8] to-[#0E50D0] blur-2xl opacity-50 group-hover:opacity-75 transition-opacity rounded-2xl" />
 
         {/* Botón principal */}
         <Button
           onClick={onClick}
           className={`
             relative w-full sm:w-auto
-            bg-gradient-to-r from-[#E4007C] via-purple-600 to-cyan-500
-            hover:from-[#FF1493] hover:via-purple-500 hover:to-cyan-400
+            bg-gradient-to-r from-[#1560EF] via-[#0D47B8] to-[#0E50D0]
+            hover:from-[#FF1493] hover:via-[#0D47B8] hover:to-[#0E50D0]
             text-white font-black
             ${size.button}
             rounded-2xl
-            shadow-2xl shadow-[#E4007C]/50
-            hover:shadow-[#E4007C]/70
+            shadow-2xl shadow-[#1560EF]/50
+            hover:shadow-[#1560EF]/70
             transition-all duration-300
             overflow-hidden
             group

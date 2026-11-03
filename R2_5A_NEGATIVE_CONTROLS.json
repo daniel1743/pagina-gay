@@ -1,0 +1,5 @@
+{
+  "status": "NEGATIVE_CONTROLS_DESIGN_PASS",
+  "production_mutations": 0,
+  "controls": ["profile_visible removal aborts design", "mutual block predicate removal aborts design", "exact last_seen reintroduction rejected", "raw presence grant reintroduction rejected", "R2_1/PUBLIC_USERS_P0/R2_2/R2_3/R2_4/B01/F1 drift stops migration", "unknown caller blocks raw retirement"]
+}

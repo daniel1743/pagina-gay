@@ -1,0 +1,57 @@
+{
+  "artifact": "R2_5_STAGE_B2A_BOUNDARY_PROOF_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "purpose": "Pin the exact comparison operators at both time edges and at the is_active predicate. The QA suite proves 119 s inside / 121 s outside; this probe proves the >= edges themselves. Runs inside one transaction with a fixed now() and ROLLBACKs, so no fixture survives.",
+  "advertised_operators": {
+    "message_window": "m.created_at >= now() - interval '30 minutes'",
+    "presence_window": "rp.last_seen_at >= now() - interval '2 minutes'",
+    "activity": "p.is_active = true"
+  },
+  "checks": [
+    {
+      "name": "boundary_deleted_message_excluded_at_edge",
+      "ok": true,
+      "detail": "a soft-deleted message inside the window still does not count"
+    },
+    {
+      "name": "boundary_is_active_false_excludes_juliet",
+      "ok": true,
+      "detail": "and deactivating removes her immediately, with no other change"
+    },
+    {
+      "name": "boundary_is_active_true_includes_juliet",
+      "ok": true,
+      "detail": "reactivated juliet with fresh presence and 4 messages returns"
+    },
+    {
+      "name": "boundary_message_at_exactly_30min_included",
+      "ok": true,
+      "detail": "created_at >= now() - 30 min, so the exact edge is inside"
+    },
+    {
+      "name": "boundary_message_beyond_30min_excluded",
+      "ok": true,
+      "detail": "one microsecond past the edge is outside"
+    },
+    {
+      "name": "boundary_message_count_baseline",
+      "ok": true,
+      "detail": "charlie baseline 0"
+    },
+    {
+      "name": "boundary_presence_at_exactly_120s_included",
+      "ok": true,
+      "detail": "last_seen_at >= now() - 2 min, so the exact edge is inside"
+    },
+    {
+      "name": "boundary_presence_beyond_120s_excluded",
+      "ok": true,
+      "detail": "one microsecond past the edge is outside"
+    }
+  ],
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "verdict": "BOUNDARY_EXACT"
+}

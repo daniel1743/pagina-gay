@@ -1,0 +1,1337 @@
+{
+    "table": {
+        "oid": "17485",
+        "kind": "r",
+        "name": "users",
+        "owner": "postgres",
+        "schema": "public",
+        "comment": null,
+        "force_rls": false,
+        "tablespace": "pg_default",
+        "persistence": "p",
+        "rls_enabled": true,
+        "reltuples_estimate": -1
+    },
+    "capture": {
+        "lane": "CHACTIVO_V2_R2_PUBLIC_USERS_LEGACY_CONTAINMENT_PREFLIGHT",
+        "user": "postgres",
+        "database": "postgres",
+        "captured_at": "2026-10-22T22:49:59.292583+00:00",
+        "server_version": "17.6",
+        "transaction_read_only": "on"
+    },
+    "columns": [
+        {
+            "name": "id",
+            "type": "uuid",
+            "comment": null,
+            "default": "gen_random_uuid()",
+            "ordinal": 1,
+            "identity": "",
+            "nullable": false,
+            "collation": null,
+            "generated": ""
+        },
+        {
+            "name": "email",
+            "type": "text",
+            "comment": null,
+            "default": null,
+            "ordinal": 2,
+            "identity": "",
+            "nullable": true,
+            "collation": "default",
+            "generated": ""
+        },
+        {
+            "name": "username",
+            "type": "text",
+            "comment": null,
+            "default": null,
+            "ordinal": 3,
+            "identity": "",
+            "nullable": false,
+            "collation": "default",
+            "generated": ""
+        },
+        {
+            "name": "avatar",
+            "type": "text",
+            "comment": null,
+            "default": null,
+            "ordinal": 4,
+            "identity": "",
+            "nullable": true,
+            "collation": "default",
+            "generated": ""
+        },
+        {
+            "name": "role",
+            "type": "text",
+            "comment": null,
+            "default": "'user'::text",
+            "ordinal": 5,
+            "identity": "",
+            "nullable": true,
+            "collation": "default",
+            "generated": ""
+        },
+        {
+            "name": "is_premium",
+            "type": "boolean",
+            "comment": null,
+            "default": "false",
+            "ordinal": 6,
+            "identity": "",
+            "nullable": true,
+            "collation": null,
+            "generated": ""
+        },
+        {
+            "name": "verified",
+            "type": "boolean",
+            "comment": null,
+            "default": "false",
+            "ordinal": 7,
+            "identity": "",
+            "nullable": true,
+            "collation": null,
+            "generated": ""
+        },
+        {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "comment": null,
+            "default": "now()",
+            "ordinal": 8,
+            "identity": "",
+            "nullable": true,
+            "collation": null,
+            "generated": ""
+        },
+        {
+            "name": "updated_at",
+            "type": "timestamp with time zone",
+            "comment": null,
+            "default": "now()",
+            "ordinal": 9,
+            "identity": "",
+            "nullable": true,
+            "collation": null,
+            "generated": ""
+        }
+    ],
+    "indexes": [
+        {
+            "name": "idx_users_email",
+            "ready": true,
+            "valid": true,
+            "unique": false,
+            "primary": false,
+            "definition": "CREATE INDEX idx_users_email ON public.users USING btree (email)"
+        },
+        {
+            "name": "users_email_key",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": false,
+            "definition": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+        },
+        {
+            "name": "users_pkey",
+            "ready": true,
+            "valid": true,
+            "unique": true,
+            "primary": true,
+            "definition": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+        }
+    ],
+    "policies": [
+        {
+            "oid": "17551",
+            "name": "Anyone can create user",
+            "roles": [
+                "PUBLIC"
+            ],
+            "using": null,
+            "command": "a",
+            "permissive": true,
+            "with_check": "true"
+        },
+        {
+            "oid": "17549",
+            "name": "Users can read all profiles",
+            "roles": [
+                "PUBLIC"
+            ],
+            "using": "true",
+            "command": "r",
+            "permissive": true,
+            "with_check": null
+        },
+        {
+            "oid": "17550",
+            "name": "Users can update own profile",
+            "roles": [
+                "PUBLIC"
+            ],
+            "using": "((auth.uid())::text = (id)::text)",
+            "command": "w",
+            "permissive": true,
+            "with_check": null
+        }
+    ],
+    "triggers": [
+    ],
+    "constraints": [
+        {
+            "name": "users_pkey",
+            "type": "p",
+            "validated": true,
+            "deferrable": false,
+            "definition": "PRIMARY KEY (id)"
+        },
+        {
+            "name": "users_email_key",
+            "type": "u",
+            "validated": true,
+            "deferrable": false,
+            "definition": "UNIQUE (email)"
+        }
+    ],
+    "publications": [
+    ],
+    "identity_model": {
+        "ids_in_both": 0,
+        "profiles_rows": 4,
+        "columns_present": [
+            "id",
+            "email",
+            "username",
+            "avatar",
+            "role",
+            "is_premium",
+            "verified",
+            "created_at",
+            "updated_at"
+        ],
+        "auth_users_total": 4,
+        "public_users_rows": 0,
+        "email_field_present": true,
+        "email_not_null_rows": 0,
+        "public_users_id_type": "uuid",
+        "email_distinct_values": 0,
+        "profiles_table_exists": true,
+        "email_duplicate_groups": 0,
+        "email_empty_string_rows": 0,
+        "public_users_id_distinct": 0,
+        "profiles_distinct_user_refs": 4,
+        "auth_ids_not_in_public_users": 4,
+        "public_users_ids_not_in_auth": 0,
+        "public_users_email_matches_auth_email": 0,
+        "public_users_email_differs_from_auth_email": 0
+    },
+    "table_privileges": [
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "DELETE"
+        },
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "TRIGGER"
+        },
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "DELETE"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "TRIGGER"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "DELETE"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "TRIGGER"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "DELETE"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "TRIGGER"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "TRUNCATE"
+        },
+        {
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        }
+    ],
+    "column_privileges": [
+        {
+            "column": "avatar",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "avatar",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "created_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "created_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "email",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "email",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "email",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "email",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "id",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "id",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "id",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "id",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "role",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "role",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "role",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "role",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "username",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "username",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "username",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "username",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "verified",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "verified",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "verified",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "verified",
+            "grantee": "anon",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "avatar",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "avatar",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "created_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "created_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "email",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "email",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "email",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "email",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "id",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "id",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "id",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "id",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "role",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "role",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "role",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "role",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "username",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "username",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "username",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "username",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "verified",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "verified",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "verified",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "verified",
+            "grantee": "authenticated",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "avatar",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "avatar",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "created_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "created_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "email",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "email",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "email",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "email",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "id",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "id",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "id",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "id",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "role",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "role",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "role",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "role",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "username",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "username",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "username",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "username",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "verified",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "verified",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "verified",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "verified",
+            "grantee": "postgres",
+            "grantable": "YES",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "avatar",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "avatar",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "avatar",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "created_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "created_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "created_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "email",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "email",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "email",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "email",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "id",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "id",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "id",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "id",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "is_premium",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "role",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "role",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "role",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "role",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "updated_at",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "username",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "username",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "username",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "username",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        },
+        {
+            "column": "verified",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "INSERT"
+        },
+        {
+            "column": "verified",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "REFERENCES"
+        },
+        {
+            "column": "verified",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "SELECT"
+        },
+        {
+            "column": "verified",
+            "grantee": "service_role",
+            "grantable": "NO",
+            "privilege": "UPDATE"
+        }
+    ],
+    "views_referencing": [
+    ],
+    "referential_health": {
+        "messages_rows": 0,
+        "notifications_rows": 0,
+        "messages_auth_orphan": 0,
+        "messages_user_id_null": 0,
+        "messages_user_id_orphan": 0,
+        "notifications_auth_orphan": 0,
+        "notifications_user_id_null": 0,
+        "notifications_user_id_orphan": 0
+    },
+    "effective_privileges": {
+        "anon": {
+            "delete": true,
+            "insert": true,
+            "select": true,
+            "update": true,
+            "truncate": true,
+            "references": true
+        },
+        "PUBLIC": {
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false,
+            "truncate": false,
+            "references": false
+        },
+        "service_role": {
+            "delete": true,
+            "insert": true,
+            "select": true,
+            "update": true,
+            "truncate": true,
+            "references": true
+        },
+        "authenticated": {
+            "delete": true,
+            "insert": true,
+            "select": true,
+            "update": true,
+            "truncate": true,
+            "references": true
+        },
+        "authenticator": {
+            "delete": false,
+            "insert": false,
+            "select": false,
+            "update": false
+        }
+    },
+    "foreign_keys_inbound": [
+        {
+            "table": "messages",
+            "schema": "public",
+            "columns": [
+                "user_id"
+            ],
+            "on_delete": "n",
+            "on_update": "a",
+            "validated": true,
+            "constraint": "messages_user_id_fkey",
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL",
+            "match_type": "s",
+            "referenced_columns": [
+                "id"
+            ]
+        },
+        {
+            "table": "notifications",
+            "schema": "public",
+            "columns": [
+                "user_id"
+            ],
+            "on_delete": "c",
+            "on_update": "a",
+            "validated": true,
+            "constraint": "notifications_user_id_fkey",
+            "deferrable": false,
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+            "match_type": "s",
+            "referenced_columns": [
+                "id"
+            ]
+        }
+    ],
+    "foreign_keys_outbound": [
+    ],
+    "functions_referencing": [
+    ],
+    "policies_referencing_anywhere": [
+    ]
+}

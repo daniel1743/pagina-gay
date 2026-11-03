@@ -1,0 +1,1031 @@
+{
+  "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+  "owner": "Daniel",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "project_identity": {
+    "before": {
+      "id": "uvggszuvxdrdbaaedqyr",
+      "ref": "uvggszuvxdrdbaaedqyr",
+      "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+      "status": "ACTIVE_HEALTHY",
+      "receipt": {
+        "method": "GET",
+        "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+        "started_at": "2026-10-23T14:17:21.689699+00:00",
+        "tls_verified": true,
+        "redirects_allowed": false,
+        "request_sha256": null,
+        "SQL_sha256": null,
+        "read_only_parameter": null,
+        "http_status": 200,
+        "response_headers": {
+          "Date": "Fri, 23 Oct 2026 14:17:22 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "CF-Ray": "a4f15d674b0238b6-SCL"
+        },
+        "ended_at": "2026-10-23T14:17:21.993241+00:00",
+        "response_bytes": 375,
+        "response_sha256": "68b188662de21acb03e428948afbe508f57bbd9b3b9d1bb4bf6dc7853ad02d4d"
+      },
+      "credentials_exported": false
+    },
+    "after": {
+      "id": "uvggszuvxdrdbaaedqyr",
+      "ref": "uvggszuvxdrdbaaedqyr",
+      "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+      "status": "ACTIVE_HEALTHY",
+      "receipt": {
+        "method": "GET",
+        "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+        "started_at": "2026-10-23T14:20:32.017825+00:00",
+        "tls_verified": true,
+        "redirects_allowed": false,
+        "request_sha256": null,
+        "SQL_sha256": null,
+        "read_only_parameter": null,
+        "http_status": 200,
+        "response_headers": {
+          "Date": "Fri, 23 Oct 2026 14:20:32 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "CF-Ray": "a4f1620cc82106d5-SCL"
+        },
+        "ended_at": "2026-10-23T14:20:32.269438+00:00",
+        "response_bytes": 375,
+        "response_sha256": "68b188662de21acb03e428948afbe508f57bbd9b3b9d1bb4bf6dc7853ad02d4d"
+      },
+      "credentials_exported": false
+    },
+    "method": "authenticated HTTPS GET https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr, redirects disallowed, TLS verified",
+    "database_binding": {
+      "database": "postgres",
+      "database_oid": "5",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "server_version_num": "170006",
+      "cluster_name": "main",
+      "target_oid": "17529"
+    },
+    "certified_binding": {
+      "database": "postgres",
+      "database_oid": "5",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "cluster_name": "main",
+      "server_version_num": "170006",
+      "target_oid": "17529"
+    },
+    "binding_exact": true
+  },
+  "states": [
+    "R2_3_APPLIED",
+    "R2_3_POSTSTATE_PASS",
+    "R2_3_NOTIFICATION_IDENTITY_CLOSED",
+    "R2_3_RECIPIENT_UPDATE_SURFACE_CLOSED",
+    "READY_FOR_NEXT_R2_SECURITY_GATE"
+  ],
+  "must_not_emit": [
+    "R2_3_COMPLETE",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "PRODUCTION_READY"
+  ],
+  "owner_authorization": {
+    "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+    "owner": "Daniel",
+    "status": "EXPLICITLY_AUTHORIZED",
+    "attachment_path": "C:\\Users\\Lenovo\\.claude\\paste-cache\\49795587b9007d49.txt",
+    "sha256": "49795587b9007d4941ec22c01da98fe8bb3a603e758cfa10adc70eef636f8201",
+    "authorized_attempts": 1,
+    "retries": 0,
+    "rollback_authorized": false,
+    "coordinated_agent_1": "SPECCY_CLEANER PAUSED_DURING_R2_3_APPLY",
+    "r2_2_required_states": [
+      "R2_2_APPLIED",
+      "R2_2_POSTSTATE_PASS",
+      "R2_2_LEFT_MEMBER_PRIVACY_CLOSED"
+    ],
+    "rule": "PRESERVE_EXACTLY",
+    "single_use": true
+  },
+  "coordination": {
+    "SPECCY_CLEANER": "PAUSED_DURING_R2_3_APPLY",
+    "R2_2_states_preserved_exactly": [
+      "R2_2_APPLIED",
+      "R2_2_POSTSTATE_PASS",
+      "R2_2_LEFT_MEMBER_PRIVACY_CLOSED"
+    ],
+    "R2_2_states_observed_after": {
+      "policies_exact": true,
+      "one_uuid_definition_sha256": "ada4886b2058be12e5cadf6a33377874a9380eeef050d7d38c043beaf7fb3422",
+      "two_uuid_definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+      "poststate_supplement_sha256": "536a38ca931e3d38131d6358d6343cf7c509a42fa00dc33ac9866ba8c1844691"
+    }
+  },
+  "candidate": {
+    "filename": "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE.sql",
+    "exact_size_bytes": 63570,
+    "exact_sha256": "adf35ff5144b2fc9457506cff29b2a76ad9fd57b2c851e7dec7a85d91bf61286",
+    "source_original_file": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\gay chat\\R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE.sql",
+    "private_certified_copy_equal": true,
+    "certified_QA_result": "PASS",
+    "rollback": {
+      "filename": "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE_ROLLBACK.sql",
+      "exact_size_bytes": 53362,
+      "exact_sha256": "abf11b83b3f8a45408000c1765b5090d721a797d0fa59cfea7d66233ad2d950d",
+      "authorized": false,
+      "executed": false
+    },
+    "verified_at_utc": "2026-10-23T14:24:19.052937+00:00"
+  },
+  "candidate_original_file_passed_to_psql": true,
+  "candidate_SQL_wrappers_or_transformations": 0,
+  "candidate_modified": false,
+  "TLS_evidence": {
+    "sslmode": "verify-full",
+    "explicit_official_CA": true,
+    "hostname_verified_by_libpq": true,
+    "connection_info_sanitized": "Está conectado a la base de datos «postgres» como el usuario «postgres.uvggszuvxdrdbaaedqyr» en el servidor «aws-0-us-east-2.pooler.supabase.com» (dirección «3.139.14.59») port «5432».\r\nConexión SSL (protocolo: TLSv1.3, cifrado: TLS_AES_256_GCM_SHA384, compresión: desactivado, ALPN: ninguno)\r\n",
+    "connection_receipt": {
+      "started_at_UTC": "2026-10-23T14:17:21.998222+00:00",
+      "ended_at_UTC": "2026-10-23T14:17:23.004845+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "f5a1b1372f2ef17f299af2a2be9d20b730f5d4c9d31906e5237dc8644ef109d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "global_trust_modified": false,
+    "credentials_in_command_line": false,
+    "upstream_pg_stat_ssl": "informational for pooler-to-PostgreSQL hop only"
+  },
+  "CA_provenance": {
+    "source": "https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt",
+    "official_template": "https://github.com/supabase/supabase/blob/master/apps/studio/hooks/custom-content/custom-content.json",
+    "PEM_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "global_trust_modified": false
+  },
+  "fresh_preexecution_gate": {
+    "all_pass": true,
+    "guards_total": 22,
+    "guards_failed": [],
+    "guards": {
+      "exact_original_candidate_integrity": true,
+      "authenticated_HTTPS_project_identity_exact": true,
+      "TLS_verify_full_official_CA_hostname": true,
+      "fresh_capture_repeatable_read_read_only_postgres": true,
+      "SQL_destination_exact_certified_binding": true,
+      "server_catalog_hash_exact_certified_prestate": true,
+      "unrelated_catalog_invariant_exact": true,
+      "full_catalog_object_equals_certified_capture": true,
+      "supplement_exact_except_timestamp": true,
+      "notification_FK_still_points_to_public_users": true,
+      "notifications_row_count_zero": true,
+      "notifications_shape_policies_acl_column_acl_exact": true,
+      "notification_policies_exact": true,
+      "R2_1_client_INSERT_lockdown_intact": true,
+      "R2_2_helper_hashes_and_policies_intact": true,
+      "B01_two_uuid_helper_exact": true,
+      "trusted_producer_hashes_exact": true,
+      "trusted_producer_privileges_intact": true,
+      "profiles_identity_guarantees_exact_F1": true,
+      "public_users_shape_exact_and_empty": true,
+      "all_nine_identity_orphan_counters_zero": true,
+      "no_relevant_DDL_or_conflicting_writer_locks": true
+    },
+    "capture": {
+      "database": "postgres",
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "captured_at": "2026-10-23T14:17:24.710112+00:00",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "cluster_name": "main",
+      "current_user": "postgres",
+      "database_oid": "5",
+      "session_user": "postgres",
+      "server_version_num": "170006",
+      "upstream_pg_stat_ssl_informational": {
+        "ssl": false,
+        "cipher": null,
+        "version": null
+      }
+    },
+    "destination": {
+      "database": "postgres",
+      "database_oid": "5",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "server_version_num": "170006",
+      "cluster_name": "main",
+      "target_oid": "17529"
+    },
+    "certified_binding": {
+      "database": "postgres",
+      "database_oid": "5",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "cluster_name": "main",
+      "server_version_num": "170006",
+      "target_oid": "17529"
+    },
+    "server_hashes": {
+      "inv": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+      "base": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f"
+    },
+    "certified_expected_hashes": {
+      "base": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f",
+      "inv": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa"
+    },
+    "hashes_match_certified_prestate": true,
+    "concurrency_probe": {
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "active_DDL": [],
+      "captured_at": "2026-10-23T14:17:30.941933+00:00",
+      "target_locks": [],
+      "writers_in_transaction": [],
+      "conflicting_advisory_locks": []
+    },
+    "full_catalog_object_equals_certified_capture": true,
+    "note": "Point-in-time absence of locks does not replace the candidate own advisory/table locks and guards, which it re-checks itself."
+  },
+  "execution": {
+    "command_form": "psql -X -q -A -t -v ON_ERROR_STOP=1 -f <exact original file>",
+    "started_at_utc": "2026-10-23T14:17:56.665758+00:00",
+    "ended_at_utc": "2026-10-23T14:17:59.687855+00:00",
+    "exit_code": 0,
+    "input_file_sha256": "adf35ff5144b2fc9457506cff29b2a76ad9fd57b2c851e7dec7a85d91bf61286",
+    "input_file_bytes": 63570,
+    "connection": {
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "host": "aws-0-us-east-2.pooler.supabase.com",
+      "port": 5432,
+      "database": "postgres",
+      "connection_mode": "pooler",
+      "sslmode": "verify-full",
+      "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+      "credentials_in_command_line": false
+    },
+    "stdout": "",
+    "stderr": "psql:C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE.sql:318: NOTICE:  poststate_assertions_passed_precommit R2_3\n",
+    "notice_count": 1,
+    "candidate_precommit_assertion_output": "poststate_assertions_passed_precommit R2_3",
+    "precommit_assertion_notice_observed": true,
+    "stderr_contains_ERROR_token": false,
+    "commit_statement_in_exact_file": true,
+    "commit_exact_timestamp": "not returned by candidate; process success plus independent poststate used",
+    "evidence_of_commit": "independent read-only connection observes the applied poststate",
+    "automatic_retry": false,
+    "rollback_executed": false
+  },
+  "postcommit_independent_verification": {
+    "connection": "new independent read-only connection, REPEATABLE READ READ ONLY",
+    "all_pass": true,
+    "checks_total": 30,
+    "checks_failed": [],
+    "captured_at": "2026-10-23T14:20:34.14949+00:00",
+    "server_catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+    "unrelated_invariant_sha256": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+    "concurrency_probe": {
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "active_DDL": [],
+      "captured_at": "2026-10-23T14:20:40.71369+00:00",
+      "target_locks": [],
+      "writers_in_transaction": [],
+      "conflicting_advisory_locks": []
+    },
+    "product_fixtures_created": 0,
+    "do_not_create_product_fixtures_honored": true
+  },
+  "exact_before_after": {
+    "foreign_key_definition_before": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+    "foreign_key_definition_after": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+    "foreign_key_oid_before": "17540",
+    "foreign_key_oid_after": "25828",
+    "table_acl_before": [
+      "postgres=arwdDxtm/postgres",
+      "anon=rwdDxtm/postgres",
+      "authenticated=rwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "table_acl_after": [
+      "postgres=arwdDxtm/postgres",
+      "anon=rd/postgres",
+      "authenticated=rd/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "column_acl_before": {},
+    "column_acl_after": {
+      "is_read": [
+        "authenticated=w/postgres"
+      ]
+    },
+    "effective_relation_privileges_before": {
+      "anon": {
+        "DELETE": true,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "authenticated": {
+        "DELETE": true,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "service_role": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      }
+    },
+    "effective_relation_privileges_after": {
+      "anon": {
+        "DELETE": true,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "MAINTAIN": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated": {
+        "DELETE": true,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "MAINTAIN": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "service_role": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      }
+    },
+    "effective_column_update_before": {
+      "id|anon": true,
+      "id|authenticated": true,
+      "id|service_role": true,
+      "user_id|anon": true,
+      "user_id|authenticated": true,
+      "user_id|service_role": true,
+      "title|anon": true,
+      "title|authenticated": true,
+      "title|service_role": true,
+      "message|anon": true,
+      "message|authenticated": true,
+      "message|service_role": true,
+      "type|anon": true,
+      "type|authenticated": true,
+      "type|service_role": true,
+      "read|anon": true,
+      "read|authenticated": true,
+      "read|service_role": true,
+      "created_at|anon": true,
+      "created_at|authenticated": true,
+      "created_at|service_role": true,
+      "actor_id|anon": true,
+      "actor_id|authenticated": true,
+      "actor_id|service_role": true,
+      "notification_type|anon": true,
+      "notification_type|authenticated": true,
+      "notification_type|service_role": true,
+      "body|anon": true,
+      "body|authenticated": true,
+      "body|service_role": true,
+      "resource_type|anon": true,
+      "resource_type|authenticated": true,
+      "resource_type|service_role": true,
+      "resource_id|anon": true,
+      "resource_id|authenticated": true,
+      "resource_id|service_role": true,
+      "is_read|anon": true,
+      "is_read|authenticated": true,
+      "is_read|service_role": true
+    },
+    "effective_column_update_after": {
+      "id|anon": false,
+      "id|authenticated": false,
+      "id|service_role": true,
+      "user_id|anon": false,
+      "user_id|authenticated": false,
+      "user_id|service_role": true,
+      "title|anon": false,
+      "title|authenticated": false,
+      "title|service_role": true,
+      "message|anon": false,
+      "message|authenticated": false,
+      "message|service_role": true,
+      "type|anon": false,
+      "type|authenticated": false,
+      "type|service_role": true,
+      "read|anon": false,
+      "read|authenticated": false,
+      "read|service_role": true,
+      "created_at|anon": false,
+      "created_at|authenticated": false,
+      "created_at|service_role": true,
+      "actor_id|anon": false,
+      "actor_id|authenticated": false,
+      "actor_id|service_role": true,
+      "notification_type|anon": false,
+      "notification_type|authenticated": false,
+      "notification_type|service_role": true,
+      "body|anon": false,
+      "body|authenticated": false,
+      "body|service_role": true,
+      "resource_type|anon": false,
+      "resource_type|authenticated": false,
+      "resource_type|service_role": true,
+      "resource_id|anon": false,
+      "resource_id|authenticated": false,
+      "resource_id|service_role": true,
+      "is_read|anon": false,
+      "is_read|authenticated": true,
+      "is_read|service_role": true
+    },
+    "internal_RI_trigger_inventory_before": [
+      [
+        "notifications",
+        "users"
+      ],
+      [
+        "notifications",
+        "users"
+      ],
+      [
+        "users",
+        "notifications"
+      ],
+      [
+        "users",
+        "notifications"
+      ]
+    ],
+    "internal_RI_trigger_inventory_after": [
+      [
+        "notifications",
+        "profiles"
+      ],
+      [
+        "notifications",
+        "profiles"
+      ],
+      [
+        "profiles",
+        "notifications"
+      ],
+      [
+        "profiles",
+        "notifications"
+      ]
+    ],
+    "notification_policies_before": [
+      "Users can read own notifications",
+      "Users can update own notifications",
+      "notifications_own_delete",
+      "notifications_own_read",
+      "notifications_own_update",
+      "notifications_owner_select",
+      "notifications_owner_update"
+    ],
+    "notification_policies_after": [
+      "Users can read own notifications",
+      "Users can update own notifications",
+      "notifications_own_delete",
+      "notifications_own_read",
+      "notifications_own_update",
+      "notifications_owner_select",
+      "notifications_owner_update"
+    ],
+    "notification_policies_unchanged": true
+  },
+  "unrelated_invariant_comparison": {
+    "invariant_before": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+    "invariant_after": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+    "exact_equal": true,
+    "certified_invariant": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+    "equals_certified": true,
+    "full_catalog_hash_before": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f",
+    "full_catalog_hash_after": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+    "full_catalog_hash_changes_expected": true,
+    "full_catalog_hash_change_reason": "The full hash includes notifications ACL, column ACL, FK and internal RI triggers; these are exactly the authorized delta.",
+    "check": true
+  },
+  "changed_object_groups": [
+    {
+      "object": "public.notifications",
+      "kind": "table ACL",
+      "before": [
+        "postgres=arwdDxtm/postgres",
+        "anon=rwdDxtm/postgres",
+        "authenticated=rwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "after": [
+        "postgres=arwdDxtm/postgres",
+        "anon=rd/postgres",
+        "authenticated=rd/postgres",
+        "service_role=arwdDxtm/postgres"
+      ]
+    },
+    {
+      "object": "public.notifications.notifications_user_id_fkey",
+      "kind": "foreign key",
+      "before": {
+        "oid": "17540",
+        "name": "notifications_user_id_fkey",
+        "type": "f",
+        "deferred": false,
+        "validated": true,
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+        "referenced_table": "users",
+        "referenced_schema": "public"
+      },
+      "after": {
+        "oid": "25828",
+        "name": "notifications_user_id_fkey",
+        "type": "f",
+        "deferred": false,
+        "validated": true,
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "referenced_table": "profiles",
+        "referenced_schema": "public"
+      }
+    },
+    {
+      "object": "public.notifications / profiles / users",
+      "kind": "internal RI triggers",
+      "before": [
+        [
+          "notifications",
+          "users"
+        ],
+        [
+          "notifications",
+          "users"
+        ],
+        [
+          "users",
+          "notifications"
+        ],
+        [
+          "users",
+          "notifications"
+        ]
+      ],
+      "after": [
+        [
+          "notifications",
+          "profiles"
+        ],
+        [
+          "notifications",
+          "profiles"
+        ],
+        [
+          "profiles",
+          "notifications"
+        ],
+        [
+          "profiles",
+          "notifications"
+        ]
+      ]
+    },
+    {
+      "object": "public.notifications",
+      "kind": "column ACL",
+      "before": {},
+      "after": {
+        "is_read": [
+          "authenticated=w/postgres"
+        ]
+      }
+    },
+    {
+      "object": "public.notifications",
+      "kind": "effective relation privileges",
+      "before": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "MAINTAIN": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "MAINTAIN": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "MAINTAIN": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "after": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "TRUNCATE": false,
+          "REFERENCES": false
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": false,
+          "TRIGGER": false,
+          "MAINTAIN": false,
+          "TRUNCATE": false,
+          "REFERENCES": false
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "MAINTAIN": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      }
+    },
+    {
+      "object": "public.notifications",
+      "kind": "effective column privileges",
+      "before": {
+        "id|anon": true,
+        "id|authenticated": true,
+        "id|service_role": true,
+        "user_id|anon": true,
+        "user_id|authenticated": true,
+        "user_id|service_role": true,
+        "title|anon": true,
+        "title|authenticated": true,
+        "title|service_role": true,
+        "message|anon": true,
+        "message|authenticated": true,
+        "message|service_role": true,
+        "type|anon": true,
+        "type|authenticated": true,
+        "type|service_role": true,
+        "read|anon": true,
+        "read|authenticated": true,
+        "read|service_role": true,
+        "created_at|anon": true,
+        "created_at|authenticated": true,
+        "created_at|service_role": true,
+        "actor_id|anon": true,
+        "actor_id|authenticated": true,
+        "actor_id|service_role": true,
+        "notification_type|anon": true,
+        "notification_type|authenticated": true,
+        "notification_type|service_role": true,
+        "body|anon": true,
+        "body|authenticated": true,
+        "body|service_role": true,
+        "resource_type|anon": true,
+        "resource_type|authenticated": true,
+        "resource_type|service_role": true,
+        "resource_id|anon": true,
+        "resource_id|authenticated": true,
+        "resource_id|service_role": true,
+        "is_read|anon": true,
+        "is_read|authenticated": true,
+        "is_read|service_role": true
+      },
+      "after": {
+        "id|anon": false,
+        "id|authenticated": false,
+        "id|service_role": true,
+        "user_id|anon": false,
+        "user_id|authenticated": false,
+        "user_id|service_role": true,
+        "title|anon": false,
+        "title|authenticated": false,
+        "title|service_role": true,
+        "message|anon": false,
+        "message|authenticated": false,
+        "message|service_role": true,
+        "type|anon": false,
+        "type|authenticated": false,
+        "type|service_role": true,
+        "read|anon": false,
+        "read|authenticated": false,
+        "read|service_role": true,
+        "created_at|anon": false,
+        "created_at|authenticated": false,
+        "created_at|service_role": true,
+        "actor_id|anon": false,
+        "actor_id|authenticated": false,
+        "actor_id|service_role": true,
+        "notification_type|anon": false,
+        "notification_type|authenticated": false,
+        "notification_type|service_role": true,
+        "body|anon": false,
+        "body|authenticated": false,
+        "body|service_role": true,
+        "resource_type|anon": false,
+        "resource_type|authenticated": false,
+        "resource_type|service_role": true,
+        "resource_id|anon": false,
+        "resource_id|authenticated": false,
+        "resource_id|service_role": true,
+        "is_read|anon": false,
+        "is_read|authenticated": true,
+        "is_read|service_role": true
+      }
+    }
+  ],
+  "rollback_reference": {
+    "filename": "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE_ROLLBACK.sql",
+    "exact_size_bytes": 53362,
+    "exact_sha256": "abf11b83b3f8a45408000c1765b5090d721a797d0fa59cfea7d66233ad2d950d",
+    "authorized": false,
+    "executed": false
+  },
+  "rollback_executed": false,
+  "automatic_retry": false,
+  "single_use_authorization_consumed": true,
+  "harness_incidents": [
+    {
+      "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+      "stage": "preflight",
+      "attempt_number_for_preflight": 1,
+      "observed_at_utc": "2026-10-23T14:14:29.592491+00:00",
+      "type": "UnicodeDecodeError",
+      "what_happened": "The authenticated HTTPS project GET succeeded, the official CA copy was verified, and psql \\conninfo completed with exit code 0 over TLSv1.3. The harness then failed decoding psql client-localised output: the Spanish console message is printed in the Windows code page (cp1252 bytes), not in PGCLIENTENCODING=UTF8.",
+      "affected_component": "harness stdout decoding in the certified transport call",
+      "production_sql_executed": 0,
+      "production_mutations": 0,
+      "apply_attempts": 0,
+      "rollback_executed": false,
+      "read_only_commands_completed": [
+        "GET https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+        "psql -f client-conninfo.sql (\\conninfo only)"
+      ],
+      "conninfo_observed_bytes_hex_head": "457374e120636f6e65637461646f2061206c612062617365206465206461746f7320ab706f737467726573bb20636f6d",
+      "correction": "Added a decode fallback in the harness that re-reads the already-written stdout/receipt from disk (cp1252 -> replacement) when the strict UTF-8 decode fails. No command is re-executed, no SQL is modified, and the candidate bytes are untouched. The TLS assertions were also made locale-agnostic (TLSv1.3 and TLS_AES_256_GCM_SHA384 tokens) with sslmode=verify-full asserted from the process binding.",
+      "guards_weakened": 0,
+      "latches_cleared_after_review": [
+        "STOP.json",
+        "workspace-before.json"
+      ],
+      "reason_latches_can_be_cleared": "The stop was raised before any SQL file was run. No capture, no apply, no transaction against production. The apply latch single-attempt.json was never created. The two files are preserved verbatim in this directory.",
+      "preserved_files": [
+        "STOP.json",
+        "workspace-before.json",
+        "candidate-integrity-before.json",
+        "client-conninfo.stdout.log",
+        "client-conninfo-process-receipt.json",
+        "pre-project-verification.json"
+      ]
+    },
+    {
+      "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+      "stage": "preflight",
+      "attempt_number_for_preflight": 2,
+      "type": "KeyError",
+      "key": "profile_count",
+      "what_happened": "All read-only captures completed and matched the certified prestate exactly (full catalog ac2473823d..., unrelated invariant 469ac3ad..., no locks, no concurrent DDL). The harness then failed while BUILDING the guard dictionary: it assumed the supplement carried profile_count/auth_user_count, which live in counts, and it compared the capture table object against the summary projection in R2_3_EXECUTABLE_PRESTATE.json.",
+      "production_sql_executed": 0,
+      "production_mutations": 0,
+      "apply_attempts": 0,
+      "rollback_executed": false,
+      "observed_before_failure": {
+        "server_catalog_sha256": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f",
+        "unrelated_invariant": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+        "counts": {
+          "profiles": 4,
+          "auth_users": 4,
+          "public_users": 0,
+          "conversations": 0,
+          "notifications": 0,
+          "private_messages": 0,
+          "private_requests": 0,
+          "conversation_members": 0,
+          "conversation_members_left_at": 0
+        },
+        "concurrency": {
+          "isolation": "repeatable read",
+          "read_only": "on",
+          "active_DDL": [],
+          "captured_at": "2026-10-23T14:15:38.007283+00:00",
+          "target_locks": [],
+          "writers_in_transaction": [],
+          "conflicting_advisory_locks": []
+        }
+      },
+      "correction": "Guard expressions fixed to read profile_count/auth_user_count from counts and to compare the notifications table/policies against the certified capture object (01_fresh_production.catalog.json) rather than the summary projection.",
+      "guards_weakened": 0,
+      "candidate_bytes_changed": false,
+      "latches_cleared_after_review": [
+        "STOP.json",
+        "workspace-before.json"
+      ],
+      "reason": "The stop was raised before any SQL file was run; only read-only captures had completed. single-attempt.json was never created.",
+      "preserved_files": [
+        "CA-provenance.json",
+        "README-evidence.txt",
+        "STOP.json",
+        "api-requests.json",
+        "apply_r23.py",
+        "authorization-receipt.json",
+        "aux-sql-manifest.json",
+        "build_aux.py",
+        "candidate-integrity-before.json",
+        "capture-readonly.sql",
+        "client-TLS-verification.json",
+        "client-conninfo-process-receipt.json",
+        "client-conninfo.sql",
+        "client-conninfo.stderr.log",
+        "client-conninfo.stdout.log",
+        "concurrency-readonly.sql",
+        "harness-preflight-attempt-1-conninfo-decode.json",
+        "invariant-readonly.sql",
+        "owner-authorization.txt",
+        "pre-project-verification-response.json",
+        "pre-project-verification.json",
+        "production-prestate-concurrency-process-receipt.json",
+        "production-prestate-concurrency.json",
+        "production-prestate-concurrency.stderr.log",
+        "production-prestate-concurrency.stdout.log",
+        "production-prestate-hashes-process-receipt.json",
+        "production-prestate-hashes.json",
+        "production-prestate-hashes.stderr.log",
+        "production-prestate-hashes.stdout.log",
+        "production-prestate-process-receipt.json",
+        "production-prestate-supplement-process-receipt.json",
+        "production-prestate-supplement.json",
+        "production-prestate-supplement.stderr.log",
+        "production-prestate-supplement.stdout.log",
+        "production-prestate.json",
+        "production-prestate.stderr.log",
+        "production-prestate.stdout.log",
+        "r23_common.py",
+        "supabase-prod-ca-2021.crt",
+        "supplement-readonly.sql",
+        "workspace-before.json"
+      ]
+    },
+    {
+      "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+      "stage": "preflight",
+      "attempt_number_for_preflight": 3,
+      "type": "TypeError",
+      "what_happened": "Captures again matched the certified prestate exactly. The harness then failed building the evidence summary: the internal-RI-trigger inventory included profiles RI triggers for auth.users and for private-chat tables, whose FROM target is not a single bare identifier, so the sort compared str with None.",
+      "production_sql_executed": 0,
+      "production_mutations": 0,
+      "apply_attempts": 0,
+      "rollback_executed": false,
+      "correction": "Inventory now filters to the notifications<->identity FK family only (referencing table in notifications/profiles/users AND referenced table in the same set), matching the certified QA accounting of 2/2/0 internal triggers. No guard value was relaxed; the comparison set is narrower and exact.",
+      "guards_weakened": 0,
+      "candidate_bytes_changed": false,
+      "latches_cleared_after_review": [
+        "STOP.json",
+        "workspace-before.json"
+      ],
+      "reason": "Stop raised before any SQL file was executed; only read-only captures completed."
+    },
+    {
+      "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+      "stage": "postcheck",
+      "attempt": 1,
+      "type": "FileNotFoundError",
+      "what_happened": "The apply had already committed (exit 0). The independent read-only poststate capture, its supplement, the invariant probe and the concurrency probe all completed and were written to disk. The comparator then called load() without the .json suffix and raised FileNotFoundError before evaluating any check.",
+      "poststate_captured_at": "2026-10-23T14:18:30.254518+00:00",
+      "poststate_catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+      "poststate_invariant": "469ac3ad47e093394eaa2105e1cb2bed4d6552ba8ee15af7fa03c239a3d07faa",
+      "production_mutations_by_postcheck": 0,
+      "apply_retried": false,
+      "rollback_executed": false,
+      "original_exception": {
+        "stage": "postcheck",
+        "type": "FileNotFoundError",
+        "message": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\chactivo-v2-r2-3-production-apply-20261023\\\\production-prestate'",
+        "observed_at_utc": "2026-10-23T14:18:37.165176+00:00",
+        "retry_apply": false,
+        "rollback_executed": false,
+        "attempt_record_exists": true
+      },
+      "correction": "Two load() call sites corrected to include the .json suffix. No assertion, threshold or check was changed. Postcheck re-run performs a new independent read-only capture.",
+      "guards_weakened": 0,
+      "candidate_bytes_changed": false
+    },
+    {
+      "task": "CHACTIVO_V2_R2_3_PRODUCTION_APPLY",
+      "stage": "postcheck",
+      "attempt": 2,
+      "type": "Stop",
+      "what_happened": "29 of 30 poststate checks passed. The single failure was R2_1_unchanged, and it failed on a harness over-check: it compared the notifications column objects byte-for-byte, so the authorized is_read column ACL introduced by the apply made them unequal. The policy set (the actual R2_1 object) was identical.",
+      "failed_check": "R2_1_unchanged",
+      "checks_passed": 29,
+      "checks_total": 30,
+      "production_mutations_by_postcheck": 0,
+      "apply_retried": false,
+      "rollback_executed": false,
+      "observed_policy_set_equal": true,
+      "observed_column_acl_after": {
+        "is_read": [
+          "authenticated=w/postgres"
+        ]
+      },
+      "correction": "R2_1 check now compares column definition metadata ignoring column_acl, keeps the exact policy and index equality, and additionally asserts that the only column carrying an ACL is is_read. This does not relax the R2_1 contract: client INSERT denial and the 7 policies are still asserted elsewhere and here.",
+      "original_exception": {
+        "stage": "postcheck",
+        "type": "Stop",
+        "message": "STOP_POSTSTATE_MISMATCH: R2_1_unchanged",
+        "observed_at_utc": "2026-10-23T14:19:49.652905+00:00",
+        "retry_apply": false,
+        "rollback_executed": false,
+        "attempt_record_exists": true
+      },
+      "preserved_attempt_2_comparison": "poststate-comparison-attempt-2.json"
+    }
+  ],
+  "counters": {
+    "apply_attempts": 1,
+    "automatic_apply_retries": 0,
+    "rollback_executed": false,
+    "catalog_only_statements_in_candidate": 4,
+    "product_DML_statements": 0,
+    "product_rows_read_by_candidate": 0,
+    "production_fixtures_created": 0,
+    "notification_rows_created": 0,
+    "Auth_accounts_or_sessions_created": 0,
+    "project_HTTPS_GETs": 8,
+    "harness_rounds_before_execution": 4,
+    "harness_rounds_after_execution": 3,
+    "read_only_catalog_capture_rounds": 3,
+    "read_only_poststate_capture_rounds": 3,
+    "R2_1_changes": 0,
+    "R2_2_changes": 0,
+    "B01_changes": 0,
+    "one_UUID_helper_changes": 0,
+    "trusted_producer_changes": 0,
+    "profiles_identity_changes": 0,
+    "public_users_changes": 0,
+    "R2_4_R2_5_R3_mutations": 0,
+    "frontend_deployment_commit_push": 0
+  },
+  "evidence_directory": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-3-production-apply-20261023"
+}

@@ -1,0 +1,54 @@
+{
+  "status": "R2_5_STAGE_A_V3_GUARD_MANIFEST_CERTIFIED",
+  "production_capture_timestamp": "2026-10-24T01:09:12.342015+00:00",
+  "guards": [
+    {
+      "identifier": "R2_4_RESPOND_FINGERPRINT",
+      "object": "public.respond_private_request(uuid,boolean)",
+      "fingerprint_type": "V3_FULL_FINGERPRINT",
+      "expected_value": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6"
+    },
+    {
+      "identifier": "R2_4_MESSAGE_FINGERPRINT",
+      "object": "public.send_private_message(...)",
+      "fingerprint_type": "V3_FULL_FINGERPRINT",
+      "expected_value": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02"
+    },
+    {
+      "identifier": "R2_4_SEND_REQUEST_FINGERPRINT",
+      "object": "public.send_private_request(uuid,text)",
+      "fingerprint_type": "V3_FULL_FINGERPRINT",
+      "expected_value": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+    },
+    {
+      "identifier": "B01_EXISTS",
+      "object": "public.is_conversation_member(uuid,uuid)",
+      "fingerprint_type": "existence/signature",
+      "expected_value": "present"
+    },
+    {
+      "identifier": "RAW_PROFILE_POLICY",
+      "object": "profiles_public_read",
+      "fingerprint_type": "existence",
+      "expected_value": "present"
+    },
+    {
+      "identifier": "RAW_PRESENCE_POLICY",
+      "object": "room_presence_select_public",
+      "fingerprint_type": "existence",
+      "expected_value": "present"
+    },
+    {
+      "identifier": "SAFE_PROFILE_ABSENT",
+      "object": "r25_safe_profile_read(uuid,uuid)",
+      "fingerprint_type": "nonexistence",
+      "expected_value": "absent"
+    },
+    {
+      "identifier": "SAFE_PRESENCE_ABSENT",
+      "object": "r25_safe_presence_read(uuid)",
+      "fingerprint_type": "nonexistence",
+      "expected_value": "absent"
+    }
+  ]
+}

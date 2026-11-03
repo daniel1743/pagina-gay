@@ -1,0 +1,198 @@
+{
+  "stage": "R2_5_STAGE_B",
+  "stageName": "STAGE_B_CALLER_MIGRATION",
+  "candidate": "R2_5_STAGE_B_CALLER_MIGRATION_CANDIDATE_V1",
+  "status": "FROZEN_LOCAL",
+  "frozenAt": "2026-10-24T14:45:03.983Z",
+  "mode": "LOCAL_ONLY",
+  "gates": {
+    "rankingParity": true,
+    "rawDependencyScan": true,
+    "negativeControls": true,
+    "localE2E": true,
+    "tests": true,
+    "build": true
+  },
+  "evidence": {
+    "rankingParity": {
+      "file": "R2_5_STAGE_B4_RANKING_PARITY.json",
+      "verdict": "PARITY_PASS",
+      "cases": 8,
+      "passed": 8
+    },
+    "rawDependencyScan": {
+      "file": "R2_5_STAGE_B4_RAW_DEPENDENCY_SCAN_AFTER.json",
+      "verdict": "RAW_DEPENDENCY_SCAN_PASS",
+      "totalRawReferences": 8,
+      "selfOnlyReferences": 8,
+      "crossUserReferences": 0,
+      "rawRealtimeSubscriptions": 0,
+      "rawCrossUserReads": 0
+    },
+    "negativeControls": {
+      "file": "R2_5_STAGE_B4_NEGATIVE_CONTROLS.json",
+      "verdict": "NEGATIVE_CONTROLS_PASS",
+      "total": 7,
+      "passed": 7
+    },
+    "localE2E": {
+      "file": "R2_5_STAGE_B4_LOCAL_E2E_RESULTS.json",
+      "result": "PASS",
+      "tests": 6
+    },
+    "tests": {
+      "file": "R2_5_STAGE_B4_TEST_RESULTS.json",
+      "result": "PASS",
+      "total": 90,
+      "failed": 0
+    },
+    "build": {
+      "file": "R2_5_STAGE_B4_BUILD_RESULT.json",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  },
+  "hashMethod": "sha256 over sorted \"path\\0sha256\\n\" manifest of candidate_files",
+  "aggregate_sha256": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+  "candidate_files": [
+    {
+      "path": "src/services/r25SafeReadService.js",
+      "sha256": "83e91a4472b7756644e6de3a7b4c6a8149939dc115833abae345f10f89a2cf58"
+    },
+    {
+      "path": "src/services/topParticipantsService.js",
+      "sha256": "16e0334037352a909cf0b3521ddae565b2f6d7788a0e50ca390b5b6d35fff181"
+    },
+    {
+      "path": "src/services/supabasePresenceService.js",
+      "sha256": "fc64b1522ea8953bcc51d696c928d06ac3c09a38329dca569e16abb01a9ea286"
+    },
+    {
+      "path": "src/services/userService.js",
+      "sha256": "e5e5e7a929fb71bb4e48c8f6bcb5df2c00b7b514005889de5519c39f96fcd2f8"
+    },
+    {
+      "path": "src/services/supabaseProfileService.js",
+      "sha256": "850b967175cf58497cf7ce5d5a55dc3cd6361637291d9a1945f24cb8602f0eff"
+    },
+    {
+      "path": "src/services/chatStatesService.js",
+      "sha256": "c4e8ab7aace728ed0f63ad06b6ee2f128ee22261d99a893fe6586ef17ffd6b11"
+    },
+    {
+      "path": "src/services/supabaseBaulService.js",
+      "sha256": "4284dee6636a3eeb6bdfcb1d8c7bc973376125a973c249b62b6c3fdf103eccb1"
+    },
+    {
+      "path": "src/services/supabaseOpinService.js",
+      "sha256": "59af77f925bb1d2147170868fc40762bea4756812eb25b30c7f1070a3f406704"
+    },
+    {
+      "path": "src/services/esenciasService.js",
+      "sha256": "095c3686ef9d0967ea07d39268dddf7f018b9823ed45c67bf35358ada6ca102e"
+    },
+    {
+      "path": "src/services/badgeService.js",
+      "sha256": "5883e0d48b2afa1721c23d95112e572f333a090772a3ea7ae064bd271aa0f3ff"
+    },
+    {
+      "path": "src/services/analyticsService.js",
+      "sha256": "8e2f1e979d79284fadda4bf9f1211c8cb3d2fd4f7ca6f2fe084aff50f441da2a"
+    },
+    {
+      "path": "src/services/eventosService.js",
+      "sha256": "0e810d3502a8c1c1772ed84de9e8813e18144bc5af300a56b570aacc505a474e"
+    },
+    {
+      "path": "src/services/supabaseChatService.js",
+      "sha256": "aba0935e1471731364df90ed077b0cf99a6a68cb4e2e986ca9cf56df33f592e0"
+    },
+    {
+      "path": "src/services/supabasePrivateChatService.js",
+      "sha256": "33ba3e354085d9854ee3417bbfa45ec40273e8ad6570f19ea97a59a992589060"
+    },
+    {
+      "path": "src/components/baul/BaulPromoCard.jsx",
+      "sha256": "6e2ddfaa0cadac8ba1ddd4731722ad65501ad1c255c8db34bcde8c18d45485c3"
+    },
+    {
+      "path": "src/components/chat/PrivateChatWindowV2.jsx",
+      "sha256": "4afa9d6cb2c8a397c57886d19838a2c017491c505b09e1f8483d18a6bb520dca"
+    },
+    {
+      "path": "R2_5_STAGE_B4_SAFE_TOP_PARTICIPANTS_LOCAL.sql",
+      "sha256": "d44ad275be8beffdbe5b18af0987f8ad9c681c154fe1efb8407136517f563a1a"
+    },
+    {
+      "path": "tests/r25-stage-b4-contract.test.js",
+      "sha256": "eb0f180acd69867617484575cc5d9e1b4445ac628d524ad21a86721997b0cb85"
+    },
+    {
+      "path": "tests/r25-stage-b4-local-e2e.test.js",
+      "sha256": "c7c670e6b5ca7803084ec782a2a33f2ad9c2f9bf041dd807c6b3d842bcaab777"
+    },
+    {
+      "path": "tests/r25-stage-b4-caller-migration-contract.test.js",
+      "sha256": "fb34960db8d5998e52f942788c8e8eadb306ccdcb3e5d602c2b82b4c2bab09d2"
+    },
+    {
+      "path": "tests/r25-safe-polling-registry.test.js",
+      "sha256": "0f60186958935ceae2bd56f1700dbf9c4f018b72186673aa5e905432e86e57ba"
+    },
+    {
+      "path": "tests/supabase-migration-contract.test.js",
+      "sha256": "63a1f69a778b8053179d5c244054a212827f2ae84ffec093c4ff729a98f357b6"
+    },
+    {
+      "path": "scripts/r25-b4-parity-harness.mjs",
+      "sha256": "6f7665a7e204081877047c943b24c8b1c3333e3787624a3041415197fe2c80f5"
+    },
+    {
+      "path": "scripts/r25-b4-raw-dependency-scan.mjs",
+      "sha256": "7260ce7d965876ce684ba27a1fa4118a4767878b7eb71058b8c3d8b5cbcc275a"
+    },
+    {
+      "path": "scripts/r25-b4-negative-controls.mjs",
+      "sha256": "ece06340d2738964edf6ba55e7c4d5dce94afb243015cec3aa3d760bcb5ee019"
+    }
+  ],
+  "backendDelta": {
+    "newRpcs": [
+      "r25_safe_profile_list",
+      "r25_safe_top_participants"
+    ],
+    "existingRpcs": [
+      "r25_safe_profile_read",
+      "r25_safe_presence_read"
+    ],
+    "unexpectedRpcs": [],
+    "productionApplied": false
+  },
+  "authorizations": {
+    "productionMutated": false,
+    "deployed": false,
+    "stageCExecuted": false,
+    "rawReadRetirementExecuted": false,
+    "stageARolledBack": false,
+    "committed": false,
+    "pushed": false,
+    "r3Implemented": false,
+    "r7Implemented": false
+  },
+  "emittedStates": [
+    "R2_5_STAGE_B_REMAINING_CALLERS_MIGRATED_LOCAL",
+    "R2_5_STAGE_B_RAW_CALLER_DEPENDENCY_RESOLVED",
+    "R2_5_STAGE_B_LOCAL_QA_PASS",
+    "READY_FOR_R2_5_STAGE_B2A_BACKEND_EXECUTABLE_PREPARATION"
+  ],
+  "notEmitted": [
+    "R2_5_STAGE_B_DEPLOYED",
+    "R2_5_STAGE_B_RUNTIME_PASS",
+    "READY_FOR_R2_5_STAGE_C_PREPARATION",
+    "R2_5_APPLIED",
+    "R2_5_COMPLETE",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "PRODUCTION_READY"
+  ]
+}

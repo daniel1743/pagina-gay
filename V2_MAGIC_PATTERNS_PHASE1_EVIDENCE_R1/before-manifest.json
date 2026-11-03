@@ -1,0 +1,74 @@
+[
+  {
+    "file": "before-personas-1280.png",
+    "source": "evidence\\gate5-evidence-refresh\\personas-1280.png",
+    "srcMtime": "2026-10-27 17:55:49",
+    "w": 1280,
+    "h": 1000,
+    "sha": "b95e3c017c16d262eb67eff921e0419b8ec38377bb3adaa3915ca895632686aa"
+  },
+  {
+    "file": "before-personas-320.png",
+    "source": "evidence\\gate5-evidence-refresh\\personas-320.png",
+    "srcMtime": "2026-10-27 17:55:49",
+    "w": 320,
+    "h": 1000,
+    "sha": "c75bea9b090dff3fb2a6592caa0494bcd3b52c59d08ef104e00b14d27627c51d"
+  },
+  {
+    "file": "before-ahora-1263-gate.jpg",
+    "source": "evidence\\codex-phase1-visual-recovery-r1\\ahora\\harness-current.jpg",
+    "srcMtime": "2026-10-30 00:13:03",
+    "w": 1260,
+    "h": 712,
+    "sha": "09179f636d457383b03a401c6fec8b21c126d9a238723bfc1103bdc48a2fd69b"
+  },
+  {
+    "file": "before-ahora-1440-gate.png",
+    "source": "delivery\\evidence\\rev3-1440-ahora-gate.png",
+    "srcMtime": "2026-10-22 14:19:27",
+    "w": 1440,
+    "h": 1800,
+    "sha": "aa52b9f35769d4da790826952daa811afb3f7f13850b55f99aa86c7371292ae3"
+  },
+  {
+    "file": "before-notificaciones-1280.png",
+    "source": "evidence\\notifications-model-r1\\d1280-centro.png",
+    "srcMtime": "2026-10-29 16:20:47",
+    "w": 1280,
+    "h": 800,
+    "sha": "ee7cc3ab9743cd9e7957749de9dd691649445b651a905c4dbb335431a1ec5495"
+  },
+  {
+    "file": "before-notificaciones-390.png",
+    "source": "evidence\\notifications-model-r1\\m390-centro.png",
+    "srcMtime": "2026-10-29 16:20:36",
+    "w": 390,
+    "h": 844,
+    "sha": "5c4d5fa24a7d38bfb8c95ff39c901a396b6a1bf1930eb7618dbe28f47cd82cdc"
+  },
+  {
+    "file": "before-notificaciones-1280-unreadstate.png",
+    "source": "evidence\\notifications-model-r1\\d1280-centro-no-leidas.png",
+    "srcMtime": "2026-10-29 16:20:50",
+    "w": 1280,
+    "h": 800,
+    "sha": "1f70cf8f020d423e2dfe34f3516ea9e65271af4e119e61d3141e814b66031959"
+  },
+  {
+    "file": "before-privados-1280.png",
+    "source": "evidence\\chat-fidelity-recovery-r1\\d1280-privados.png",
+    "srcMtime": "2026-10-29 21:18:52",
+    "w": 1280,
+    "h": 800,
+    "sha": "94819f91de382c4f03aa32b88694840b7837650f754fbf388c6b18e15e440b13"
+  },
+  {
+    "file": "before-privado-hilo-1280.png",
+    "source": "evidence\\chat-fidelity-recovery-r1\\d1280-privado-hilo.png",
+    "srcMtime": "2026-10-29 21:18:37",
+    "w": 1280,
+    "h": 800,
+    "sha": "3f2d4cff332c1d395ad3cda57d5bdcd818f0b682e37237cd560bc6b3d385825b"
+  }
+]

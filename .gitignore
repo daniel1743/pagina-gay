@@ -29,6 +29,11 @@ dist-ssr/
 .env.production
 .env.*.local
 
+# Entornos QA retirados. Se renombran para que Vite no los cargue por modo;
+# conservan secretos, así que deben seguir fuera de git aunque pierdan el
+# sufijo `.local` que los ignoraba.
+.env*LEGACY_QA_DO_NOT_USE
+
 # Vite
 .vite/
 *.local

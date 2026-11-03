@@ -1,0 +1,42 @@
+{
+  "status": "PASS_LOCAL_DESIGN",
+  "production_applied": false,
+  "proposed_delta": {
+    "private_requests": {
+      "revoke_from": [
+        "anon",
+        "authenticated"
+      ],
+      "privileges": [
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "preserve": [
+        "SELECT",
+        "trusted postgres/service_role"
+      ]
+    },
+    "private_messages": {
+      "revoke_from": [
+        "anon",
+        "authenticated"
+      ],
+      "privileges": [
+        "INSERT"
+      ],
+      "preserve": [
+        "SELECT",
+        "UPDATE",
+        "DELETE for now; no direct workspace callers found",
+        "trusted postgres/service_role"
+      ]
+    }
+  },
+  "policy_changes": 0,
+  "smallest_safe_reason": "RPC paths are the only reviewed workspace write callers; direct request state/identity and message author writes are unsafe. Conversations, memberships and receipts are already client-write denied.",
+  "direct_dml_before": "authenticated private_requests insert/update/delete and private_messages insert allowed",
+  "direct_dml_after": "all four targeted operations denied with SQLSTATE 42501 in local QA",
+  "service_role_preserved": true,
+  "unknown_callers": []
+}

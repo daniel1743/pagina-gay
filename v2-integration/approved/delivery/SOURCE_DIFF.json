@@ -1,0 +1,435 @@
+{
+  "baselineArtifact": "chactivo-v2-presentation-4-20261022.zip",
+  "baselineSHA256": "de967b46165ea7d0d114bf55030f2850d371e3e808052820297b03d26f0cf170",
+  "changes": [
+    {
+      "path": "AGENTS.md",
+      "status": "modified",
+      "baselineSHA256": "27a24edf10c7898a613d1b28b47f996f474e198dd5e45fc49e798ea94a193b3e",
+      "currentSHA256": "ad73dda90f5f1d97f552cdfe3784a95c5d99ae8d91639ab9ba7681742c9f25b6",
+      "reason": "Record gating, per-viewer proposal and test-wait architecture."
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "baselineSHA256": "dfef0520c382eced369868cf803b375b4c4236db862c0657e77182f3defcfaff",
+      "currentSHA256": "804493c8444f16bdfb116c452b6f14f3917c58c0c09e64c3ef4fead2a17422b6",
+      "reason": "Correct delivery identity, current evidence, historical claims and post-SIG limitations."
+    },
+    {
+      "path": "delivery/CAPABILITY_GATE_AUDIT.md",
+      "status": "modified",
+      "baselineSHA256": "acad4ad192fd6631603614f22055617b9b5327798736b0666cab07025c25ab98",
+      "currentSHA256": "b318ad82e5e83fb7c17637098edf471ae56b41eea16f1d7b058d422952d417fb",
+      "reason": "Correct prior audit with per-surface UI and independent realtime/mode gating."
+    },
+    {
+      "path": "delivery/CHANGES.md",
+      "status": "modified",
+      "baselineSHA256": "f9e2d8e203b9ecda086f5015f97bfc5cba779b22b84f94e60eba27893d675298",
+      "currentSHA256": "5a9f99021f657effd2d681c434faf167b3bad0ebfd9c3d9c0f782dbb191fd25d",
+      "reason": "Correct delivery identity, current evidence, historical claims and post-SIG limitations."
+    },
+    {
+      "path": "delivery/CODEX_POST_SIG_PRODUCT_DELTAS.md",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "e82224244c89ea422bee089d7e62285bcb091217bad802b800802490b0d504a9",
+      "reason": "Document superseding product decisions only; do not modify canonical contract."
+    },
+    {
+      "path": "delivery/FROZEN_FILES.sha256",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "bc9a27a0521bf51f249696595063f3f15a419ce1e1af66f71cf18695876e5431",
+      "reason": "Hash every unchanged baseline file for freeze verification."
+    },
+    {
+      "path": "delivery/PENDING_OPS.md",
+      "status": "modified",
+      "baselineSHA256": "d8356740cd4562efe96901bc6bcda9545cbde534896857f2083f29f9f050a9cc",
+      "currentSHA256": "7c29f24cc397e3e80c04c6d3e8ff66d1d356d6f54e8b0667bb096236af04976e",
+      "reason": "Correct delivery identity, current evidence, historical claims and post-SIG limitations."
+    },
+    {
+      "path": "delivery/REVIEW.md",
+      "status": "modified",
+      "baselineSHA256": "dd71205d6a0e3f9985086346acb3be69dfd29e117dc83ddd90d30115fe93b6d9",
+      "currentSHA256": "6a933ebc87642c1ba4972877c2c40abb925c1fc3233a16b44dea775a744e5e5d",
+      "reason": "Correct delivery identity, current evidence, historical claims and post-SIG limitations."
+    },
+    {
+      "path": "delivery/evidence/build-final.txt",
+      "status": "modified",
+      "baselineSHA256": "b807786f942bc9aacbc81ce27396a34059f23e6ef77908dcd91f9c371246886d",
+      "currentSHA256": "0ee18b8434f1892cbd05cc0b527c3d0e350ade31ffe873a50dd93f94d11d3d95",
+      "reason": "Current real tests or automatic harness validation provenance; no fabricated CLI output."
+    },
+    {
+      "path": "delivery/evidence/results.json",
+      "status": "modified",
+      "baselineSHA256": "816fc4ac1b6f8c424b5926aa13aa767a3b7917d6b118973aea03b2072c72786a",
+      "currentSHA256": "ba3f0329eddb58a1f40e61a65e6b42cafb3f48d9e39f4c13b1ad510a741d9664",
+      "reason": "Explicitly label old evidence historical rather than current."
+    },
+    {
+      "path": "delivery/evidence/rev5/album-harness.tsx.txt",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "9d52bf2ea44e45f7145bd86abbc46be780e0864753b6154a776980d89763091d",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/browser-results.json",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "8c278f4da83e1a07ca461531b7cc339b22a28feaa589e115eb254a645b7e3b69",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/check_album.py",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "8c596b5e19744aa87316ede35994788fb1b1662f03d3540522e9e9135a403b37",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/free-viewer-result.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "72ab349376ff2f6b39f2ecb1cdaabdd3e4a5c52b61f1190ee6f3b90dd47aaf98",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/owner-pass-active.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "53001da2ef0e7f45997150491f275d36d1ae5ca9d513d98dd138ebb03669494a",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/owner-pass-confirmation.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "551b090f5ad81374c9dbc7a580d92f7f9fd062b47a645a5165a058679aca4106",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/owner-selected-additional.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "1430972e14576b20f80c4b20f0176fc86e55e99f397c8ecc11be4db6559ccc11",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/owner-selected-mobile.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "e220a1c954e2e1d87f5f0851d502e7d72cfb8dea526fbb230775f3eeb6b4d19b",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/premium-owner-free-viewer.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "260182c670a5a8c41630ece8250ced42387aa19f1082efc4608837f17eb917d5",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/premium-viewer-result.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "daacfd5abc6a5cb45b5c23d41d39b539de7cc84f3e0daceb653a2d46e304195e",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/rev5/production-disabled-auth.png",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "8f933294699d995190ae82fb3b1faa1d72c4f5cfc1d80904a2ad25deba5f7377",
+      "reason": "Current isolated album evidence or real disabled-auth capture; harness source stored as non-executing text."
+    },
+    {
+      "path": "delivery/evidence/tests-final.txt",
+      "status": "modified",
+      "baselineSHA256": "210ce045dfa4459832e71d3bc9e86dc57b4cf4e027143359537b5bf0c1001a69",
+      "currentSHA256": "fa14b27f4e49aac6cfd5b688e81d246f0fa92a1c11097a70ad815fa54ce4763c",
+      "reason": "Current real tests or automatic harness validation provenance; no fabricated CLI output."
+    },
+    {
+      "path": "delivery/evidence/typecheck-final.txt",
+      "status": "modified",
+      "baselineSHA256": "08adee2edc927c99e2ab70ebd037b178b7fdfbff5c741b8312bc2ae373d2b9a3",
+      "currentSHA256": "92d253749cea8ba6a9bf2ffdab4f5add4d96af39bda710de4a8303eb03e79cab",
+      "reason": "Current real tests or automatic harness validation provenance; no fabricated CLI output."
+    },
+    {
+      "path": "docs/proposals/album-pass.md",
+      "status": "modified",
+      "baselineSHA256": "d8d3d0b0081c11646af3045f4d6221964374c6f72298919000de96970612d9ab",
+      "currentSHA256": "8b6a6ee1494782538ee0949a30380f8fe79d3dbbd7d02d98be1ea977c8800d7b",
+      "reason": "Document owner spender, per-viewer grants, selection, version/revocation and pending binary ports."
+    },
+    {
+      "path": "docs/proposals/notifications-pwa.md",
+      "status": "modified",
+      "baselineSHA256": "a9fb36dbb9bf22ae92ad594c80d9e197d94e8c8cbe571f90bfa0ebc547797d6b",
+      "currentSHA256": "f92bc85228713a75f8a1518b45ba3d27b28e0dbaebeb59c1f1eee560015182a0",
+      "reason": "Correct delivery identity, current evidence, historical claims and post-SIG limitations."
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "baselineSHA256": "eb4dc75d01a23575ebb54b0053e6af17807e8679944c3811efdd397e59d0cd1b",
+      "currentSHA256": "3ca739f27af4e5d2bb8df1f2632211d8a46e536207a2cdb8e8c386b2555639fa",
+      "reason": "Correct current package identity to presentation.5; dependencies unchanged."
+    },
+    {
+      "path": "roadmap.md",
+      "status": "modified",
+      "baselineSHA256": "bb59b4f22d006a71f0a5e9a4701b934a08d4afd9c691d9f3e1ac06325e134167",
+      "currentSHA256": "26ee9f779bb9f76ffab1804a22b7611f42710439c5c5566c10881e10e40402bf",
+      "reason": "Track and close only revision 5 scope; SIG remains Daniel decision."
+    },
+    {
+      "path": "src/components/v2/AlbumPanel.tsx",
+      "status": "modified",
+      "baselineSHA256": "1cf866a1b51a68bdface98857baf539246fb9443f071257c360d5cdacc1be58d",
+      "currentSHA256": "273b046195987e33d701a0c125d9558fe2e7487bc96187bc971f1e63cde99704",
+      "reason": "Owner-only pass spender, explicit per-viewer/version grants and selection; scoped owner/read-only visitor surfaces."
+    },
+    {
+      "path": "src/components/v2/AuthForms.tsx",
+      "status": "modified",
+      "baselineSHA256": "daef8ce5c77a6ba9352ea3238d804d3035ed5d3a9cb7f072a66c139c1145fa80",
+      "currentSHA256": "4d0ad1914c43328a47e76f7dd0be1f4015140df0dcb61c3cead1ab5876d0c157",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/MessageReceipts.tsx",
+      "status": "modified",
+      "baselineSHA256": "705184b4863276608a5677407ae0d7445c5a3aef9a68e073cad474fefcc0750e",
+      "currentSHA256": "9c496a31907e72424fbe71a104d9db752114e0a83f85509e8586fb488ff7d438",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/PhotoPipeline.tsx",
+      "status": "modified",
+      "baselineSHA256": "1e707f8dee7c39d4ddd8bdf9173e0f2ebdc99d970c01a5b89303cb57a0bc1fe8",
+      "currentSHA256": "d3b0e265a1c5c9bedb19c21f404569d772215dedb84395599aa75983f7c86ff4",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/PhotoPresentation.tsx",
+      "status": "modified",
+      "baselineSHA256": "2ee1538dac81b6e73887ddea56c627108e7a4b40fafe2a29600d602da6b7eada",
+      "currentSHA256": "43fa8811207443824bd136d65d8516d3d4de42160cd2fc818ae80403f9dc2100",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/PresenceControls.tsx",
+      "status": "modified",
+      "baselineSHA256": "b90524f470bd97c85dd971c0ca110bc850dd0af3753a087ca7af6cdd47c30f74",
+      "currentSHA256": "bee192a6b11ec24f3e654ab2619684faeead183bd39d6b4dcab259231d7750f3",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/ProfileEditor.tsx",
+      "status": "modified",
+      "baselineSHA256": "b150a0c3f93e83fcbd2ec134f16b4b558d83bbb887677bf77601206f6575b68e",
+      "currentSHA256": "3959ac821909aa04690f1ab9aaed8d313eaf5c24e67e1d1f38de803d52c21ed9",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/RequestActions.tsx",
+      "status": "modified",
+      "baselineSHA256": "a3ae9a4d00950277d0849e1bca12be86006b4e796d76012c7b05c6a4b98dd7f2",
+      "currentSHA256": "f3ea9a313ee57886d4578561bd8d697391fbd50b51b85c63dc11df22dc6331d6",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/SafetyActions.tsx",
+      "status": "modified",
+      "baselineSHA256": "9b765cf38aa91cd923770d8eb8eb1cca13f5ac5aee6252404abc6af2d52e1179",
+      "currentSHA256": "7002419f9aabe9801fcfe2dd09c3b0e02e2923c211279a0cbc783550952efccb",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/components/v2/layout/AppShell.tsx",
+      "status": "modified",
+      "baselineSHA256": "c65c4b265f5d2cff690fbfc76afb6a1b50e77cac652f6e6aba77d1ffe4403b71",
+      "currentSHA256": "04b7b9d79ed1cea7f86f924518d44b525ff469bf2df4700728774d6003216fa1",
+      "reason": "Disable uncertified sign-out menu item and guard handler; navigation byte content otherwise preserved."
+    },
+    {
+      "path": "src/components/v2/ui/OperationalButton.tsx",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "44a82c3e8d845a8bb333a1f382091253325dfe9b3718973cf8737ac9a940cc56",
+      "reason": "Approved Button wrapper adds disabled state when uncertified; no styling redesign."
+    },
+    {
+      "path": "src/components/v2/ui/SegmentedTabs.tsx",
+      "status": "modified",
+      "baselineSHA256": "28870d472889e12da081bd46fd73e9460c93ee4c6e6c5e711d2c35d72f7b522b",
+      "currentSHA256": "5cc5fa71548aad821480299af1e8cb87681efbcd0b3f642c505802fca2412e91",
+      "reason": "Support disabled mode tabs without changing visual tokens or layout."
+    },
+    {
+      "path": "src/proposals/album.ts",
+      "status": "modified",
+      "baselineSHA256": "c058358141f9843f40ae09882693fd755765bc27d5f73844b25701d935c9b895",
+      "currentSHA256": "3bf63bb1c571512685c7680b0d9a41976af61b1371c6eb4d0c551fc661fad678",
+      "reason": "Owner-only pass spender, explicit per-viewer/version grants and selection; scoped owner/read-only visitor surfaces."
+    },
+    {
+      "path": "src/routes/_app/ajustes/$section.tsx",
+      "status": "modified",
+      "baselineSHA256": "b22127607c26d3df2c5be955052490f4fea6690763f89f52decfeef60677d55d",
+      "currentSHA256": "0528e96fcd647cfc67959949fc29b5512a8992e531de5d0e1318ed744045d1e4",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/chat/privados/$threadId.tsx",
+      "status": "modified",
+      "baselineSHA256": "327f6d2f224a3c4d495e1c4b05cdab006b55662e36c28db7ec52b8804ee6eca0",
+      "currentSHA256": "eaebe6e927019cf32d3a5cbff00b40a3a8c0863d897077644041213e7c23231c",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/chat/salas/$threadId.tsx",
+      "status": "modified",
+      "baselineSHA256": "c02f799b2baffb9df928547e4c835c9048fc8b6f8565b65fc886afb57393794d",
+      "currentSHA256": "2f860f8c8df71aea30602880ec14057bb27e0613761add6529cc0eebfccf05c0",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/notificaciones.tsx",
+      "status": "modified",
+      "baselineSHA256": "889f363919585348aa4b2f65f3bae786c8470a4b30b3e0cacc294a46cedbadf2",
+      "currentSHA256": "629d8dac512829c9de8fde401c049579ac1c97b37c6e24224ccdecd6f7b054af",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/opin/$opinId.tsx",
+      "status": "modified",
+      "baselineSHA256": "d2d25ece8df68f0b1d1429e05bb6218d0aae1ea15a0884eff43ef7d7eb716e72",
+      "currentSHA256": "a0f7d2e11c141e9d58e8d709957312a0aa6447bd336918c973f5bf66a52026c1",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/opin/index.tsx",
+      "status": "modified",
+      "baselineSHA256": "37c0ce0a32a11cce87e3f1752ccc5d8b82cabc2c64f81ac902e4b1c1d8e4c766",
+      "currentSHA256": "505f8cddd37c1f4beaccc4437d5c5fc8c793b67b64a2a687c0dd2e1cdcf62fe6",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/opin/new.tsx",
+      "status": "modified",
+      "baselineSHA256": "0562bc0e0f4a3adfe0292d28161d599d03bd9a4d786ac8e59ca300cc5b699742",
+      "currentSHA256": "ee1dd18446846afbdd87569fe7eab0fa913bc3d6622ba3c5108524cf77f37072",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/routes/_app/u/$personId.tsx",
+      "status": "modified",
+      "baselineSHA256": "1d3815e27454ca2b3c53fdf62e4b65edb6b842fb4633be30e618b720606dcd55",
+      "currentSHA256": "694c4d2e5193c28eb3ab446f1a886e17dee6c9e9a38be20c420e9a8dec4262b1",
+      "reason": "Mount targeted owner-sharing surface; gate request and conversation actions."
+    },
+    {
+      "path": "src/routes/incorporacion/index.tsx",
+      "status": "modified",
+      "baselineSHA256": "4eb6bed9192134bddce259f683c98195659d4e192f3ac7a2a57cc39e75e44792",
+      "currentSHA256": "7a9cf46d11ae4e815a693583f0ca934ed285c2a93630d101a54c819dba40af71",
+      "reason": "Gate canonical action before interaction using operation certification plus existing entity/scope rules; preserve design."
+    },
+    {
+      "path": "src/test/album-fixture.ts",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "6470d60a44afc0508ea632b9cf4f827dea6067a277db83d8097662e1f5a468c5",
+      "reason": "Per-viewer album/pass regression tests and isolated typed test fixtures."
+    },
+    {
+      "path": "src/test/album-pass-ui.test.tsx",
+      "status": "modified",
+      "baselineSHA256": "4943c4c860f445e2333c7f0880214ab66b6c1949a72c2b7b43ea9ac03728c2a5",
+      "currentSHA256": "704f7cff3cde12e95bae74f337b8dca3b409cd20e8bcdf5218471e19e343aaa0",
+      "reason": "Per-viewer album/pass regression tests and isolated typed test fixtures."
+    },
+    {
+      "path": "src/test/album.test.ts",
+      "status": "modified",
+      "baselineSHA256": "279011ec0ea55b8dc258d0afd83f2e072f508bce95e9101fd10077c2aa90023e",
+      "currentSHA256": "35d6c20e417840a59a890da370896674be390b0eae7c93f2ecffc441aca42c0e",
+      "reason": "Per-viewer album/pass regression tests and isolated typed test fixtures."
+    },
+    {
+      "path": "src/test/essences.test.tsx",
+      "status": "modified",
+      "baselineSHA256": "8521271efc4c0641ae4f01cf0a3f3f86fd9f3f51a8752184b3e28400347fc30a",
+      "currentSHA256": "5bc582f1ba020dcfc7fd9ab5e9e7dac292af1c64c98940617095cbc4cf816cd1",
+      "reason": "Await actual asynchronous React bootstrap/updates; preserve positive tests with isolated certification where necessary."
+    },
+    {
+      "path": "src/test/presentation-flows.test.tsx",
+      "status": "modified",
+      "baselineSHA256": "81f3fbccbb8a8b57f650bf948e021ef7cce6a0a1dcb28b0ea4db138080a41e8d",
+      "currentSHA256": "a006512a4f99d10ec3acd2dff9f9498c9a5a2790ca966fb78b8289883f64f3e3",
+      "reason": "Await actual asynchronous React bootstrap/updates; preserve positive tests with isolated certification where necessary."
+    },
+    {
+      "path": "src/test/render-settled.tsx",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "1eb532caeca79bf51db8748674db3980e2fcdd6e6c1306365ad1d8d6ac841d61",
+      "reason": "Await actual asynchronous React bootstrap/updates; preserve positive tests with isolated certification where necessary."
+    },
+    {
+      "path": "src/test/request-actions.test.tsx",
+      "status": "modified",
+      "baselineSHA256": "ad07fde80e290d82c04d151592b160f124887e49e285a9a60d7a4b38b5e64cf4",
+      "currentSHA256": "db9aad2356327b26d3fc897b15d8d6b310a6bbdf684638e1ef4c7af25aaacac2",
+      "reason": "Await actual asynchronous React bootstrap/updates; preserve positive tests with isolated certification where necessary."
+    },
+    {
+      "path": "src/test/revision4.test.tsx",
+      "status": "modified",
+      "baselineSHA256": "c7d3d22fbf1a936c2e521b396860f82c7df5bd7fdd70b6c59ffc82aa794400e4",
+      "currentSHA256": "3d9496ef6c9b856113dbe8f5fa63b3b811d20e7c2f8318bf071f7850088a6472",
+      "reason": "Update superseded album-direction expectations and await React bootstrap."
+    },
+    {
+      "path": "src/test/revision5-gates.test.tsx",
+      "status": "added",
+      "baselineSHA256": null,
+      "currentSHA256": "63f65cc5359ba153decf30bd1ed9a087776b43549796d485a5fad4d3cd2a8b1f",
+      "reason": "Independent mode/realtime and visual gating regression tests."
+    },
+    {
+      "path": "src/test/setup.ts",
+      "status": "modified",
+      "baselineSHA256": "eeb7a06e4ca9693ef5c9fbdd531eb7cb490f63ce5d04c7a8ef4ebafb9e28ceac",
+      "currentSHA256": "049fd55d8c3bf8742482f5684ecf15407eadd752bad5e86907032112dc05a558",
+      "reason": "Remove global console.error warning interception."
+    },
+    {
+      "path": "src/v2/availability.ts",
+      "status": "modified",
+      "baselineSHA256": "d2e3e4d13a359e338ce628a3fa85466e56843cb080b055e50cb2be26ef2d9a8d",
+      "currentSHA256": "0166ae26b0a6c3625b562d9572b105f996519422fec699029201ca2ddfbae476",
+      "reason": "Independent subresource/realtime certification and input-aware UI availability."
+    },
+    {
+      "path": "src/v2/capability.ts",
+      "status": "modified",
+      "baselineSHA256": "474202fd1e43b1cf8af8834871220b354687f47110e7ddd5758bec0dfd8b4d3e",
+      "currentSHA256": "11a935e6c871c14b6275851e94139818a65020733ee8619eb3e2e96c9633dd53",
+      "reason": "Independent subresource/realtime certification and input-aware UI availability."
+    }
+  ],
+  "selfHashNote": "SOURCE_DIFF.json is added and excluded from its own digest to avoid circular hashing.",
+  "frozenCount": 244
+}

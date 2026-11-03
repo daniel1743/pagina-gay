@@ -1,0 +1,835 @@
+{
+  "root_tables": [
+    "conversations",
+    "conversation_members",
+    "private_messages",
+    "private_message_receipts"
+  ],
+  "policy_count": 17,
+  "composition": "Permissive applicable policies combine with OR per command, then grants and applicable SELECT/USING/WITH CHECK constraints still apply. An allowed row does not prove which expression branch optimizer evaluated.",
+  "policies": [
+    {
+      "policy": {
+        "oid": "18250",
+        "name": "conversations_member_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversations",
+        "using": "(is_conversation_member(id) OR (created_by = auth.uid()))",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "one_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversations",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": true,
+      "after_using": "is_conversation_member(id)",
+      "definition_changed_by_candidate": true,
+      "own_row_exception_present": true,
+      "semantics": "Legacy creator bypass -> active helper only"
+    },
+    {
+      "policy": {
+        "oid": "18251",
+        "name": "conversations_owner_insert",
+        "check": "(created_by = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversations",
+        "using": null,
+        "schema": "public",
+        "command": "a",
+        "permissive": true
+      },
+      "helper_branches": [],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversations",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": null,
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "18253",
+        "name": "conversation_members_member_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversation_members",
+        "using": "(is_conversation_member(conversation_id) OR (user_id = auth.uid()))",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "one_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversation_members",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": true,
+      "after_using": "is_conversation_member(conversation_id)",
+      "definition_changed_by_candidate": true,
+      "own_row_exception_present": true,
+      "semantics": "Legacy own membership bypass -> active helper only"
+    },
+    {
+      "policy": {
+        "oid": "18257",
+        "name": "private_messages_member_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": "is_conversation_member(conversation_id)",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "one_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "is_conversation_member(conversation_id)",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "18259",
+        "name": "private_messages_own_update",
+        "check": "((author_id = auth.uid()) AND is_conversation_member(conversation_id))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": "(author_id = auth.uid())",
+        "schema": "public",
+        "command": "w",
+        "permissive": true
+      },
+      "helper_branches": [
+        "one_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "(author_id = auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": true,
+      "semantics": "Own UPDATE USING remains; WITH CHECK uses one-UUID active membership after candidate, OR with sender+two-UUID active check; blind UPDATE verified separately"
+    },
+    {
+      "policy": {
+        "oid": "18260",
+        "name": "private_messages_own_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": "(author_id = auth.uid())",
+        "schema": "public",
+        "command": "d",
+        "permissive": true
+      },
+      "helper_branches": [],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "(author_id = auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": true,
+      "semantics": "Own DELETE branch remains separate write debt; this candidate does not certify write/consent closure"
+    },
+    {
+      "policy": {
+        "oid": "25799",
+        "name": "conversations_member_select",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversations",
+        "using": "is_conversation_member(id, auth.uid())",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversations",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "is_conversation_member(id, auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25800",
+        "name": "conversations_create_self",
+        "check": "(created_by = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversations",
+        "using": null,
+        "schema": "public",
+        "command": "a",
+        "permissive": true
+      },
+      "helper_branches": [],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversations",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": null,
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25801",
+        "name": "conversations_owner_update",
+        "check": "(created_by = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversations",
+        "using": "(created_by = auth.uid())",
+        "schema": "public",
+        "command": "w",
+        "permissive": true
+      },
+      "helper_branches": [],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversations",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "(created_by = auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": true,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25802",
+        "name": "conversation_members_member_select",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversation_members",
+        "using": "is_conversation_member(conversation_id, auth.uid())",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversation_members",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "is_conversation_member(conversation_id, auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25803",
+        "name": "conversation_members_self_insert",
+        "check": "((user_id = auth.uid()) AND ((EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))) OR is_conversation_member(conversation_id, auth.uid())))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversation_members",
+        "using": null,
+        "schema": "public",
+        "command": "a",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversation_members",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": null,
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25804",
+        "name": "conversation_members_self_update",
+        "check": "(user_id = auth.uid())",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "conversation_members",
+        "using": "(user_id = auth.uid())",
+        "schema": "public",
+        "command": "w",
+        "permissive": true
+      },
+      "helper_branches": [],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "conversation_members",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "(user_id = auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": true,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25805",
+        "name": "private_messages_member_select",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": "(is_conversation_member(conversation_id, auth.uid()) AND (deleted_at IS NULL))",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "(is_conversation_member(conversation_id, auth.uid()) AND (deleted_at IS NULL))",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25806",
+        "name": "private_messages_member_insert",
+        "check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": null,
+        "schema": "public",
+        "command": "a",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": null,
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25807",
+        "name": "private_messages_sender_update",
+        "check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+        "schema": "public",
+        "command": "w",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": false,
+      "semantics": "Full expression/grant retained; see exact policy and matrix"
+    },
+    {
+      "policy": {
+        "oid": "25808",
+        "name": "private_messages_sender_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_messages",
+        "using": "(sender_id = auth.uid())",
+        "schema": "public",
+        "command": "d",
+        "permissive": true
+      },
+      "helper_branches": [],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_messages",
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": false,
+      "after_using": "(sender_id = auth.uid())",
+      "definition_changed_by_candidate": false,
+      "own_row_exception_present": true,
+      "semantics": "Own DELETE branch remains separate write debt; this candidate does not certify write/consent closure"
+    },
+    {
+      "policy": {
+        "oid": "25809",
+        "name": "private_message_receipts_member_select",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "private_message_receipts",
+        "using": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM private_messages pm\n  WHERE ((pm.id = private_message_receipts.private_message_id) AND is_conversation_member(pm.conversation_id, auth.uid())))))",
+        "schema": "public",
+        "command": "r",
+        "permissive": true
+      },
+      "helper_branches": [
+        "two_uuid"
+      ],
+      "client_table_privileges": {
+        "role": "authenticated",
+        "table": "private_message_receipts",
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": true,
+        "UPDATE": false,
+        "schema": "public",
+        "TRIGGER": true,
+        "MAINTAIN": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "reading_bypass_removed": true,
+      "after_using": "(EXISTS ( SELECT 1\n   FROM private_messages pm\n  WHERE ((pm.id = private_message_receipts.private_message_id) AND is_conversation_member(pm.conversation_id, auth.uid()))))",
+      "definition_changed_by_candidate": true,
+      "own_row_exception_present": true,
+      "semantics": "Own receipt bypass -> active membership through referenced message"
+    }
+  ],
+  "registered_helper_dependencies": [
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "18250",
+      "description": "policy conversations_member_read on table conversations",
+      "referenced_oid": "18243"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "18253",
+      "description": "policy conversation_members_member_read on table conversation_members",
+      "referenced_oid": "18243"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "18257",
+      "description": "policy private_messages_member_read on table private_messages",
+      "referenced_oid": "18243"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "18259",
+      "description": "policy private_messages_own_update on table private_messages",
+      "referenced_oid": "18243"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25799",
+      "description": "policy conversations_member_select on table conversations",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25802",
+      "description": "policy conversation_members_member_select on table conversation_members",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25803",
+      "description": "policy conversation_members_self_insert on table conversation_members",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25805",
+      "description": "policy private_messages_member_select on table private_messages",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25806",
+      "description": "policy private_messages_member_insert on table private_messages",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25807",
+      "description": "policy private_messages_sender_update on table private_messages",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25807",
+      "description": "policy private_messages_sender_update on table private_messages",
+      "referenced_oid": "25784"
+    },
+    {
+      "type": "n",
+      "class": "pg_policy",
+      "subid": 0,
+      "object_oid": "25809",
+      "description": "policy private_message_receipts_member_select on table private_message_receipts",
+      "referenced_oid": "25784"
+    }
+  ],
+  "textual_function_consumers": [
+    {
+      "signature": "public.get_or_create_direct_conversation(target_user_id uuid)",
+      "owner": "postgres",
+      "security_definer": true,
+      "execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "definition_sha256": "be1756fa8970481ffeaefb3f54e1eee07fcda1a6114278a0cf56ccfe7c246c2a",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  direct_key_value text;\r\n  existing_id uuid;\r\n  was_created boolean := false;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if target_user_id is null or target_user_id = actor_id then raise exception 'SELF_CHAT_NOT_ALLOWED'; end if;\r\n  if not exists (select 1 from public.profiles where id = target_user_id) then raise exception 'TARGET_USER_NOT_FOUND'; end if;\r\n  if exists (\r\n    select 1 from public.blocks b\r\n    where (b.blocker_id = actor_id and b.blocked_id = target_user_id)\r\n       or (b.blocker_id = target_user_id and b.blocked_id = actor_id)\r\n  ) then raise exception 'BLOCKED'; end if;\r\n\r\n  direct_key_value := least(actor_id::text, target_user_id::text) || ':' || greatest(actor_id::text, target_user_id::text);\r\n  select c.id into existing_id\r\n  from public.conversations c\r\n  where c.kind = 'direct' and c.direct_key = direct_key_value\r\n  limit 1;\r\n\r\n  if existing_id is null then\r\n    begin\r\n      insert into public.conversations (kind, direct_key, created_by)\r\n      values ('direct', direct_key_value, actor_id)\r\n      returning id into existing_id;\r\n      was_created := true;\r\n    exception when unique_violation then\r\n      select c.id into existing_id\r\n      from public.conversations c\r\n      where c.kind = 'direct' and c.direct_key = direct_key_value\r\n      limit 1;\r\n    end;\r\n  end if;\r\n\r\n  if existing_id is null then raise exception 'CONVERSATION_CREATE_FAILED'; end if;\r\n\r\n  insert into public.conversation_members (conversation_id, user_id, member_role)\r\n  values\r\n    (existing_id, actor_id, 'owner'),\r\n    (existing_id, target_user_id, 'member')\r\n  on conflict (conversation_id, user_id) do update set left_at = null;\r\n\r\n  return query select existing_id, was_created;\r\nend;\r\n",
+      "origin": "Textual caller; not a guarantee of registered pg_depend and not invoked"
+    },
+    {
+      "signature": "public.mark_private_conversation_read(target_conversation_id uuid)",
+      "owner": "postgres",
+      "security_definer": true,
+      "execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "definition_sha256": "a463eb3dd1276feffc40a9cacaa9b0d308757cdc9a816037f654d02a88c048f5",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  update public.conversation_members\r\n  set last_read_at = now()\r\n  where conversation_id = target_conversation_id and user_id = actor_id and left_at is null;\r\n  if not found then raise exception 'USER_NOT_CHAT_PARTICIPANT'; end if;\r\n  return true;\r\nend;\r\n",
+      "origin": "Textual caller; not a guarantee of registered pg_depend and not invoked"
+    },
+    {
+      "signature": "public.mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+      "owner": "postgres",
+      "security_definer": true,
+      "execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "definition_sha256": "e3d69630df0370f28b6a2d3cbd622435934cc8bebf845f9938be244dca8673f5",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  changed_count integer := 0;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if not public.is_conversation_member(target_conversation_id, actor_id) then raise exception 'USER_NOT_CHAT_PARTICIPANT'; end if;\r\n\r\n  insert into public.private_message_receipts (private_message_id, user_id, delivered_at, read_at)\r\n  select pm.id, actor_id, now(), case when mark_read then now() else null end\r\n  from public.private_messages pm\r\n  where pm.conversation_id = target_conversation_id\r\n    and pm.sender_id <> actor_id\r\n    and pm.id = any(coalesce(target_message_ids, '{}'::uuid[]))\r\n    and pm.deleted_at is null\r\n  on conflict (private_message_id, user_id) do update\r\n    set delivered_at = coalesce(public.private_message_receipts.delivered_at, excluded.delivered_at),\r\n        read_at = case when mark_read then coalesce(public.private_message_receipts.read_at, excluded.read_at) else public.private_message_receipts.read_at end;\r\n\r\n  get diagnostics changed_count = row_count;\r\n  if mark_read then\r\n    update public.conversation_members\r\n    set last_read_at = now()\r\n    where conversation_id = target_conversation_id and user_id = actor_id and left_at is null;\r\n  end if;\r\n  return changed_count;\r\nend;\r\n",
+      "origin": "Textual caller; not a guarantee of registered pg_depend and not invoked"
+    },
+    {
+      "signature": "public.send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "owner": "postgres",
+      "security_definer": true,
+      "execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "definition_sha256": "9674b085b2dff304c1bf4f1bdd006b3cb3f9ff0a004bd1858019e068abd20517",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  message_row public.private_messages%rowtype;\r\n  normalized_type text := lower(coalesce(target_message_type, 'text'));\r\n  normalized_content text := btrim(coalesce(target_content, ''));\r\n  normalized_bucket text := nullif(btrim(coalesce(target_media_bucket, '')), '');\r\n  normalized_path text := nullif(btrim(coalesce(target_media_path, '')), '');\r\n  normalized_mime text := lower(nullif(btrim(coalesce(target_media_mime, '')), ''));\r\n  normalized_reply jsonb := null;\r\n  inserted_now boolean := false;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if target_conversation_id is null then raise exception 'INVALID_CONVERSATION'; end if;\r\n  if target_client_id is null or char_length(target_client_id) < 8 or char_length(target_client_id) > 160 then raise exception 'INVALID_CLIENT_ID'; end if;\r\n  if normalized_type not in ('text', 'image') then raise exception 'INVALID_MESSAGE_TYPE'; end if;\r\n  if not public.is_conversation_member(target_conversation_id, actor_id) then raise exception 'USER_NOT_CHAT_PARTICIPANT'; end if;\r\n  if exists (\r\n    select 1\r\n    from public.blocks b\r\n    where (\r\n      b.blocker_id = actor_id\r\n      and b.blocked_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)\r\n    ) or (\r\n      b.blocked_id = actor_id\r\n      and b.blocker_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)\r\n    )\r\n  ) then raise exception 'BLOCKED'; end if;\r\n\r\n  if target_reply_to is not null then\r\n    if jsonb_typeof(target_reply_to) <> 'object'\r\n       or nullif(btrim(target_reply_to ->> 'messageId'), '') is null\r\n       or char_length(target_reply_to ->> 'messageId') > 120 then\r\n      raise exception 'INVALID_REPLY';\r\n    end if;\r\n    normalized_reply := jsonb_build_object(\r\n      'messageId', left(btrim(target_reply_to ->> 'messageId'), 120),\r\n      'username', left(coalesce(nullif(btrim(target_reply_to ->> 'username'), ''), 'Usuario'), 80),\r\n      'content', left(coalesce(target_reply_to ->> 'content', ''), 500),\r\n      'type', left(coalesce(nullif(btrim(target_reply_to ->> 'type'), ''), 'text'), 20)\r\n    );\r\n  end if;\r\n\r\n  if normalized_type = 'text' then\r\n    if normalized_content = '' or char_length(normalized_content) > 2000 then raise exception 'INVALID_MESSAGE_CONTENT'; end if;\r\n    normalized_bucket := null;\r\n    normalized_path := null;\r\n    normalized_mime := null;\r\n    target_media_size := null;\r\n  else\r\n    if normalized_bucket <> 'chat-private'\r\n       or normalized_path is null\r\n       or split_part(normalized_path, '/', 1) <> target_conversation_id::text\r\n       or split_part(normalized_path, '/', 2) <> actor_id::text\r\n       or normalized_mime not in ('image/jpeg', 'image/png', 'image/webp')\r\n       or target_media_size is null\r\n       or target_media_size < 1\r\n       or target_media_size > 143360 then\r\n      raise exception 'INVALID_PRIVATE_IMAGE';\r\n    end if;\r\n    normalized_content := 'Imagen';\r\n  end if;\r\n\r\n  insert into public.private_messages (\r\n    conversation_id, sender_id, client_id, content, message_type,\r\n    media_path, media_bucket, media_mime, media_size, reply_to\r\n  )\r\n  values (\r\n    target_conversation_id, actor_id, left(target_client_id, 160), normalized_content, normalized_type,\r\n    normalized_path, normalized_bucket, normalized_mime, target_media_size, normalized_reply\r\n  )\r\n  on conflict (conversation_id, sender_id, client_id) do nothing\r\n  returning * into message_row;\r\n\r\n  if message_row.id is null then\r\n    select pm.* into message_row\r\n    from public.private_messages pm\r\n    where pm.conversation_id = target_conversation_id\r\n      and pm.sender_id = actor_id\r\n      and pm.client_id = left(target_client_id, 160)\r\n    limit 1;\r\n    if message_row.id is null then raise exception 'MESSAGE_INSERT_FAILED'; end if;\r\n  else\r\n    inserted_now := true;\r\n  end if;\r\n\r\n  if inserted_now then\r\n    update public.conversations\r\n    set last_message_id = message_row.id,\r\n        last_message_at = message_row.created_at,\r\n        last_message_preview = case when normalized_type = 'image' then 'Imagen' else left(normalized_content, 160) end,\r\n        last_message_type = normalized_type,\r\n        last_message_sender_id = actor_id,\r\n        updated_at = now()\r\n    where id = target_conversation_id;\r\n\r\n    insert into public.private_message_receipts (private_message_id, user_id, delivered_at, read_at)\r\n    select message_row.id, cm.user_id,\r\n      case when cm.user_id = actor_id then now() else null end,\r\n      case when cm.user_id = actor_id then now() else null end\r\n    from public.conversation_members cm\r\n    where cm.conversation_id = target_conversation_id and cm.left_at is null\r\n    on conflict (private_message_id, user_id) do nothing;\r\n\r\n    insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n    select cm.user_id, actor_id, 'private_message', 'Nuevo mensaje privado',\r\n      case when normalized_type = 'image' then 'Te enviaron una imagen.' else left(normalized_content, 500) end,\r\n      'private_message', message_row.id, false\r\n    from public.conversation_members cm\r\n    where cm.conversation_id = target_conversation_id\r\n      and cm.left_at is null\r\n      and cm.user_id <> actor_id;\r\n  end if;\r\n\r\n  return query select message_row.id, message_row.created_at, message_row.client_id, inserted_now;\r\nend;\r\n",
+      "origin": "Textual caller; not a guarantee of registered pg_depend and not invoked"
+    }
+  ],
+  "repaired_objects": {
+    "helper": "public.is_conversation_member(uuid)",
+    "policies": [
+      "conversations_member_read",
+      "conversation_members_member_read",
+      "private_message_receipts_member_select"
+    ]
+  },
+  "B01_two_UUID_modified": false,
+  "residual_debts": [
+    "Direct private_messages DELETE own branches remain; not a read permission",
+    "Factory may reactivate left_at; consent/reactivation belongs to R2_4/R4",
+    "Active legacy read still includes deleted messages; no new deletion semantics here",
+    "Auth-anonymous eligibility, block, receipt write lifecycle and streams not certified"
+  ],
+  "SQL_dynamic_external_callers": "Not proven absent",
+  "workspace_callers": {
+    "src/services/supabasePrivateChatService.js": {
+      "active_member_filters": [
+        90,
+        507
+      ],
+      "message_and_receipt_reads": "Direct RLS-protected selects; local workspace only, deployed equivalence not certified"
+    },
+    "src/components/chat/PrivateChatWindow.jsx": {
+      "archive_lines": [
+        1061,
+        1069
+      ],
+      "semantics": "Archive is a local stored-chat set and UI callback; no identified server archive entitlement for a membership with left_at non-null"
+    },
+    "v2-integration/approved/src/contracts/models.ts": {
+      "canReadArchive": "Design capability, not deployed authorization for retired actors"
+    }
+  }
+}

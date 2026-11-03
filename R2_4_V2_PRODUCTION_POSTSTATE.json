@@ -1,0 +1,15 @@
+{
+  "status": "NO_COMMIT_POSTSTATE_INDEPENDENT_READONLY",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "capture_timestamp": "2026-10-23T15:36:11.912243+00:00",
+  "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "comparison_to_prestate": "EXACT_CATALOG_HASH_MATCH",
+  "production_mutations": 0,
+  "function_pg_get_functiondef_md5": {
+    "respond_private_request": "597f750a610b812122fc5ecc7b2fe966",
+    "send_private_message": "dfe81bf1ae5f2b09abf41e4ebe17d173",
+    "send_private_request": "2f38cca3d325652846ab94a4aee513ed"
+  },
+  "dml_expected_prestate": "preserved; no revoke executed",
+  "rollback_executed": false
+}

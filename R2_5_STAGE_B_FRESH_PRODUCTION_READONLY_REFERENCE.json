@@ -1,0 +1,26 @@
+{
+  "status": "R2_5_STAGE_B_BLOCKED_BY_RAW_CALLER_DEPENDENCY",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-24T02:10:25.526017+00:00",
+  "production_reference": {
+    "catalog_sha256": "02cc0e28fd816054c1386e9baca4e65acb0ce917827ddd2af8c97eecb3e184a1",
+    "tls_verify_full": true,
+    "safe_profile_exists": true,
+    "safe_presence_exists": true,
+    "raw_policies_preserved": true,
+    "business_rows_read": false,
+    "mutations": 0
+  },
+  "supported_callers": [
+    "people.list",
+    "profile.get",
+    "profile.getOwn",
+    "ahora.getSummary",
+    "privateChat.list",
+    "historical author adapter"
+  ],
+  "discovered_raw_hits": 23,
+  "blocking_unknown_or_raw_callers": true,
+  "source_changes_by_task": 0,
+  "deployment": false
+}

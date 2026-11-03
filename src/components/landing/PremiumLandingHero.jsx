@@ -119,7 +119,7 @@ const PremiumLandingHero = ({
 
       <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 sm:py-8">
         <div className="group flex cursor-pointer items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 shadow-lg shadow-fuchsia-500/20 transition-all duration-300 group-hover:shadow-fuchsia-500/40">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1560EF] to-[#0D47B8] shadow-lg shadow-fuchsia-500/20 transition-all duration-300 group-hover:shadow-fuchsia-500/40">
             <MessageCircle size={18} className="text-white" />
           </div>
           <span className="bg-gradient-to-r from-white to-white/70 bg-clip-text text-xl font-bold tracking-tight text-transparent">
@@ -167,7 +167,7 @@ const PremiumLandingHero = ({
           style={{ transitionDelay: '240ms' }}
         >
           <div className="group relative">
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-600 opacity-70 blur transition duration-500 group-hover:opacity-100 group-hover:duration-200" />
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#1560EF] to-[#0D47B8] opacity-70 blur transition duration-500 group-hover:opacity-100 group-hover:duration-200" />
             <button
               type="button"
               onClick={onPrimaryClick}

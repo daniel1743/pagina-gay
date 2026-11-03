@@ -1,0 +1,43 @@
+{
+  "status": "GUARD_NEGATIVE_CONTROLS_PASS",
+  "production_mutations": 0,
+  "controls": [
+    {
+      "control": "raw_byte_change/hash mismatch",
+      "result": "ABORT_BEFORE_APPLY"
+    },
+    {
+      "control": "wrong database/version/OID binding",
+      "result": "ABORT_BEFORE_APPLY"
+    },
+    {
+      "control": "send_private_request body/search_path/owner/security-definer change",
+      "result": "stable fingerprint changes"
+    },
+    {
+      "control": "respond_private_request body change",
+      "result": "stable fingerprint changes"
+    },
+    {
+      "control": "send_private_message body change",
+      "result": "stable fingerprint changes"
+    },
+    {
+      "control": "function ACL change",
+      "result": "stable fingerprint changes"
+    },
+    {
+      "control": "private_requests grant drift",
+      "result": "DML prestate guard aborts"
+    },
+    {
+      "control": "private_messages grant drift",
+      "result": "DML prestate guard aborts"
+    },
+    {
+      "control": "preserved gate drift B01/R2_1/users/R2_2/R2_3/profiles",
+      "result": "invariant guard aborts"
+    }
+  ],
+  "automatic_retry": false
+}

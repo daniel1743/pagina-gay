@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED",
+  "adapter_unit_scenarios": {
+    "profile_visible": "PASS via stub",
+    "presence_states": "PASS via stub",
+    "rpc_error_fail_closed": "PASS"
+  },
+  "people_list": "NOT_EXECUTED: no safe list RPC",
+  "profile_detail": "NOT_EXECUTED end-to-end",
+  "own_profile": "NOT_EXECUTED",
+  "ahora": "NOT_EXECUTED end-to-end",
+  "private_chat": "NOT_EXECUTED",
+  "blocked_pairs": "NOT_EXECUTED",
+  "city_nullability": "NOT_EXECUTED end-to-end",
+  "production_data_used": false
+}

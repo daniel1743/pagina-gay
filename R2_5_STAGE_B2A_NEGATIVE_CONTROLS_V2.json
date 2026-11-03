@@ -1,0 +1,92 @@
+{
+  "artifact": "R2_5_STAGE_B2A_NEGATIVE_CONTROLS_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "controls": [
+    {
+      "id": "anon_profile_list_denied",
+      "action": "SET ROLE anon; SELECT count(*) FROM r25_safe_profile_list(viewer,'')",
+      "observed": "ERROR: permission denied for function r25_safe_profile_list",
+      "expected": "denied",
+      "ok": true
+    },
+    {
+      "id": "anon_top_participants_denied",
+      "action": "SET ROLE anon; SELECT count(*) FROM r25_safe_top_participants(viewer)",
+      "observed": "ERROR: permission denied for function r25_safe_top_participants",
+      "expected": "denied",
+      "ok": true
+    },
+    {
+      "id": "authenticated_end_to_end",
+      "action": "SET ROLE authenticated with claim = viewer; presence fixed (mike1 30 s, mike2 180 s)",
+      "observed": "profile_list=6 rows; top_participants=4 rows (Alpha, bravo, charlie, mike); golf and juliet excluded despite fresh presence",
+      "expected": "allowed, full permitted set",
+      "ok": true
+    },
+    {
+      "id": "authenticated_foreign_claim",
+      "action": "SET ROLE authenticated with claim = another profile id, viewer_id = viewer",
+      "observed": "0 rows from both surfaces",
+      "expected": "0 rows",
+      "ok": true
+    },
+    {
+      "id": "viewer_null",
+      "action": "viewer_id NULL",
+      "observed": "0 rows from both surfaces",
+      "expected": "0 rows",
+      "ok": true,
+      "from": "QA"
+    },
+    {
+      "id": "search_injection",
+      "action": "search_text = \"' OR 1=1 --\"",
+      "observed": "0 rows, no error",
+      "expected": "inert",
+      "ok": true,
+      "from": "QA"
+    },
+    {
+      "id": "search_wildcard",
+      "action": "search_text = '%'",
+      "observed": "wildcard widens text match only; visibility/block/active filters still apply",
+      "expected": "allowed, filters intact",
+      "ok": true,
+      "from": "QA"
+    },
+    {
+      "id": "cursor_partial",
+      "action": "after_username set, after_id NULL",
+      "observed": "strict lower bound, still capped by page_size",
+      "expected": "bounded, no duplicates",
+      "ok": true,
+      "from": "QA"
+    },
+    {
+      "id": "limit_bounds",
+      "action": "page_size 0/500/NULL, result_limit 0/999/NULL",
+      "observed": "clamped to 1..100 / 1..20, NULL to defaults",
+      "expected": "clamped",
+      "ok": true,
+      "from": "QA"
+    },
+    {
+      "id": "inactive_with_fresh_presence",
+      "action": "juliet: is_active=false, 4 recent messages, presence 2 s; golf: is_active=false, presence 5 s",
+      "observed": "both absent from top_participants at every limit",
+      "expected": "absent",
+      "ok": true,
+      "from": "QA"
+    },
+    {
+      "id": "off_room_scope",
+      "action": "top_participants(room_id='secundaria')",
+      "observed": "0 rows; principal counts unaffected by off-room messages",
+      "expected": "scoped",
+      "ok": true,
+      "from": "QA"
+    }
+  ],
+  "verdict": "NEGATIVE_CONTROLS_PASS"
+}

@@ -1,0 +1,445 @@
+{
+ "capturedAt": "2026-10-30T17:53:06.113Z",
+ "rows": [
+  {
+   "side": "MAGIC",
+   "surface": "REQUESTS",
+   "viewport": "390x844",
+   "groups": [
+    {
+     "role": "tablist",
+     "ariaLabel": "Secciones del chat",
+     "box": {
+      "x": 0,
+      "y": 56,
+      "w": 390,
+      "h": 45
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "pad": "0px 8px",
+     "items": [
+      {
+       "text": "Salas",
+       "box": {
+        "x": 8,
+        "y": 56,
+        "w": 125,
+        "h": 44
+       },
+       "pressed": null,
+       "selected": "false",
+       "font": {
+        "size": 14.5,
+        "weight": "600",
+        "color": "rgb(124, 132, 150)"
+       },
+       "badge": null
+      },
+      {
+       "text": "Privados2",
+       "box": {
+        "x": 133,
+        "y": 56,
+        "w": 125,
+        "h": 44
+       },
+       "pressed": null,
+       "selected": "false",
+       "font": {
+        "size": 14.5,
+        "weight": "600",
+        "color": "rgb(124, 132, 150)"
+       },
+       "badge": {
+        "text": "2",
+        "bg": "rgb(255, 45, 149)",
+        "size": 11
+       }
+      },
+      {
+       "text": "Solicitudes2",
+       "box": {
+        "x": 257,
+        "y": 56,
+        "w": 125,
+        "h": 44
+       },
+       "pressed": null,
+       "selected": "true",
+       "font": {
+        "size": 14.5,
+        "weight": "600",
+        "color": "rgb(17, 22, 35)"
+       },
+       "badge": {
+        "text": "2",
+        "bg": "rgb(255, 45, 149)",
+        "size": 11
+       }
+      }
+     ]
+    },
+    {
+     "role": "tablist",
+     "ariaLabel": "Tipo de solicitud",
+     "box": {
+      "x": 12,
+      "y": 113,
+      "w": 366,
+      "h": 44
+     },
+     "bg": "rgb(239, 241, 246)",
+     "radius": 12,
+     "pad": "4px",
+     "items": [
+      {
+       "text": "Recibidas2",
+       "box": {
+        "x": 16,
+        "y": 117,
+        "w": 179,
+        "h": 36
+       },
+       "pressed": null,
+       "selected": "true",
+       "font": {
+        "size": 14,
+        "weight": "600",
+        "color": "rgb(17, 22, 35)"
+       },
+       "badge": {
+        "text": "2",
+        "bg": "rgb(255, 45, 149)",
+        "size": 11
+       }
+      },
+      {
+       "text": "Enviadas",
+       "box": {
+        "x": 195,
+        "y": 117,
+        "w": 179,
+        "h": 36
+       },
+       "pressed": null,
+       "selected": "false",
+       "font": {
+        "size": 14,
+        "weight": "600",
+        "color": "rgb(80, 89, 108)"
+       },
+       "badge": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "side": "MAGIC",
+   "surface": "REQUESTS",
+   "viewport": "1440x900",
+   "groups": [
+    {
+     "role": "tablist",
+     "ariaLabel": "Secciones del chat",
+     "box": {
+      "x": 0,
+      "y": 127,
+      "w": 379,
+      "h": 45
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "pad": "0px 12px",
+     "items": [
+      {
+       "text": "Salas",
+       "box": {
+        "x": 12,
+        "y": 127,
+        "w": 118,
+        "h": 44
+       },
+       "pressed": null,
+       "selected": "false",
+       "font": {
+        "size": 14.5,
+        "weight": "600",
+        "color": "rgb(124, 132, 150)"
+       },
+       "badge": null
+      },
+      {
+       "text": "Privados2",
+       "box": {
+        "x": 130,
+        "y": 127,
+        "w": 118,
+        "h": 44
+       },
+       "pressed": null,
+       "selected": "false",
+       "font": {
+        "size": 14.5,
+        "weight": "600",
+        "color": "rgb(124, 132, 150)"
+       },
+       "badge": {
+        "text": "2",
+        "bg": "rgb(255, 45, 149)",
+        "size": 11
+       }
+      },
+      {
+       "text": "Solicitudes2",
+       "box": {
+        "x": 249,
+        "y": 127,
+        "w": 118,
+        "h": 44
+       },
+       "pressed": null,
+       "selected": "true",
+       "font": {
+        "size": 14.5,
+        "weight": "600",
+        "color": "rgb(17, 22, 35)"
+       },
+       "badge": {
+        "text": "2",
+        "bg": "rgb(255, 45, 149)",
+        "size": 11
+       }
+      }
+     ]
+    },
+    {
+     "role": "tablist",
+     "ariaLabel": "Tipo de solicitud",
+     "box": {
+      "x": 12,
+      "y": 184,
+      "w": 355,
+      "h": 44
+     },
+     "bg": "rgb(239, 241, 246)",
+     "radius": 12,
+     "pad": "4px",
+     "items": [
+      {
+       "text": "Recibidas2",
+       "box": {
+        "x": 16,
+        "y": 188,
+        "w": 174,
+        "h": 36
+       },
+       "pressed": null,
+       "selected": "true",
+       "font": {
+        "size": 14,
+        "weight": "600",
+        "color": "rgb(17, 22, 35)"
+       },
+       "badge": {
+        "text": "2",
+        "bg": "rgb(255, 45, 149)",
+        "size": 11
+       }
+      },
+      {
+       "text": "Enviadas",
+       "box": {
+        "x": 190,
+        "y": 188,
+        "w": 174,
+        "h": 36
+       },
+       "pressed": null,
+       "selected": "false",
+       "font": {
+        "size": 14,
+        "weight": "600",
+        "color": "rgb(80, 89, 108)"
+       },
+       "badge": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SOLICITUDES",
+   "viewport": "390x844",
+   "state": "empty",
+   "file": "v2-solicitudes-empty-390x844.png",
+   "text": "Saltar al contenido\nChactivo\nSolicitudes\nChat\nSalas\nPrivados\nSolicitudes\nRecibidas\nEnviadas\nNo tienes solicitudes recibidas\nAhora\nChat\nPersonas\nPerfil",
+   "alts": [
+    "Chat",
+    "No tienes solicitudes recibidas",
+    "No tienes solicitudes recibidas",
+    "Así funcionan las solicitudes"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SOLICITUDES",
+   "viewport": "390x844",
+   "state": "loading",
+   "file": "v2-solicitudes-loading-390x844.png",
+   "text": "Saltar al contenido\nChactivo\nSolicitudes\nChat\nSalas\nPrivados\nSolicitudes\nRecibidas\nEnviadas\nAhora\nChat\nPersonas\nPerfil",
+   "alts": [
+    "Chat",
+    "",
+    "",
+    "",
+    "Así funcionan las solicitudes"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SOLICITUDES",
+   "viewport": "390x844",
+   "state": "error",
+   "file": "v2-solicitudes-error-390x844.png",
+   "text": "Saltar al contenido\nChactivo\nSolicitudes\nChat\nSalas\nPrivados\nSolicitudes\nRecibidas\nEnviadas\nNo se pudo cargar\nNo se pudo completar la operación.\nVolver al inicio\nReintentar\nAhora\nChat\nPersonas\nPerfil",
+   "alts": [
+    "Chat",
+    "No se pudo cargarNo se pudo completar la operación.Volver al",
+    "No se pudo cargar",
+    "Así funcionan las solicitudes"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SALAS",
+   "viewport": "390x844",
+   "state": "empty",
+   "file": "v2-salas-empty-390x844.png",
+   "text": "Saltar al contenido\nChactivo\nSalas\nChat\nSalas\nPrivados\nSolicitudes\nNo hay salas abiertas\nAhora\nChat\nPersonas\nPerfil",
+   "alts": [
+    "Chat",
+    "No hay salas abiertas",
+    "No hay salas abiertas",
+    "Elige una sala"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SALAS",
+   "viewport": "390x844",
+   "state": "loading",
+   "file": "v2-salas-loading-390x844.png",
+   "text": "Saltar al contenido\nChactivo\nSalas\nChat\nSalas\nPrivados\nSolicitudes\nAhora\nChat\nPersonas\nPerfil",
+   "alts": [
+    "Chat",
+    "",
+    "",
+    "",
+    "Elige una sala"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SALAS",
+   "viewport": "390x844",
+   "state": "error",
+   "file": "v2-salas-error-390x844.png",
+   "text": "Saltar al contenido\nChactivo\nSalas\nChat\nSalas\nPrivados\nSolicitudes\nNo se pudo cargar\nNo se pudo completar la operación.\nVolver al inicio\nReintentar\nAhora\nChat\nPersonas\nPerfil",
+   "alts": [
+    "Chat",
+    "No se pudo cargarNo se pudo completar la operación.Volver al",
+    "No se pudo cargar",
+    "Elige una sala"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SOLICITUDES",
+   "viewport": "1440x900",
+   "state": "empty",
+   "file": "v2-solicitudes-empty-1440x900.png",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\nMi cuenta\nSolicitudes\nChat\nSalas\nPrivados\nSolicitudes\nRecibidas\nEnviadas\nNo tienes solicitudes recibidas\nAsí funcionan las solicitudes\nNada privado sin tu permiso\nNadie puede escribirte en privado hasta que aceptes su solicitud.\nVencen solas\nCada solicitud tiene su propio plazo. Si no respondes, expira; quien la envió pued",
+   "alts": [
+    "Chat",
+    "No tienes solicitudes recibidas",
+    "No tienes solicitudes recibidas",
+    "Así funcionan las solicitudes"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SOLICITUDES",
+   "viewport": "1440x900",
+   "state": "loading",
+   "file": "v2-solicitudes-loading-1440x900.png",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\nMi cuenta\nSolicitudes\nChat\nSalas\nPrivados\nSolicitudes\nRecibidas\nEnviadas\nAsí funcionan las solicitudes\nNada privado sin tu permiso\nNadie puede escribirte en privado hasta que aceptes su solicitud.\nVencen solas\nCada solicitud tiene su propio plazo. Si no respondes, expira; quien la envió puede cancelarla antes.\nSe puede rei",
+   "alts": [
+    "Chat",
+    "",
+    "",
+    "",
+    "Así funcionan las solicitudes"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SOLICITUDES",
+   "viewport": "1440x900",
+   "state": "error",
+   "file": "v2-solicitudes-error-1440x900.png",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\nMi cuenta\nSolicitudes\nChat\nSalas\nPrivados\nSolicitudes\nRecibidas\nEnviadas\nNo se pudo cargar\nNo se pudo completar la operación.\nVolver al inicio\nReintentar\nAsí funcionan las solicitudes\nNada privado sin tu permiso\nNadie puede escribirte en privado hasta que aceptes su solicitud.\nVencen solas\nCada solicitud tiene su propio pl",
+   "alts": [
+    "Chat",
+    "No se pudo cargarNo se pudo completar la operación.Volver al",
+    "No se pudo cargar",
+    "Así funcionan las solicitudes"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SALAS",
+   "viewport": "1440x900",
+   "state": "empty",
+   "file": "v2-salas-empty-1440x900.png",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\nMi cuenta\nSalas\nChat\nSalas\nPrivados\nSolicitudes\nNo hay salas abiertas\nElige una sala\nSalas públicas por tema. Desde ahí puedes invitar a alguien a privado.",
+   "alts": [
+    "Chat",
+    "No hay salas abiertas",
+    "No hay salas abiertas",
+    "Elige una sala"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SALAS",
+   "viewport": "1440x900",
+   "state": "loading",
+   "file": "v2-salas-loading-1440x900.png",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\nMi cuenta\nSalas\nChat\nSalas\nPrivados\nSolicitudes\nElige una sala\nSalas públicas por tema. Desde ahí puedes invitar a alguien a privado.",
+   "alts": [
+    "Chat",
+    "",
+    "",
+    "",
+    "Elige una sala"
+   ]
+  },
+  {
+   "side": "V2",
+   "surface": "SALAS",
+   "viewport": "1440x900",
+   "state": "error",
+   "file": "v2-salas-error-1440x900.png",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\nMi cuenta\nSalas\nChat\nSalas\nPrivados\nSolicitudes\nNo se pudo cargar\nNo se pudo completar la operación.\nVolver al inicio\nReintentar\nElige una sala\nSalas públicas por tema. Desde ahí puedes invitar a alguien a privado.",
+   "alts": [
+    "Chat",
+    "No se pudo cargarNo se pudo completar la operación.Volver al",
+    "No se pudo cargar",
+    "Elige una sala"
+   ]
+  }
+ ]
+}

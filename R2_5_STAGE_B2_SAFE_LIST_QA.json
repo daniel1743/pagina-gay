@@ -1,0 +1,8 @@
+{
+  "status":"R2_5_STAGE_B2_SAFE_LIST_LOCAL_QA_PASS_WITH_CALLER_MIGRATION_REMAINDER",
+  "function":"r25_safe_profile_list(uuid,text,text,text,uuid,integer)",
+  "environment":"throwaway PostgreSQL 17.11, loopback only",
+  "fixtures":"visible, hidden, city populated, city null, bilateral block",
+  "checks":{"blocked_excluded":true,"hidden_excluded":true,"city_search":true,"city_nullable":true,"deterministic_order":true,"explicit_allowlist":true},
+  "production_mutations":0,"production_deploy":false,"fixtures_committed":false,"cluster_stopped":true
+}

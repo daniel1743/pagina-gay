@@ -1,0 +1,60 @@
+{
+  "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_PREFLIGHT",
+  "algorithm": "SHA-256",
+  "encoding": "Exact file bytes; UTF-8",
+  "production_executed": false,
+  "authorization": "NOT_GRANTED_APPLY_PREFLIGHT_ONLY",
+  "artifacts": {
+    "R2_1_FRESH_PRESTATE.json": {
+      "sha256": "57e713282d024190deb9a02ae8e30cafb389301de08cfffe5a564e6033b1f550",
+      "bytes": 52856
+    },
+    "R2_1_PRODUCER_COMPATIBILITY_REPORT.md": {
+      "sha256": "615ecaba43e2a3b97273cf3a1abbcac3bdd8ebddf2847ecbd0a8951287f1b8b4",
+      "bytes": 10090
+    },
+    "R2_1_NOTIFICATION_LOCKDOWN_EXECUTION_CANDIDATE.sql": {
+      "sha256": "5dd4dafcb3962fd47a9e153aa3f2c8c0e965e8e21e0d70b6770617e5a0e3028d",
+      "bytes": 32740
+    },
+    "R2_1_NOTIFICATION_LOCKDOWN_ROLLBACK_CANDIDATE.sql": {
+      "sha256": "7303474be1d8af1afd9df373f97974b36cb1e91dbddd8d5928499cc1bd534305",
+      "bytes": 32502
+    },
+    "R2_1_ISOLATED_TEST_RESULTS.json": {
+      "sha256": "8aad27acb21c3576919f2c2095435cdf593518fb0faabfdb01969ba5b3824fcf",
+      "bytes": 52692
+    },
+    "R2_1_PREFLIGHT_REPORT.md": {
+      "sha256": "3467b1bea78d1e19fac242a782f991dadf7a9bc73cd41ae781158032a477ff7c",
+      "bytes": 17437
+    }
+  },
+  "reviewed_source_draft": {
+    "file": "R2_NOTIFICATION_LOCKDOWN_PROPOSAL.sql",
+    "sha256": "e4d33fd3a56ca98daba20f10b8767b57a6de2223f6c11272e8c6fd146e1248e7",
+    "preserved": true
+  },
+  "isolated_bound_sql": {
+    "R2_1_NOTIFICATION_LOCKDOWN_EXECUTION_CANDIDATE.sql": {
+      "sha256": "9db16179453e944ed34ebe62df4c050cb7c1c9dc156447dc9362e59dba01663f",
+      "substitutions": [
+        "destination identity JSON constant",
+        "exact full prestate SHA256",
+        "invariant SHA256 (same normalization)"
+      ],
+      "mutation_and_assertion_logic_unchanged": true
+    },
+    "R2_1_NOTIFICATION_LOCKDOWN_ROLLBACK_CANDIDATE.sql": {
+      "sha256": "4053158344695d4473a371912e89a5476d949841ed82c365e16dcca2a1abb325",
+      "substitutions": [
+        "destination identity JSON constant",
+        "exact full prestate SHA256",
+        "invariant SHA256 (same normalization)"
+      ],
+      "mutation_and_assertion_logic_unchanged": true
+    }
+  },
+  "binding_manifest_sha256": "6eadf8ebc79ec5b7aeffe0327b6721f497c416c5eb1fb5af2016de93118121f9",
+  "self_hash_omitted": true
+}

@@ -38,11 +38,29 @@ const normalizeReactionCounts = (rows = []) => {
   return counts;
 };
 
-const normalizeMessage = (row = {}, author = null) => {
+const normalizeMessage = (row = {}, author = null, replyTarget = null) => {
   const safeAuthor = author || { name: 'Usuario no disponible', avatar: null, available: false };
   const mediaPath = row.media_path || null;
   const mediaBucket = row.media_bucket || null;
   const timestamp = row.created_at || row.timestamp || new Date().toISOString();
+
+  const target = replyTarget || row.reply_message || null;
+  const replyToId = row.reply_to_id || row.replyToId || (row.reply_to && typeof row.reply_to === 'object' && (row.reply_to.messageId || row.reply_to.id)) || null;
+
+  let replyTo = null;
+  if (replyToId) {
+    const targetAuthor = target?.historical_author?.legacy_display_name || target?.username || 'Usuario';
+    replyTo = {
+      id: String(replyToId).slice(0, 120),
+      messageId: String(replyToId).slice(0, 120),
+      username: String(targetAuthor).slice(0, 80),
+      content: String(target?.content || '').slice(0, 500),
+      type: String(target?.message_type || target?.type || 'text').slice(0, 20),
+    };
+  } else if (row.reply_to || row.replyTo) {
+    replyTo = normalizeReplyTo(row.reply_to || row.replyTo);
+  }
+
   return {
     id: row.id,
     // A5.1G — `client_id` es la clave de correlación optimista/real que usa la sala
@@ -70,7 +88,9 @@ const normalizeMessage = (row = {}, author = null) => {
     createdAt: timestamp,
     editedAt: row.edited_at || null,
     deletedAt: row.deleted_at || null,
-    replyTo: normalizeReplyTo(row.reply_to || row.replyTo),
+    replyTo,
+    reply_to: replyTo,
+    reply_to_id: replyToId,
     reactions: normalizeReactionCounts(row.reactions || []),
   };
 };
@@ -79,22 +99,36 @@ const hydrateMessageReactions = async (messages = []) => {
   const list = Array.isArray(messages) ? messages : [];
   const ids = [...new Set(list.map((message) => message?.id).filter(Boolean))];
   if (!ids.length) return list;
-  const client = ensureClient();
-  const { data, error } = await client
-    .from('message_reactions')
-    .select('message_id, reaction')
-    .in('message_id', ids);
-  if (error) throw error;
-  const byMessage = new Map();
-  (data || []).forEach((row) => {
-    const rows = byMessage.get(row.message_id) || [];
-    rows.push(row);
-    byMessage.set(row.message_id, rows);
-  });
-  return list.map((message) => ({
-    ...message,
-    reactions: normalizeReactionCounts(byMessage.get(message.id) || []),
-  }));
+  try {
+    const client = ensureClient();
+    const { data, error } = await client
+      .from('message_reactions')
+      .select('message_id, reaction')
+      .in('message_id', ids);
+    if (error) {
+      // Fail-soft: if table message_reactions is missing (e.g. PGRST205) or error in schema cache,
+      // preserve base messages with neutral zero reaction counts.
+      return list.map((message) => ({
+        ...message,
+        reactions: normalizeReactionCounts([]),
+      }));
+    }
+    const byMessage = new Map();
+    (data || []).forEach((row) => {
+      const rows = byMessage.get(row.message_id) || [];
+      rows.push(row);
+      byMessage.set(row.message_id, rows);
+    });
+    return list.map((message) => ({
+      ...message,
+      reactions: normalizeReactionCounts(byMessage.get(message.id) || []),
+    }));
+  } catch (error) {
+    return list.map((message) => ({
+      ...message,
+      reactions: normalizeReactionCounts([]),
+    }));
+  }
 };
 
 const hydrateMessageMediaUrl = async (message) => {
@@ -107,9 +141,33 @@ const hydrateMessageMediaUrl = async (message) => {
   }
 };
 
+const getCurrentUser = async () => {
+  const client = ensureClient();
+  const { data, error } = await client.auth.getUser();
+  if (error) throw error;
+  return data.user;
+};
+
+const extractReplyToId = (input = {}) => {
+  if (!input) return null;
+  if (typeof input.reply_to_id === 'string' && input.reply_to_id.trim()) {
+    return input.reply_to_id.trim();
+  }
+  const reply = input.replyTo || input.reply_to;
+  if (reply && typeof reply === 'object') {
+    const id = reply.messageId || reply.id || reply.message_id;
+    if (typeof id === 'string' && id.trim()) return id.trim();
+  }
+  if (typeof reply === 'string' && reply.trim()) {
+    return reply.trim();
+  }
+  return null;
+};
+
 const validateMessagePayload = (messageData = {}) => {
   const content = String(messageData.content ?? '').trim();
   const type = messageData.type === 'image' ? 'image' : 'text';
+  const replyToId = extractReplyToId(messageData);
   if (type === 'text' && (!content || content.length > MAX_MESSAGE_LENGTH)) {
     throw new Error('INVALID_MESSAGE_CONTENT');
   }
@@ -129,7 +187,7 @@ const validateMessagePayload = (messageData = {}) => {
       media_bucket: bucket.slice(0, 80),
       media_mime: mime,
       media_size: size,
-      reply_to: normalizeReplyTo(messageData.replyTo || messageData.reply_to),
+      reply_to_id: replyToId,
     };
   }
   return {
@@ -139,18 +197,35 @@ const validateMessagePayload = (messageData = {}) => {
     media_bucket: null,
     media_mime: null,
     media_size: null,
-    reply_to: normalizeReplyTo(messageData.replyTo || messageData.reply_to),
+    reply_to_id: replyToId,
   };
 };
 
-const getCurrentUser = async () => {
-  const client = ensureClient();
-  const { data, error } = await client.auth.getUser();
-  if (error) throw error;
-  return data.user;
+export const resolveReplyTargets = async (client, rows = []) => {
+  const rowList = Array.isArray(rows) ? rows : [];
+  const byId = new Map(rowList.map((r) => [r.id, r]));
+  const missingIds = [];
+  for (const row of rowList) {
+    const replyId = row.reply_to_id;
+    if (replyId && !row.reply_message && !byId.has(replyId)) {
+      missingIds.push(replyId);
+    }
+  }
+  if (missingIds.length > 0 && client) {
+    try {
+      const { data } = await client
+        .from('messages')
+        .select('*')
+        .in('id', [...new Set(missingIds)]);
+      (data || []).forEach((row) => byId.set(row.id, row));
+    } catch {
+      // Best-effort lookup: fail-soft if query fails
+    }
+  }
+  return byId;
 };
 
-const selectMessage = '*';
+const selectMessage = '*, reply_message:messages!reply_to_id(*)';
 
 /**
  * Resolves the stored `author_id` of every row through the safe surface only.
@@ -245,27 +320,70 @@ export const deleteAllMessages = async (roomId, options = {}) => {
   return { success: true, deletedCount: Number(data?.deletedCount || 0) };
 };
 
-export const getRoomMessages = async (roomId, limit = 50) => {
+export const getRoomMessages = async (roomId, limit = 50, cursor = null) => {
   try {
     const client = ensureClient();
-    const safeLimit = Math.max(1, Math.min(Number(limit) || 50, 100));
-    const { data, error } = await client
+    const safeLimit = Math.max(1, Math.min(Number(limit) || 50, 500));
+    let cursorIso = null;
+    if (cursor) {
+      if (typeof cursor === 'object') {
+        const raw = cursor.cursor || cursor.beforeIso || cursor.before || cursor.createdAt || cursor.created_at || null;
+        if (typeof raw === 'string') cursorIso = raw.includes('|') ? raw.split('|')[0] : raw;
+      } else if (typeof cursor === 'string') {
+        cursorIso = cursor.includes('|') ? cursor.split('|')[0] : cursor.trim();
+      }
+    }
+
+    let query = client
       .from('messages')
       .select(selectMessage)
       .eq('room_id', String(roomId || '').trim())
       .is('deleted_at', null)
-      .order('created_at', { ascending: false })
-      .limit(safeLimit);
+      .order('created_at', { ascending: false });
+
+    if (cursorIso) {
+      query = query.lt('created_at', cursorIso);
+    }
+    query = query.limit(safeLimit);
+
+    let { data, error } = await query;
+    if (error && selectMessage !== '*') {
+      let fallbackQuery = client
+        .from('messages')
+        .select('*')
+        .eq('room_id', String(roomId || '').trim())
+        .is('deleted_at', null)
+        .order('created_at', { ascending: false });
+      if (cursorIso) {
+        fallbackQuery = fallbackQuery.lt('created_at', cursorIso);
+      }
+      const fallbackResult = await fallbackQuery.limit(safeLimit);
+      data = fallbackResult.data;
+      error = fallbackResult.error;
+    }
     if (error) throw error;
     const rows = data || [];
     const { authors } = await resolveAuthorsForRows(rows);
-    const messages = await Promise.all(rows.map((row) => hydrateMessageMediaUrl(normalizeMessage(row, authors.get(row.author_id)))));
+    const targetsById = await resolveReplyTargets(client, rows);
+    const messages = await Promise.all(
+      rows.map((row) => {
+        const target = row.reply_message || targetsById.get(row.reply_to_id) || null;
+        return hydrateMessageMediaUrl(normalizeMessage(row, authors.get(row.author_id), target));
+      })
+    );
     const hydrated = await hydrateMessageReactions(messages);
-    return { messages: hydrated.reverse(), error: null };
+    const hasMore = rows.length === safeLimit;
+    const oldestRow = rows.length ? rows[rows.length - 1] : null;
+    const nextCursor = hasMore && oldestRow ? `${oldestRow.created_at}|${oldestRow.id}` : null;
+    return { messages: hydrated.reverse(), nextCursor, hasMore, error: null };
   } catch (error) {
-    return { messages: [], error };
+    return { messages: [], nextCursor: null, hasMore: false, error };
   }
 };
+
+export const getRoomMessagesPage = getRoomMessages;
+export const listRoomMessages = getRoomMessages;
+export const loadOlderMessages = (roomId, cursor, limit = 50) => getRoomMessages(roomId, limit, cursor);
 
 export const subscribeToRoomMessages = (roomId, callback) => {
   let client;

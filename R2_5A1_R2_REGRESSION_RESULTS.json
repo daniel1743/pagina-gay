@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "production_mutations": 0,
+  "checks": {
+    "R2_1_notifications_client_insert_denied": "PRESERVED by production report; not mutated locally",
+    "PUBLIC_USERS_P0_client_access_denied": "PRESERVED by production report",
+    "R2_2_left_at_privacy": "PRESERVED by production report",
+    "R2_3_profile_identity_bridge": "PRESERVED by F1 report",
+    "R2_4_private_requests_direct_DML_denied": "PASS local post-V3 privilege check",
+    "R2_4_private_messages_insert_denied": "PASS local post-V3 privilege check",
+    "R2_4_private_messages_update_delete_preserved": "PASS local post-V3 privilege check",
+    "R2_4_send_private_message_block_behavior": "PASS local",
+    "B01_two_uuid": "PRESERVED by production reports",
+    "profiles_F1": "PRESERVED; no production mutation"
+  },
+  "limitation": "local cluster started from pre-V3 catalog and installed the isolated V3 candidate before RPC checks; production remains read-only and prior production poststate is the authority",
+  "city_contract_regression": "PASS; city does not enter presence payload or historical chat"
+}

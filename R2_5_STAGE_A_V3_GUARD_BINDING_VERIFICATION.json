@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "manifest_source": "R2_5_STAGE_A_V3_GUARD_MANIFEST.json",
+  "candidate": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V3.sql",
+  "all_embedded_fingerprints_match_manifest": true,
+  "stale_values_absent_from_v3_guards": true,
+  "functional_surface_unchanged": true,
+  "production_mutation": 0
+}

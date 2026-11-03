@@ -1,0 +1,53 @@
+{
+  "status": "STOP_ARTIFACT_INTEGRITY_GUARD_NO_APPLY",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T15:24:45.856604+00:00",
+  "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "production_mutations": 0,
+  "candidate_observed": {
+    "filename": "R2_4_COMBINED_RPC_DML_EXECUTABLE.sql",
+    "bytes": 12087,
+    "sha256": "ae761051263910826eb8d3fd0a7123ae74a31dbae15a152f2d43c8eebee03835",
+    "authorized_bytes": 11942,
+    "authorized_sha256": "ae761051263910826eb8d3fd0a7123ae74a31dbae15a152f2d43c8eebee03835"
+  },
+  "fresh_function_md5": {
+    "respond_private_request": "59747d84c027785adc7b07119515aca6",
+    "send_private_message": "dfe81bf1ae5f2b09abf41e4ebe17d173",
+    "send_private_request": "fe6118766be17a39e064f728d140366c"
+  },
+  "packet_expected_md5": {
+    "respond_private_request": "597f750a610b812122fc5ecc7b2fe966",
+    "send_private_message": "dfe81bf1ae5f2b09abf41e4ebe17d173",
+    "send_private_request": "fe6118766be17a39e064f728d140366c"
+  },
+  "tls": {
+    "verify_full": true,
+    "conninfo": "You are connected to database \"postgres\" as user \"postgres.uvggszuvxdrdbaaedqyr\" on host \"aws-0-us-east-2.pooler.supabase.com\" (address \"3.139.14.59\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: none)\r\n",
+    "receipt": {
+      "started_at_UTC": "2026-10-23T15:24:41.930957+00:00",
+      "ended_at_UTC": "2026-10-23T15:24:43.842608+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "6fca6ddd9c3330267599c00d276ddf72980620e4082ffaf42d355d71cab3722d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA_PEM_SHA256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "apply_attempt_count": 0,
+  "retry_count": 0,
+  "rollback_executed": false
+}

@@ -1,0 +1,294 @@
+{
+  "task": "CHACTIVO_V2_R2_2_PRODUCTION_APPLY",
+  "owner": "Daniel",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "states": [
+    "R2_2_APPLIED",
+    "R2_2_POSTSTATE_PASS",
+    "R2_2_LEFT_MEMBER_PRIVACY_CLOSED",
+    "READY_FOR_NEXT_R2_SECURITY_GATE"
+  ],
+  "authorization": {
+    "task": "CHACTIVO_V2_R2_2_PRODUCTION_APPLY",
+    "attachment_path": "C:\\Users\\Lenovo\\.codex\\attachments\\171fa181-c797-4a92-9d0f-efd789c2dbc1\\Texto pegado.txt",
+    "sha256": "b0b7ffc4cf563ed2eba43d4345439264bea6a77ae2b93804d39239971ebe7c75",
+    "explicit_single_apply": true,
+    "F1_released": true,
+    "other_lane_paused": true,
+    "rollback_authorized": false
+  },
+  "coordination": "Owner declares F1 finished, lane released and PowerShell paused during apply",
+  "candidate": {
+    "filename": "R2_2_MEMBERSHIP_PRIVACY_EXECUTABLE.sql",
+    "exact_size_bytes": 37283,
+    "exact_sha256": "b9fac2e596aff2bbce09c3ea565089866960761e3437a6bce59d62aeb4f424bb",
+    "source_original_file": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\gay chat\\R2_2_MEMBERSHIP_PRIVACY_EXECUTABLE.sql",
+    "private_certified_copy_equal": true,
+    "rollback": {
+      "filename": "R2_2_MEMBERSHIP_PRIVACY_EXECUTABLE_ROLLBACK.sql",
+      "exact_size_bytes": 37269,
+      "exact_sha256": "88767672f0a9073ae64907bc2fe99413ceb8f335e3be448b8a52dcee3dcf0427",
+      "authorized": false
+    },
+    "verified_at_utc": "2026-10-23T12:44:27.072444+00:00"
+  },
+  "exact_candidate_evidence_file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-2-production-apply-20261023\\R2_2_MEMBERSHIP_PRIVACY_EXECUTABLE.sql",
+  "candidate_original_file_passed_to_psql": true,
+  "candidate_SQL_wrappers_or_transformations": 0,
+  "project_before": {
+    "id": "uvggszuvxdrdbaaedqyr",
+    "ref": "uvggszuvxdrdbaaedqyr",
+    "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+    "status": "ACTIVE_HEALTHY",
+    "receipt": {
+      "method": "GET",
+      "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+      "started_at": "2026-10-23T12:40:23.154798+00:00",
+      "tls_verified": true,
+      "redirects_allowed": false,
+      "request_sha256": null,
+      "SQL_sha256": null,
+      "read_only_parameter": null,
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Fri, 23 Oct 2026 12:40:23 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "CF-Ray": "a4f0cf59fa77aa6f-SCL"
+      },
+      "ended_at": "2026-10-23T12:40:23.658107+00:00",
+      "response_bytes": 375,
+      "response_sha256": "68b188662de21acb03e428948afbe508f57bbd9b3b9d1bb4bf6dc7853ad02d4d"
+    },
+    "credentials_exported": false
+  },
+  "project_after": {
+    "id": "uvggszuvxdrdbaaedqyr",
+    "ref": "uvggszuvxdrdbaaedqyr",
+    "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+    "status": "ACTIVE_HEALTHY",
+    "receipt": {
+      "method": "GET",
+      "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+      "started_at": "2026-10-23T12:40:47.965121+00:00",
+      "tls_verified": true,
+      "redirects_allowed": false,
+      "request_sha256": null,
+      "SQL_sha256": null,
+      "read_only_parameter": null,
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Fri, 23 Oct 2026 12:40:48 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "CF-Ray": "a4f0cff4bf9f52c8-SCL"
+      },
+      "ended_at": "2026-10-23T12:40:48.260326+00:00",
+      "response_bytes": 375,
+      "response_sha256": "68b188662de21acb03e428948afbe508f57bbd9b3b9d1bb4bf6dc7853ad02d4d"
+    },
+    "credentials_exported": false
+  },
+  "TLS_evidence": {
+    "sslmode": "verify-full",
+    "explicit_official_CA": true,
+    "hostname_verified_by_libpq": true,
+    "connection_info": "You are connected to database \"postgres\" as user \"postgres.uvggszuvxdrdbaaedqyr\" on host \"aws-0-us-east-2.pooler.supabase.com\" (address \"3.139.14.59\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: none)\r\n",
+    "connection_receipt": {
+      "started_at_UTC": "2026-10-23T12:40:23.663026+00:00",
+      "ended_at_UTC": "2026-10-23T12:40:24.725085+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "6fca6ddd9c3330267599c00d276ddf72980620e4082ffaf42d355d71cab3722d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "global_trust_modified": false,
+    "upstream_pg_stat_ssl": "informational for pooler-to-PostgreSQL hop only"
+  },
+  "CA_provenance": {
+    "source": "https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt",
+    "official_template": "https://github.com/supabase/supabase/blob/master/apps/studio/hooks/custom-content/custom-content.json",
+    "PEM_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "global_trust_modified": false
+  },
+  "preexecution_gate": {
+    "guards": {
+      "exact_original_candidate_integrity": true,
+      "fresh_readonly_repeatable_read_role": true,
+      "SQL_destination_exact_binding": true,
+      "full_catalog_exact_certified_scope": true,
+      "server_catalog_hash_exact_prestate": true,
+      "server_R2_2_invariant_exact": true,
+      "one_UUID_function_complete_prestate": true,
+      "three_policy_objects_complete_prestate": true,
+      "B01_two_UUID_exact": true,
+      "R2_1_notifications_exact": true,
+      "public_users_P0_exact": true,
+      "profiles_exact": true,
+      "private_messages_policy_definitions_exact": true,
+      "table_RLS_owner_ACL_FK_columns_indexes_triggers_exact": true,
+      "supplement_schema_and_helper_attributes_exact": true,
+      "no_relevant_DDL_or_conflicting_writer_locks_observed": true
+    },
+    "all_pass": true,
+    "failed": [],
+    "capture": {
+      "database": "postgres",
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "captured_at": "2026-10-23T12:40:26.271937+00:00",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "cluster_name": "main",
+      "current_user": "postgres",
+      "database_oid": "5",
+      "session_user": "postgres",
+      "server_version_num": "170006",
+      "upstream_pg_stat_ssl_informational": {
+        "ssl": false,
+        "cipher": null,
+        "version": null
+      }
+    },
+    "server_hashes": {
+      "base": "8551ecfa1a87ca1ab72612c94b5d70bccf22793ca69f9efe3aca77b9b176954d",
+      "membership_invariants": "731dd62681d338ab63e7ed33f4bbbfa0a854556498438665b661c34a4326e0c2",
+      "notification_invariants": "9cbe289cc3b19780fbcfb873d2b5cb66cba6e051a99d468af48f21742046347a"
+    },
+    "destination": {
+      "database": "postgres",
+      "database_oid": "5",
+      "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+      "server_port": 5432,
+      "server_version_num": "170006",
+      "cluster_name": "main",
+      "target_oid": "18243"
+    },
+    "project_proof": "pre-project-verification.json",
+    "TLS_proof": "client-TLS-verification.json",
+    "point_in_time_concurrency_only": true,
+    "checked_at_utc": "2026-10-23T12:40:29.962956+00:00"
+  },
+  "execution": {
+    "status": "PSQL_EXIT_0",
+    "process_receipt": {
+      "started_at_UTC": "2026-10-23T12:40:37.003485+00:00",
+      "ended_at_UTC": "2026-10-23T12:40:39.962783+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "b9fac2e596aff2bbce09c3ea565089866960761e3437a6bce59d62aeb4f424bb",
+      "input_file_bytes": 37283,
+      "read_only_process": false,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "0fe98233f4a724528fe2e551d03d5314a4fcf10b5af54d8eedbd82c1b17e76ae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "precommit_assertion_receipt": {
+      "phase": "poststate_assertions_passed_precommit",
+      "packet": "R2_2",
+      "server_time": "2026-10-23T12:40:39.776324+00:00",
+      "transaction_id": "1484"
+    },
+    "stdout": "{\"phase\": \"poststate_assertions_passed_precommit\", \"packet\": \"R2_2\", \"server_time\": \"2026-10-23T12:40:39.776324+00:00\", \"transaction_id\": \"1484\"}\r\n",
+    "stderr": "",
+    "commit_statement_in_exact_file": true,
+    "commit_exact_timestamp": "not returned by candidate; process success and independent poststate used",
+    "automatic_retry": false,
+    "rollback_executed": false
+  },
+  "notice_count": 0,
+  "notice_results": "stderr empty; no NOTICE emitted by exact candidate",
+  "postcommit_independent_verification": {
+    "all_pass": true,
+    "checks": {
+      "one_UUID_complete_expected_poststate": true,
+      "three_complete_policies_expected_poststate": true,
+      "full_catalog_exact_four_object_delta_only": true,
+      "B01_two_UUID_exact_unchanged": true,
+      "R2_1_notifications_exact_unchanged": true,
+      "public_users_P0_exact_unchanged": true,
+      "profiles_exact_unchanged": true,
+      "private_messages_policies_exact_unchanged": true,
+      "all_table_RLS_owner_ACL_columns_FK_indexes_exact_unchanged": true,
+      "all_triggers_exact_unchanged": true,
+      "helper_owner_ACL_signature_mode_volatility_preserved": true,
+      "server_R2_2_invariant_preserved": true,
+      "post_server_hashes_agree": true,
+      "schema_helper_additional_metadata_unchanged": true,
+      "candidate_bytes_still_exact": true
+    },
+    "captured_at": "2026-10-23T12:40:50.075631+00:00",
+    "server_catalog_sha256": "ac2473823d1002a6e886640af9a14ea9ce4567b62790fb7a2397ccea245f762f",
+    "assertions_rechecked_offline_after_local_filepath_error": true
+  },
+  "rollback_executed": false,
+  "automatic_retry": false,
+  "harness_incident": {
+    "original_error": {
+      "stage": "postcheck",
+      "type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\chactivo-v2-r2-2-production-apply-20261023\\\\production-prestate'",
+      "observed_at_utc": "2026-10-23T12:40:54.142890+00:00",
+      "retry_apply": false,
+      "rollback_executed": false,
+      "attempt_record_exists": true
+    },
+    "cause": "Postcheck called load(production-prestate) without .json after both postcommit read-only captures completed",
+    "correction": "Only resolve production-prestate to production-prestate.json in memory. Original postcheck comparison/guards unchanged. Use saved project and capture results instead of network tools.",
+    "assertions_weakened": false,
+    "candidate_modified": false,
+    "additional_remote_requests": 0,
+    "apply_retries": 0,
+    "rollback_executed": false,
+    "comparison_started_at_utc": "2026-10-23T12:41:30.154693+00:00",
+    "original_script_sha256": "a3a5c374392ff91212bb13f76d57dbc48e34b23a96f06899d51ee6d588d74843",
+    "resolution": "All original15 assertions PASS against the same two captured JSONs",
+    "outcome": "No SQL error or poststate mismatch occurred. Local filename error preserved.",
+    "checks": 15,
+    "resolved_at_utc": "2026-10-23T12:41:30.275075+00:00"
+  },
+  "counters": {
+    "apply_attempts": 1,
+    "automatic_apply_retries": 0,
+    "rollback_executed": false,
+    "CREATE_OR_REPLACE_one_UUID_helper": 1,
+    "ALTER_POLICY_USING": 3,
+    "product_DML": 0,
+    "product_rows_read": 0,
+    "product_RPC": 0,
+    "production_fixtures": 0,
+    "Auth_accounts_or_sessions_created": 0,
+    "project_HTTPS_GETs": 2,
+    "metadata_capture_connections": 2,
+    "metadata_supplement_connections": 2,
+    "TLS_conninfo_connections": 1,
+    "B01_changes": 0,
+    "R2_1_changes": 0,
+    "public_users_changes": 0,
+    "R2_3_R2_4_R2_5_R3_mutations": 0,
+    "frontend_AI_Push_changes": 0,
+    "commit_push_deploy": 0
+  },
+  "evidence_directory": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-2-production-apply-20261023"
+}

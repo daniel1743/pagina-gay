@@ -1,0 +1,4 @@
+{
+  "status": "STOP_FREEZE_RESTORE_FAILED",
+  "reason": "restore-failed:POST_STATE_DRIFT"
+}

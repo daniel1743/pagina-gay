@@ -1,0 +1,31 @@
+{
+  "status": "BASELINE_VIOLATIONS_STRUCTURALLY_CONFIRMED",
+  "violations": [
+    {
+      "surface": "profiles",
+      "finding": "authenticated/anon SELECT policy uses is_active only; profile_visible ignored; table SELECT exposes sensitive columns",
+      "contract": "authenticated only; blocked mutual hide; safe public fields only"
+    },
+    {
+      "surface": "presence",
+      "finding": "room_presence_select_public permits broad authenticated SELECT and overlaps stricter policy; raw last_seen_at/in_private_with columns exposed",
+      "contract": "derived safe states only; blocked pair none; exact timestamp private"
+    },
+    {
+      "surface": "blocks",
+      "finding": "ownership is self-only but effects are absent from profile/presence/discovery policies",
+      "contract": "mutual privacy barrier across surfaces"
+    },
+    {
+      "surface": "private_requests",
+      "finding": "R2_4 RPC has block check preserved; direct DML closed",
+      "contract": "blocked pair cannot request"
+    },
+    {
+      "surface": "private_messages",
+      "finding": "R2_4 RPC has bidirectional block check preserved",
+      "contract": "blocked pair cannot send new messages; history preserved"
+    }
+  ],
+  "production_runtime_tests": 0
+}

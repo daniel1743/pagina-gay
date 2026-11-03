@@ -1,0 +1,122 @@
+{
+  "status": "READY_FOR_REFRESHED_CONTIGUOUS_WINDOW_AUTHORIZATION",
+  "checkedAt": "2026-10-20T15:25:26.348Z",
+  "artifactHashes": {
+    "migration": {
+      "file": "202608270040_ch01_legacy_schema_reconciliation.sql",
+      "expected": "6A9B64390588BCBE6C67ECEBAD1FE2B7860EC5081F087232CC02CA984FAE48B6",
+      "actual": "6A9B64390588BCBE6C67ECEBAD1FE2B7860EC5081F087232CC02CA984FAE48B6",
+      "ok": true
+    },
+    "rollback": {
+      "file": "CH01_A52_ROLLBACK_PREVIEW.sql",
+      "expected": "58935F160ACA5C0B2E9B7ED174A36A829E98E60AC7E7C919E252B76FA8641428",
+      "actual": "58935F160ACA5C0B2E9B7ED174A36A829E98E60AC7E7C919E252B76FA8641428",
+      "ok": true
+    },
+    "post_manifest": {
+      "file": "CH01_A52_POST_STEP2_MANIFEST.json",
+      "expected": "CBFB8E48FB912CD596A25B6B6A7EE7074BE47C37EAA3BA20FA93E2C6047DBC0C",
+      "actual": "CBFB8E48FB912CD596A25B6B6A7EE7074BE47C37EAA3BA20FA93E2C6047DBC0C",
+      "ok": true
+    },
+    "freeze": {
+      "file": "a52_freeze.sql",
+      "expected": "7F057BA0C11C17BCF473C39C78D9369A3EC35AF61D03BE9283FB3E22F87BFFCC",
+      "actual": "7F057BA0C11C17BCF473C39C78D9369A3EC35AF61D03BE9283FB3E22F87BFFCC",
+      "ok": true
+    },
+    "restore": {
+      "file": "a52_restore.sql",
+      "expected": "EE881EFE9E8282D9E8C9DF180CA49093D9AE83E710ED4F67516D8E089B42DC54",
+      "actual": "EE881EFE9E8282D9E8C9DF180CA49093D9AE83E710ED4F67516D8E089B42DC54",
+      "ok": true
+    }
+  },
+  "identity": {
+    "db": "postgres",
+    "user": "postgres"
+  },
+  "preStateDiff": 0,
+  "defaultAcl": {
+    "match": true,
+    "actualCount": 48,
+    "expectedCount": 48,
+    "actual": [
+      "S|anon|SELECT",
+      "S|anon|UPDATE",
+      "S|anon|USAGE",
+      "S|authenticated|SELECT",
+      "S|authenticated|UPDATE",
+      "S|authenticated|USAGE",
+      "S|postgres|SELECT",
+      "S|postgres|UPDATE",
+      "S|postgres|USAGE",
+      "S|service_role|SELECT",
+      "S|service_role|UPDATE",
+      "S|service_role|USAGE",
+      "f|anon|EXECUTE",
+      "f|authenticated|EXECUTE",
+      "f|postgres|EXECUTE",
+      "f|service_role|EXECUTE",
+      "r|anon|DELETE",
+      "r|anon|INSERT",
+      "r|anon|MAINTAIN",
+      "r|anon|REFERENCES",
+      "r|anon|SELECT",
+      "r|anon|TRIGGER",
+      "r|anon|TRUNCATE",
+      "r|anon|UPDATE",
+      "r|authenticated|DELETE",
+      "r|authenticated|INSERT",
+      "r|authenticated|MAINTAIN",
+      "r|authenticated|REFERENCES",
+      "r|authenticated|SELECT",
+      "r|authenticated|TRIGGER",
+      "r|authenticated|TRUNCATE",
+      "r|authenticated|UPDATE",
+      "r|postgres|DELETE",
+      "r|postgres|INSERT",
+      "r|postgres|MAINTAIN",
+      "r|postgres|REFERENCES",
+      "r|postgres|SELECT",
+      "r|postgres|TRIGGER",
+      "r|postgres|TRUNCATE",
+      "r|postgres|UPDATE",
+      "r|service_role|DELETE",
+      "r|service_role|INSERT",
+      "r|service_role|MAINTAIN",
+      "r|service_role|REFERENCES",
+      "r|service_role|SELECT",
+      "r|service_role|TRIGGER",
+      "r|service_role|TRUNCATE",
+      "r|service_role|UPDATE"
+    ]
+  },
+  "certifiedAcl": {
+    "exit": 0,
+    "output": "2026-10-20T15:25:26.330Z ACL CHECK {\"identical\":true,\"tables\":912,\"functions\":40,\"schemaAcl\":7,\"expectedTables\":912,\"expectedFunctions\":40}"
+  },
+  "step2State": {
+    "receipts": false,
+    "canonical_fn": false,
+    "deleted_at": false
+  },
+  "writerSamples": [
+    {
+      "active_writers": 0,
+      "long_tx": 0
+    },
+    {
+      "active_writers": 0,
+      "long_tx": 0
+    },
+    {
+      "active_writers": 0,
+      "long_tx": 0
+    }
+  ],
+  "freezeActive": false,
+  "markerPresent": false,
+  "remoteMutations": 0
+}

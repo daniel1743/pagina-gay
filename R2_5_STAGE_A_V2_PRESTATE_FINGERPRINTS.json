@@ -1,0 +1,29 @@
+{
+  "status": "V2_PRESTATE_READY",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "captured_at": "2026-10-23T23:14:47.133021+00:00",
+  "stable_fingerprint_method": "R2_4 V3 deterministic catalog tuple SHA-256",
+  "r2_4_fingerprints": {
+    "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "relations": {
+    "profiles": 17608,
+    "room_presence": 18284,
+    "blocks": 18316
+  },
+  "candidate": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+    "bytes": 8032,
+    "sha256": "f707d012597e878c6162061c61f1463349b501187b8b3439c05fdf106fa2dc49"
+  },
+  "rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+    "bytes": 1620,
+    "sha256": "8ad8d1e80399e3ea63f0a4b7280927f1afe72ba330a0d820c78590862704c062"
+  },
+  "raw_reads_preserved": true,
+  "new_surfaces_prestate": "absent"
+}

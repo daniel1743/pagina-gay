@@ -1,0 +1,989 @@
+{
+ "capturedAt": "2026-10-30T17:56:40.231Z",
+ "rows": [
+  {
+   "side": "MAGIC",
+   "surface": "REQUESTS",
+   "viewport": "1440x900",
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 26,
+     "weight": "800",
+     "lh": 39,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 379,
+     "h": 63
+    }
+   },
+   "stateKids": null,
+   "stateTitle": null,
+   "stateDesc": null,
+   "stateIcon": null,
+   "explainer": {
+    "head": {
+     "text": "Así funcionan las solicitudes",
+     "font": {
+      "size": 24,
+      "weight": "800",
+      "lh": 32,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 686,
+      "y": 302,
+      "w": 448,
+      "h": 32
+     }
+    },
+    "rows": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 358,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Vencen en 7 días",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 444,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Se puede reintentar",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 530,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Bloquear lo cancela todo",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 616,
+       "w": 406,
+       "h": 24
+      }
+     }
+    ],
+    "paragraphs": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 358,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Nadie puede escribirte en privado hasta que aceptes su solicitud.",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 720,
+       "y": 384,
+       "w": 414,
+       "h": 40
+      }
+     },
+     {
+      "text": "Vencen en 7 días",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 444,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Si no respondes, la solicitud expira sola. Quien la envió puede cancel",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 720,
+       "y": 470,
+       "w": 414,
+       "h": 40
+      }
+     }
+    ]
+   },
+   "roomBorders": null
+  },
+  {
+   "side": "MAGIC",
+   "surface": "ROOMS",
+   "viewport": "1440x900",
+   "borders": []
+  },
+  {
+   "side": "V2",
+   "surface": "REQUESTS",
+   "viewport": "390x844",
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 16,
+     "weight": "400",
+     "lh": 24,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": -1,
+     "y": 55,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "stateKids": null,
+   "stateTitle": null,
+   "stateDesc": null,
+   "stateIcon": null,
+   "explainer": {
+    "head": {
+     "text": "Así funcionan las solicitudes",
+     "font": {
+      "size": 24,
+      "weight": "800",
+      "lh": 32,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     }
+    },
+    "rows": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Se puede reintentar",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Bloquear lo cancela todo",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     }
+    ],
+    "paragraphs": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Nadie puede escribirte en privado hasta que aceptes su solicitud.",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Cada solicitud tiene su propio plazo. Si no respondes, expira; quien l",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     }
+    ]
+   },
+   "roomBorders": null
+  },
+  {
+   "side": "V2",
+   "surface": "REQUESTS_EMPTY",
+   "viewport": "390x844",
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 16,
+     "weight": "400",
+     "lh": 24,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": -1,
+     "y": 55,
+     "w": 1,
+     "h": 1
+    }
+   },
+   "stateKids": [
+    {
+     "tag": "IMG",
+     "box": {
+      "x": 181,
+      "y": 185,
+      "w": 28,
+      "h": 39
+     },
+     "cls": "select-none object-contain opacity-90"
+    },
+    {
+     "tag": "DIV",
+     "box": {
+      "x": 89,
+      "y": 234,
+      "w": 213,
+      "h": 23
+     },
+     "cls": "max-w-sm"
+    }
+   ],
+   "stateTitle": [
+    {
+     "text": "No tienes solicitudes recibidas",
+     "font": {
+      "size": 15,
+      "weight": "700",
+      "lh": 22.5,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 89,
+      "y": 234,
+      "w": 213,
+      "h": 23
+     }
+    }
+   ],
+   "stateDesc": [],
+   "stateIcon": [
+    {
+     "tag": "IMG",
+     "box": {
+      "x": 181,
+      "y": 185,
+      "w": 28,
+      "h": 39
+     }
+    }
+   ],
+   "explainer": {
+    "head": {
+     "text": "Así funcionan las solicitudes",
+     "font": {
+      "size": 24,
+      "weight": "800",
+      "lh": 32,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     }
+    },
+    "rows": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Se puede reintentar",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Bloquear lo cancela todo",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     }
+    ],
+    "paragraphs": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Nadie puede escribirte en privado hasta que aceptes su solicitud.",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     {
+      "text": "Cada solicitud tiene su propio plazo. Si no respondes, expira; quien l",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     }
+    ]
+   },
+   "roomBorders": null
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS",
+   "viewport": "390x844",
+   "borders": [
+    {
+     "tag": "DIV",
+     "bw": "1px",
+     "bc": "rgb(226, 229, 237)",
+     "box": {
+      "x": 72,
+      "y": 121,
+      "w": 302,
+      "h": 57
+     }
+    }
+   ],
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 16,
+     "weight": "400",
+     "lh": 24,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": -1,
+     "y": 55,
+     "w": 1,
+     "h": 1
+    }
+   }
+  },
+  {
+   "side": "V2",
+   "surface": "REQUESTS",
+   "viewport": "1440x900",
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 26,
+     "weight": "800",
+     "lh": 39,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 379,
+     "h": 63
+    }
+   },
+   "stateKids": null,
+   "stateTitle": null,
+   "stateDesc": null,
+   "stateIcon": null,
+   "explainer": {
+    "head": {
+     "text": "Así funcionan las solicitudes",
+     "font": {
+      "size": 24,
+      "weight": "800",
+      "lh": 32,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 686,
+      "y": 302,
+      "w": 448,
+      "h": 32
+     }
+    },
+    "rows": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 358,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 444,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Se puede reintentar",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 530,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Bloquear lo cancela todo",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 616,
+       "w": 406,
+       "h": 24
+      }
+     }
+    ],
+    "paragraphs": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 358,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Nadie puede escribirte en privado hasta que aceptes su solicitud.",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 720,
+       "y": 384,
+       "w": 414,
+       "h": 40
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 444,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Cada solicitud tiene su propio plazo. Si no respondes, expira; quien l",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 720,
+       "y": 470,
+       "w": 414,
+       "h": 40
+      }
+     }
+    ]
+   },
+   "roomBorders": null
+  },
+  {
+   "side": "V2",
+   "surface": "REQUESTS_EMPTY",
+   "viewport": "1440x900",
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 26,
+     "weight": "800",
+     "lh": 39,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 379,
+     "h": 63
+    }
+   },
+   "stateKids": [
+    {
+     "tag": "IMG",
+     "box": {
+      "x": 176,
+      "y": 256,
+      "w": 28,
+      "h": 39
+     },
+     "cls": "select-none object-contain opacity-90"
+    },
+    {
+     "tag": "DIV",
+     "box": {
+      "x": 83,
+      "y": 305,
+      "w": 213,
+      "h": 23
+     },
+     "cls": "max-w-sm"
+    }
+   ],
+   "stateTitle": [
+    {
+     "text": "No tienes solicitudes recibidas",
+     "font": {
+      "size": 15,
+      "weight": "700",
+      "lh": 22.5,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 83,
+      "y": 305,
+      "w": 213,
+      "h": 23
+     }
+    }
+   ],
+   "stateDesc": [],
+   "stateIcon": [
+    {
+     "tag": "IMG",
+     "box": {
+      "x": 176,
+      "y": 256,
+      "w": 28,
+      "h": 39
+     }
+    }
+   ],
+   "explainer": {
+    "head": {
+     "text": "Así funcionan las solicitudes",
+     "font": {
+      "size": 24,
+      "weight": "800",
+      "lh": 32,
+      "color": "rgb(17, 22, 35)"
+     },
+     "box": {
+      "x": 686,
+      "y": 302,
+      "w": 448,
+      "h": 32
+     }
+    },
+    "rows": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 358,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 444,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Se puede reintentar",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 530,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Bloquear lo cancela todo",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 616,
+       "w": 406,
+       "h": 24
+      }
+     }
+    ],
+    "paragraphs": [
+     {
+      "text": "Nada privado sin tu permiso",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 358,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Nadie puede escribirte en privado hasta que aceptes su solicitud.",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 720,
+       "y": 384,
+       "w": 414,
+       "h": 40
+      }
+     },
+     {
+      "text": "Vencen solas",
+      "font": {
+       "size": 16,
+       "weight": "600",
+       "lh": 24,
+       "color": "rgb(17, 22, 35)"
+      },
+      "box": {
+       "x": 720,
+       "y": 444,
+       "w": 414,
+       "h": 24
+      }
+     },
+     {
+      "text": "Cada solicitud tiene su propio plazo. Si no respondes, expira; quien l",
+      "font": {
+       "size": 14,
+       "weight": "400",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "box": {
+       "x": 720,
+       "y": 470,
+       "w": 414,
+       "h": 40
+      }
+     }
+    ]
+   },
+   "roomBorders": null
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS",
+   "viewport": "1440x900",
+   "borders": [],
+   "title": {
+    "text": "Chat",
+    "font": {
+     "size": 26,
+     "weight": "800",
+     "lh": 39,
+     "color": "rgb(17, 22, 35)"
+    },
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 379,
+     "h": 63
+    }
+   }
+  }
+ ]
+}

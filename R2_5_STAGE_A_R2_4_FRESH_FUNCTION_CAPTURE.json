@@ -1,0 +1,17 @@
+{
+  "status": "FRESH_READ_ONLY_PASS",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T23:14:47.133021+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "function_source_sha256_normalized": {
+    "respond_private_request": "3a29aa8fe3ed83ca053167e98ae31efa983adfbe7ec6f89b41d78508d7ca0b25",
+    "send_private_message": "132f920a59ccf3e7e4a80c85d48640ecb419546f9e3f9b6f01a358d40ab0167f"
+  },
+  "stable_fingerprint_v3": {
+    "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "business_rows_read": 0,
+  "production_mutations": 0
+}

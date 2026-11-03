@@ -57,10 +57,10 @@ const ChangeIdentityModal = ({ isOpen, onClose, onChangeIdentity, currentUser })
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[600px] bg-gradient-to-br from-purple-900 via-gray-900 to-gray-900 border-2 border-purple-500/30 text-white">
+      <DialogContent className="sm:max-w-[600px] bg-gradient-to-br from-[#0D47B8] via-[#EBF2FE] to-[#EBF2FE] border-2 border-purple-500/30 text-white">
         {/* Header */}
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent flex items-center gap-2">
+          <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-[#0D47B8] to-[#1560EF] bg-clip-text text-transparent flex items-center gap-2">
             <UserCircle2 className="w-6 h-6 text-purple-400" />
             Cambiar Identidad Temporal
           </DialogTitle>
@@ -157,7 +157,7 @@ const ChangeIdentityModal = ({ isOpen, onClose, onChangeIdentity, currentUser })
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg p-4 border border-purple-500/30"
+              className="bg-gradient-to-r from-[#0D47B8]/20 to-[#1560EF]/20 rounded-lg p-4 border border-purple-500/30"
             >
               <p className="text-sm text-gray-400 mb-2">Vista Previa:</p>
               <div className="flex items-center gap-3">
@@ -204,7 +204,7 @@ const ChangeIdentityModal = ({ isOpen, onClose, onChangeIdentity, currentUser })
             <Button
               type="submit"
               disabled={!tempUsername.trim() || isSubmitting}
-              className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              className="flex-1 bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF]"
             >
               {isSubmitting ? (
                 <>

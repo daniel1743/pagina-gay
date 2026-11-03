@@ -1,0 +1,43 @@
+{
+  "status": "BLOCKED",
+  "callers": [
+    {
+      "name": "people.list",
+      "source": "src/services/userService.js",
+      "classification": "REQUIRED_MIGRATION",
+      "data_source": "profiles raw SELECT"
+    },
+    {
+      "name": "profile.get",
+      "source": "src/services/userService.js",
+      "classification": "REQUIRED_MIGRATION",
+      "data_source": "profiles raw SELECT"
+    },
+    {
+      "name": "profile.getOwn",
+      "source": "src/services/supabaseProfileService.js",
+      "classification": "SELF_PROFILE_PATH",
+      "data_source": "profiles self read"
+    },
+    {
+      "name": "ahora.getSummary",
+      "source": "src/services/supabasePresenceService.js",
+      "classification": "REQUIRED_MIGRATION",
+      "data_source": "room_presence raw SELECT"
+    },
+    {
+      "name": "privateChat.list",
+      "source": "src/services/supabasePrivateChatService.js",
+      "classification": "REQUIRED_MIGRATION",
+      "data_source": "profiles raw SELECT"
+    },
+    {
+      "name": "historical author adapter",
+      "source": "src/services/supabaseChatService.js",
+      "classification": "HISTORICAL_AUTHOR_ONLY",
+      "data_source": "profiles relation embedding"
+    }
+  ],
+  "realtime": "DEFERRED_RUNTIME_QA",
+  "unknown_callers_require_resolution": true
+}

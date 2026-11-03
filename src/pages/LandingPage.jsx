@@ -38,7 +38,7 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-purple-950 to-gray-950">
+    <div className="min-h-screen bg-[#EBF2FE]">
       {/* 📢 Banner Telegram - Fijo en la parte superior */}
       {/* ⚠️ TELEGRAM BANNER ELIMINADO */}
 
@@ -50,7 +50,7 @@ export default function LandingPage() {
           transition={{ duration: 0.6 }}
           className="text-center mb-8"
         >
-          <h1 className="text-6xl md:text-8xl font-black bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent mb-8 leading-tight">
+          <h1 className="text-6xl md:text-8xl font-black bg-[#0D47B8] bg-clip-text text-transparent mb-8 leading-tight">
             Chactivo
           </h1>
 
@@ -82,7 +82,7 @@ export default function LandingPage() {
               </p>
               <button
                 onClick={handleQuickJoin}
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white text-xl font-bold px-10 py-4 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200 whitespace-nowrap w-full sm:w-auto"
+                className="bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white text-xl font-bold px-10 py-4 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200 whitespace-nowrap w-full sm:w-auto"
               >
                 🚀 Entrar al Chat
               </button>
@@ -152,7 +152,7 @@ export default function LandingPage() {
         >
           <button
             onClick={handleQuickJoin}
-            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white text-xl font-bold px-12 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-200"
+            className="bg-gradient-to-r from-[#0D47B8] to-[#1560EF] hover:from-[#0D47B8] hover:to-[#1560EF] text-white text-xl font-bold px-12 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-200"
           >
             💬 Empieza a Chatear
           </button>

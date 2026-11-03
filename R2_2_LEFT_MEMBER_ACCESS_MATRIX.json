@@ -1,0 +1,3566 @@
+{
+  "synthetic_local_only": true,
+  "actor_states": {
+    "A": "ACTIVE_MEMBER H",
+    "B": "ACTIVE_MEMBER H",
+    "L": "LEFT_MEMBER H and creator H, author/sender mL and receipt owner",
+    "X": "NEVER_MEMBER; creator H3 with no membership and receipt owner on H",
+    "C": "OTHER_ACTIVE_MEMBER H2"
+  },
+  "synthetic_manifest": {
+    "scope": "LOCAL_ONLY",
+    "ids": {
+      "A": "74955b36-7427-4039-9c4f-6490a7e14266",
+      "B": "e6755da9-b969-4744-bb77-566ae763a57f",
+      "L": "7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+      "X": "3d975d75-1759-4d37-a13a-ed2490749d35",
+      "C": "457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae",
+      "H": "e63eb082-f482-40d7-b339-2de5b53a86e6",
+      "H2": "ed5be590-949c-4f4a-89e3-2927fdaff36a",
+      "H3": "832e8b9e-fbbf-4590-8d1b-cf99ed51d230",
+      "absent": "47be0128-8a8c-4f52-b7db-42003e3e80d3",
+      "mA": "c4aab529-3992-4efe-ad46-1195ee94aaec",
+      "mL": "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+      "mC": "426d5eef-4b19-4882-84da-aec0989ae852",
+      "mX": "ee9a6b02-70b5-4b8d-8cc5-83b7d4330518"
+    },
+    "production_IDs_read_or_reused": false,
+    "fixtures_committed": false
+  },
+  "phase_results": {
+    "before": [
+      {
+        "uid": "74955b36-7427-4039-9c4f-6490a7e14266",
+        "kind": "context",
+        "actor": "A",
+        "phase": "before",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "before",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "before",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "before",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "before",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "A",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "A",
+        "phase": "before",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "before",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "before",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "before",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "before",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": "e6755da9-b969-4744-bb77-566ae763a57f",
+        "kind": "context",
+        "actor": "B",
+        "phase": "before",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "before",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "before",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "before",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "before",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "B",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "B",
+        "phase": "before",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "before",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "before",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "before",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "before",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "before",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "before",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+        "kind": "context",
+        "actor": "L",
+        "phase": "before",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "before",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "before",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "before",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "before",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "L",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "L",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "before",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "before",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "before",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "before",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": "3d975d75-1759-4d37-a13a-ed2490749d35",
+        "kind": "context",
+        "actor": "X",
+        "phase": "before",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "before",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "before",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "before",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "before",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "X",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "X",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "832e8b9e-fbbf-4590-8d1b-cf99ed51d230"
+        ],
+        "kind": "read",
+        "actor": "X",
+        "phase": "before",
+        "table": "conversations",
+        "expected_keys": [
+          "832e8b9e-fbbf-4590-8d1b-cf99ed51d230"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "before",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "before",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35"
+        ],
+        "kind": "read",
+        "actor": "X",
+        "phase": "before",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "before",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "before",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae",
+        "kind": "context",
+        "actor": "C",
+        "phase": "before",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "before",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "before",
+        "value": true,
+        "conversation": "H2",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "before",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "before",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "C",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "C",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "before",
+        "table": "conversations",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "before",
+        "table": "conversation_members",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "before",
+        "table": "private_messages",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "before",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": null,
+        "kind": "context",
+        "actor": "anon",
+        "phase": "before",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "anon",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "before",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "before",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "before",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "before",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "anon",
+        "phase": "before",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "before",
+        "table": "conversations",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "before",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "before",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "before",
+        "table": "private_message_receipts",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "kind": "two_anon_denial",
+        "phase": "before",
+        "sqlstate": "42501",
+        "pass": true
+      }
+    ],
+    "helper_only": [
+      {
+        "uid": "74955b36-7427-4039-9c4f-6490a7e14266",
+        "kind": "context",
+        "actor": "A",
+        "phase": "helper_only",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "helper_only",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "A",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "A",
+        "phase": "helper_only",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "helper_only",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "helper_only",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "helper_only",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "helper_only",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "helper_only",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "helper_only",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": "e6755da9-b969-4744-bb77-566ae763a57f",
+        "kind": "context",
+        "actor": "B",
+        "phase": "helper_only",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "helper_only",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "B",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "B",
+        "phase": "helper_only",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "helper_only",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "helper_only",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "helper_only",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "helper_only",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "helper_only",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "helper_only",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+        "kind": "context",
+        "actor": "L",
+        "phase": "helper_only",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "L",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "L",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "helper_only",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "helper_only",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "L",
+        "phase": "helper_only",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "helper_only",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "helper_only",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "helper_only",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "3d975d75-1759-4d37-a13a-ed2490749d35",
+        "kind": "context",
+        "actor": "X",
+        "phase": "helper_only",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "X",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "X",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "832e8b9e-fbbf-4590-8d1b-cf99ed51d230"
+        ],
+        "kind": "read",
+        "actor": "X",
+        "phase": "helper_only",
+        "table": "conversations",
+        "expected_keys": [
+          "832e8b9e-fbbf-4590-8d1b-cf99ed51d230"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "helper_only",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "helper_only",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35"
+        ],
+        "kind": "read",
+        "actor": "X",
+        "phase": "helper_only",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "helper_only",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "helper_only",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae",
+        "kind": "context",
+        "actor": "C",
+        "phase": "helper_only",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "helper_only",
+        "value": true,
+        "conversation": "H2",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "C",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "C",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "helper_only",
+        "table": "conversations",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "helper_only",
+        "table": "conversation_members",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "helper_only",
+        "table": "private_messages",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "helper_only",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "helper_only",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "helper_only",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": null,
+        "kind": "context",
+        "actor": "anon",
+        "phase": "helper_only",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "anon",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "helper_only",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "anon",
+        "phase": "helper_only",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "helper_only",
+        "table": "conversations",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "helper_only",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "helper_only",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "helper_only",
+        "table": "private_message_receipts",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "kind": "two_anon_denial",
+        "phase": "helper_only",
+        "sqlstate": "42501",
+        "pass": true
+      }
+    ],
+    "after": [
+      {
+        "uid": "74955b36-7427-4039-9c4f-6490a7e14266",
+        "kind": "context",
+        "actor": "A",
+        "phase": "after",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "after",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "after",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "after",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "after",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "A",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "A",
+        "phase": "after",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "after",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "after",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "after",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "after",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "after",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "after",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": "e6755da9-b969-4744-bb77-566ae763a57f",
+        "kind": "context",
+        "actor": "B",
+        "phase": "after",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "after",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "after",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "after",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "after",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "B",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "B",
+        "phase": "after",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "after",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "after",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "after",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "after",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+        "kind": "context",
+        "actor": "L",
+        "phase": "after",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "after",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "after",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "after",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "after",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "L",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "L",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "L",
+        "phase": "after",
+        "table": "conversations",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "L",
+        "phase": "after",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "L",
+        "phase": "after",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "L",
+        "phase": "after",
+        "table": "private_message_receipts",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "3d975d75-1759-4d37-a13a-ed2490749d35",
+        "kind": "context",
+        "actor": "X",
+        "phase": "after",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "after",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "after",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "after",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "after",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "X",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "X",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "after",
+        "table": "conversations",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "after",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "after",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "after",
+        "table": "private_message_receipts",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae",
+        "kind": "context",
+        "actor": "C",
+        "phase": "after",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "after",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "after",
+        "value": true,
+        "conversation": "H2",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "after",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "after",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "C",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "C",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "after",
+        "table": "conversations",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "after",
+        "table": "conversation_members",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "after",
+        "table": "private_messages",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "after",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "after",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "after",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": null,
+        "kind": "context",
+        "actor": "anon",
+        "phase": "after",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "anon",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "after",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "after",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "after",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "after",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "anon",
+        "phase": "after",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "after",
+        "table": "conversations",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "after",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "after",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "after",
+        "table": "private_message_receipts",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "kind": "two_anon_denial",
+        "phase": "after",
+        "sqlstate": "42501",
+        "pass": true
+      }
+    ],
+    "restored": [
+      {
+        "uid": "74955b36-7427-4039-9c4f-6490a7e14266",
+        "kind": "context",
+        "actor": "A",
+        "phase": "restored",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "restored",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "A",
+        "phase": "restored",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "A",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "A",
+        "phase": "restored",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "restored",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "restored",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "restored",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "A",
+        "phase": "restored",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "restored",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "A",
+        "phase": "restored",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": "e6755da9-b969-4744-bb77-566ae763a57f",
+        "kind": "context",
+        "actor": "B",
+        "phase": "restored",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "restored",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "B",
+        "phase": "restored",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "B",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "B",
+        "phase": "restored",
+        "value": true,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "restored",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "restored",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "restored",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "B",
+        "phase": "restored",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "restored",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "B",
+        "phase": "restored",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+        "kind": "context",
+        "actor": "L",
+        "phase": "restored",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "restored",
+        "value": true,
+        "conversation": "H",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "L",
+        "phase": "restored",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "L",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "L",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "restored",
+        "table": "conversations",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "restored",
+        "table": "conversation_members",
+        "expected_keys": [
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:74955b36-7427-4039-9c4f-6490a7e14266",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6",
+          "e63eb082-f482-40d7-b339-2de5b53a86e6:e6755da9-b969-4744-bb77-566ae763a57f"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "restored",
+        "table": "private_messages",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5",
+          "c4aab529-3992-4efe-ad46-1195ee94aaec"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "kind": "read",
+        "actor": "L",
+        "phase": "restored",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "21304f21-1e1f-4b6e-ba85-dadda77148f5:7d9827cc-7047-4413-b6ef-5e7ebf6bcab6"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "restored",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "L",
+        "phase": "restored",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": "3d975d75-1759-4d37-a13a-ed2490749d35",
+        "kind": "context",
+        "actor": "X",
+        "phase": "restored",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "X",
+        "phase": "restored",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "X",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "X",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "832e8b9e-fbbf-4590-8d1b-cf99ed51d230"
+        ],
+        "kind": "read",
+        "actor": "X",
+        "phase": "restored",
+        "table": "conversations",
+        "expected_keys": [
+          "832e8b9e-fbbf-4590-8d1b-cf99ed51d230"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "restored",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "X",
+        "phase": "restored",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35"
+        ],
+        "kind": "read",
+        "actor": "X",
+        "phase": "restored",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "c4aab529-3992-4efe-ad46-1195ee94aaec:3d975d75-1759-4d37-a13a-ed2490749d35"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "restored",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "X",
+        "phase": "restored",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 0,
+        "pass": true
+      },
+      {
+        "uid": "457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae",
+        "kind": "context",
+        "actor": "C",
+        "phase": "restored",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "authenticated",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "restored",
+        "value": true,
+        "conversation": "H2",
+        "expected": true,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "C",
+        "phase": "restored",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "C",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "kind": "two_helper",
+        "actor": "C",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "restored",
+        "table": "conversations",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "restored",
+        "table": "conversation_members",
+        "expected_keys": [
+          "ed5be590-949c-4f4a-89e3-2927fdaff36a:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "restored",
+        "table": "private_messages",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852"
+        ],
+        "pass": true
+      },
+      {
+        "keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "kind": "read",
+        "actor": "C",
+        "phase": "restored",
+        "table": "private_message_receipts",
+        "expected_keys": [
+          "426d5eef-4b19-4882-84da-aec0989ae852:457d1f43-fb25-4bd3-9a76-cb0fa5ef1fae"
+        ],
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "restored",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": false,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "kind": "own_update",
+        "actor": "C",
+        "phase": "restored",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "returning": true,
+        "expected_rows": 1,
+        "pass": true
+      },
+      {
+        "uid": null,
+        "kind": "context",
+        "actor": "anon",
+        "phase": "restored",
+        "bypassrls": false,
+        "superuser": false,
+        "rls_active": {
+          "conversations": true,
+          "private_messages": true,
+          "conversation_members": true,
+          "private_message_receipts": true
+        },
+        "current_user": "anon",
+        "row_security": "on",
+        "session_user": "r2_2_qa_bootstrap",
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H2",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "restored",
+        "value": false,
+        "conversation": "H3",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "one_helper",
+        "actor": "anon",
+        "phase": "restored",
+        "value": false,
+        "conversation": "absent",
+        "expected": false,
+        "pass": true
+      },
+      {
+        "kind": "null_conversation",
+        "actor": "anon",
+        "phase": "restored",
+        "value": false,
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "restored",
+        "table": "conversations",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "restored",
+        "table": "conversation_members",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "restored",
+        "table": "private_messages",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "keys": [],
+        "kind": "read",
+        "actor": "anon",
+        "phase": "restored",
+        "table": "private_message_receipts",
+        "expected_keys": [],
+        "pass": true
+      },
+      {
+        "kind": "two_anon_denial",
+        "phase": "restored",
+        "sqlstate": "42501",
+        "pass": true
+      }
+    ]
+  },
+  "supplemental_unqualified_updates": {
+    "all_pass": true,
+    "checks": [
+      {
+        "actor": "A",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      },
+      {
+        "actor": "B",
+        "phase": "before",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      },
+      {
+        "actor": "L",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      },
+      {
+        "actor": "X",
+        "phase": "before",
+        "result": {
+          "rows": null,
+          "sqlstate": "42501"
+        },
+        "expected": {
+          "rows": null,
+          "sqlstate": "42501"
+        },
+        "pass": true
+      },
+      {
+        "actor": "C",
+        "phase": "before",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      },
+      {
+        "actor": "A",
+        "phase": "after",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      },
+      {
+        "actor": "B",
+        "phase": "after",
+        "result": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 0,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      },
+      {
+        "actor": "L",
+        "phase": "after",
+        "result": {
+          "rows": null,
+          "sqlstate": "42501"
+        },
+        "expected": {
+          "rows": null,
+          "sqlstate": "42501"
+        },
+        "pass": true
+      },
+      {
+        "actor": "X",
+        "phase": "after",
+        "result": {
+          "rows": null,
+          "sqlstate": "42501"
+        },
+        "expected": {
+          "rows": null,
+          "sqlstate": "42501"
+        },
+        "pass": true
+      },
+      {
+        "actor": "C",
+        "phase": "after",
+        "result": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "expected": {
+          "rows": 1,
+          "sqlstate": "00000"
+        },
+        "pass": true
+      }
+    ],
+    "no_WHERE_or_RETURNING_SELECT_dependency": true,
+    "fixture_and_supplemental_delta_rolled_back": true,
+    "production_mutations": 0
+  },
+  "reads_are_exact_ID_sets": true,
+  "all_checks_pass": true,
+  "own_row_exception_required_after": false,
+  "production_actor_tests": "NOT_EXECUTED",
+  "SQL_context_is_HTTP_JWT": false,
+  "fixture_rollback_results": {
+    "before": {
+      "before": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      },
+      "after": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      },
+      "committed": false
+    },
+    "after": {
+      "before": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      },
+      "after": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      },
+      "committed": false
+    },
+    "restored": {
+      "before": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      },
+      "after": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      },
+      "committed": false
+    }
+  }
+}

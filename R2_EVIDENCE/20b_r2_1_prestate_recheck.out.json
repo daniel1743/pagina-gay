@@ -1,0 +1,1294 @@
+{
+    "header": {
+        "database": "postgres",
+        "isolation": "read committed",
+        "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+        "server_port": 5432,
+        "cluster_name": "main",
+        "current_user": "postgres",
+        "database_oid": "5",
+        "session_user": "postgres",
+        "server_version": "17.6",
+        "server_version_num": "170006",
+        "transaction_read_only": "on"
+    },
+    "target": {
+        "oid": "17529",
+        "rls": true,
+        "name": "notifications",
+        "owner": "postgres",
+        "relacl": [
+            "postgres=arwdDxtm/postgres",
+            "anon=rwdDxtm/postgres",
+            "authenticated=rwdDxtm/postgres",
+            "service_role=arwdDxtm/postgres"
+        ],
+        "schema": "public",
+        "force_rls": false
+    },
+    "columns": [
+        {
+            "num": 1,
+            "name": "id",
+            "type": "uuid",
+            "attacl": null,
+            "default": "gen_random_uuid()",
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+        },
+        {
+            "num": 2,
+            "name": "user_id",
+            "type": "uuid",
+            "attacl": null,
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 3,
+            "name": "title",
+            "type": "text",
+            "attacl": null,
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+        },
+        {
+            "num": 4,
+            "name": "message",
+            "type": "text",
+            "attacl": null,
+            "default": null,
+            "identity": "",
+            "not_null": true,
+            "generated": ""
+        },
+        {
+            "num": 5,
+            "name": "type",
+            "type": "text",
+            "attacl": null,
+            "default": "'info'::text",
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 6,
+            "name": "read",
+            "type": "boolean",
+            "attacl": null,
+            "default": "false",
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 7,
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "attacl": null,
+            "default": "now()",
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 8,
+            "name": "actor_id",
+            "type": "uuid",
+            "attacl": null,
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 9,
+            "name": "notification_type",
+            "type": "text",
+            "attacl": null,
+            "default": "'system'::text",
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 10,
+            "name": "body",
+            "type": "text",
+            "attacl": null,
+            "default": "''::text",
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 11,
+            "name": "resource_type",
+            "type": "text",
+            "attacl": null,
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 12,
+            "name": "resource_id",
+            "type": "uuid",
+            "attacl": null,
+            "default": null,
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        },
+        {
+            "num": 13,
+            "name": "is_read",
+            "type": "boolean",
+            "attacl": null,
+            "default": "false",
+            "identity": "",
+            "not_null": false,
+            "generated": ""
+        }
+    ],
+    "indexes": [
+        {
+            "name": "notifications_pkey",
+            "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+        },
+        {
+            "name": "idx_notifications_user_read",
+            "definition": "CREATE INDEX idx_notifications_user_read ON public.notifications USING btree (user_id, read)"
+        },
+        {
+            "name": "notifications_user_unread_idx",
+            "definition": "CREATE INDEX notifications_user_unread_idx ON public.notifications USING btree (user_id, is_read, created_at DESC)"
+        }
+    ],
+    "policies": [
+        {
+            "oid": "17556",
+            "name": "Users can read own notifications",
+            "check": null,
+            "roles": [
+                "PUBLIC"
+            ],
+            "using": "(auth.uid() = user_id)",
+            "command": "r",
+            "permissive": true
+        },
+        {
+            "oid": "17558",
+            "name": "Users can update own notifications",
+            "check": null,
+            "roles": [
+                "PUBLIC"
+            ],
+            "using": "(auth.uid() = user_id)",
+            "command": "w",
+            "permissive": true
+        },
+        {
+            "oid": "18479",
+            "name": "notifications_own_delete",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "using": "(user_id = auth.uid())",
+            "command": "d",
+            "permissive": true
+        },
+        {
+            "oid": "18477",
+            "name": "notifications_own_read",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "using": "(user_id = auth.uid())",
+            "command": "r",
+            "permissive": true
+        },
+        {
+            "oid": "18478",
+            "name": "notifications_own_update",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "using": "(user_id = auth.uid())",
+            "command": "w",
+            "permissive": true
+        },
+        {
+            "oid": "25812",
+            "name": "notifications_owner_select",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "using": "(user_id = auth.uid())",
+            "command": "r",
+            "permissive": true
+        },
+        {
+            "oid": "25813",
+            "name": "notifications_owner_update",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "using": "(user_id = auth.uid())",
+            "command": "w",
+            "permissive": true
+        }
+    ],
+    "triggers": [
+        {
+            "name": "RI_ConstraintTrigger_c_17543",
+            "enabled": "O",
+            "internal": true,
+            "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17543\" AFTER INSERT ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+        },
+        {
+            "name": "RI_ConstraintTrigger_c_17544",
+            "enabled": "O",
+            "internal": true,
+            "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17544\" AFTER UPDATE ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+        }
+    ],
+    "functions": [
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_user_id uuid",
+            "name": "get_or_create_direct_conversation",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, auth, pg_temp"
+            ],
+            "language": "plpgsql",
+            "volatility": "v",
+            "security_definer": true,
+            "definition_sha256": "be1756fa8970481ffeaefb3f54e1eee07fcda1a6114278a0cf56ccfe7c246c2a"
+        },
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "p_conversation_id uuid",
+            "name": "is_conversation_member",
+            "owner": "postgres",
+            "config": [
+                "search_path=public"
+            ],
+            "language": "sql",
+            "volatility": "s",
+            "security_definer": true,
+            "definition_sha256": "1b0f6afb7d8e078d870e8a6249469807cf9eb566268ebcc54952d0e05ae394da"
+        },
+        {
+            "acl": [
+                "postgres=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_conversation_id uuid, target_user_id uuid",
+            "name": "is_conversation_member",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, pg_temp"
+            ],
+            "language": "sql",
+            "volatility": "s",
+            "security_definer": true,
+            "definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"
+        },
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_conversation_id uuid",
+            "name": "mark_private_conversation_read",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, auth, pg_temp"
+            ],
+            "language": "plpgsql",
+            "volatility": "v",
+            "security_definer": true,
+            "definition_sha256": "a463eb3dd1276feffc40a9cacaa9b0d308757cdc9a816037f654d02a88c048f5"
+        },
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_conversation_id uuid, target_message_ids uuid[], mark_read boolean",
+            "name": "mark_private_message_receipts",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, auth, pg_temp"
+            ],
+            "language": "plpgsql",
+            "volatility": "v",
+            "security_definer": true,
+            "definition_sha256": "e3d69630df0370f28b6a2d3cbd622435934cc8bebf845f9938be244dca8673f5"
+        },
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_request_id uuid, accept_request boolean",
+            "name": "respond_private_request",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, auth, pg_temp"
+            ],
+            "language": "plpgsql",
+            "volatility": "v",
+            "security_definer": true,
+            "definition_sha256": "3a0082aed379fb8a1a19e18ec4c81d8ffe4d01377134f67a1e88466d76e0ae02"
+        },
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb",
+            "name": "send_private_message",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, auth, pg_temp"
+            ],
+            "language": "plpgsql",
+            "volatility": "v",
+            "security_definer": true,
+            "definition_sha256": "9674b085b2dff304c1bf4f1bdd006b3cb3f9ff0a004bd1858019e068abd20517"
+        },
+        {
+            "acl": [
+                "=X/postgres",
+                "postgres=X/postgres",
+                "anon=X/postgres",
+                "authenticated=X/postgres",
+                "service_role=X/postgres"
+            ],
+            "args": "target_user_id uuid, request_message text",
+            "name": "send_private_request",
+            "owner": "postgres",
+            "config": [
+                "search_path=public, auth, pg_temp"
+            ],
+            "language": "plpgsql",
+            "volatility": "v",
+            "security_definer": true,
+            "definition_sha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30"
+        }
+    ],
+    "invariant": {
+        "roles": [
+            {
+                "name": "anon",
+                "login": false,
+                "inherit": true,
+                "bypassrls": false,
+                "superuser": false
+            },
+            {
+                "name": "authenticated",
+                "login": false,
+                "inherit": true,
+                "bypassrls": false,
+                "superuser": false
+            },
+            {
+                "name": "postgres",
+                "login": true,
+                "inherit": true,
+                "bypassrls": true,
+                "superuser": false
+            },
+            {
+                "name": "service_role",
+                "login": false,
+                "inherit": true,
+                "bypassrls": true,
+                "superuser": false
+            }
+        ],
+        "table": {
+            "oid": "17529",
+            "rls": true,
+            "owner": "postgres",
+            "force_rls": false,
+            "replica_identity": "d"
+        },
+        "columns": [
+            {
+                "num": 1,
+                "name": "id",
+                "type": "uuid",
+                "attacl": null,
+                "default": "gen_random_uuid()",
+                "identity": "",
+                "not_null": true,
+                "generated": ""
+            },
+            {
+                "num": 2,
+                "name": "user_id",
+                "type": "uuid",
+                "attacl": null,
+                "default": null,
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 3,
+                "name": "title",
+                "type": "text",
+                "attacl": null,
+                "default": null,
+                "identity": "",
+                "not_null": true,
+                "generated": ""
+            },
+            {
+                "num": 4,
+                "name": "message",
+                "type": "text",
+                "attacl": null,
+                "default": null,
+                "identity": "",
+                "not_null": true,
+                "generated": ""
+            },
+            {
+                "num": 5,
+                "name": "type",
+                "type": "text",
+                "attacl": null,
+                "default": "'info'::text",
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 6,
+                "name": "read",
+                "type": "boolean",
+                "attacl": null,
+                "default": "false",
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 7,
+                "name": "created_at",
+                "type": "timestamp with time zone",
+                "attacl": null,
+                "default": "now()",
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 8,
+                "name": "actor_id",
+                "type": "uuid",
+                "attacl": null,
+                "default": null,
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 9,
+                "name": "notification_type",
+                "type": "text",
+                "attacl": null,
+                "default": "'system'::text",
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 10,
+                "name": "body",
+                "type": "text",
+                "attacl": null,
+                "default": "''::text",
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 11,
+                "name": "resource_type",
+                "type": "text",
+                "attacl": null,
+                "default": null,
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 12,
+                "name": "resource_id",
+                "type": "uuid",
+                "attacl": null,
+                "default": null,
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            },
+            {
+                "num": 13,
+                "name": "is_read",
+                "type": "boolean",
+                "attacl": null,
+                "default": "false",
+                "identity": "",
+                "not_null": false,
+                "generated": ""
+            }
+        ],
+        "indexes": [
+            {
+                "name": "notifications_pkey",
+                "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+            },
+            {
+                "name": "idx_notifications_user_read",
+                "definition": "CREATE INDEX idx_notifications_user_read ON public.notifications USING btree (user_id, read)"
+            },
+            {
+                "name": "notifications_user_unread_idx",
+                "definition": "CREATE INDEX notifications_user_unread_idx ON public.notifications USING btree (user_id, is_read, created_at DESC)"
+            }
+        ],
+        "triggers": [
+            {
+                "name": "RI_ConstraintTrigger_c_17543",
+                "enabled": "O",
+                "internal": true,
+                "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17543\" AFTER INSERT ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()"
+            },
+            {
+                "name": "RI_ConstraintTrigger_c_17544",
+                "enabled": "O",
+                "internal": true,
+                "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17544\" AFTER UPDATE ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()"
+            }
+        ],
+        "functions": [
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_user_id uuid",
+                "name": "get_or_create_direct_conversation",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, auth, pg_temp"
+                ],
+                "language": "plpgsql",
+                "volatility": "v",
+                "security_definer": true,
+                "definition_sha256": "be1756fa8970481ffeaefb3f54e1eee07fcda1a6114278a0cf56ccfe7c246c2a"
+            },
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "p_conversation_id uuid",
+                "name": "is_conversation_member",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public"
+                ],
+                "language": "sql",
+                "volatility": "s",
+                "security_definer": true,
+                "definition_sha256": "1b0f6afb7d8e078d870e8a6249469807cf9eb566268ebcc54952d0e05ae394da"
+            },
+            {
+                "acl": [
+                    "postgres=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_conversation_id uuid, target_user_id uuid",
+                "name": "is_conversation_member",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, pg_temp"
+                ],
+                "language": "sql",
+                "volatility": "s",
+                "security_definer": true,
+                "definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"
+            },
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_conversation_id uuid",
+                "name": "mark_private_conversation_read",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, auth, pg_temp"
+                ],
+                "language": "plpgsql",
+                "volatility": "v",
+                "security_definer": true,
+                "definition_sha256": "a463eb3dd1276feffc40a9cacaa9b0d308757cdc9a816037f654d02a88c048f5"
+            },
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_conversation_id uuid, target_message_ids uuid[], mark_read boolean",
+                "name": "mark_private_message_receipts",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, auth, pg_temp"
+                ],
+                "language": "plpgsql",
+                "volatility": "v",
+                "security_definer": true,
+                "definition_sha256": "e3d69630df0370f28b6a2d3cbd622435934cc8bebf845f9938be244dca8673f5"
+            },
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_request_id uuid, accept_request boolean",
+                "name": "respond_private_request",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, auth, pg_temp"
+                ],
+                "language": "plpgsql",
+                "volatility": "v",
+                "security_definer": true,
+                "definition_sha256": "3a0082aed379fb8a1a19e18ec4c81d8ffe4d01377134f67a1e88466d76e0ae02"
+            },
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb",
+                "name": "send_private_message",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, auth, pg_temp"
+                ],
+                "language": "plpgsql",
+                "volatility": "v",
+                "security_definer": true,
+                "definition_sha256": "9674b085b2dff304c1bf4f1bdd006b3cb3f9ff0a004bd1858019e068abd20517"
+            },
+            {
+                "acl": [
+                    "=X/postgres",
+                    "postgres=X/postgres",
+                    "anon=X/postgres",
+                    "authenticated=X/postgres",
+                    "service_role=X/postgres"
+                ],
+                "args": "target_user_id uuid, request_message text",
+                "name": "send_private_request",
+                "owner": "postgres",
+                "config": [
+                    "search_path=public, auth, pg_temp"
+                ],
+                "language": "plpgsql",
+                "volatility": "v",
+                "security_definer": true,
+                "definition_sha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30"
+            }
+        ],
+        "constraints": [
+            {
+                "name": "notifications_pkey",
+                "type": "p",
+                "validated": true,
+                "definition": "PRIMARY KEY (id)",
+                "referenced": null
+            },
+            {
+                "name": "notifications_user_id_fkey",
+                "type": "f",
+                "validated": true,
+                "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+                "referenced": "users"
+            }
+        ],
+        "publication": [
+            {
+                "columns": [
+                    "id",
+                    "user_id",
+                    "title",
+                    "message",
+                    "type",
+                    "read",
+                    "created_at",
+                    "actor_id",
+                    "notification_type",
+                    "body",
+                    "resource_type",
+                    "resource_id",
+                    "is_read"
+                ],
+                "pubname": "supabase_realtime",
+                "rowfilter": null,
+                "tablename": "notifications",
+                "schemaname": "public"
+            }
+        ],
+        "other_policies": [
+            {
+                "oid": "18479",
+                "name": "notifications_own_delete",
+                "check": null,
+                "roles": [
+                    "authenticated"
+                ],
+                "using": "(user_id = auth.uid())",
+                "command": "d",
+                "permissive": true
+            },
+            {
+                "oid": "18477",
+                "name": "notifications_own_read",
+                "check": null,
+                "roles": [
+                    "authenticated"
+                ],
+                "using": "(user_id = auth.uid())",
+                "command": "r",
+                "permissive": true
+            },
+            {
+                "oid": "18478",
+                "name": "notifications_own_update",
+                "check": "(user_id = auth.uid())",
+                "roles": [
+                    "authenticated"
+                ],
+                "using": "(user_id = auth.uid())",
+                "command": "w",
+                "permissive": true
+            },
+            {
+                "oid": "25812",
+                "name": "notifications_owner_select",
+                "check": null,
+                "roles": [
+                    "authenticated"
+                ],
+                "using": "(user_id = auth.uid())",
+                "command": "r",
+                "permissive": true
+            },
+            {
+                "oid": "25813",
+                "name": "notifications_owner_update",
+                "check": "(user_id = auth.uid())",
+                "roles": [
+                    "authenticated"
+                ],
+                "using": "(user_id = auth.uid())",
+                "command": "w",
+                "permissive": true
+            },
+            {
+                "oid": "17556",
+                "name": "Users can read own notifications",
+                "check": null,
+                "roles": [
+                    "PUBLIC"
+                ],
+                "using": "(auth.uid() = user_id)",
+                "command": "r",
+                "permissive": true
+            },
+            {
+                "oid": "17558",
+                "name": "Users can update own notifications",
+                "check": null,
+                "roles": [
+                    "PUBLIC"
+                ],
+                "using": "(auth.uid() = user_id)",
+                "command": "w",
+                "permissive": true
+            }
+        ],
+        "publication_flags": [
+            {
+                "owner": "postgres",
+                "pubname": "supabase_realtime",
+                "pubdelete": true,
+                "pubinsert": true,
+                "pubupdate": true,
+                "pubtruncate": true,
+                "puballtables": false
+            }
+        ],
+        "create_system_notification_absent": true
+    },
+    "constraints": [
+        {
+            "name": "notifications_pkey",
+            "type": "p",
+            "validated": true,
+            "definition": "PRIMARY KEY (id)",
+            "referenced": null
+        },
+        {
+            "name": "notifications_user_id_fkey",
+            "type": "f",
+            "validated": true,
+            "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+            "referenced": "users"
+        }
+    ],
+    "destination": {
+        "database": "postgres",
+        "target_oid": "17529",
+        "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+        "server_port": 5432,
+        "cluster_name": "main",
+        "database_oid": "5",
+        "server_version_num": "170006"
+    },
+    "schema_version": "r2-1-prestate-1",
+    "captured_at_utc": "2026-10-22T21:02:05.774353Z",
+    "invariant_sha256": "210423d7eb451920a501dd471b6541a3436d7cff0abdd076c48443b1ff917cae",
+    "notifications_row_count": 0,
+    "public_insert_aclexplode": [
+    ],
+    "effective_column_privileges": [
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "id",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "user_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "title",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "message",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "type",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "read",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "created_at",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "actor_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "notification_type",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "body",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "resource_type",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "resource_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "anon",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "is_read",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "id",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "user_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "title",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "message",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "type",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "read",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "created_at",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "actor_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "notification_type",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "body",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "resource_type",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "resource_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "is_read",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "id",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "user_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "title",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "message",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "type",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "read",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "created_at",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "actor_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "notification_type",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "body",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "resource_type",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "resource_id",
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "column": "is_read",
+            "REFERENCES": true
+        }
+    ],
+    "effective_relation_privileges": [
+        {
+            "role": "anon",
+            "DELETE": true,
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "TRIGGER": true,
+            "MAINTAIN": true,
+            "TRUNCATE": true,
+            "REFERENCES": true
+        },
+        {
+            "role": "authenticated",
+            "DELETE": true,
+            "INSERT": false,
+            "SELECT": true,
+            "UPDATE": true,
+            "TRIGGER": true,
+            "MAINTAIN": true,
+            "TRUNCATE": true,
+            "REFERENCES": true
+        },
+        {
+            "role": "postgres",
+            "DELETE": true,
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "TRIGGER": true,
+            "MAINTAIN": true,
+            "TRUNCATE": true,
+            "REFERENCES": true
+        },
+        {
+            "role": "service_role",
+            "DELETE": true,
+            "INSERT": true,
+            "SELECT": true,
+            "UPDATE": true,
+            "TRIGGER": true,
+            "MAINTAIN": true,
+            "TRUNCATE": true,
+            "REFERENCES": true
+        }
+    ],
+    "public_column_insert_aclexplode": [
+    ]
+}

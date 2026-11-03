@@ -1,0 +1,129 @@
+{
+  "packet": "CHACTIVO_V2_R2_3_POST_R2_2_IDENTITY_BRIDGE_VERIFICATION",
+  "phase": "R2_3_F1",
+  "mode": "STRICT_READ_ONLY",
+  "generated_at": "2026-10-23T00:00:00Z",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "verdict": "R2_3_F1_PROFILE_IDENTITY_BRIDGE_PASS",
+  "transaction_read_only": "on",
+  "counts_only_no_rows": true,
+  "contains_uuid_lists": false,
+  "contains_emails": false,
+  "contains_message_content": false,
+  "contains_private_profile_values": false,
+
+  "row_counts": {
+    "auth_users": 4,
+    "profiles": 4,
+    "public_users": 0,
+    "notifications": 0,
+    "conversations": 0,
+    "conversation_members": 0,
+    "conversation_members_active": 0,
+    "conversation_members_departed": 0,
+    "private_requests": 0
+  },
+
+  "projection_coverage": {
+    "auth_users_missing_from_profiles": 0,
+    "profiles_missing_from_auth": 0,
+    "projection_is_bijective_on_identity": true,
+    "observed_projection_ratio": "4/4"
+  },
+
+  "recipient_source_coverage": {
+    "conversation_members": {
+      "distinct_user_ids": 0,
+      "null_user_id_rows": 0,
+      "users_without_profile": 0,
+      "users_without_auth_user": 0,
+      "source_fk": "conversation_members_user_id_fkey -> auth.users(id) ON DELETE CASCADE",
+      "covered": true,
+      "coverage_is_vacuous": true,
+      "vacuous_because": "table is empty"
+    },
+    "private_requests": {
+      "distinct_from_user_ids": 0,
+      "from_users_without_profile": 0,
+      "from_users_without_auth_user": 0,
+      "to_users_without_profile": 0,
+      "source_fks": [
+        "private_requests_from_user_id_fkey -> auth.users(id) ON DELETE CASCADE",
+        "private_requests_to_user_id_fkey -> auth.users(id) ON DELETE CASCADE"
+      ],
+      "covered": true,
+      "coverage_is_vacuous": true,
+      "vacuous_because": "table is empty"
+    },
+    "notifications": {
+      "distinct_user_ids": 0,
+      "users_without_profile": 0,
+      "users_without_auth_user": 0,
+      "covered": true,
+      "coverage_is_vacuous": true,
+      "vacuous_because": "table is empty; every producer INSERT currently fails against the legacy FK"
+    }
+  },
+
+  "producer_paths": [
+    {
+      "producer": "public.send_private_request",
+      "recipient_source": "parameter target_user_id",
+      "structural_anchor": "explicit profile existence check before insert",
+      "profile_presence_proven": true,
+      "proof": "if not exists (select 1 from public.profiles where id = target_user_id) then raise exception 'TARGET_USER_NOT_FOUND'",
+      "unsupported_recipient_possible": false
+    },
+    {
+      "producer": "public.respond_private_request",
+      "recipient_source": "public.private_requests.from_user_id",
+      "structural_anchor": "private_requests_from_user_id_fkey -> auth.users(id); column uuid NOT NULL",
+      "profile_presence_proven": true,
+      "proof": "row origin is send_private_request (profile validated) or a client INSERT whose WITH CHECK forces from_user_id = auth.uid(); every auth user has a profile",
+      "unsupported_recipient_possible": false
+    },
+    {
+      "producer": "public.send_private_message",
+      "recipient_source": "public.conversation_members.user_id (left_at is null, user_id <> actor)",
+      "structural_anchor": "conversation_members_user_id_fkey -> auth.users(id); column uuid NOT NULL",
+      "profile_presence_proven": true,
+      "proof": "membership references auth.users; every auth user has a profile created in the same transaction",
+      "unsupported_recipient_possible": false
+    }
+  ],
+
+  "supported_paths_examined": [
+    { "path": "client INSERT into private_requests under private_requests_sender_insert", "can_emit_recipient_without_profile": false, "reason": "from_user_id forced to auth.uid(); to_user_id FK to auth.users" },
+    { "path": "client UPDATE of private_requests under private_requests_participant_update", "can_emit_recipient_without_profile": false, "reason": "rewritten from_user_id still constrained by FK to auth.users", "side_effect": "notification content integrity issue, deferred to R2_4" },
+    { "path": "client INSERT into profiles under profiles_insert_own", "can_emit_recipient_without_profile": false, "reason": "additive only; id forced to auth.uid()" },
+    { "path": "client INSERT into notifications", "can_emit_recipient_without_profile": false, "reason": "no INSERT policy and INSERT privilege revoked for anon/authenticated (R2_1)" },
+    { "path": "client DELETE of profiles", "can_emit_recipient_without_profile": false, "reason": "no DELETE policy; RLS denies the PUBLIC-derived DELETE privilege" },
+    { "path": "catalog function deleting profiles", "can_emit_recipient_without_profile": false, "reason": "0 functions found" },
+    { "path": "privileged out-of-band DELETE/TRUNCATE of profiles (service_role/postgres/console)", "can_emit_recipient_without_profile": true, "reason": "RLS bypass; no application code holds such a credential", "classification": "OUT_OF_SUPPORTED_SURFACE", "recorded_as": "F1-R1" }
+  ],
+
+  "notifications_write_surface": {
+    "policy_count": 7,
+    "select_policies": 3,
+    "update_policies": 3,
+    "delete_policies": 1,
+    "insert_policies": 0,
+    "effective_insert": { "anon": false, "authenticated": false, "service_role": true },
+    "r2_1_intact": true
+  },
+
+  "empirical_verdict": {
+    "current_rows_pass": true,
+    "structural_guarantee_present": true,
+    "supported_path_without_profile": false,
+    "result": "PASS"
+  },
+
+  "evidence": [
+    { "path": "R2_3_F1_EVIDENCE/30_f1_identity_graph.out.json", "sha256": "177216d05d96bb05869b30e0952b7ff5c9563eadfe8671f809921405d25a7cd5" },
+    { "path": "R2_3_F1_EVIDENCE/31_f1_recipient_paths.out.json", "sha256": "237a5c6b28ccc708de6ac2cc0d492bc2ad2c69d5a78f9906c286d22e3c6090dd" },
+    { "path": "R2_3_F1_EVIDENCE/32_f1_profile_guard_triggers.out.json", "sha256": "52c5f7b3ab84d18a04446812bfdc3f0d0cdcaa413cddf29eaf54201e688a51fa" },
+    { "path": "R2_3_F1_EVIDENCE/33_f1_profile_writer_authority.out.json", "sha256": "ce07b0572375dc692c62001d6e5b8678c96a3b661475a535781858324466529d" },
+    { "path": "R2_3_F1_EVIDENCE/34_f1_recipient_nullability_and_insert_surface.out.json", "sha256": "1de8af102b28aac4ebff5c358c69cdff7a2e57957f0f9defe2992239d16e846d" }
+  ]
+}

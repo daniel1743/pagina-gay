@@ -1,0 +1,91 @@
+{
+ "verifiedAt": "2026-10-30T18:01:25.010Z",
+ "rows": [
+  {
+   "name": "PREVIEW_URL",
+   "url": "http://localhost:4390/",
+   "surface": "app",
+   "http": "ERR:fetch failed",
+   "markerSeen": true,
+   "path": "/",
+   "title": "Conecta, conversa y comparte · Chactivo",
+   "text": "Chactivo\nConecta a tu manera\nEntrar\nCrear cuenta\nConecta, conversa y comparte.\n\nSalas en vivo, chat privado y personas reales.\n\nAquí se conversa con personas, no con perfiles inventados. Por eso cada ",
+   "active": "ChactivoChactivoConecta a tu manera",
+   "rows": 0,
+   "tabs": [
+    "ChactivoChactivoCone"
+   ]
+  },
+  {
+   "name": "REQUESTS_PREVIEW_URL",
+   "url": "http://localhost:4390/__review?embed=1&path=%2Fchat%2Fsolicitudes&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "surface": "Solicitudes",
+   "http": 200,
+   "markerSeen": true,
+   "path": "/__review?embed=1&path=%2Fchat%2Fsolicitudes&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nSolicitudes\nChat\nSalas\nPrivados\n1\nSolicitudes\n2\nRecibidas\nEnviadas\nD\n\nDiego\n\nConcepción\n\nPendiente\nAceptar\nRecha",
+   "active": "Chat",
+   "rows": 2,
+   "tabs": [
+    "Chat",
+    "Solicitudes2",
+    "Recibidas",
+    "Chat"
+   ]
+  },
+  {
+   "name": "ROOMS_PREVIEW_URL",
+   "url": "http://localhost:4390/__review?embed=1&path=%2Fchat%2Fsalas&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "surface": "Salas",
+   "http": 200,
+   "markerSeen": true,
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nSalas\nChat\nSalas\nPrivados\n1\nSolicitudes\n2\n\nChat Principal\n\nSala abierta para conversar en vivo.\n\nSantiago\n\nSala ",
+   "active": "Chat",
+   "rows": 4,
+   "tabs": [
+    "Chat",
+    "Salas",
+    "Chat"
+   ]
+  },
+  {
+   "name": "PRIVADOS_PREVIEW_URL",
+   "url": "http://localhost:4390/__review?embed=1&path=%2Fchat%2Fprivados&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "surface": "Privados",
+   "http": 200,
+   "markerSeen": true,
+   "path": "/__review?embed=1&path=%2Fchat%2Fprivados&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nPrivados\nChat\nSalas\nPrivados\n1\nSolicitudes\n2\nTodos\nNo leídos\n1\nC\n\nCamila\n\nHola, ¿cómo va tu día?\n\n22 oct\n2\nmensa",
+   "active": "Chat",
+   "rows": 0,
+   "tabs": [
+    "Chat",
+    "Privados1",
+    "Todos",
+    "Chat"
+   ]
+  },
+  {
+   "name": "ROOMS_THREAD_PREVIEW_URL",
+   "url": "http://localhost:4390/__review?embed=1&path=%2Fchat%2Fsalas%2Fr0&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "surface": "Salas con hilo",
+   "http": 200,
+   "markerSeen": true,
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas%2Fr0&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "title": "MODO REVISIÓN · Chactivo V2",
+   "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nChat\nSalas\nPrivados\n1\nSolicitudes\n2\n\nChat Principal\n\nSala abierta para conversar en vivo.\n\nSantiago\n\nSala abiert",
+   "active": "Chat",
+   "rows": 4,
+   "tabs": [
+    "Chat",
+    "Salas",
+    "Chat PrincipalSala a",
+    ""
+   ]
+  }
+ ]
+}

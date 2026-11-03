@@ -1484,7 +1484,7 @@ const PrivateChatWindow = ({
                               }}
                             />
                             {!isImageRevealed && (
-                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-gradient-to-b from-slate-900/25 to-slate-900/40">
+                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-gradient-to-b from-[#EBF2FE]/25 to-[#EBF2FE]/40">
                                 <span className="inline-flex items-center justify-center text-[11px] font-semibold text-slate-100 px-2.5 py-1 rounded-full border border-slate-200/30 bg-slate-900/55 backdrop-blur-[2px]">
                                   Toca para ver
                                 </span>

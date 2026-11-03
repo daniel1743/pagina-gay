@@ -1,0 +1,978 @@
+{
+  "task": "CHACTIVO_V2_R2_4B_DIRECT_DML_CONTAINMENT_DESIGN",
+  "captured_at": "2026-10-23T15:08:04.624965+00:00",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "production_mutations": 0,
+  "rows_read": 0,
+  "tables": {
+    "conversation_members": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=rDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "rls": true,
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "18038",
+          "name": "conversation_members_member_role_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((member_role = ANY (ARRAY['owner'::text, 'member'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18042",
+          "name": "conversation_members_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (conversation_id, user_id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18043",
+          "name": "conversation_members_conversation_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE",
+          "referenced_table": "conversations",
+          "referenced_schema": "public"
+        },
+        {
+          "oid": "18048",
+          "name": "conversation_members_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "18041",
+          "definition": "CREATE UNIQUE INDEX conversation_members_pkey ON public.conversation_members USING btree (conversation_id, user_id)"
+        },
+        {
+          "oid": "18053",
+          "definition": "CREATE INDEX conversation_members_user_idx ON public.conversation_members USING btree (user_id, joined_at DESC)"
+        }
+      ],
+      "triggers": [
+        {
+          "oid": "18046",
+          "name": "RI_ConstraintTrigger_c_18046",
+          "table": "conversation_members",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18046\" AFTER INSERT ON public.conversation_members FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18047",
+          "name": "RI_ConstraintTrigger_c_18047",
+          "table": "conversation_members",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18047\" AFTER UPDATE ON public.conversation_members FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "18051",
+          "name": "RI_ConstraintTrigger_c_18051",
+          "table": "conversation_members",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18051\" AFTER INSERT ON public.conversation_members FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18052",
+          "name": "RI_ConstraintTrigger_c_18052",
+          "table": "conversation_members",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18052\" AFTER UPDATE ON public.conversation_members FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        }
+      ]
+    },
+    "conversations": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=rDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "rls": true,
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "18022",
+          "name": "conversations_conversation_type_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((conversation_type = ANY (ARRAY['private'::text, 'group'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18023",
+          "name": "conversations_title_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((title IS NULL) OR (char_length(title) <= 80)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18027",
+          "name": "conversations_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18028",
+          "name": "conversations_created_by_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "25776",
+          "name": "conversations_last_message_sender_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (last_message_sender_id) REFERENCES profiles(id) ON DELETE SET NULL",
+          "referenced_table": "profiles",
+          "referenced_schema": "public"
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "18026",
+          "definition": "CREATE UNIQUE INDEX conversations_pkey ON public.conversations USING btree (id)"
+        },
+        {
+          "oid": "25783",
+          "definition": "CREATE UNIQUE INDEX conversations_direct_key_uidx ON public.conversations USING btree (direct_key) WHERE (direct_key IS NOT NULL)"
+        }
+      ],
+      "triggers": [
+        {
+          "oid": "18031",
+          "name": "RI_ConstraintTrigger_c_18031",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18031\" AFTER INSERT ON public.conversations FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18032",
+          "name": "RI_ConstraintTrigger_c_18032",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18032\" AFTER UPDATE ON public.conversations FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "18044",
+          "name": "RI_ConstraintTrigger_a_18044",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18044\" AFTER DELETE ON public.conversations FROM conversation_members NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+          "function_oid": "1646"
+        },
+        {
+          "oid": "18045",
+          "name": "RI_ConstraintTrigger_a_18045",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18045\" AFTER UPDATE ON public.conversations FROM conversation_members NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+          "function_oid": "1655"
+        },
+        {
+          "oid": "18071",
+          "name": "RI_ConstraintTrigger_a_18071",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18071\" AFTER DELETE ON public.conversations FROM private_messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+          "function_oid": "1646"
+        },
+        {
+          "oid": "18072",
+          "name": "RI_ConstraintTrigger_a_18072",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18072\" AFTER UPDATE ON public.conversations FROM private_messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+          "function_oid": "1655"
+        },
+        {
+          "oid": "18238",
+          "name": "conversations_set_updated_at",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": false,
+          "definition": "CREATE TRIGGER conversations_set_updated_at BEFORE UPDATE ON public.conversations FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+          "function_oid": "17607"
+        },
+        {
+          "oid": "25740",
+          "name": "RI_ConstraintTrigger_a_25740",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25740\" AFTER DELETE ON public.conversations FROM private_requests NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_setnull_del\"()",
+          "function_oid": "1650"
+        },
+        {
+          "oid": "25741",
+          "name": "RI_ConstraintTrigger_a_25741",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25741\" AFTER UPDATE ON public.conversations FROM private_requests NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+          "function_oid": "1655"
+        },
+        {
+          "oid": "25779",
+          "name": "RI_ConstraintTrigger_c_25779",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25779\" AFTER INSERT ON public.conversations FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "25780",
+          "name": "RI_ConstraintTrigger_c_25780",
+          "table": "conversations",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25780\" AFTER UPDATE ON public.conversations FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        }
+      ]
+    },
+    "notifications": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=rd/postgres",
+        "authenticated=rd/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "rls": true,
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "17539",
+          "name": "notifications_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "25828",
+          "name": "notifications_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+          "referenced_table": "profiles",
+          "referenced_schema": "public"
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "17538",
+          "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+        },
+        {
+          "oid": "17547",
+          "definition": "CREATE INDEX idx_notifications_user_read ON public.notifications USING btree (user_id, read)"
+        },
+        {
+          "oid": "18426",
+          "definition": "CREATE INDEX notifications_user_unread_idx ON public.notifications USING btree (user_id, is_read, created_at DESC)"
+        }
+      ],
+      "triggers": [
+        {
+          "oid": "25831",
+          "name": "RI_ConstraintTrigger_c_25831",
+          "table": "notifications",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25831\" AFTER INSERT ON public.notifications FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "25832",
+          "name": "RI_ConstraintTrigger_c_25832",
+          "table": "notifications",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25832\" AFTER UPDATE ON public.notifications FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        }
+      ]
+    },
+    "private_message_receipts": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=rDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "rls": true,
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "25747",
+          "name": "private_message_receipts_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((read_at IS NULL) OR (delivered_at IS NOT NULL)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "25749",
+          "name": "private_message_receipts_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (private_message_id, user_id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "25750",
+          "name": "private_message_receipts_private_message_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (private_message_id) REFERENCES private_messages(id) ON DELETE CASCADE",
+          "referenced_table": "private_messages",
+          "referenced_schema": "public"
+        },
+        {
+          "oid": "25755",
+          "name": "private_message_receipts_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+          "referenced_table": "profiles",
+          "referenced_schema": "public"
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "25748",
+          "definition": "CREATE UNIQUE INDEX private_message_receipts_pkey ON public.private_message_receipts USING btree (private_message_id, user_id)"
+        },
+        {
+          "oid": "25761",
+          "definition": "CREATE INDEX private_message_receipts_user_idx ON public.private_message_receipts USING btree (user_id, read_at, delivered_at)"
+        }
+      ],
+      "triggers": [
+        {
+          "oid": "25753",
+          "name": "RI_ConstraintTrigger_c_25753",
+          "table": "private_message_receipts",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25753\" AFTER INSERT ON public.private_message_receipts FROM private_messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "25754",
+          "name": "RI_ConstraintTrigger_c_25754",
+          "table": "private_message_receipts",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25754\" AFTER UPDATE ON public.private_message_receipts FROM private_messages NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "25758",
+          "name": "RI_ConstraintTrigger_c_25758",
+          "table": "private_message_receipts",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25758\" AFTER INSERT ON public.private_message_receipts FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "25759",
+          "name": "RI_ConstraintTrigger_c_25759",
+          "table": "private_message_receipts",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25759\" AFTER UPDATE ON public.private_message_receipts FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        }
+      ]
+    },
+    "private_messages": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "rls": true,
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "18063",
+          "name": "private_messages_content_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((char_length(content) >= 1) AND (char_length(content) <= 2000)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18064",
+          "name": "private_messages_message_type_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((message_type = ANY (ARRAY['text'::text, 'image'::text, 'audio'::text, 'video'::text, 'system'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18065",
+          "name": "private_messages_status_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((status = ANY (ARRAY['sent'::text, 'edited'::text, 'deleted'::text, 'moderated'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18069",
+          "name": "private_messages_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18070",
+          "name": "private_messages_conversation_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE",
+          "referenced_table": "conversations",
+          "referenced_schema": "public"
+        },
+        {
+          "oid": "18075",
+          "name": "private_messages_author_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (author_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "25771",
+          "name": "private_messages_sender_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (sender_id) REFERENCES profiles(id) ON DELETE CASCADE",
+          "referenced_table": "profiles",
+          "referenced_schema": "public"
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "18068",
+          "definition": "CREATE UNIQUE INDEX private_messages_pkey ON public.private_messages USING btree (id)"
+        },
+        {
+          "oid": "18080",
+          "definition": "CREATE INDEX private_messages_conversation_created_idx ON public.private_messages USING btree (conversation_id, created_at DESC)"
+        },
+        {
+          "oid": "18081",
+          "definition": "CREATE INDEX private_messages_author_idx ON public.private_messages USING btree (author_id, created_at DESC)"
+        },
+        {
+          "oid": "25760",
+          "definition": "CREATE INDEX private_messages_sender_created_idx ON public.private_messages USING btree (sender_id, created_at DESC)"
+        },
+        {
+          "oid": "25782",
+          "definition": "CREATE UNIQUE INDEX private_messages_conversation_sender_client_uidx ON public.private_messages USING btree (conversation_id, sender_id, client_id) WHERE (client_id IS NOT NULL)"
+        }
+      ],
+      "triggers": [
+        {
+          "oid": "18073",
+          "name": "RI_ConstraintTrigger_c_18073",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18073\" AFTER INSERT ON public.private_messages FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18074",
+          "name": "RI_ConstraintTrigger_c_18074",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18074\" AFTER UPDATE ON public.private_messages FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "18078",
+          "name": "RI_ConstraintTrigger_c_18078",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18078\" AFTER INSERT ON public.private_messages FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18079",
+          "name": "RI_ConstraintTrigger_c_18079",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18079\" AFTER UPDATE ON public.private_messages FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "18239",
+          "name": "private_messages_set_updated_at",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": false,
+          "definition": "CREATE TRIGGER private_messages_set_updated_at BEFORE UPDATE ON public.private_messages FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+          "function_oid": "17607"
+        },
+        {
+          "oid": "18368",
+          "name": "RI_ConstraintTrigger_a_18368",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18368\" AFTER DELETE ON public.private_messages FROM reports NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_setnull_del\"()",
+          "function_oid": "1650"
+        },
+        {
+          "oid": "18369",
+          "name": "RI_ConstraintTrigger_a_18369",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18369\" AFTER UPDATE ON public.private_messages FROM reports NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+          "function_oid": "1655"
+        },
+        {
+          "oid": "18411",
+          "name": "RI_ConstraintTrigger_a_18411",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18411\" AFTER DELETE ON public.private_messages FROM moderation_actions NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_setnull_del\"()",
+          "function_oid": "1650"
+        },
+        {
+          "oid": "18412",
+          "name": "RI_ConstraintTrigger_a_18412",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_18412\" AFTER UPDATE ON public.private_messages FROM moderation_actions NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+          "function_oid": "1655"
+        },
+        {
+          "oid": "25751",
+          "name": "RI_ConstraintTrigger_a_25751",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25751\" AFTER DELETE ON public.private_messages FROM private_message_receipts NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_cascade_del\"()",
+          "function_oid": "1646"
+        },
+        {
+          "oid": "25752",
+          "name": "RI_ConstraintTrigger_a_25752",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_a_25752\" AFTER UPDATE ON public.private_messages FROM private_message_receipts NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_noaction_upd\"()",
+          "function_oid": "1655"
+        },
+        {
+          "oid": "25774",
+          "name": "RI_ConstraintTrigger_c_25774",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25774\" AFTER INSERT ON public.private_messages FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "25775",
+          "name": "RI_ConstraintTrigger_c_25775",
+          "table": "private_messages",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25775\" AFTER UPDATE ON public.private_messages FROM profiles NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        }
+      ]
+    },
+    "private_requests": {
+      "acl": [
+        "postgres=arwdDxtm/postgres",
+        "anon=arwdDxtm/postgres",
+        "authenticated=arwdDxtm/postgres",
+        "service_role=arwdDxtm/postgres"
+      ],
+      "rls": true,
+      "force_rls": false,
+      "constraints": [
+        {
+          "oid": "18090",
+          "name": "private_requests_source_type_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((source_type = ANY (ARRAY['profile'::text, 'opin'::text, 'chat'::text, 'suggested'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18091",
+          "name": "private_requests_status_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'accepted'::text, 'declined'::text, 'cancelled'::text, 'blocked'::text])))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18092",
+          "name": "private_requests_message_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK (((message IS NULL) OR (char_length(message) <= 300)))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18093",
+          "name": "private_requests_check",
+          "type": "c",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "CHECK ((from_user_id <> to_user_id))",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18097",
+          "name": "private_requests_pkey",
+          "type": "p",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "PRIMARY KEY (id)",
+          "referenced_table": null,
+          "referenced_schema": null
+        },
+        {
+          "oid": "18098",
+          "name": "private_requests_from_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (from_user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "18103",
+          "name": "private_requests_to_user_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (to_user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "referenced_table": "users",
+          "referenced_schema": "auth"
+        },
+        {
+          "oid": "25739",
+          "name": "private_requests_conversation_id_fkey",
+          "type": "f",
+          "deferred": false,
+          "validated": true,
+          "deferrable": false,
+          "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE SET NULL",
+          "referenced_table": "conversations",
+          "referenced_schema": "public"
+        }
+      ],
+      "indexes": [
+        {
+          "oid": "18096",
+          "definition": "CREATE UNIQUE INDEX private_requests_pkey ON public.private_requests USING btree (id)"
+        },
+        {
+          "oid": "18108",
+          "definition": "CREATE UNIQUE INDEX private_requests_pending_unique_idx ON public.private_requests USING btree (from_user_id, to_user_id) WHERE (status = 'pending'::text)"
+        },
+        {
+          "oid": "18109",
+          "definition": "CREATE INDEX private_requests_recipient_idx ON public.private_requests USING btree (to_user_id, status, created_at DESC)"
+        },
+        {
+          "oid": "25762",
+          "definition": "CREATE UNIQUE INDEX private_requests_open_pair_idx ON public.private_requests USING btree (from_user_id, to_user_id) WHERE (status = 'pending'::text)"
+        }
+      ],
+      "triggers": [
+        {
+          "oid": "18101",
+          "name": "RI_ConstraintTrigger_c_18101",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18101\" AFTER INSERT ON public.private_requests FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18102",
+          "name": "RI_ConstraintTrigger_c_18102",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18102\" AFTER UPDATE ON public.private_requests FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "18106",
+          "name": "RI_ConstraintTrigger_c_18106",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18106\" AFTER INSERT ON public.private_requests FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "18107",
+          "name": "RI_ConstraintTrigger_c_18107",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_18107\" AFTER UPDATE ON public.private_requests FROM auth.users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        },
+        {
+          "oid": "18240",
+          "name": "private_requests_set_updated_at",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": false,
+          "definition": "CREATE TRIGGER private_requests_set_updated_at BEFORE UPDATE ON public.private_requests FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+          "function_oid": "17607"
+        },
+        {
+          "oid": "25742",
+          "name": "RI_ConstraintTrigger_c_25742",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25742\" AFTER INSERT ON public.private_requests FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+          "function_oid": "1644"
+        },
+        {
+          "oid": "25743",
+          "name": "RI_ConstraintTrigger_c_25743",
+          "table": "private_requests",
+          "schema": "public",
+          "enabled": "O",
+          "internal": true,
+          "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_25743\" AFTER UPDATE ON public.private_requests FROM conversations NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+          "function_oid": "1645"
+        }
+      ]
+    }
+  },
+  "functions": {
+    "is_conversation_member": {
+      "definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_conversation_id uuid, target_user_id uuid"
+    },
+    "respond_private_request": {
+      "definition_sha256": "d4c0a9579928dad2c429be63091121be211c42fe6396499f56b22d2589618a93",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_request_id uuid, accept_request boolean"
+    },
+    "send_private_message": {
+      "definition_sha256": "33f2f2e5ff5ff27940ba28204cb7cbbdbee1682b4a8596f1123ea397baafd356",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb"
+    },
+    "send_private_request": {
+      "definition_sha256": "383da8b2a12422584198ffe1c34ecda784d069fe2fabcfbb54a60a2080a2c73d",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_user_id uuid, request_message text"
+    }
+  },
+  "preserved": {
+    "R2_1": "unchanged",
+    "public.users_P0": "unchanged",
+    "R2_2": "unchanged",
+    "R2_3": "unchanged",
+    "B01": "unchanged"
+  },
+  "r2_4a_production_status": "not_applied",
+  "tls": {
+    "verify_full": true,
+    "conninfo": "You are connected to database \"postgres\" as user \"postgres.uvggszuvxdrdbaaedqyr\" on host \"aws-0-us-east-2.pooler.supabase.com\" (address \"3.13.175.194\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: none)\r\n",
+    "receipt": {
+      "started_at_UTC": "2026-10-23T15:08:01.759193+00:00",
+      "ended_at_UTC": "2026-10-23T15:08:02.956696+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "ffb0dfd6b2618c1703083d97f4a412d8ad459277501213e00d84b4450d436942",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA_PEM_SHA256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "contract": "CHACTIVO_V2_R2_5_PRIVACY_CONTRACT",
+  "fields": [
+    {
+      "field": "id",
+      "exposure": "identity_anchor_auth_users",
+      "client_write": "deny_reassignment"
+    },
+    {
+      "field": "username/display_name/avatar_url/pronouns/age_range/bio/interests",
+      "exposure": "candidate_public_allowlist",
+      "client_write": "own editable subset only"
+    },
+    {
+      "field": "city/comuna/intention/availability",
+      "exposure": "currently broad table SELECT; contract requires explicit product allowlist",
+      "client_write": "own only"
+    },
+    {
+      "field": "last_seen_at",
+      "exposure": "currently broad; contract forbids cross-user exact timestamp",
+      "client_write": "server managed"
+    },
+    {
+      "field": "profile_visible",
+      "exposure": "currently not enforced by read policy",
+      "client_write": "server/product decision"
+    },
+    {
+      "field": "role/verified/is_premium/is_active/verified_state/is_guest",
+      "exposure": "security-sensitive",
+      "client_write": "server managed"
+    }
+  ],
+  "qa_status": "structural only; isolated attack matrix pending"
+}

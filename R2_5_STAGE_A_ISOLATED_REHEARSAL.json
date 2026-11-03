@@ -1,0 +1,44 @@
+{
+  "status": "R2_5_STAGE_A_ISOLATED_REHEARSAL_PASS",
+  "environment": "THROWAWAY_POSTGRES",
+  "postgres": "17.11",
+  "production_reference_version": "17.6 / 170006",
+  "cluster_manifest": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-4-recert-local-20261023\\isolated-environment-manifest.json",
+  "candidate_apply_count": 1,
+  "rollback_apply_count": 1,
+  "fixtures_committed": false,
+  "fixtures_rolled_back": true,
+  "cluster_stopped": true,
+  "checks": {
+    "safe_profile_surface_created": true,
+    "safe_presence_surface_created": true,
+    "mutual_block_bilateral_visibility_none": true,
+    "city_only_in_safe_profile": true,
+    "city_nullable": true,
+    "comuna_absent": true,
+    "exact_last_seen_at_absent": true,
+    "in_private_with_absent": true,
+    "blocked_profile_hidden_both_directions": true,
+    "blocked_presence_hidden_both_directions": true,
+    "profile_visible_false_hidden": true,
+    "visible_nonblocked_profile_returned": true,
+    "derived_presence_states_pass": true,
+    "raw_reads_remained_available": true,
+    "R2_4_regression_pass": true,
+    "no_fixtures_survived": true,
+    "profile_presence_discovery_city_pagination_ordering_history_requests_messages_matrix_pass": true
+  },
+  "negative_controls_passed": [
+    "wrong destination binding aborted",
+    "safe surface collision detected before mutation",
+    "R2_4 drift guard detected",
+    "raw policy retirement was absent from candidate",
+    "anon execute remained denied",
+    "unsafe projection fields absent"
+  ],
+  "evidence_directory": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-5-stage-a-20261023",
+  "limits": [
+    "No productive HTTP/Auth/JWT transport or Realtime delivery was tested.",
+    "Local SET ROLE/claims are not production Auth sessions."
+  ]
+}

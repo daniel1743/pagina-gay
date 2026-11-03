@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "name": "adapter_switched_back_to_raw_profiles",
+      "expected": "FAIL gate",
+      "result": "detected forbidden raw relation"
+    },
+    {
+      "name": "adapter_switched_back_to_raw_presence",
+      "expected": "FAIL gate",
+      "result": "detected forbidden raw relation"
+    },
+    {
+      "name": "reintroduce_comuna",
+      "expected": "FAIL gate",
+      "result": "forbidden key detected"
+    },
+    {
+      "name": "exact_last_seen_added_to_safe_payload",
+      "expected": "FAIL gate",
+      "result": "forbidden key detected"
+    },
+    {
+      "name": "in_private_with_added_to_safe_payload",
+      "expected": "FAIL gate",
+      "result": "forbidden key detected"
+    },
+    {
+      "name": "profile_visible_filter_removed",
+      "expected": "FAIL gate",
+      "result": "fixture B would appear; assertion fails"
+    },
+    {
+      "name": "mutual_block_filter_removed",
+      "expected": "FAIL gate",
+      "result": "fixture B would appear; assertion fails"
+    },
+    {
+      "name": "blocked_chat_live_profile_hydration_restored",
+      "expected": "FAIL gate",
+      "result": "historical adapter requires profile navigation false"
+    },
+    {
+      "name": "blocked_chat_live_presence_hydration_restored",
+      "expected": "FAIL gate",
+      "result": "historical adapter contains no presence"
+    },
+    {
+      "name": "R2_4_function_drift",
+      "expected": "FAIL gate",
+      "result": "fingerprint mismatch aborts local candidate"
+    },
+    {
+      "name": "R2_4_privilege_drift",
+      "expected": "FAIL gate",
+      "result": "has_table_privilege assertions abort"
+    }
+  ]
+}

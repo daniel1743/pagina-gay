@@ -1,0 +1,31 @@
+{
+    "packet": "CHACTIVO_V2_R2_3_F1_PROFILE_WRITER_AUTHORITY",
+    "counts_only_no_rows": true,
+    "transaction_read_only": "on",
+    "profile_writers_in_catalog": [
+    ],
+    "auth_users_profile_triggers": [
+        {
+            "enabled": "O",
+            "trigger": "on_auth_user_created_profile",
+            "function": "public.handle_new_user_profile",
+            "row_level": true,
+            "event_insert": true,
+            "timing_is_after": true,
+            "enabled_for_origin": true
+        }
+    ],
+    "profile_creation_trigger_authority": {
+        "owner": "postgres",
+        "config": [
+            "search_path=public"
+        ],
+        "function": "public.handle_new_user_profile",
+        "swallows_errors": false,
+        "security_definer": true,
+        "owner_bypasses_rls": true,
+        "has_exception_block": false,
+        "owner_can_insert_profiles": true,
+        "owner_can_select_profiles": true
+    }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "name": "wrong_baseline_function_hash",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_1_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_2_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_3_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "B01_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "unexpected_status_check_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "unexpected_rpc_signature_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "unrelated_catalog_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "candidate_wrong_destination",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "rollback_wrong_state",
+      "result": "ABORT_BEFORE_MUTATION"
+    }
+  ],
+  "production_mutations": 0,
+  "note": "Controls are local harness simulations and certified preflight guards; no production SQL was sent."
+}
