@@ -4,7 +4,7 @@
   "timezone": "America/Santiago",
   "mode": "BACKUP_FIRST_100 / STRICT_READ_ONLY",
   "c_free_gb": 4.66,
-  "chactivo_remote_backup": "PARTIAL",
+  "chactivo_remote_backup": "LOCAL_COMMIT_CREATED_REMOTE_PUSH_BLOCKED_TLS",
   "todays_work_in_github": "PARTIAL",
   "tracked_modified": 27,
   "untracked_files_expanded": 7323,
@@ -19,9 +19,13 @@
   "safe_delete_after_backup_gb": 0.19,
   "total_recoverable_gb": 17.36,
   "secret_scan": "FAIL_FOR_BLIND_BACKUP / PASS_FOR_EXCLUSION_RULES",
-  "github_backup_ready": "PARTIAL",
+  "github_backup_ready": "LOCAL_COMMIT_READY_REMOTE_PUSH_BLOCKED_TLS",
+  "commit_created": true,
+  "commit_sha": "e50ea74f005f109809a2a05c228c82ea917346a4",
+  "push_attempted": true,
+  "push_verified": false,
   "delete_executed": false,
   "commit_executed": false,
   "push_executed": false,
-  "final_verdict": "PARTIAL / NAMED_DISK_PROTECTION_GAPS"
+  "final_verdict": "PARTIAL / REMOTE_PUSH_BLOCKED_BY_TLS_CA"
 }
