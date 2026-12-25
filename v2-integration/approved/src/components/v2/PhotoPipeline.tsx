@@ -226,6 +226,16 @@ function Pipeline({
     };
   }, [canInspect, id, inspect, operation?.state, processingTimedOut]);
 
+  const syncedReadyOperationId = useRef<string | null>(null);
+  useEffect(() => {
+    if (operation?.state !== 'ready') return;
+    if (syncedReadyOperationId.current === operation.operationId) return;
+    syncedReadyOperationId.current = operation.operationId;
+    // DEC-04: sincronizar perfil, navbar y listados tan pronto la nueva foto
+    // queda confirmada en `ready`, sin depender del CTA que elija el usuario.
+    bumpScope();
+  }, [bumpScope, operation?.operationId, operation?.state]);
+
   const setResult = (r: Awaited<ReturnType<typeof begin.run>>) => {
     if (r.ok) { setOperation(r.data); setProcessingTimedOut(false); setFail(null); } else setFail(r);
   };

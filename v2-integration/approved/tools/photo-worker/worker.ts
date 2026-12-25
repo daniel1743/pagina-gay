@@ -27,7 +27,7 @@ import {
 } from '../../src/server/photo/derivative/supabase-io.ts';
 import type { SupabaseAdminConfig } from '../../src/server/photo/derivative/supabase-io.ts';
 import { scanPhotoOrphans } from '../../src/server/photo/derivative/orphan-scan.ts';
-import { planPhotoMaintenance } from '../../src/server/photo/derivative/maintenance.ts';
+import { DEC04_TEMP_FILE_MAX_AGE_MINUTES, planPhotoMaintenance } from '../../src/server/photo/derivative/maintenance.ts';
 
 type Args = Record<string, string | boolean>;
 
@@ -103,7 +103,11 @@ function deps(config: SupabaseAdminConfig): ProcessorDeps {
 async function sweep(config: SupabaseAdminConfig, args: Args): Promise<void> {
   const apply = args['apply'] === true;
   const profileId = typeof args['profile'] === 'string' ? args['profile'] : null;
-  const olderThan = Number(typeof args['older-than-minutes'] === 'string' ? args['older-than-minutes'] : '0');
+  const olderThan = Number(
+    typeof args['older-than-minutes'] === 'string'
+      ? args['older-than-minutes']
+      : String(DEC04_TEMP_FILE_MAX_AGE_MINUTES),
+  );
   const purgeRetired = args['purge-retired'] === true;
   const now = new Date().toISOString();
   if (apply && (profileId === null || !/^[0-9a-f-]{36}$/i.test(profileId))) {

@@ -23,6 +23,8 @@ export const AUTH_SESSION_OPERATIONS: ReadonlySet<Operation> = new Set<Operation
   'auth.signIn',
   'auth.signUp',
   'auth.signOut',
+  'auth.requestRecovery',
+  'auth.completeRecovery',
 ]);
 
 export function attachAuthSessionPorts(base: Ports, session: SupabaseAuthSession): Ports {
@@ -54,6 +56,16 @@ export function attachAuthSessionPorts(base: Ports, session: SupabaseAuthSession
         }
         case 'auth.signOut':
           return (await session.signOut()) as Result<never>;
+        case 'auth.requestRecovery': {
+          const values = input as { email?: unknown } | undefined;
+          if (typeof values?.email !== 'string') return failure('INVALID_INPUT');
+          return (await session.requestRecovery(values.email)) as Result<never>;
+        }
+        case 'auth.completeRecovery': {
+          const values = input as { password?: unknown } | undefined;
+          if (typeof values?.password !== 'string') return failure('INVALID_INPUT');
+          return (await session.completeRecovery(values.password)) as Result<never>;
+        }
         default:
           return base.invoke(operation, input, context);
       }

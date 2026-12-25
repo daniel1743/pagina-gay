@@ -601,11 +601,11 @@ describe('C/F. cableado y límites', () => {
     expect(h.calls).toHaveLength(0);
   });
 
-  it('las operaciones de recuperación siguen delegadas a la base (BACKEND_NOT_READY)', async () => {
-    const h = harness(PROD_ENV, route({}));
+  it('las operaciones de recuperación siguen fail-closed cuando el adaptador no está configurado', async () => {
+    const h = harness({}, route({}));
     const ports = attachAuthSessionPorts(createUnavailablePorts(), h.session);
     for (const op of ['auth.requestRecovery', 'auth.completeRecovery'] as const) {
-      const result = await ports.invoke(op, { email: 'a@b.c' } as never, { scopeRevision: 'scope-0' });
+      const result = await ports.invoke(op, { email: 'a@b.c', password: 'password123' } as never, { scopeRevision: 'scope-0' });
       expect(result.ok).toBe(false);
       if (!result.ok) expect(result.code).toBe('BACKEND_NOT_READY');
     }

@@ -4,6 +4,7 @@ import { sessionDestination } from '@/v2/presentation-rules';
 import { EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserRoundIcon } from 'lucide-react';
 import type { Failure } from '@/contracts/models';
 import { ports, useApp } from '@/v2/runtime';
+import { parseRecoveryRedirectParams, type RecoveryLinkError } from '@/v2/auth/supabase-auth-session';
 import { Input } from './ui/Input';
 import { OperationalButton } from './ui/OperationalButton';
 import { IconButton } from './ui/IconButton';
@@ -219,6 +220,32 @@ export function RegisterForm() {
   );
 }
 
+function RecoveryFailureAlert({ f, mode }: { f: Failure; mode: 'request' | 'complete' }) {
+  if (f.code === 'BACKEND_NOT_READY') return <FailureAlert f={f} />;
+  if (f.code === 'RATE_LIMITED') {
+    return <FormAlert tone="error" title="Demasiados intentos">Espera unos minutos antes de volver a intentarlo.</FormAlert>;
+  }
+  if (f.code === 'SERVICE_ERROR') {
+    return <FormAlert tone="error" title="No pudimos conectar con el servicio">Inténtalo de nuevo en un momento.</FormAlert>;
+  }
+  if (mode === 'complete' && f.code === 'AUTH_REQUIRED') {
+    return (
+      <FormAlert tone="error" title="El enlace de recuperación venció o no es válido.">
+        Solicita un enlace nuevo para restablecer tu contraseña.{' '}
+        <Link to="/recuperar" className="font-semibold text-brand hover:underline">Solicitar nuevo enlace</Link>
+      </FormAlert>
+    );
+  }
+  if (mode === 'complete' && f.code === 'INVALID_INPUT') {
+    return (
+      <FormAlert tone="error" title="No pudimos guardar esa contraseña.">
+        Elige una contraseña nueva de al menos 8 caracteres distinta de la anterior.
+      </FormAlert>
+    );
+  }
+  return <FormAlert tone="error" title="No pudimos completar la solicitud.">Revisa los datos e inténtalo de nuevo.</FormAlert>;
+}
+
 export function RecoverForm() {
   const { scopeRevision } = useApp();
   const [email, setEmail] = useState('');
@@ -226,14 +253,15 @@ export function RecoverForm() {
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState<Failure | null>(null);
   const [sent, setSent] = useState(false);
+  const cleanEmail = email.trim().toLowerCase();
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
     setFail(null);
-    if (!EMAIL_RE.test(email)) return;
+    if (!EMAIL_RE.test(cleanEmail)) return;
     setBusy(true);
-    const r = await ports.invoke('auth.requestRecovery', { email }, { scopeRevision });
+    const r = await ports.invoke('auth.requestRecovery', { email: cleanEmail }, { scopeRevision });
     setBusy(false);
     if (r.ok) setSent(true);
     else setFail(r);
@@ -243,11 +271,11 @@ export function RecoverForm() {
     <AuthLayout>
       <AuthTitle title="Recuperar acceso" subtitle="Te enviaremos un enlace para crear una nueva contraseña." />
       {sent ? (
-        <FormAlert tone="success" title="Si el correo existe, recibirás un enlace">Revisa también tu carpeta de spam.</FormAlert>
+        <FormAlert tone="success" title="Si el correo existe, recibirás un enlace">Revisa también tu carpeta de spam. El enlace tiene una validez limitada.</FormAlert>
       ) : (
         <form onSubmit={submit} noValidate className="space-y-4">
-          {fail && <FailureAlert f={fail} />}
-          <Input label="Correo" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={touched && !EMAIL_RE.test(email) ? 'Escribe un correo válido' : undefined} leftIcon={<MailIcon className="h-4 w-4" />} />
+          {fail && <RecoveryFailureAlert f={fail} mode="request" />}
+          <Input label="Correo" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={touched && !EMAIL_RE.test(cleanEmail) ? 'Escribe un correo válido.' : undefined} leftIcon={<MailIcon className="h-4 w-4" />} />
           <OperationalButton operation="auth.requestRecovery" type="submit" fullWidth size="lg" loading={busy}>Enviar enlace</OperationalButton>
         </form>
       )}
@@ -264,6 +292,20 @@ export function ResetForm() {
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState<Failure | null>(null);
   const [done, setDone] = useState(false);
+  const [linkError, setLinkError] = useState<RecoveryLinkError | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const parsed = parseRecoveryRedirectParams(window.location.hash, window.location.search);
+    if (parsed.linkError !== null) {
+      setLinkError(parsed.linkError);
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch {
+        // No bloquear el aviso si replaceState no está disponible.
+      }
+    }
+  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -281,15 +323,29 @@ export function ResetForm() {
     <AuthLayout>
       <AuthTitle title="Nueva contraseña" subtitle="Elige una contraseña segura de al menos 8 caracteres." />
       {done ? (
-        <FormAlert tone="success" title="Contraseña actualizada">Ya puedes <Link to="/entrar" className="font-semibold underline">entrar</Link>.</FormAlert>
+        <div className="space-y-4">
+          <FormAlert tone="success" title="Contraseña actualizada">Ya puedes iniciar sesión con tu nueva contraseña.</FormAlert>
+          <Link to="/entrar" className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-base font-semibold text-white hover:bg-brand-strong">Entrar</Link>
+        </div>
+      ) : linkError !== null ? (
+        <div className="space-y-4">
+          <FormAlert
+            tone="error"
+            title={linkError === 'expired' ? 'El enlace de recuperación venció.' : 'El enlace de recuperación no es válido.'}
+          >
+            Por seguridad, los enlaces de recuperación caducan o sirven una sola vez. Solicita uno nuevo para continuar.
+          </FormAlert>
+          <Link to="/recuperar" className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-base font-semibold text-white hover:bg-brand-strong">Solicitar nuevo enlace</Link>
+        </div>
       ) : (
         <form onSubmit={submit} noValidate className="space-y-4">
-          {fail && <FailureAlert f={fail} />}
-          <PasswordField label="Nueva contraseña" autoComplete="new-password" value={password} onChange={setPassword} error={touched && password.length < 8 ? 'Al menos 8 caracteres' : undefined} />
-          <PasswordField label="Repite la contraseña" autoComplete="new-password" value={again} onChange={setAgain} error={touched && again !== password ? 'Las contraseñas no coinciden' : undefined} />
+          {fail && <RecoveryFailureAlert f={fail} mode="complete" />}
+          <PasswordField label="Nueva contraseña" autoComplete="new-password" value={password} onChange={setPassword} error={touched && password.length < 8 ? 'Al menos 8 caracteres.' : undefined} />
+          <PasswordField label="Repite la contraseña" autoComplete="new-password" value={again} onChange={setAgain} error={touched && again !== password ? 'Las contraseñas no coinciden.' : undefined} />
           <OperationalButton operation="auth.completeRecovery" type="submit" fullWidth size="lg" loading={busy}>Guardar contraseña</OperationalButton>
         </form>
       )}
+      <p className="mt-6 text-center text-sm"><Link to="/entrar" className="font-semibold text-brand hover:underline">Volver a entrar</Link></p>
     </AuthLayout>
   );
 }

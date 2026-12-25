@@ -23,6 +23,9 @@ import {
 } from './contract.ts';
 import type { Finding, OrphanScanReport, PhotoObjectRef } from './orphan-scan.ts';
 
+/** Plazo máximo propuesto por DEC-04 para archivos temporales (24 horas). */
+export const DEC04_TEMP_FILE_MAX_AGE_MINUTES = 24 * 60;
+
 export type MaintenanceAction =
   | {
       readonly kind: 'mark_failed';
@@ -81,6 +84,13 @@ export function planPhotoMaintenance(
   const skipped: { what: string; why: string }[] = [];
 
   const livePaths = new Set<string>();
+  const isClaimedByOtherLiveVersion = (path: string, excludeVersionId: string): boolean =>
+    versions.some(
+      (candidate) =>
+        candidate.id !== excludeVersionId &&
+        (candidate.state === 'pending_upload' || candidate.state === 'processing' || candidate.state === 'ready') &&
+        (candidate.original_path === path || candidate.blurred_path === path),
+    );
   for (const row of versions) {
     if (row.state !== 'pending_upload' && row.state !== 'processing' && row.state !== 'ready') continue;
     livePaths.add(row.original_path);
@@ -132,10 +142,12 @@ export function planPhotoMaintenance(
     if (age === null || age < olderThanMinutes) continue;
     if (row.state === 'pending_upload') {
       planFail(row.id, 'upload_expired', `pending_upload de ${Math.round(age)} min`);
-      // La fila deja de estar viva al marcarse `failed`; el worker aplica los
-      // `mark_failed` ANTES de los borrados, así que retirarla de las rutas
-      // vivas aquí refleja el estado posterior a la acción, no el actual.
-      livePaths.delete(row.original_path);
+      // La fila deja de estar viva al marcarse `failed`; sólo se libera la ruta
+      // si ninguna otra versión viva la referencia (DEC-04: verificar referencias
+      // antes de purgar y excluir originales activos).
+      if (!isClaimedByOtherLiveVersion(row.original_path, row.id)) {
+        livePaths.delete(row.original_path);
+      }
       planDelete(PHOTO_ORIGINAL_BUCKET, row.original_path, 'original de una subida caducada');
     } else {
       planFail(row.id, 'processing_timeout', `processing de ${Math.round(age)} min`);
@@ -166,7 +178,16 @@ export function planPhotoMaintenance(
       case 'retired_with_objects':
         if (options.purgeRetired === true) {
           const row = versions.find((v) => v.id === finding.versionId);
-          if (row !== undefined) planDelete(PHOTO_ORIGINAL_BUCKET, row.original_path, 'objeto de versión retired (purga autorizada)');
+          if (row !== undefined) {
+            planDelete(PHOTO_ORIGINAL_BUCKET, row.original_path, 'original de versión retired sustituida (DEC-04)');
+            if (row.blurred_path !== null) {
+              planDelete(PHOTO_BLURRED_BUCKET, row.blurred_path, 'derivado de versión retired sustituida (DEC-04)');
+            }
+            const derived = derivativePathFor(row);
+            if (derived.ok && derived.path !== row.blurred_path) {
+              planDelete(PHOTO_BLURRED_BUCKET, derived.path, 'derivado canónico de versión retired sustituida (DEC-04)');
+            }
+          }
         } else {
           skipped.push({ what: `version ${finding.versionId}`, why: 'retired sin regla de purga' });
         }

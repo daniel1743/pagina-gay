@@ -31,10 +31,10 @@
  *      cerrado, se declara desconocido (`SERVICE_ERROR` retryable).
  *
  * Las operaciones de recuperación (`auth.requestRecovery`,
- * `auth.completeRecovery`) NO se implementan aquí: el manifiesto del contrato
- * declara `callbackAllowlistConfigured: false`, así que el enlace de correo no
- * tiene URL de retorno autorizada. Implementarlas sin eso sería un flujo que
- * promete un enlace que no funciona.
+ * `auth.completeRecovery`) viven aquí POR DEBAJO de `gatePorts`: el manifiesto
+ * del contrato sigue declarando `callbackAllowlistConfigured: false` y
+ * `capabilities.json` las mantiene fail-closed hasta certificar SMTP y la
+ * allowlist de retorno en Supabase.
  */
 import type { AuthSession, Confirmed, Failure, OnboardingState, Result } from '@/contracts/models';
 import { failure } from '@/contracts/runtime';
@@ -93,7 +93,39 @@ export type SupabaseAuthSessionOptions = Readonly<{
    * `AUTH_REQUIRED` sí se propaga.
    */
   bootstrapProfile?: (accessToken: string) => Promise<Result<Confirmed>>;
+  /** URL de retorno opcional para `POST /auth/v1/recover` (por defecto `<origin>/restablecer`). */
+  recoveryRedirectTo?: string | undefined;
 }>;
+
+export type RecoveryLinkError = 'expired' | 'invalid';
+
+export type RecoveryRedirectState = Readonly<{
+  isRecovery: boolean;
+  linkError: RecoveryLinkError | null;
+}>;
+
+/**
+ * Inspecciona el hash o query de retorno de GoTrue para detectar si corresponde
+ * a una recuperación de contraseña o a un enlace vencido/inválido (`otp_expired`,
+ * `access_denied`, `?recovery_error=...`). Función pura; no expone tokens.
+ */
+export function parseRecoveryRedirectParams(hash: string, search: string): RecoveryRedirectState {
+  const hashParams = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
+  const queryParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+  const type = (hashParams.get('type') ?? queryParams.get('type') ?? '').toLowerCase();
+  const explicit = (queryParams.get('recovery_error') ?? '').toLowerCase();
+  const errorCode = (hashParams.get('error_code') ?? queryParams.get('error_code') ?? '').toLowerCase();
+  const error = (hashParams.get('error') ?? queryParams.get('error') ?? '').toLowerCase();
+  const description = (hashParams.get('error_description') ?? queryParams.get('error_description') ?? '').toLowerCase();
+
+  if (explicit === 'expired' || errorCode === 'otp_expired' || description.includes('expired')) {
+    return { isRecovery: true, linkError: 'expired' };
+  }
+  if (explicit === 'invalid' || error.length > 0 || errorCode.length > 0) {
+    return { isRecovery: type === 'recovery' || explicit === 'invalid', linkError: 'invalid' };
+  }
+  return { isRecovery: type === 'recovery', linkError: null };
+}
 
 export type SupabaseAuthSession = Readonly<{
   /** `true` sólo si `runtime-environment-v1` resolvió URL y clave anon válidas. */
@@ -107,6 +139,8 @@ export type SupabaseAuthSession = Readonly<{
   signIn(email: string, password: string): Promise<Result<AuthSession>>;
   signUp(email: string, password: string, displayName: string): Promise<Result<{ confirmationRequired: boolean }>>;
   signOut(): Promise<Result<Confirmed>>;
+  requestRecovery(email: string): Promise<Result<Confirmed>>;
+  completeRecovery(password: string): Promise<Result<Confirmed>>;
   subscribe(listener: AuthListener): () => void;
 }>;
 
@@ -594,6 +628,68 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     return failure('SERVICE_ERROR', true);
   }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function defaultRecoveryRedirectTo(explicit: string | undefined): string | undefined {
+  if (typeof explicit === 'string' && explicit.length > 0) return explicit;
+  if (typeof window === 'undefined') return undefined;
+  const origin = window.location?.origin;
+  if (typeof origin === 'string' && /^https?:\/\//i.test(origin)) {
+    return `${origin.replace(/\/+$/, '')}/restablecer`;
+  }
+  return undefined;
+}
+
+  async function requestRecovery(email: string): Promise<Result<Confirmed>> {
+    if (!configured) return failure('BACKEND_NOT_READY');
+    const cleanEmail = email.trim().toLowerCase();
+    if (!EMAIL_RE.test(cleanEmail)) return failure('INVALID_INPUT');
+    const redirectTo = defaultRecoveryRedirectTo(options.recoveryRedirectTo);
+    const outcome = await request('/auth/v1/recover', {
+      method: 'POST',
+      body: redirectTo ? { email: cleanEmail, redirect_to: redirectTo } : { email: cleanEmail },
+    });
+    if (outcome === null) return failure('SERVICE_ERROR', true);
+    if (outcome.ok) return { ok: true, data: { confirmed: true } };
+    const code = errorCodeOf(outcome.body);
+    if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || outcome.status === 429) {
+      return failure('RATE_LIMITED', true);
+    }
+    // Anti-enumeración: un correo inexistente nunca debe revelar su ausencia.
+    if (outcome.status === 404 || code === 'user_not_found') {
+      return { ok: true, data: { confirmed: true } };
+    }
+    if (outcome.status >= 500) return failure('SERVICE_ERROR', true);
+    return failure('INVALID_INPUT');
+  }
+
+  async function completeRecovery(password: string): Promise<Result<Confirmed>> {
+    if (!configured) return failure('BACKEND_NOT_READY');
+    if (password.length < 8) return failure('INVALID_INPUT');
+    if (phase === 'idle' || phase === 'loading') await ensureRestored();
+    if (phase !== 'signed_in' || accessToken === null) return failure('AUTH_REQUIRED');
+    const gen = generation;
+    const outcome = await request('/auth/v1/user', {
+      method: 'PUT',
+      bearer: accessToken,
+      body: { password },
+    });
+    if (gen !== generation) return failure('SESSION_CHANGED');
+    if (outcome === null) return failure('SERVICE_ERROR', true);
+    if (!outcome.ok) {
+      const code = errorCodeOf(outcome.body);
+      if (outcome.status === 401 || outcome.status === 403 || code === 'otp_expired' || code === 'session_not_found') {
+        clearSession('SESSION_EXPIRED');
+        return failure('AUTH_REQUIRED');
+      }
+      return mapAuthFailure(outcome.status, outcome.body);
+    }
+    // Cierra la sesión temporal de recuperación para exigir login real con la
+    // nueva contraseña en `/entrar`.
+    clearSession('SIGNED_OUT');
+    return { ok: true, data: { confirmed: true } };
+  }
+
   return {
     configured,
     target: resolution.ok ? resolution.target : null,
@@ -603,6 +699,8 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     signIn,
     signUp,
     signOut,
+    requestRecovery,
+    completeRecovery,
     subscribe(listener) {
       listeners.add(listener);
       return () => {

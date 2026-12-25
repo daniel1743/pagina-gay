@@ -12,39 +12,179 @@ import { unreadCount } from './NotificationFeed';
 /**
  * Educación de permiso de notificaciones. NUNCA solicita el permiso nativo al
  * cargar: sólo tras la acción explícita "Activar notificaciones".
- * No hay backend push, VAPID ni service worker: la entrega real es trabajo de
- * ingeniería post-SIG, y la UI lo declara honestamente.
+ * No hay backend push, VAPID ni service worker certificado todavía: la entrega
+ * real es trabajo post-certificación y la UI lo declara honestamente sin
+ * mostrar falsos éxitos ni quedar en carga infinita.
  */
 export type NotificationPermissionState = 'unsupported' | 'default' | 'granted' | 'denied';
+export type NotificationRequestOutcome =
+  | 'granted'
+  | 'denied'
+  | 'dismissed'
+  | 'timeout'
+  | 'unsupported'
+  | 'unauthenticated'
+  | 'error';
+
+export const NOTIFICATION_PERMISSION_TIMEOUT_MS = 10_000;
 
 export function readPermission(): NotificationPermissionState {
-  if (typeof window === 'undefined' || !('Notification' in window) || !window.Notification) return 'unsupported';
-  return Notification.permission as NotificationPermissionState;
+  if (typeof window === 'undefined') return 'unsupported';
+  if (window.isSecureContext === false) return 'unsupported';
+  if (!('Notification' in window) || !window.Notification) return 'unsupported';
+  const perm = window.Notification.permission;
+  if (perm === 'granted' || perm === 'denied' || perm === 'default') return perm;
+  return 'unsupported';
 }
 
-export function useNotificationPermission() {
+function invokeNativePermissionRequest(): Promise<NotificationPermissionState> {
+  if (typeof window === 'undefined' || !window.Notification || typeof window.Notification.requestPermission !== 'function') {
+    return Promise.resolve('unsupported');
+  }
+  return new Promise<NotificationPermissionState>((resolve, reject) => {
+    let settled = false;
+    const finish = (value: unknown) => {
+      if (settled) return;
+      settled = true;
+      if (value === 'granted' || value === 'denied' || value === 'default') {
+        resolve(value);
+      } else {
+        resolve(readPermission());
+      }
+    };
+    try {
+      const maybePromise = window.Notification.requestPermission((cbResult) => finish(cbResult));
+      if (maybePromise && typeof (maybePromise as Promise<unknown>).then === 'function') {
+        (maybePromise as Promise<unknown>).then(finish, (err) => {
+          if (!settled) {
+            settled = true;
+            reject(err);
+          }
+        });
+      }
+    } catch (err) {
+      if (!settled) {
+        settled = true;
+        reject(err);
+      }
+    }
+  });
+}
+
+export function feedbackMessageForOutcome(outcome: NotificationRequestOutcome | null): string | null {
+  switch (outcome) {
+    case 'dismissed':
+      return 'No se concedió el permiso todavía. Puedes volver a intentarlo o elegir «Ahora no».';
+    case 'timeout':
+      return 'El navegador no respondió a tiempo. Revisa el icono de notificaciones en la barra de direcciones o inténtalo de nuevo.';
+    case 'error':
+      return 'No pudimos completar la solicitud en este navegador. Inténtalo de nuevo en un momento.';
+    case 'unauthenticated':
+      return 'Inicia sesión con tu cuenta para gestionar tus notificaciones.';
+    default:
+      return null;
+  }
+}
+
+export function useNotificationPermission(options: { timeoutMs?: number; requireSession?: boolean } = {}) {
+  const timeoutMs = options.timeoutMs ?? NOTIFICATION_PERMISSION_TIMEOUT_MS;
   const [state, setState] = useState<NotificationPermissionState>(() => readPermission());
   const [requesting, setRequesting] = useState(false);
-  useEffect(() => { setState(readPermission()); }, []);
-  const request = useCallback(async () => {
-    if (readPermission() !== 'default') return readPermission();
-    setRequesting(true);
-    try {
-      const result = (await Notification.requestPermission()) as NotificationPermissionState;
-      setState(result);
-      return result;
-    } catch {
-      setState('unsupported');
-      return 'unsupported' as const;
-    } finally {
-      setRequesting(false);
-    }
+  const [lastOutcome, setLastOutcome] = useState<NotificationRequestOutcome | null>(null);
+  const inFlightRef = useRef(false);
+  const mountedRef = useRef(true);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    setState(readPermission());
+    return () => {
+      mountedRef.current = false;
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
   }, []);
-  return { state, requesting, request };
+
+  const request = useCallback(async (hasActiveSession = true): Promise<NotificationRequestOutcome> => {
+    if (inFlightRef.current) return lastOutcome ?? 'dismissed';
+
+    if (options.requireSession && !hasActiveSession) {
+      setLastOutcome('unauthenticated');
+      return 'unauthenticated';
+    }
+
+    const current = readPermission();
+    if (current !== 'default') {
+      setState(current);
+      const mapped: NotificationRequestOutcome = current === 'granted' ? 'granted' : current === 'denied' ? 'denied' : 'unsupported';
+      setLastOutcome(mapped);
+      return mapped;
+    }
+
+    inFlightRef.current = true;
+    setRequesting(true);
+    setLastOutcome(null);
+
+    try {
+      const result = await new Promise<NotificationPermissionState | 'timeout'>((resolve, reject) => {
+        timerRef.current = setTimeout(() => {
+          timerRef.current = null;
+          resolve('timeout');
+        }, timeoutMs);
+
+        invokeNativePermissionRequest().then(
+          (res) => {
+            if (timerRef.current !== null) {
+              clearTimeout(timerRef.current);
+              timerRef.current = null;
+            }
+            resolve(res);
+          },
+          (err) => {
+            if (timerRef.current !== null) {
+              clearTimeout(timerRef.current);
+              timerRef.current = null;
+            }
+            reject(err);
+          },
+        );
+      });
+
+      if (!mountedRef.current) return 'dismissed';
+
+      if (result === 'timeout') {
+        const refreshed = readPermission();
+        setState(refreshed);
+        const outcome: NotificationRequestOutcome = refreshed === 'granted' ? 'granted' : refreshed === 'denied' ? 'denied' : 'timeout';
+        setLastOutcome(outcome);
+        return outcome;
+      }
+
+      setState(result);
+      const outcome: NotificationRequestOutcome =
+        result === 'granted' ? 'granted' : result === 'denied' ? 'denied' : result === 'unsupported' ? 'unsupported' : 'dismissed';
+      setLastOutcome(outcome);
+      return outcome;
+    } catch {
+      if (!mountedRef.current) return 'error';
+      const refreshed = readPermission();
+      setState(refreshed);
+      const outcome: NotificationRequestOutcome = refreshed === 'unsupported' ? 'unsupported' : 'error';
+      setLastOutcome(outcome);
+      return outcome;
+    } finally {
+      inFlightRef.current = false;
+      if (mountedRef.current) setRequesting(false);
+    }
+  }, [lastOutcome, options.requireSession, timeoutMs]);
+
+  return { state, requesting, lastOutcome, feedback: feedbackMessageForOutcome(lastOutcome), request };
 }
 
-export function NotificationOptIn() {
-  const { state, requesting, request } = useNotificationPermission();
+export function NotificationOptIn({ timeoutMs }: { timeoutMs?: number } = {}) {
+  const { state, requesting, feedback, request } = useNotificationPermission({ timeoutMs });
   const [dismissed, setDismissed] = useState(false);
 
   if (state === 'granted') {
@@ -88,6 +228,11 @@ export function NotificationOptIn() {
           <p className="mt-0.5 text-[13px] text-fg-muted">
             Activa las notificaciones para saber cuando alguien te escribe, responde a tu actividad o quiere ponerse en contacto contigo.
           </p>
+          {feedback && (
+            <p role="alert" className="mt-2 text-[12.5px] font-medium text-warning-strong">
+              {feedback}
+            </p>
+          )}
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -111,8 +256,17 @@ function promptDismissedThisSession(): boolean {
  * sólo tras el click explícito "Activar notificaciones". "Ahora no" lo oculta
  * durante el resto de la sesión sin tocar la autoridad del permiso.
  */
-export function GlobalNotificationPrompt() {
-  const { state, requesting, request } = useNotificationPermission();
+export function GlobalNotificationPrompt({
+  timeoutMs,
+  hasSession = true,
+}: {
+  timeoutMs?: number;
+  hasSession?: boolean;
+} = {}) {
+  const { state, requesting, feedback, request } = useNotificationPermission({
+    timeoutMs,
+    requireSession: true,
+  });
   const [dismissed, setDismissed] = useState(() => promptDismissedThisSession());
   const boxRef = useRef<HTMLDivElement>(null);
   const shown = !dismissed && state === 'default';
@@ -159,11 +313,16 @@ export function GlobalNotificationPrompt() {
           <p className="mt-0.5 text-[13px] text-fg-muted">
             Activa las notificaciones para saber cuando alguien te escribe, responde a tu actividad o quiere ponerse en contacto contigo.
           </p>
+          {feedback && (
+            <p role="alert" className="mt-2 text-[12.5px] font-medium text-warning-strong">
+              {feedback}
+            </p>
+          )}
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Button size="sm" loading={requesting} onClick={() => { void request(); }}>Activar notificaciones</Button>
-        <Button size="sm" variant="ghost" onClick={dismiss}>Ahora no</Button>
+        <Button size="sm" className="min-h-11" loading={requesting} onClick={() => { void request(hasSession); }}>Activar notificaciones</Button>
+        <Button size="sm" className="min-h-11" variant="ghost" onClick={dismiss}>Ahora no</Button>
       </div>
     </div>
   );
@@ -212,7 +371,7 @@ export function UnreadBadge({ unread }: { unread: number | null }) {
 
 /** Panel de Ajustes: estado real del permiso + categorías canónicas (sin preferencias falsas). */
 export function NotificationSettings() {
-  const { state, requesting, request } = useNotificationPermission();
+  const { state, requesting, feedback, request } = useNotificationPermission();
   /**
    * `notificationPreferences.read` está `NOT_IMPLEMENTED_YET` (`available: false`)
    * en el manifiesto. El panel deriva de ahí la honestidad del texto y **no**
@@ -234,8 +393,13 @@ export function NotificationSettings() {
                 ? 'No admitidas en este navegador.'
                 : 'Pendientes de activación.'}
         </p>
+        {feedback && (
+          <p role="alert" className="mt-2 text-[12.5px] font-medium text-warning-strong">
+            {feedback}
+          </p>
+        )}
         {state === 'default' && (
-          <Button size="sm" variant="secondary" className="mt-3" loading={requesting} onClick={() => { void request(); }}>
+          <Button size="sm" variant="secondary" className="mt-3 min-h-11" loading={requesting} onClick={() => { void request(); }}>
             Activar notificaciones
           </Button>
         )}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planPhotoMaintenance } from '@/server/photo/derivative/maintenance';
+import { DEC04_TEMP_FILE_MAX_AGE_MINUTES, planPhotoMaintenance } from '@/server/photo/derivative/maintenance';
 import { scanPhotoOrphans, type PhotoObjectRef } from '@/server/photo/derivative/orphan-scan';
 import type { PhotoVersionRow } from '@/server/photo/derivative/contract';
 
@@ -94,7 +94,76 @@ describe('mantenimiento de foto — planificador puro', () => {
     const authorized = planPhotoMaintenance(report, versions, objects, {
       profileId: OWNER, olderThanMinutes: 0, now: NOW, purgeRetired: true,
     });
-    expect(authorized.actions.filter((a) => a.kind === 'delete_object')).toHaveLength(1);
+    const deletes = authorized.actions.filter((a) => a.kind === 'delete_object');
+    expect(deletes).toHaveLength(2);
+    expect(deletes).toContainEqual(expect.objectContaining({ bucket: 'profile-original', path: retired.original_path }));
+    expect(deletes).toContainEqual(expect.objectContaining({ bucket: 'profile-blurred', path: retired.blurred_path }));
+  });
+
+  it('DEC-04: al sustituir foto, purga original y derivado retired pero jamás toca el original activo ready', () => {
+    const retiredFolder = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const activeFolder = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const retired = row({
+      id: '44444444-4444-4444-8444-444444444444',
+      state: 'retired',
+      version_no: 1,
+      original_path: `${OWNER}/${retiredFolder}/original.jpg`,
+      blurred_path: `${OWNER}/${retiredFolder}/blurred.webp`,
+    });
+    const active = row({
+      id: '55555555-5555-4555-8555-555555555555',
+      state: 'ready',
+      version_no: 2,
+      original_path: `${OWNER}/${activeFolder}/original.jpg`,
+      blurred_path: `${OWNER}/${activeFolder}/blurred.webp`,
+    });
+    const versions = [retired, active];
+    const objects = [
+      object('profile-original', retired.original_path),
+      object('profile-blurred', retired.blurred_path!),
+      object('profile-original', active.original_path),
+      object('profile-blurred', active.blurred_path!),
+    ];
+
+    const plan = planPhotoMaintenance(reportFor(versions, objects), versions, objects, {
+      profileId: OWNER, olderThanMinutes: 0, now: NOW, purgeRetired: true,
+    });
+    const deletes = plan.actions.filter((a) => a.kind === 'delete_object');
+    expect(deletes).toHaveLength(2);
+    expect(deletes.every((d) => d.path.includes(retiredFolder))).toBe(true);
+    expect(deletes.some((d) => d.path.includes(activeFolder))).toBe(false);
+  });
+
+  it('DEC-04: pending_upload caducado no purga un original si otra versión viva lo referencia', () => {
+    const sharedPath = `${OWNER}/${FOLDER}/original.jpg`;
+    const expiredPending = row({
+      id: '66666666-6666-4666-8666-666666666666',
+      state: 'pending_upload',
+      original_path: sharedPath,
+    });
+    const activeReady = row({
+      id: '77777777-7777-4777-8777-777777777777',
+      state: 'ready',
+      version_no: 2,
+      original_path: sharedPath,
+      blurred_path: `${OWNER}/${FOLDER}/blurred.webp`,
+    });
+    const versions = [expiredPending, activeReady];
+    const objects = [
+      object('profile-original', sharedPath),
+      object('profile-blurred', activeReady.blurred_path!),
+    ];
+
+    const plan = planPhotoMaintenance(reportFor(versions, objects), versions, objects, {
+      profileId: OWNER, olderThanMinutes: 15, now: NOW,
+    });
+    expect(plan.actions).toContainEqual(expect.objectContaining({ kind: 'mark_failed', versionId: expiredPending.id, reason: 'upload_expired' }));
+    expect(plan.actions.filter((a) => a.kind === 'delete_object')).toHaveLength(0);
+    expect(plan.skipped.some((s) => s.why.includes('versión viva'))).toBe(true);
+  });
+
+  it('DEC-04: el plazo por defecto para archivos temporales es de 24 horas (1440 min)', () => {
+    expect(DEC04_TEMP_FILE_MAX_AGE_MINUTES).toBe(1440);
   });
 
   it('no actúa sobre un objeto que todavía no supera el umbral', () => {
