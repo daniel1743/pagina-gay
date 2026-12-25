@@ -1,0 +1,70 @@
+{
+  "_template": true,
+  "_note": "TEMPLATE ONLY. This file is NOT a certificate and MUST NOT be supplied to the Production executor. Replace every null with evidence produced by the owning gate, then re-run the local validators. Do not add tokens, JWTs, passwords, API keys, or any credential material to this file.",
+  "authorization_type": "PRODUCTION_DEPENDENCY_CERTIFICATE_SET",
+  "gate": "V2_PRINCIPAL500_PRODUCTION_IMPORT_PREPARATION_R1",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "credential_material": "NONE",
+  "dependencies": [
+    {
+      "name": "PRODUCTION_SCHEMA_CERTIFIED",
+      "status": "TEMPLATE_NOT_CERTIFIED",
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "certified_at": null,
+      "expires_at": null,
+      "evidence_sha256": null,
+      "owner": "MORADO",
+      "required_status": "CERTIFIED"
+    },
+    {
+      "name": "PRODUCTION_RLS_GRANTS_CERTIFIED",
+      "status": "TEMPLATE_NOT_CERTIFIED",
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "certified_at": null,
+      "expires_at": null,
+      "evidence_sha256": null,
+      "owner": "MORADO",
+      "required_status": "CERTIFIED"
+    },
+    {
+      "name": "PRINCIPAL_PRODUCTION_OPERATIONAL_CERTIFIED",
+      "status": "TEMPLATE_NOT_CERTIFIED",
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "certified_at": null,
+      "expires_at": null,
+      "evidence_sha256": null,
+      "owner": "MORADO",
+      "required_status": "CERTIFIED"
+    },
+    {
+      "name": "MESSAGES_SCHEMA_COMPATIBLE",
+      "status": "TEMPLATE_NOT_CERTIFIED",
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "certified_at": null,
+      "expires_at": null,
+      "evidence_sha256": null,
+      "owner": "MORADO",
+      "required_status": "COMPATIBLE"
+    },
+    {
+      "name": "PRODUCTION_CATALOG_CAPTURED",
+      "status": "TEMPLATE_NOT_CERTIFIED",
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "certified_at": null,
+      "expires_at": null,
+      "evidence_sha256": null,
+      "owner": "MORADO",
+      "required_status": "CAPTURED"
+    },
+    {
+      "name": "OWNER_EXPLICIT_IMPORT_AUTHORIZATION",
+      "status": "TEMPLATE_NOT_CERTIFIED",
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "certified_at": null,
+      "expires_at": null,
+      "evidence_sha256": null,
+      "owner": "OWNER",
+      "required_status": "AUTHORIZED"
+    }
+  ]
+}

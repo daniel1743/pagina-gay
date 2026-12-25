@@ -1,0 +1,183 @@
+{
+  "gate": "V2_QA_MESSAGES_SCHEMA_PRINCIPAL500_RECONCILIATION_R1",
+  "date": "2026-11-03",
+  "agent": "MORADO_AGENTE_2",
+  "target": "lbabocnkvdxjuddbaarn",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "production_contacted": false,
+  "classifications": {
+    "client_id": "CANONICAL_REQUIRED",
+    "is_historical": "R2_VERIFIER_CONTRACT_DRIFT",
+    "edited_at": "CANONICAL_REQUIRED"
+  },
+  "canonical_messages_contract": {
+    "source": [
+      "supabase/migrations/202608270002_chat_private_moderation.sql",
+      "supabase/migrations/202608270040_ch01_legacy_schema_reconciliation.sql",
+      "QA_CHAT_OPIN_MIGRATION_FOUNDATION_R1_APPLY.sql"
+    ],
+    "expected_columns": 19,
+    "expected_column_list": [
+      "id",
+      "room_id",
+      "author_id",
+      "content",
+      "message_type",
+      "client_id",
+      "media_path",
+      "media_bucket",
+      "media_mime",
+      "media_size",
+      "created_at",
+      "edited_at",
+      "deleted_at",
+      "historical_author",
+      "legacy_source",
+      "legacy_message_id",
+      "reply_to_id",
+      "import_batch",
+      "imported_at"
+    ],
+    "is_historical_in_messages": false
+  },
+  "qa_schema_drift_confirmed": true,
+  "drift_columns": ["client_id", "edited_at"],
+  "verifier_contract_drift": {
+    "confirmed": true,
+    "column": "is_historical",
+    "table": "messages",
+    "owner": "CIAN",
+    "source": "preserved/v2-principal500-qa-import-final-runbook-r2-20261103/QA_POST_IMPORT_VERIFIER.md:69",
+    "action": "DO_NOT_ADD_COLUMN; CIAN corrects its verifier in a separate gate",
+    "resolved_by_this_gate": false
+  },
+  "pre_snapshot": {
+    "messages_columns": 17,
+    "messages_total": 0,
+    "principal_messages": 0,
+    "profiles": 36,
+    "opin_posts": 0,
+    "opin_comments": 0,
+    "import_ledger": 0,
+    "column_probes": {
+      "client_id": "HTTP_400_42703",
+      "edited_at": "HTTP_400_42703",
+      "is_historical": "HTTP_400_42703"
+    }
+  },
+  "schema_repair": {
+    "required": true,
+    "executed": true,
+    "executed_by": "OWNER",
+    "channel": "QA_SQL_EDITOR",
+    "executions": 1,
+    "owner_raw_output": "Éxito. No se devolvió ninguna fila.",
+    "candidate": {
+      "path": "QA_SCHEMA_REPAIR_CANDIDATE.sql",
+      "sha256": "7eee1b0739a2576d05591a6f1ff47abbf00b76f852ad87783f12d29eaff26231",
+      "adds": ["messages.client_id", "messages.edited_at", "messages_client_id_check", "messages_room_author_client_uidx"],
+      "does_not_add": ["messages.is_historical"]
+    },
+    "verifier": {
+      "path": "QA_SCHEMA_REPAIR_VERIFIER.sql",
+      "sha256": "3a3b85408961aa04c1ba6b9eefd259644e8a72aacba3254f77bcfef8dbbbe0f1",
+      "checks_total": 17,
+      "pass": 12,
+      "info": 5,
+      "fail": 0
+    },
+    "rollback": {
+      "path": "QA_SCHEMA_REPAIR_ROLLBACK.sql",
+      "sha256": "65b86ce1a1427bc2f7be9c76d679ffb9c8cf938a30f927fcecdc4289e198efa0",
+      "executed": false
+    }
+  },
+  "verifier_results": {
+    "messages_client_id_column": "PASS",
+    "messages_edited_at_column": "PASS",
+    "messages_is_historical_absent": "PASS",
+    "messages_client_id_check": "PASS",
+    "messages_room_author_client_uidx": "PASS",
+    "foundation_messages_columns": "PASS",
+    "foundation_opin_columns": "PASS",
+    "qa_marker_onboarding_completions": "PASS",
+    "production_marker_auth_identity_links_absent": "PASS",
+    "duplicate_client_keys": "PASS",
+    "messages_total": 0,
+    "messages_principal_total": 0,
+    "profiles_total": 36,
+    "opin_posts_total": 0,
+    "opin_comments_total": 0,
+    "client_id_non_null": 0,
+    "edited_at_non_null": 0
+  },
+  "post_snapshot": {
+    "state": "MEASURED",
+    "messages_columns": 19,
+    "messages_total": 0,
+    "principal_messages": 0,
+    "profiles": 36,
+    "opin_posts": 0,
+    "opin_comments": 0,
+    "column_probes": {
+      "client_id": "HTTP_200",
+      "edited_at": "HTTP_200",
+      "is_historical": "HTTP_400_42703_ABSENT"
+    },
+    "corroboration": "PostgREST read-only; OpenAPI lists 19 columns"
+  },
+  "data_changes": {
+    "data_rows_changed": 0,
+    "principal_messages_changed": 0,
+    "profiles_changed": 0,
+    "opin_changed": 0,
+    "duplicate_client_keys": 0
+  },
+  "frozen_artifacts": {
+    "cian_executor_changed": false,
+    "r2_runbook_changed": false,
+    "adapter_changed": false,
+    "corpus_changed": false,
+    "plan_changed": false
+  },
+  "scope": {
+    "principal500_imported": false,
+    "opin_imported": false,
+    "norms_changed": false,
+    "deploy": false,
+    "push": false,
+    "qa_changed": true,
+    "production_changed": false
+  },
+  "foundation_previous": {
+    "status": "REMOTE_QA_FOUNDATION_CERTIFIED_CLEAN",
+    "invalidated": false,
+    "post_repair_checks": "PASS (4/4 messages, 4/4 opin)"
+  },
+  "named_gaps": [
+    {
+      "code": "QA_MESSAGES_SCHEMA_DRIFT",
+      "column": "client_id",
+      "classification": "CANONICAL_REQUIRED",
+      "action": "ADD_COLUMN_PLUS_CHECK_PLUS_PARTIAL_UNIQUE_INDEX",
+      "status": "RESOLVED"
+    },
+    {
+      "code": "QA_MESSAGES_SCHEMA_DRIFT",
+      "column": "edited_at",
+      "classification": "CANONICAL_REQUIRED",
+      "action": "ADD_COLUMN",
+      "status": "RESOLVED"
+    },
+    {
+      "code": "R2_VERIFIER_CONTRACT_DRIFT",
+      "column": "is_historical",
+      "classification": "VERIFIER_EXPECTATION_OBSOLETE",
+      "action": "DO_NOT_ADD_COLUMN; CIAN_FIX_VERIFIER",
+      "status": "OPEN_OWNED_BY_CIAN"
+    }
+  ],
+  "blocked_by": "NONE",
+  "next_exact_action": "CIAN_RECONCILE_R2_VERIFIER_THEN_RERUN_PRINCIPAL500_QA_IMPORT",
+  "final_verdict": "QA_MESSAGES_SCHEMA_RECONCILED_FOR_PRINCIPAL500"
+}

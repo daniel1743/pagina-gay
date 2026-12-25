@@ -1,0 +1,28 @@
+{
+  "status": "R2_5_STAGE_A_V2_ISOLATED_REHEARSAL_PASS",
+  "cluster": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-4-recert-local-20261023",
+  "postgres": "17.11",
+  "candidate_apply_count": 1,
+  "rollback_count": 1,
+  "fixtures_committed": false,
+  "cluster_stopped": true,
+  "checks": {
+    "profile_city_nullable": true,
+    "profile_visible": true,
+    "bilateral_block": true,
+    "presence_derived_states": true,
+    "forbidden_fields_absent": true,
+    "raw_reads_remain": true,
+    "R2_4_regression_pass": true,
+    "no_fixtures_survive": true
+  },
+  "scripts": [
+    "stagea-v2-bound.sql",
+    "r25a1-city-e2e.sql",
+    "r25a1-active-now.sql",
+    "r25a1-r24-pass.sql",
+    "r25a1-r24-block.sql",
+    "r25a1-r24-message-block.sql",
+    "stagea-v2-rollback-bound.sql"
+  ]
+}

@@ -1,0 +1,725 @@
+{
+    "counts": {
+        "users": 0,
+        "messages": 0,
+        "profiles": 4,
+        "notifications": 0,
+        "messages_with_user_id": 0,
+        "messages_with_author_id": 0
+    },
+    "capture": {
+        "at": "2026-10-22T22:52:23.117902+00:00",
+        "read_only": "on"
+    },
+    "auth_triggers": [
+        {
+            "name": "on_auth_user_created_profile",
+            "table": "auth.users",
+            "function": "public.handle_new_user_profile",
+            "definition": "CREATE TRIGGER on_auth_user_created_profile AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user_profile()",
+            "security_definer": true
+        },
+        {
+            "name": "messages_set_updated_at",
+            "table": "messages",
+            "function": "public.set_updated_at",
+            "definition": "CREATE TRIGGER messages_set_updated_at BEFORE UPDATE ON public.messages FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+            "security_definer": false
+        },
+        {
+            "name": "profiles_protect_system_fields",
+            "table": "profiles",
+            "function": "public.protect_profile_system_fields",
+            "definition": "CREATE TRIGGER profiles_protect_system_fields BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION protect_profile_system_fields()",
+            "security_definer": false
+        },
+        {
+            "name": "profiles_set_updated_at",
+            "table": "profiles",
+            "function": "public.set_updated_at",
+            "definition": "CREATE TRIGGER profiles_set_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION set_updated_at()",
+            "security_definer": false
+        }
+    ],
+    "related_tables": {
+        "messages": {
+            "oid": "17508",
+            "owner": "postgres",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "nullable": false
+                },
+                {
+                    "name": "room_id",
+                    "type": "text",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "user_id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "username",
+                    "type": "text",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "content",
+                    "type": "text",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "type",
+                    "type": "text",
+                    "default": "'text'::text",
+                    "nullable": true
+                },
+                {
+                    "name": "timestamp",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "nullable": true
+                },
+                {
+                    "name": "_unauthenticated",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": true
+                },
+                {
+                    "name": "sender_uid",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "author_id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "client_id",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "username_snapshot",
+                    "type": "text",
+                    "default": "''::text",
+                    "nullable": true
+                },
+                {
+                    "name": "avatar_url_snapshot",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "city_snapshot",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "message_type",
+                    "type": "text",
+                    "default": "'text'::text",
+                    "nullable": true
+                },
+                {
+                    "name": "media",
+                    "type": "jsonb",
+                    "default": "'{}'::jsonb",
+                    "nullable": true
+                },
+                {
+                    "name": "reply_to_id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "status",
+                    "type": "text",
+                    "default": "'sent'::text",
+                    "nullable": true
+                },
+                {
+                    "name": "is_guest",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": true
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp with time zone",
+                    "default": "timezone('utc'::text, now())",
+                    "nullable": true
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp with time zone",
+                    "default": "timezone('utc'::text, now())",
+                    "nullable": true
+                },
+                {
+                    "name": "deleted_at",
+                    "type": "timestamp with time zone",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "edited_at",
+                    "type": "timestamp with time zone",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "media_path",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "media_bucket",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "media_mime",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "media_size",
+                    "type": "integer",
+                    "default": null,
+                    "nullable": true
+                }
+            ],
+            "policies": [
+                {
+                    "name": "Anyone can read messages",
+                    "roles": [
+                        "PUBLIC"
+                    ],
+                    "using": "true",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "Authenticated and anonymous can create messages",
+                    "roles": [
+                        "PUBLIC"
+                    ],
+                    "using": null,
+                    "command": "a",
+                    "permissive": true,
+                    "with_check": "true"
+                },
+                {
+                    "name": "Users can delete own messages",
+                    "roles": [
+                        "PUBLIC"
+                    ],
+                    "using": "(((auth.uid())::text = sender_uid) OR (user_id = auth.uid()))",
+                    "command": "d",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "Users can update own messages",
+                    "roles": [
+                        "PUBLIC"
+                    ],
+                    "using": "(((auth.uid())::text = sender_uid) OR (user_id = auth.uid()))",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "messages_auth_insert",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": null,
+                    "command": "a",
+                    "permissive": true,
+                    "with_check": "(author_id = auth.uid())"
+                },
+                {
+                    "name": "messages_delete_self",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(author_id = auth.uid())",
+                    "command": "d",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "messages_insert_self",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": null,
+                    "command": "a",
+                    "permissive": true,
+                    "with_check": "(author_id = auth.uid())"
+                },
+                {
+                    "name": "messages_own_delete",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(author_id = auth.uid())",
+                    "command": "d",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "messages_own_update",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(author_id = auth.uid())",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": "(author_id = auth.uid())"
+                },
+                {
+                    "name": "messages_public_read",
+                    "roles": [
+                        "anon",
+                        "authenticated"
+                    ],
+                    "using": "((status <> 'deleted'::text) AND (EXISTS ( SELECT 1\n   FROM rooms r\n  WHERE ((r.id = messages.room_id) AND (r.is_active = true)))))",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "messages_select_public",
+                    "roles": [
+                        "anon",
+                        "authenticated"
+                    ],
+                    "using": "(deleted_at IS NULL)",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "messages_update_self",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(author_id = auth.uid())",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": "(author_id = auth.uid())"
+                }
+            ],
+            "force_rls": false,
+            "row_count": null,
+            "rls_enabled": true,
+            "grantees_all_privileges": [
+                "anon",
+                "authenticated",
+                "postgres",
+                "service_role"
+            ]
+        },
+        "profiles": {
+            "oid": "17608",
+            "owner": "postgres",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "username",
+                    "type": "text",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "display_name",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "avatar_url",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "pronouns",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "age_range",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "profile_role",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "city",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "comuna",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "intention",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "availability",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "bio",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "interests",
+                    "type": "text[]",
+                    "default": "'{}'::text[]",
+                    "nullable": false
+                },
+                {
+                    "name": "is_guest",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": false
+                },
+                {
+                    "name": "verified_state",
+                    "type": "text",
+                    "default": "'none'::text",
+                    "nullable": false
+                },
+                {
+                    "name": "is_active",
+                    "type": "boolean",
+                    "default": "true",
+                    "nullable": false
+                },
+                {
+                    "name": "last_seen_at",
+                    "type": "timestamp with time zone",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp with time zone",
+                    "default": "timezone('utc'::text, now())",
+                    "nullable": false
+                },
+                {
+                    "name": "updated_at",
+                    "type": "timestamp with time zone",
+                    "default": "timezone('utc'::text, now())",
+                    "nullable": false
+                },
+                {
+                    "name": "is_premium",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": false
+                },
+                {
+                    "name": "verified",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": false
+                },
+                {
+                    "name": "role",
+                    "type": "text",
+                    "default": "'user'::text",
+                    "nullable": false
+                },
+                {
+                    "name": "profile_visible",
+                    "type": "boolean",
+                    "default": "true",
+                    "nullable": false
+                }
+            ],
+            "policies": [
+                {
+                    "name": "profiles_insert_own",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": null,
+                    "command": "a",
+                    "permissive": true,
+                    "with_check": "(id = auth.uid())"
+                },
+                {
+                    "name": "profiles_public_read",
+                    "roles": [
+                        "anon",
+                        "authenticated"
+                    ],
+                    "using": "(is_active = true)",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "profiles_update_own",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(id = auth.uid())",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": "(id = auth.uid())"
+                }
+            ],
+            "force_rls": false,
+            "row_count": null,
+            "rls_enabled": true,
+            "grantees_all_privileges": [
+                "anon",
+                "authenticated",
+                "postgres",
+                "service_role"
+            ]
+        },
+        "notifications": {
+            "oid": "17529",
+            "owner": "postgres",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "nullable": false
+                },
+                {
+                    "name": "user_id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "title",
+                    "type": "text",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "message",
+                    "type": "text",
+                    "default": null,
+                    "nullable": false
+                },
+                {
+                    "name": "type",
+                    "type": "text",
+                    "default": "'info'::text",
+                    "nullable": true
+                },
+                {
+                    "name": "read",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": true
+                },
+                {
+                    "name": "created_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "nullable": true
+                },
+                {
+                    "name": "actor_id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "notification_type",
+                    "type": "text",
+                    "default": "'system'::text",
+                    "nullable": true
+                },
+                {
+                    "name": "body",
+                    "type": "text",
+                    "default": "''::text",
+                    "nullable": true
+                },
+                {
+                    "name": "resource_type",
+                    "type": "text",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "resource_id",
+                    "type": "uuid",
+                    "default": null,
+                    "nullable": true
+                },
+                {
+                    "name": "is_read",
+                    "type": "boolean",
+                    "default": "false",
+                    "nullable": true
+                }
+            ],
+            "policies": [
+                {
+                    "name": "Users can read own notifications",
+                    "roles": [
+                        "PUBLIC"
+                    ],
+                    "using": "(auth.uid() = user_id)",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "Users can update own notifications",
+                    "roles": [
+                        "PUBLIC"
+                    ],
+                    "using": "(auth.uid() = user_id)",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "notifications_own_delete",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(user_id = auth.uid())",
+                    "command": "d",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "notifications_own_read",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(user_id = auth.uid())",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "notifications_own_update",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(user_id = auth.uid())",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": "(user_id = auth.uid())"
+                },
+                {
+                    "name": "notifications_owner_select",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(user_id = auth.uid())",
+                    "command": "r",
+                    "permissive": true,
+                    "with_check": null
+                },
+                {
+                    "name": "notifications_owner_update",
+                    "roles": [
+                        "authenticated"
+                    ],
+                    "using": "(user_id = auth.uid())",
+                    "command": "w",
+                    "permissive": true,
+                    "with_check": "(user_id = auth.uid())"
+                }
+            ],
+            "force_rls": false,
+            "row_count": null,
+            "rls_enabled": true,
+            "grantees_all_privileges": [
+                "postgres",
+                "service_role"
+            ]
+        }
+    },
+    "identity_canonical_evidence": {
+        "profiles_fk_to_auth": [
+            {
+                "constraint": "profiles_id_fkey",
+                "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            }
+        ],
+        "messages_user_id_type": "uuid",
+        "users_fk_outbound_all": [
+        ],
+        "profiles_fk_outbound_all": [
+            {
+                "target": "auth.users",
+                "constraint": "profiles_id_fkey",
+                "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+            }
+        ],
+        "messages_user_id_nullable": true
+    },
+    "r2_1_notifications_poststate": {
+        "insert_policies": [
+        ],
+        "client_insert_capable_roles": [
+            "postgres",
+            "service_role"
+        ]
+    },
+    "functions_touching_users_any_form": [
+    ]
+}

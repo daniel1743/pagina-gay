@@ -1,0 +1,86 @@
+{
+    "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+    "rows": 3,
+    "helpers": [
+        "r2_1_producer_probe",
+        "r2_1_try_notif",
+        "r2_1_try_producer"
+    ],
+    "policies": [
+        {
+            "cmd": "r",
+            "oid": "16984",
+            "name": "Users can read own notifications",
+            "check": "(auth.uid() = user_id)",
+            "roles": null,
+            "check_with": null
+        },
+        {
+            "cmd": "w",
+            "oid": "16986",
+            "name": "Users can update own notifications",
+            "check": "(auth.uid() = user_id)",
+            "roles": null,
+            "check_with": null
+        },
+        {
+            "cmd": "r",
+            "oid": "17015",
+            "name": "notifications_own_read",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "check_with": null
+        },
+        {
+            "cmd": "w",
+            "oid": "17016",
+            "name": "notifications_own_update",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "check_with": "(user_id = auth.uid())"
+        },
+        {
+            "cmd": "d",
+            "oid": "17017",
+            "name": "notifications_own_delete",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "check_with": null
+        },
+        {
+            "cmd": "r",
+            "oid": "17039",
+            "name": "notifications_owner_select",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "check_with": null
+        },
+        {
+            "cmd": "w",
+            "oid": "17040",
+            "name": "notifications_owner_update",
+            "check": "(user_id = auth.uid())",
+            "roles": [
+                "authenticated"
+            ],
+            "check_with": "(user_id = auth.uid())"
+        },
+        {
+            "cmd": "a",
+            "oid": "17063",
+            "name": "Anyone can create notifications",
+            "check": null,
+            "roles": null,
+            "check_with": "true"
+        }
+    ],
+    "notifications_oid": "16468"
+}

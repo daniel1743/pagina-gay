@@ -1,0 +1,182 @@
+{
+  "actors": [
+    "SENDER",
+    "RECIPIENT",
+    "UNRELATED_AUTHENTICATED",
+    "ANON",
+    "TRUSTED_SERVICE_PATH"
+  ],
+  "operations": {
+    "private_requests": {
+      "SELECT": "REQUIRED_PRODUCT_ACCESS",
+      "INSERT": "SHOULD_BE_RPC_ONLY",
+      "UPDATE_identity_fields": "SHOULD_BE_DENIED",
+      "UPDATE_state": "SHOULD_BE_DENIED",
+      "UPDATE_left_at": "SHOULD_BE_DENIED",
+      "DELETE": "SHOULD_BE_DENIED",
+      "authenticated_acl": "authenticated=arwdDxtm/postgres"
+    },
+    "conversations": {
+      "SELECT": "REQUIRED_PRODUCT_ACCESS",
+      "INSERT": "SHOULD_BE_DENIED",
+      "UPDATE_identity_fields": "SHOULD_BE_DENIED",
+      "UPDATE_state": "SHOULD_BE_DENIED",
+      "UPDATE_left_at": "SHOULD_BE_DENIED",
+      "DELETE": "SHOULD_BE_DENIED",
+      "authenticated_acl": "authenticated=rDxtm/postgres"
+    },
+    "conversation_members": {
+      "SELECT": "REQUIRED_PRODUCT_ACCESS",
+      "INSERT": "SHOULD_BE_DENIED",
+      "UPDATE_identity_fields": "SHOULD_BE_DENIED",
+      "UPDATE_state": "SHOULD_BE_DENIED",
+      "UPDATE_left_at": "SHOULD_BE_DENIED",
+      "DELETE": "SHOULD_BE_DENIED",
+      "authenticated_acl": "authenticated=rDxtm/postgres"
+    },
+    "private_messages": {
+      "SELECT": "REQUIRED_PRODUCT_ACCESS",
+      "INSERT": "SHOULD_BE_RPC_ONLY",
+      "UPDATE_identity_fields": "SHOULD_BE_DENIED",
+      "UPDATE_state": "SHOULD_BE_DENIED",
+      "UPDATE_left_at": "SHOULD_BE_DENIED",
+      "DELETE": "SHOULD_BE_DENIED",
+      "authenticated_acl": "authenticated=arwdDxtm/postgres"
+    },
+    "private_message_receipts": {
+      "SELECT": "REQUIRED_PRODUCT_ACCESS",
+      "INSERT": "SHOULD_BE_DENIED",
+      "UPDATE_identity_fields": "SHOULD_BE_DENIED",
+      "UPDATE_state": "SHOULD_BE_DENIED",
+      "UPDATE_left_at": "SHOULD_BE_DENIED",
+      "DELETE": "SHOULD_BE_DENIED",
+      "authenticated_acl": "authenticated=rDxtm/postgres"
+    }
+  },
+  "isolated_observed": [
+    {
+      "kind": "before",
+      "counts": {
+        "auth.users": 0,
+        "public.profiles": 0,
+        "public.conversations": 0,
+        "public.private_messages": 0,
+        "public.conversation_members": 0,
+        "public.private_message_receipts": 0
+      }
+    },
+    {
+      "case": "forge_from_identity",
+      "actor": "A",
+      "result": {
+        "ok": false,
+        "message": "new row violates row-level security policy for table \"private_requests\"",
+        "sqlstate": "42501"
+      }
+    },
+    {
+      "case": "fake_accept_direct_insert",
+      "actor": "A",
+      "result": {
+        "ok": true,
+        "sqlstate": "00000"
+      }
+    },
+    {
+      "case": "recipient_rewrite_identity",
+      "actor": "B",
+      "result": {
+        "ok": true,
+        "sqlstate": "00000"
+      }
+    },
+    {
+      "case": "recipient_rewrite_state",
+      "actor": "C",
+      "result": {
+        "ok": true,
+        "sqlstate": "00000"
+      }
+    },
+    {
+      "case": "direct_conversation_insert",
+      "actor": "A",
+      "result": {
+        "ok": false,
+        "message": "permission denied for table conversations",
+        "sqlstate": "42501"
+      }
+    },
+    {
+      "case": "direct_membership_insert",
+      "actor": "C",
+      "result": {
+        "ok": false,
+        "message": "permission denied for table conversation_members",
+        "sqlstate": "42501"
+      }
+    },
+    {
+      "case": "direct_message_forged_author",
+      "actor": "A",
+      "result": {
+        "ok": true,
+        "sqlstate": "00000"
+      }
+    },
+    {
+      "case": "direct_receipt_other_user",
+      "actor": "A",
+      "result": {
+        "ok": false,
+        "message": "permission denied for table private_message_receipts",
+        "sqlstate": "42501"
+      }
+    },
+    {
+      "case": "request_delete",
+      "actor": "A",
+      "result": {
+        "ok": true,
+        "sqlstate": "00000"
+      }
+    },
+    {
+      "case": "get_or_create_without_consent",
+      "actor": "A",
+      "result": {
+        "ok": false,
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "sqlstate": "42702"
+      }
+    },
+    {
+      "case": "respond_decline",
+      "actor": "B",
+      "result": {
+        "ok": false,
+        "message": "new row for relation \"private_requests\" violates check constraint \"private_requests_status_check\"",
+        "sqlstate": "23514"
+      }
+    },
+    {
+      "case": "respond_accept",
+      "actor": "A",
+      "result": {
+        "ok": false,
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "sqlstate": "42702"
+      }
+    },
+    {
+      "case": "send_private_message_rpc",
+      "actor": "A",
+      "result": {
+        "ok": false,
+        "message": "column reference \"client_id\" is ambiguous",
+        "sqlstate": "42702"
+      }
+    }
+  ],
+  "production_mutations": 0
+}

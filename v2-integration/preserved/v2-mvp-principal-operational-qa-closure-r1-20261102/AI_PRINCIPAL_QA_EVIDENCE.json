@@ -1,0 +1,483 @@
+{
+  "gate": "V2_MVP_PRINCIPAL_OPERATIONAL_QA_CLOSURE_R1",
+  "qaProjectRef": "lbabocnkvdxjuddbaarn",
+  "startedAt": "2026-11-02T21:19:00.391Z",
+  "finishedAt": "2026-11-02T21:22:32.148Z",
+  "runId": "mvzrhelj",
+  "principalRoomId": "principal",
+  "actors": {
+    "A": {
+      "userId": "eab2a725-d50a-46af-b429-53a51970b6c2",
+      "status": "eligible",
+      "messageId": "64c5aa7b-9d7e-42d0-94be-6f81070550fc"
+    },
+    "B": {
+      "userId": "6e79b8d5-ea1a-4cdd-8969-6e4166ec90a4",
+      "status": "eligible",
+      "reread": true
+    },
+    "C": {
+      "userId": "12970216-e815-41a0-a970-68e0e750f535",
+      "status": "restricted",
+      "eligible": false
+    },
+    "D": {
+      "userId": "93f1587a-62e0-45d1-92fc-5ffc177a1bdf",
+      "status": "ineligible",
+      "eligible": false
+    }
+  },
+  "checks": [
+    {
+      "name": "a.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "a.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "A.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "b.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "b.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "B.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "c.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "c.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "C.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "d.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "d.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "C.RESTRICTED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "D.INELIGIBLE",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "ACTIVE_PUBLIC_ROOMS",
+      "expected": "observado",
+      "actual": [
+        {
+          "id": "principal",
+          "name": "Principal",
+          "is_active": true,
+          "is_public": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "PRINCIPAL_EXISTS",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ONLY_ONE_ACTIVE_PRINCIPAL",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "ONLY_ONE_ACTIVE_ROOM_FOR_LAUNCH",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_PRINCIPAL_TITLE",
+      "expected": "Principal",
+      "actual": "Principal",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_CAN_READ",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_CAN_SEND",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_ELIGIBLE_B",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_RESTRICTED_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_INELIGIBLE_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_SIGNED_OUT_DENIED",
+      "expected": "AUTH_REQUIRED",
+      "actual": "AUTH_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_COUNT_A",
+      "expected": "observado",
+      "actual": 20,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_PRIVATE_DATA_NOT_EXPOSED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_NO_STORAGE_PATH",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_HAVE_AUTHOR",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_ROOM_ID",
+      "expected": "principal",
+      "actual": "principal",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_ELIGIBLE_B",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_RESTRICTED_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_INELIGIBLE_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_LIST_MESSAGES_INACTIVE_ROOM_DENIED",
+      "expected": "NOT_FOUND",
+      "actual": "NOT_FOUND",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_ID_IS_CLIENT_ID",
+      "expected": "64c5aa7b-9d7e-42d0-94be-6f81070550fc",
+      "actual": "64c5aa7b-9d7e-42d0-94be-6f81070550fc",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_AUTHOR",
+      "expected": "eab2a725-d50a-46af-b429-53a51970b6c2",
+      "actual": "eab2a725-d50a-46af-b429-53a51970b6c2",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_ROOM",
+      "expected": "principal",
+      "actual": "principal",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_CONTENT",
+      "expected": "Mensaje Principal QA mvzrhelj",
+      "actual": "Mensaje Principal QA mvzrhelj",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_IS_OWN",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_PERSISTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_REREAD_CONTENT",
+      "expected": "Mensaje Principal QA mvzrhelj",
+      "actual": "Mensaje Principal QA mvzrhelj",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_REREAD_AUTHOR",
+      "expected": "eab2a725-d50a-46af-b429-53a51970b6c2",
+      "actual": "eab2a725-d50a-46af-b429-53a51970b6c2",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_REREAD_FROM_OTHER_ACTOR",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_RETRY_IDEMPOTENT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_ROW_COUNT_AFTER_RETRY",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_FOREIGN_CLIENT_ID_DENIED",
+      "expected": "CONFLICT",
+      "actual": "CONFLICT",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_FORGED_DIRECT_HTTP",
+      "expected": "observado",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_FORGED_ACTOR_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_RESTRICTED_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_INELIGIBLE_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_EMPTY_DENIED",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_REQUIRES_CLIENT_MUTATION_ID",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_MEDIA_NOT_OPENED",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_REPLY_SAME_ROOM",
+      "expected": "64c5aa7b-9d7e-42d0-94be-6f81070550fc",
+      "actual": "64c5aa7b-9d7e-42d0-94be-6f81070550fc",
+      "pass": true
+    },
+    {
+      "name": "ROOMS_SEND_MISSING_REPLY_DENIED",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "pass": true
+    },
+    {
+      "name": "PRINCIPAL_DOES_NOT_OPEN_PRIVATE_CHAT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PRINCIPAL_DOES_NOT_OPEN_OPIN",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PRINCIPAL_DOES_NOT_OPEN_PREMIUM",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "TEST_USERS_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "TEST_PROFILES_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "TEST_MESSAGES_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "totals": {
+    "checks": 63,
+    "pass": 63,
+    "fail": 0
+  },
+  "fatal": null,
+  "verdict": "PASS",
+  "cleanup": {
+    "users": {
+      "eab2a725-d50a-46af-b429-53a51970b6c2": 200,
+      "6e79b8d5-ea1a-4cdd-8969-6e4166ec90a4": 200,
+      "12970216-e815-41a0-a970-68e0e750f535": 200,
+      "93f1587a-62e0-45d1-92fc-5ffc177a1bdf": 200
+    },
+    "storage": {
+      "profile-original/eab2a725-d50a-46af-b429-53a51970b6c2/7b74fbd4-a6e5-4170-8875-1541646d330e/original.png": 200,
+      "profile-blurred/eab2a725-d50a-46af-b429-53a51970b6c2/b0ee48f1-5083-4793-b4a0-b0202c58b6c9.jpg": 200,
+      "profile-original/6e79b8d5-ea1a-4cdd-8969-6e4166ec90a4/25eac72e-73ba-41f7-826f-309e36f68f0e/original.png": 200,
+      "profile-blurred/6e79b8d5-ea1a-4cdd-8969-6e4166ec90a4/496a4da9-faab-48c9-81c9-76fbf8951e6d.jpg": 200,
+      "profile-original/12970216-e815-41a0-a970-68e0e750f535/147ec410-8cde-4209-a437-d98b84303983/original.png": 200,
+      "profile-blurred/12970216-e815-41a0-a970-68e0e750f535/9ddf8e41-6219-403f-bc46-4c054c4f3842.jpg": 200
+    },
+    "messages": {
+      "64c5aa7b-9d7e-42d0-94be-6f81070550fc": 204,
+      "30e0bba5-61d7-45e4-92d6-527538303660": 204
+    },
+    "authDeletesFailed": [],
+    "remaining": {
+      "users": 0,
+      "profiles": 0,
+      "messages": 0
+    },
+    "completedAt": "2026-11-02T21:22:32.119Z"
+  }
+}

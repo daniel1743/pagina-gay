@@ -1,0 +1,83 @@
+{
+  "schema": "chactivo.supabase.environments/v1",
+  "updated_at": "2026-10-28",
+  "gate": "V2_SUPABASE_SINGLE_PRODUCTION_SINGLE_QA_NORMALIZATION_R1",
+  "source_of_truth": true,
+  "read_me": "Única fuente operativa de entornos Supabase de Chactivo. No contiene claves: solo refs y URLs públicas. Cualquier herramienta QA debe validar su destino con scripts/verify-chactivo-environments.mjs antes de conectar.",
+  "policy": {
+    "production_project_count_for_chactivo": 1,
+    "canonical_qa_project_count_for_chactivo": 1,
+    "no_other_supabase_project_is_authorized_for_chactivo_qa": true,
+    "creating_new_qa": "FORBIDDEN",
+    "using_historical_qa_as_alternative": "FORBIDDEN"
+  },
+  "production": {
+    "classification": "PRODUCTION_CANONICAL",
+    "project_ref": "uvggszuvxdrdbaaedqyr",
+    "url": "https://uvggszuvxdrdbaaedqyr.supabase.co",
+    "project_name": "chactivo",
+    "organization_id": "ulghgulxktbtoipdewyn",
+    "region": "us-east-2",
+    "created_at": "2026-08-26T22:44:23Z",
+    "linked_to_repo": true,
+    "protection": ["DO_NOT_DELETE", "DO_NOT_PAUSE", "DO_NOT_REPURPOSE"],
+    "env_file": ".env"
+  },
+  "qa": {
+    "classification": "QA_CANONICAL",
+    "project_ref": "lbabocnkvdxjuddbaarn",
+    "url": "https://lbabocnkvdxjuddbaarn.supabase.co",
+    "project_name": "Chactivo QA temporal",
+    "env_file": ".env.qa-temp.local",
+    "protection": ["DO_NOT_DELETE", "DO_NOT_RESET", "DO_NOT_REPLACE"],
+    "identity_evidence": {
+      "jwt_ref_claim_matches_url": true,
+      "postgrest_openapi_http": 200,
+      "auth_health_http": 200,
+      "storage_bucket_list_http": 200
+    },
+    "measured_2026_10_28": {
+      "public_tables_via_postgrest": 13,
+      "storage_buckets": 5,
+      "storage_bucket_names": [
+        "card-media",
+        "chat-private",
+        "chat-public",
+        "profile-blurred",
+        "profile-original"
+      ]
+    },
+    "note": "El CLI de esta máquina no puede enumerarlo (403: pertenece a otra cuenta Supabase), pero el proyecto existe y responde. No es enumerable por `supabase projects list`."
+  },
+  "other_projects_not_chactivo": [
+    {
+      "project_ref": "mlinfiuhkxdhlveflbkj",
+      "project_name": "codigos qr",
+      "classification": "OTHER_PROJECT_NOT_CHACTIVO",
+      "why": "Producción de otro producto (generador de QR / CRIPQER); su .env.qa la etiquetaba como PRODUCTION_PROJECT_REF."
+    },
+    {
+      "project_ref": "ybvhmbokwobvcrwffwyt",
+      "project_name": "chat de mascotas",
+      "classification": "UNKNOWN_DO_NOT_TOUCH",
+      "why": "INACTIVO y sin propósito demostrado. No se toca."
+    }
+  ],
+  "retired_qa": [
+    {
+      "project_ref": "tjigzcyoogmvdkivypym",
+      "classification": "LEGACY_QA_DUPLICATE",
+      "remote_status": "REMOVED_404",
+      "evidence": "supabase projects api-keys -> 404 Resource has been removed; DNS NXDOMAIN.",
+      "rule": "LEGACY_QA_DO_NOT_USE"
+    },
+    {
+      "project_ref": "lbabocnkvdxjuddbaaarn",
+      "classification": "NOT_A_PROJECT_REF",
+      "remote_status": "INVALID",
+      "evidence": "21 caracteres; una ref válida tiene 20. Toda observación de NXDOMAIN hecha sobre esta cadena no prueba nada.",
+      "rule": "NO_USAR_ES_UN_TYPO",
+      "real_ref": "lbabocnkvdxjuddbaarn"
+    }
+  ]
+}

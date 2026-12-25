@@ -1,0 +1,148 @@
+{
+  "gate": "V2_PHOTO_WORKER_TYPE_SAFETY_CANONICAL_APPLY_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "tree": "v2-integration/approved",
+  "class": "LOCAL_APPLY / NOT_COMMITTED / NOT_PUSHED",
+  "verdict": "PHOTO_WORKER_TYPE_SAFETY_CANONICAL_CERTIFIED",
+  "previousGate": {
+    "gate": "V2_PHOTO_WORKER_TYPE_SAFETY_CLOSURE_R1",
+    "verdict": "PHOTO_WORKER_TYPE_SAFETY_CANDIDATE_READY"
+  },
+  "preApply": {
+    "candidateFile": "preserved/v2-photo-worker-type-safety-closure-r1-20261103/PHOTO_WORKER_TYPE_SAFETY_CANDIDATE.diff",
+    "candidateSha256": "14664c0f6b7047bba6f97823480c418db57ae44f19185dffe79e1267d2723348",
+    "candidateShaMatch": "YES",
+    "packageChecksums": "9/9 OK",
+    "baseline": {
+      "engineTs": "381af4824ded7125c9c60cf77c3886f49f49fd583bd62ecaac0a205b9704db14",
+      "processorTs": "ea9a27c5f193a1d80db26e7f7e37de1ca818843a35f77df130043409f95f66a7",
+      "workerTs": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992"
+    },
+    "gitApplyCheck": "PASS",
+    "filesInStat": 2,
+    "hunks": 3,
+    "insertions": 32,
+    "deletions": 2
+  },
+  "apply": {
+    "applied": "YES",
+    "method": "git -c core.autocrlf=false apply",
+    "committed": "NO",
+    "pushed": "NO",
+    "filesChanged": 2,
+    "finalHashes": {
+      "engineTs": "aebab990c2e8aef133fb0ccf3a3ee14f4608c7d6b62b8ead5c3fa5f50a2f3438",
+      "processorTs": "92cd4ef5d0d571e8cc01b666fab5b6adbaa11c921e640b0bdbd510a38a752394",
+      "workerTs": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992"
+    },
+    "lineEndings": "LF (CRLF = 0)",
+    "incident": "first apply with core.autocrlf=true produced CRLF; reverted, restored LF bytes (baseline hashes verified), re-applied with autocrlf disabled",
+    "identityProof": "reverse-applying the candidate to the applied files reproduces the baseline hashes exactly"
+  },
+  "typecheck": {
+    "worker": {
+      "command": "tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --allowImportingTsExtensions --skipLibCheck --types node tools/photo-worker/worker.ts",
+      "exit": 0,
+      "errors": 0,
+      "baselineErrors": 2
+    },
+    "app": {
+      "command": "tsc -p tsconfig.json",
+      "exit": 0,
+      "errors": 0,
+      "baselineErrors": 0
+    },
+    "newErrors": 0
+  },
+  "tests": {
+    "command": "vitest run (7 photo suites)",
+    "files": "7/7",
+    "tests": "85/85 PASS",
+    "durationSeconds": 15.3,
+    "network": "NO",
+    "assertionsChanged": "NO",
+    "dependentSuites": [
+      "photo-derivative-processor.test.ts",
+      "photo-maintenance.test.ts",
+      "photo-derivative-supabase-io.test.ts",
+      "photo-orphan-scan.test.ts"
+    ]
+  },
+  "runtimeAudit": {
+    "executableStatementsAdded": 0,
+    "executableStatementsRemoved": 0,
+    "executableStatementsChanged": 0,
+    "importsChanged": 0,
+    "valueExportsChanged": 0,
+    "runtimeBehaviorChanged": "NO"
+  },
+  "residualTypeCheck": {
+    "anyAdded": 0,
+    "tsIgnoreAdded": 0,
+    "tsExpectErrorAdded": 0
+  },
+  "productionPatch": {
+    "file": "preserved/v2-photo-p1-canonical-production-package-r1-20261103/PHOTO_WORKER_PRODUCTION_PATCH_CANDIDATE.diff",
+    "sha256": "212de2d61e95f4d0213c9bb81fac34143a9f9adeaf10beab989a69f9f30d2678",
+    "gitApplyCheck": "PASS",
+    "applied": "NO"
+  },
+  "constraints": {
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "SUPABASE_ACCESSED": "NO",
+    "PHOTO_SCHEMA_CHANGED": "NO",
+    "FRONTEND_CHANGED": "NO",
+    "NORMS_CHANGED": "NO",
+    "WORKER_STARTED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "COMMIT": "NO"
+  },
+  "reverification": {
+    "date": "2026-11-03",
+    "candidateCheckOnAppliedTree": "NOT_APPLICABLE_ALREADY_APPLIED",
+    "candidateCheckExplanation": "the candidate no longer applies because its post-state is already present; no third-party writer conflict",
+    "currentHashesMatchApplied": "YES",
+    "workerTsErrors": 0,
+    "appTsErrors": 0,
+    "photoTests": "85/85 PASS",
+    "productionPatchCheck": "PASS",
+    "packageChecksums": "OK"
+  },
+  "writerStatus": "WRITER_CLOSED",
+  "blockedBy": [
+    "HOST_NOT_ASSIGNED",
+    "PRODUCTION_AUTHORIZATION"
+  ],
+  "namedLimitations": [
+    "certification is local (typecheck + tests + diff audit); no runtime evidence",
+    "sharp/libvips not executed in tests",
+    "worker sweep --apply path has no unit test",
+    "changes remain in the workspace, uncommitted"
+  ],
+  "nextExactAction": "Owner reviews the two-file workspace change; commit when ready. P1D remains pending and must not be applied until the authorized Production window.",
+  "outputBlock": {
+    "GATE": "V2_PHOTO_WORKER_TYPE_SAFETY_CANONICAL_APPLY_R1",
+    "CANDIDATE_SHA_MATCH": "YES",
+    "APPLY_CHECK": "PASS",
+    "APPLIED": "YES",
+    "FILES_CHANGED": 2,
+    "EXECUTABLE_STATEMENTS_CHANGED": 0,
+    "WORKER_TS_ERRORS": 0,
+    "APP_TS_ERRORS": 0,
+    "PHOTO_TESTS": "85/85 PASS",
+    "PRODUCTION_PATCH_COMPATIBLE": "YES",
+    "ANY_ADDED": 0,
+    "TS_IGNORE_ADDED": 0,
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "WORKER_STARTED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "FINAL_VERDICT": "PHOTO_WORKER_TYPE_SAFETY_CANONICAL_CERTIFIED"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "all_pass": true,
+  "rows": [
+    {
+      "control": "wrong_project_binding",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "destination mismatch",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-wrong_project_binding.stderr.log",
+      "production_executable_exact_bytes": true
+    },
+    {
+      "control": "helper_drift",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "complete prestate drift",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-helper_drift.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "policy_drift",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "complete prestate drift",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-policy_drift.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "B01_two_UUID_drift",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "complete prestate drift",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-B01_two_UUID_drift.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "R2_1_drift",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "complete prestate drift",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-R2_1_drift.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "public_users_P0_drift",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "complete prestate drift",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-public_users_P0_drift.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "unrelated_invariant_drift",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "complete prestate drift",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-unrelated_invariant_drift.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "rollback_outside_poststate",
+      "pass": true,
+      "exit_code": 3,
+      "guard_expected": "helper pre/poststate mismatch",
+      "catalog_unchanged_after_disconnect": true,
+      "stderr_log": "negative-rollback_outside_poststate.stderr.log",
+      "production_executable_exact_bytes": false
+    },
+    {
+      "control": "executable_candidate_byte_change",
+      "pass": true,
+      "result": "HASH_MISMATCH",
+      "expected_sha256": "b9fac2e596aff2bbce09c3ea565089866960761e3437a6bce59d62aeb4f424bb",
+      "tampered_sha256": "2d8fac2163fa18b8af2520c6b97c1007132646a059abcda678e682549066ca26",
+      "SQL_executed": false,
+      "original_file_unchanged": true
+    },
+    {
+      "control": "rollback_unrelated_drift_in_expected_poststate",
+      "pass": true,
+      "poststate_unchanged": true,
+      "result": "ABORT before rollback delta"
+    }
+  ],
+  "production_mutations": 0,
+  "task": "CHACTIVO_V2_R2_2_EXECUTABLE_CANDIDATE_BIND_AND_PREFLIGHT",
+  "candidate_integrity": [
+    {
+      "filename": "R2_2_MEMBERSHIP_PRIVACY_EXECUTABLE.sql",
+      "size_bytes": 37283,
+      "sha256": "b9fac2e596aff2bbce09c3ea565089866960761e3437a6bce59d62aeb4f424bb",
+      "generated_at_utc": "2026-10-23T12:08:42.407864+00:00",
+      "immutable_after_hashing": true
+    },
+    {
+      "filename": "R2_2_MEMBERSHIP_PRIVACY_EXECUTABLE_ROLLBACK.sql",
+      "size_bytes": 37269,
+      "sha256": "88767672f0a9073ae64907bc2fe99413ceb8f335e3be448b8a52dcee3dcf0427",
+      "generated_at_utc": "2026-10-23T12:08:42.407864+00:00",
+      "immutable_after_hashing": true
+    }
+  ],
+  "scope": "All SQL fault injection local only; exact production candidate wrong-destination check local only; altered-byte control is external SHA guard without SQL execution",
+  "logs_directory": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-2-executable-preflight-20261023"
+}

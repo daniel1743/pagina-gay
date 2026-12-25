@@ -1,0 +1,24 @@
+{
+  "status": "FRESH_READ_ONLY_RECAPTURE",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T15:57:33.51955+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "production_mutations": 0,
+  "tls_verify_full": true,
+  "preserved_gates": [
+    "R2_1",
+    "PUBLIC_USERS_P0",
+    "R2_2",
+    "R2_3",
+    "R2_4",
+    "B01",
+    "PROFILES_F1"
+  ],
+  "relevant_tables": [
+    "public.profiles",
+    "public.blocks",
+    "public.room_presence",
+    "public.user_preferences"
+  ],
+  "business_rows_read": 0
+}

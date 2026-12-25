@@ -1,0 +1,36 @@
+{
+  "status": "NEGATIVE_CONTROLS_PASS",
+  "production_mutations": 0,
+  "controls": [
+    {
+      "name": "raw_candidate_byte_mutation",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "wrong_database_or_version",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "wrong_relation_oid",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "function_hash_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "protected_gate_drift_B01_R2_1_users",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "dml_prestate_drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "rollback_wrong_poststate",
+      "result": "ABORT_BEFORE_MUTATION"
+    }
+  ],
+  "apply_attempts_production": 0,
+  "automatic_retry": false
+}

@@ -1,0 +1,143 @@
+{
+    "storage_buckets": [
+        {
+            "id": "user-media",
+            "name": "user-media",
+            "public": false,
+            "file_size_limit": null,
+            "allowed_mime_types": null
+        }
+    ],
+    "storage_objects": {
+        "rls": true,
+        "grants": [
+            {
+                "grantee": "anon",
+                "grantable": "NO",
+                "privilege": "DELETE"
+            },
+            {
+                "grantee": "anon",
+                "grantable": "NO",
+                "privilege": "INSERT"
+            },
+            {
+                "grantee": "anon",
+                "grantable": "NO",
+                "privilege": "SELECT"
+            },
+            {
+                "grantee": "anon",
+                "grantable": "NO",
+                "privilege": "UPDATE"
+            },
+            {
+                "grantee": "authenticated",
+                "grantable": "NO",
+                "privilege": "DELETE"
+            },
+            {
+                "grantee": "authenticated",
+                "grantable": "NO",
+                "privilege": "INSERT"
+            },
+            {
+                "grantee": "authenticated",
+                "grantable": "NO",
+                "privilege": "SELECT"
+            },
+            {
+                "grantee": "authenticated",
+                "grantable": "NO",
+                "privilege": "UPDATE"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "DELETE"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "INSERT"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "REFERENCES"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "SELECT"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "TRIGGER"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "TRUNCATE"
+            },
+            {
+                "grantee": "postgres",
+                "grantable": "YES",
+                "privilege": "UPDATE"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "DELETE"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "INSERT"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "REFERENCES"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "SELECT"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "TRIGGER"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "TRUNCATE"
+            },
+            {
+                "grantee": "service_role",
+                "grantable": "NO",
+                "privilege": "UPDATE"
+            }
+        ],
+        "policies": [
+            {
+                "cmd": "SELECT",
+                "name": "opin_media_visible_read",
+                "qual": "((bucket_id = 'card-media'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR (EXISTS ( SELECT 1\n   FROM opin_posts p\n  WHERE ((p.is_active = true) AND (p.deleted_at IS NULL) AND (p.image_url = objects.name))))))",
+                "roles": [
+                    "anon",
+                    "authenticated"
+                ],
+                "permissive": "PERMISSIVE",
+                "with_check": null
+            }
+        ],
+        "force_rls": false
+    },
+    "transaction_read_only": "on",
+    "storage_bucket_policies": null,
+    "storage_policy_membership_calls": null
+}

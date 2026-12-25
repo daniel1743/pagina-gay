@@ -1,0 +1,44 @@
+{
+  "stage": "R2_5_STAGE_B4",
+  "mode": "LOCAL_E2E_MOCKED_TRANSPORT",
+  "suite": "tests/r25-stage-b4-local-e2e.test.js",
+  "transport": "fake Supabase client: only r25_safe_* RPCs answer; .from() and .channel() throw",
+  "result": "PASS",
+  "files": 1,
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "scenarios": [
+    {
+      "name": "ranks through the safe RPC and never touches raw tables",
+      "status": "PASS",
+      "assertions": "single r25_safe_top_participants call with viewer_id/room_id, display rank order, zero table calls, no last_seen_at/is_online/in_private_with in the serialized rows"
+    },
+    {
+      "name": "shares one timer between the public and realtime entry points",
+      "status": "PASS",
+      "assertions": "one registry entry, two listeners, one RPC request, timer removed after both unsubscribes"
+    },
+    {
+      "name": "fails closed to an empty ranking when the RPC errors",
+      "status": "PASS",
+      "assertions": "listener receives [] and no raw fallback occurs"
+    },
+    {
+      "name": "returns a safe presence entry without raw columns",
+      "status": "PASS",
+      "assertions": "presenceState ACTIVE_NOW, isOnline true, lastSeen/lastSeenAt null, source r25_safe_presence_read, only safe RPCs called"
+    },
+    {
+      "name": "hides an unavailable peer entirely",
+      "status": "PASS",
+      "assertions": "getRoomPresenceUser and validateUserAvailabilityInRoom return null/false for a hidden user"
+    },
+    {
+      "name": "subscribes to room users through safe polling without a realtime channel",
+      "status": "PASS",
+      "assertions": "derived states ACTIVE_NOW/ACTIVE_RECENTLY, lastSeenAt null, zero table calls, one timer with hasTimer true, cleanup on unsubscribe"
+    }
+  ],
+  "productionTouched": false
+}

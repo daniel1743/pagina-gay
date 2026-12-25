@@ -1,0 +1,184 @@
+{
+  "deliverable": "PUBLIC_USERS_FRESH_SECURITY_INVENTORY",
+  "task": "CHACTIVO_V2_R2_PUBLIC_USERS_LEGACY_CONTAINMENT_PREFLIGHT",
+  "project": "CHACTIVO_V2",
+  "phase": "SECURITY_P0",
+  "lane": "BACKEND_SECURITY",
+  "mode": "READ_ONLY",
+  "captured_at_utc": "2026-10-22T22:49:59.292583+00:00",
+  "project_ref_verified": "uvggszuvxdrdbaaedqyr",
+  "destination_proof": {
+    "supabase_project_ref": "uvggszuvxdrdbaaedqyr",
+    "supabase_project_name": "chactivo",
+    "linked_project_ref_file": "uvggszuvxdrdbaaedqyr",
+    "database": "postgres",
+    "server_version": "17.6",
+    "connected_role": "postgres",
+    "transaction_read_only": "on",
+    "guard": "R2_EVIDENCE/run_readonly.sh refuses to run without an explicit 'begin read only;' in the SQL and aborts unless the connection URL contains uvggszuvxdrdbaaedqyr"
+  },
+
+  "table": {
+    "schema": "public",
+    "name": "users",
+    "oid": 17485,
+    "kind": "r (ordinary table)",
+    "owner": "postgres",
+    "rls_enabled": true,
+    "force_rls": false,
+    "persistence": "permanent",
+    "tablespace": "pg_default",
+    "comment": null,
+    "row_count": 0,
+    "reltuples_estimate": -1
+  },
+
+  "columns": [
+    { "ordinal": 1, "name": "id",         "type": "uuid",                     "nullable": false, "default": "gen_random_uuid()" },
+    { "ordinal": 2, "name": "email",      "type": "text",                     "nullable": true,  "default": null },
+    { "ordinal": 3, "name": "username",   "type": "text",                     "nullable": false, "default": null },
+    { "ordinal": 4, "name": "avatar",     "type": "text",                     "nullable": true,  "default": null },
+    { "ordinal": 5, "name": "role",       "type": "text",                     "nullable": true,  "default": "'user'::text" },
+    { "ordinal": 6, "name": "is_premium", "type": "boolean",                  "nullable": true,  "default": "false" },
+    { "ordinal": 7, "name": "verified",   "type": "boolean",                  "nullable": true,  "default": "false" },
+    { "ordinal": 8, "name": "created_at", "type": "timestamp with time zone", "nullable": true,  "default": "now()" },
+    { "ordinal": 9, "name": "updated_at", "type": "timestamp with time zone", "nullable": true,  "default": "now()" }
+  ],
+
+  "indexes": [
+    { "name": "users_pkey",       "primary": true,  "unique": true,  "valid": true, "definition": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)" },
+    { "name": "users_email_key",  "primary": false, "unique": true,  "valid": true, "definition": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)" },
+    { "name": "idx_users_email",  "primary": false, "unique": false, "valid": true, "definition": "CREATE INDEX idx_users_email ON public.users USING btree (email)" }
+  ],
+
+  "constraints": [
+    { "name": "users_pkey",      "type": "p (primary key)", "definition": "PRIMARY KEY (id)", "validated": true },
+    { "name": "users_email_key", "type": "u (unique)",      "definition": "UNIQUE (email)",  "validated": true }
+  ],
+
+  "foreign_keys_inbound": [
+    {
+      "constraint": "messages_user_id_fkey",
+      "oid": 17524,
+      "table": "public.messages",
+      "columns": ["user_id"],
+      "referenced": "users(id)",
+      "on_delete": "SET NULL",
+      "on_update": "NO ACTION",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL"
+    },
+    {
+      "constraint": "notifications_user_id_fkey",
+      "oid": 17540,
+      "table": "public.notifications",
+      "columns": ["user_id"],
+      "referenced": "users(id)",
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    }
+  ],
+
+  "foreign_keys_outbound": [],
+
+  "triggers": [],
+
+  "policies": [
+    {
+      "oid": 17551,
+      "name": "Anyone can create user",
+      "command": "INSERT (polcmd=a)",
+      "permissive": true,
+      "roles": ["PUBLIC"],
+      "using": null,
+      "with_check": "true"
+    },
+    {
+      "oid": 17549,
+      "name": "Users can read all profiles",
+      "command": "SELECT (polcmd=r)",
+      "permissive": true,
+      "roles": ["PUBLIC"],
+      "using": "true",
+      "with_check": null
+    },
+    {
+      "oid": 17550,
+      "name": "Users can update own profile",
+      "command": "UPDATE (polcmd=w)",
+      "permissive": true,
+      "roles": ["PUBLIC"],
+      "using": "((auth.uid())::text = (id)::text)",
+      "with_check": null
+    }
+  ],
+
+  "role_attributes": [
+    { "role": "anon",          "superuser": false, "bypassrls": false, "canlogin": false },
+    { "role": "authenticated", "superuser": false, "bypassrls": false, "canlogin": false },
+    { "role": "service_role",  "superuser": false, "bypassrls": true,  "canlogin": false },
+    { "role": "postgres",      "superuser": false, "bypassrls": true,  "canlogin": true },
+    { "role": "authenticator", "superuser": false, "bypassrls": false, "canlogin": true }
+  ],
+
+  "table_privileges": {
+    "anon":          ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER"],
+    "authenticated": ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER"],
+    "service_role":  ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER"],
+    "postgres":      ["SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TRIGGER"],
+    "PUBLIC":        [],
+    "note": "anon and authenticated hold the Supabase default ALL grant on the table. None of the grants are grantable."
+  },
+
+  "column_privileges": {
+    "anon":          "SELECT, INSERT, UPDATE, REFERENCES on all 9 columns",
+    "authenticated": "SELECT, INSERT, UPDATE, REFERENCES on all 9 columns",
+    "service_role":  "SELECT, INSERT, UPDATE, REFERENCES on all 9 columns",
+    "email_column_granted_to_anon": true,
+    "email_column_granted_to_authenticated": true
+  },
+
+  "effective_privileges_observed": {
+    "anon":          { "select": true, "insert": true, "update": true, "delete": true, "truncate": true, "references": true },
+    "authenticated": { "select": true, "insert": true, "update": true, "delete": true, "truncate": true, "references": true },
+    "service_role":  { "select": true, "insert": true, "update": true, "delete": true, "truncate": true, "references": true },
+    "PUBLIC":        { "select": false, "insert": false, "update": false, "delete": false, "truncate": false, "references": false },
+    "authenticator": { "select": false, "insert": false, "update": false, "delete": false },
+    "note": "Effective ACL is true for anon/authenticated; what actually happens on each command is decided by RLS. See PUBLIC_USERS_ISOLATED_QA_RESULTS.json for the effective behaviour per command."
+  },
+
+  "views_referencing": [],
+  "materialized_views_referencing": [],
+  "functions_referencing": [],
+  "policies_referencing_elsewhere": [],
+  "publications_or_realtime": [],
+  "schema_grants": "USAGE on schema public granted to postgres, anon, authenticated, service_role",
+
+  "row_counts": {
+    "public.users": 0,
+    "public.messages": 0,
+    "public.messages_with_user_id": 0,
+    "public.messages_with_author_id": 0,
+    "public.notifications": 0,
+    "public.profiles": 4,
+    "auth.users": 4
+  },
+
+  "evidence_files": [
+    "R2_PUBLIC_USERS_EVIDENCE/30_public_users_catalog.sql",
+    "R2_PUBLIC_USERS_EVIDENCE/30_public_users_catalog.out.json",
+    "R2_PUBLIC_USERS_EVIDENCE/31_related_surfaces.sql",
+    "R2_PUBLIC_USERS_EVIDENCE/31_related_surfaces.out.json",
+    "R2_PUBLIC_USERS_EVIDENCE/36_role_attributes.out.json",
+    "R2_PUBLIC_USERS_EVIDENCE/39_dependency_completeness.out.json"
+  ],
+
+  "asserted_negatives": [
+    "no view or materialized view references public.users",
+    "no function in public/auth/storage mentions the users relation at all",
+    "no policy outside public.users references it",
+    "no trigger on public.users",
+    "no column of public.users is in the supabase_realtime publication",
+    "public.users has no outbound foreign key (no link to auth.users)"
+  ]
+}

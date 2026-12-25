@@ -1,0 +1,7 @@
+{
+  "status": "ABORT_FREEZE_NOT_ACTIVE",
+  "finishedAt": "2026-10-20T14:57:08.537Z",
+  "exit": 6,
+  "tail": "2026-10-20T14:57:08.517Z VERIFY {\"writes_denied\":false,\"profile_writes_denied\":false,\"profile_guard\":false,\"schema_usage_denied\":false,\"reads_allowed\":true,\"rpc_denied\":false}\n",
+  "instruction": "Activar freeze real (scripts/ch01-a52-prod-freeze.mjs --activate) antes del apply."
+}

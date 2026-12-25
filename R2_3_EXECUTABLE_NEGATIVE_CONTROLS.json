@@ -1,0 +1,282 @@
+{
+ "task": "CHACTIVO_V2_R2_3_EXECUTABLE_CONTAINMENT_DESIGN",
+ "project_ref": "uvggszuvxdrdbaaedqyr",
+ "environment": "throwaway loopback cluster 59902 db r23_exec_isolated",
+ "production_mutations": 0,
+ "all_pass": true,
+ "controls": [
+  {
+   "control": "wrong_project_binding",
+   "drift": "",
+   "expected_guard": [
+    "R2_3 destination mismatch"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 destination mismatch"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 destination mismatch"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 destination mismatch"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "notification_fk_drift",
+   "drift": "ALTER TABLE public.notifications DROP CONSTRAINT notifications_user_id_fkey;\nALTER TABLE public.notifications ADD CONSTRAINT notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id) ON DELETE SET NULL;",
+   "expected_guard": [
+    "R2_3 notifications_fk"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 complete prestate drift"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 notifications_fk pre"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 notifications_fk pre"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "profiles_identity_drift",
+   "drift": "ALTER TABLE public.profiles DROP CONSTRAINT profiles_id_fkey;\nALTER TABLE public.profiles ADD CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE RESTRICT;",
+   "expected_guard": [
+    "R2_3 profiles_identity_fk",
+    "R2_3 profiles_pk"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 complete prestate drift"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 profiles_identity_fk pre"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 profiles_identity_fk pre"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "r2_1_notifications_policy_drift",
+   "drift": "ALTER POLICY notifications_own_update ON public.notifications USING (true);",
+   "expected_guard": [
+    "R2_3 notifications_policies"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 complete prestate drift"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 notifications_policies pre"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 notifications_policies pre"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "r2_2_helper_drift",
+   "drift": "CREATE OR REPLACE FUNCTION public.is_conversation_member(p_conversation_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public, auth, pg_temp AS $f$ select true $f$;",
+   "expected_guard": [
+    "R2_3 r22_one_uuid"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 complete prestate drift"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 r22_one_uuid pre"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 r22_one_uuid pre"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "b01_two_uuid_drift",
+   "drift": "CREATE OR REPLACE FUNCTION public.is_conversation_member(target_conversation_id uuid, target_user_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public, auth, pg_temp AS $f$ select false $f$;",
+   "expected_guard": [
+    "R2_3 r22_two_uuid"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 complete prestate drift"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 r22_two_uuid pre"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 r22_two_uuid pre"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "trusted_producer_shape_drift",
+   "drift": "CREATE OR REPLACE FUNCTION public.send_private_request(target_user_id uuid, request_message text DEFAULT NULL::text) RETURNS TABLE(request_id uuid, created boolean) LANGUAGE plpgsql SECURITY DEFINER SET search_path=public, auth, pg_temp AS $f$ begin return query select null::uuid, false; end $f$;",
+   "expected_guard": [
+    "R2_3 producer_send_private_request"
+   ],
+   "stages": [
+    {
+     "stage": "full_guard_active",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 complete prestate drift"
+    },
+    {
+     "stage": "full_hash_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 producer_send_private_request pre"
+    },
+    {
+     "stage": "invariant_neutralized",
+     "exit": 3,
+     "refused": true,
+     "error": "R2_3 producer_send_private_request pre"
+    }
+   ],
+   "all_stages_refused": true,
+   "targeted_guard_fired": true,
+   "catalog_unchanged_after_all_stages": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "invariant_before": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "invariant_after": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+   "pass": true
+  },
+  {
+   "control": "candidate_hash_mismatch",
+   "results": {
+    "certified_filename": "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE.sql",
+    "certified_bytes": 63570,
+    "certified_sha256": "adf35ff5144b2fc9457506cff29b2a76ad9fd57b2c851e7dec7a85d91bf61286",
+    "manifest_sha256": "adf35ff5144b2fc9457506cff29b2a76ad9fd57b2c851e7dec7a85d91bf61286",
+    "manifest_bytes_equals_file": true,
+    "hash_matches_manifest": true,
+    "tampered_copy_sha256": "1ff952dccb105d9e952d22fd0e4380484d3e769104c3ceb7eec4f8a0f7919bb4",
+    "tampered_differs": true,
+    "tampered_copy_executed": false,
+    "note": "A copy whose SHA-256 differs from the certified value is refused by identity; no SQL was executed."
+   },
+   "pass": true
+  },
+  {
+   "control": "rollback_outside_expected_poststate",
+   "exit": 3,
+   "refused": true,
+   "error": "R2_3 notifications_acl pre",
+   "catalog_unchanged": true,
+   "catalog_hash_before": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "catalog_hash_after": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+   "pass": true
+  }
+ ],
+ "checked_at": "2026-10-23T13:15:35.783428+00:00"
+}

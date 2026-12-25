@@ -1,0 +1,78 @@
+{
+  "task": "CHACTIVO_V2_R2_4_COMBINED_EXECUTABLE_CANDIDATE_PREPARATION",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T15:08:04.624965+00:00",
+  "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "database_binding": {
+    "verify_full": true,
+    "conninfo": "You are connected to database \"postgres\" as user \"postgres.uvggszuvxdrdbaaedqyr\" on host \"aws-0-us-east-2.pooler.supabase.com\" (address \"3.13.175.194\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: none)\r\n",
+    "receipt": {
+      "started_at_UTC": "2026-10-23T15:08:01.759193+00:00",
+      "ended_at_UTC": "2026-10-23T15:08:02.956696+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "ffb0dfd6b2618c1703083d97f4a412d8ad459277501213e00d84b4450d436942",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA_PEM_SHA256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "server_header": {
+    "database": "postgres",
+    "server_version_num": "170006",
+    "database_oid": "5",
+    "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+    "server_port": 5432,
+    "cluster_name": "main"
+  },
+  "function_prestates": {
+    "is_conversation_member": {
+      "sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"
+    },
+    "respond_private_request": {
+      "sha256": "d4c0a9579928dad2c429be63091121be211c42fe6396499f56b22d2589618a93"
+    },
+    "send_private_message": {
+      "sha256": "33f2f2e5ff5ff27940ba28204cb7cbbdbee1682b4a8596f1123ea397baafd356"
+    },
+    "send_private_request": {
+      "sha256": "383da8b2a12422584198ffe1c34ecda784d069fe2fabcfbb54a60a2080a2c73d"
+    }
+  },
+  "dml_prestates": {
+    "private_requests": {
+      "anon": "arwdDxtm",
+      "authenticated": "arwdDxtm",
+      "service_role": "arwdDxtm",
+      "postgres": "arwdDxtm"
+    },
+    "private_messages": {
+      "anon": "arwdDxtm",
+      "authenticated": "arwdDxtm",
+      "service_role": "arwdDxtm",
+      "postgres": "arwdDxtm"
+    }
+  },
+  "production_mutations": 0,
+  "r2_4a_production_applied": false,
+  "preserved_gates": [
+    "R2_1",
+    "public.users P0",
+    "R2_2",
+    "R2_3",
+    "B01",
+    "profiles F1"
+  ]
+}

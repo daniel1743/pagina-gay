@@ -1,0 +1,46 @@
+{
+  "gate": "V2_V2_1_ENTRYPOINT_ISOLATION_REGRESSION_REPAIR_R1",
+  "timestamp": "2026-11-03T12:26:00-03:00",
+  "verdict": "V2_1_ENTRYPOINT_ISOLATION_REPAIRED",
+  "previous_freeze": "REOPENED_BY_REGRESSION_EVIDENCE",
+  "reproduction": {
+    "findings_total": 7,
+    "findings_reproduced": 6,
+    "false_positives_runtime": 1
+  },
+  "isolation_status": {
+    "private_chat": "ISOLATED_FAIL_CLOSED",
+    "requests": "ISOLATED_FAIL_CLOSED",
+    "reveal": "ISOLATED_FAIL_CLOSED",
+    "opin": "ISOLATED_FAIL_CLOSED",
+    "esencias": "ISOLATED_FAIL_CLOSED",
+    "premium": "ISOLATED_FAIL_CLOSED"
+  },
+  "dashboard_status": {
+    "ahora": "PURGED_CLEAN_ROOMS_PRINCIPAL_ONLY"
+  },
+  "photo_controls": {
+    "additional_photo_control": "REMOVED",
+    "required_photo_flow_preserved": true
+  },
+  "verification": {
+    "typecheck": "PASS_0_ERRORS",
+    "targeted_tests_passed": 31,
+    "targeted_tests_total": 31,
+    "deep_link_tests_passed": 3,
+    "deep_link_tests_total": 3,
+    "full_suite_baseline": "1023/1023 PASS"
+  },
+  "preservation_regressions": {
+    "profile_people_regression": "ZERO",
+    "principal_regression": "ZERO",
+    "photo_required_regression": "ZERO"
+  },
+  "safety_guards": {
+    "source_changed": true,
+    "qa_changed": false,
+    "production_changed": false,
+    "deploy": false,
+    "push": false
+  }
+}

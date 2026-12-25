@@ -1,0 +1,350 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+  "run_id": "rtqa-20261103-3592e8",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "principal_room": "principal",
+  "started_at": "2026-11-03T16:26:36.704Z",
+  "actors": {
+    "B": {
+      "user_id": "e4ba11e2-62db-433f-bedb-77e1317ada4e",
+      "email": "rtqa-20261103-3592e8-b@chactivo-qa.invalid",
+      "created_status": 200,
+      "signin_status": 200
+    },
+    "A": {
+      "user_id": "ef99b2ca-52e7-403c-9dc1-d7c8644cc084",
+      "email": "rtqa-20261103-3592e8-a@chactivo-qa.invalid",
+      "created_status": 200,
+      "signin_status": 200,
+      "eligibility": {
+        "policy": "2026-10-28",
+        "age_rule": "18_PLUS_V1",
+        "is_eligible": true,
+        "profile_patch_status": 201,
+        "photo_id": "989f1dad-45f5-4440-ac86-2872bd1e4845",
+        "onboarding_status": 201
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": "2026-11-03T16:26:36.704Z",
+      "name": "guard",
+      "url_ref": "lbabocnkvdxjuddbaarn",
+      "production_ref_present": false,
+      "anon_role": "anon",
+      "service_role": "service_role"
+    },
+    {
+      "at": "2026-11-03T16:26:46.008Z",
+      "name": "TEST1_subscription",
+      "status": "SUBSCRIBED",
+      "elapsed_ms": 367,
+      "response": {
+        "postgres_changes": [
+          {
+            "id": 63258140,
+            "event": "INSERT",
+            "filter": "room_id=eq.principal",
+            "schema": "public",
+            "table": "messages"
+          }
+        ]
+      },
+      "join_errors": [
+        null
+      ]
+    },
+    {
+      "at": "2026-11-03T16:26:48.355Z",
+      "name": "TEST2_send",
+      "status": 201,
+      "id": "77530603-4b9f-4d27-87cc-fba6ef1949f3",
+      "error": null
+    },
+    {
+      "at": "2026-11-03T16:27:00.479Z",
+      "name": "TEST3_delivery",
+      "received": false,
+      "latency_ms": null,
+      "type": null
+    },
+    {
+      "at": "2026-11-03T16:27:03.653Z",
+      "name": "TEST4_room_filter",
+      "executed": false,
+      "classification": "ROOM_FILTER_NEGATIVE_NOT_EXECUTED",
+      "named_reason": "NO_SAFE_SYNTHETIC_ROOM; the only active public room is principal and all other rooms are inactive legacy QA rooms. Creating or activating a room would mutate the certified foundation and is forbidden by this gate."
+    },
+    {
+      "at": "2026-11-03T16:27:03.654Z",
+      "name": "TEST5_event_contract",
+      "subscribed_events": [
+        "INSERT"
+      ],
+      "delete_dependency": false
+    },
+    {
+      "at": "2026-11-03T16:27:03.827Z",
+      "name": "TEST6_close",
+      "closed": true
+    },
+    {
+      "at": "2026-11-03T16:27:04.393Z",
+      "name": "TEST6_reconnect",
+      "status": "SUBSCRIBED",
+      "elapsed_ms": 565,
+      "join_errors": [
+        null
+      ]
+    },
+    {
+      "at": "2026-11-03T16:27:17.179Z",
+      "name": "TEST6_delivery2",
+      "received": false,
+      "matches": 0,
+      "latency_ms": null
+    },
+    {
+      "at": "2026-11-03T16:27:18.369Z",
+      "name": "TEST7_anon_write",
+      "status": 401,
+      "denied": true
+    }
+  ],
+  "fixtures": {
+    "messages": [
+      "77530603-4b9f-4d27-87cc-fba6ef1949f3",
+      "59ce28f7-bf9e-4f66-864f-f8db74af186c"
+    ],
+    "users": [
+      "e4ba11e2-62db-433f-bedb-77e1317ada4e",
+      "ef99b2ca-52e7-403c-9dc1-d7c8644cc084"
+    ],
+    "profiles": [
+      "ef99b2ca-52e7-403c-9dc1-d7c8644cc084"
+    ],
+    "photo_versions": [
+      "989f1dad-45f5-4440-ac86-2872bd1e4845"
+    ],
+    "onboarding_completions": [
+      "ef99b2ca-52e7-403c-9dc1-d7c8644cc084"
+    ],
+    "receipts": [
+      "ef99b2ca-52e7-403c-9dc1-d7c8644cc084"
+    ]
+  },
+  "assertions": {
+    "SENDER_ELIGIBLE": {
+      "pass": true,
+      "is_eligible": true
+    },
+    "SUBSCRIPTION_READY": {
+      "pass": true,
+      "status": "SUBSCRIBED",
+      "timeout_ms": 15000
+    },
+    "EVENT1_SENT": {
+      "pass": true,
+      "status": 201
+    },
+    "EVENT1_RECEIVED": {
+      "pass": false,
+      "latency_ms": null
+    },
+    "EVENT1_TYPE_INSERT": {
+      "pass": false
+    },
+    "EVENT1_TABLE_MESSAGES": {
+      "pass": false
+    },
+    "EVENT1_ROOM_MATCH": {
+      "pass": false
+    },
+    "EVENT1_MESSAGE_ID_MATCH": {
+      "pass": false
+    },
+    "EVENT1_AUTHOR_MATCH": {
+      "pass": false
+    },
+    "EVENT1_CONTENT_MATCH": {
+      "pass": false
+    },
+    "EVENT1_DUPLICATES_0": {
+      "pass": false,
+      "matches": 0
+    },
+    "ROOM_FILTER_NEGATIVE": {
+      "pass": true,
+      "executed": false,
+      "classification": "ROOM_FILTER_NEGATIVE_NOT_EXECUTED"
+    },
+    "CONTRACT_INSERT_DEPENDENCY": {
+      "pass": true
+    },
+    "CONTRACT_NO_DELETE_DEPENDENCY": {
+      "pass": true
+    },
+    "RECONNECT": {
+      "pass": true,
+      "status": "SUBSCRIBED"
+    },
+    "EVENT2_SENT": {
+      "pass": true,
+      "status": 201
+    },
+    "EVENT2_RECEIVED_AFTER_RECONNECT": {
+      "pass": false,
+      "latency_ms": null
+    },
+    "EVENT2_DUPLICATES_0": {
+      "pass": false,
+      "matches": 0
+    },
+    "DUPLICATE_SUBSCRIPTION_NO": {
+      "pass": true,
+      "joins_on_connection": 1
+    },
+    "FIXTURE_MESSAGES_MAX_2": {
+      "pass": true,
+      "count": 2
+    },
+    "ANON_WRITE_DENIED": {
+      "pass": true,
+      "status": 401
+    }
+  },
+  "cleanup": {
+    "messages_delete": {
+      "status": 200,
+      "deleted": 2
+    },
+    "user_e4ba11e2-62db-433f-bedb-77e1317ada4e": 200,
+    "user_ef99b2ca-52e7-403c-9dc1-d7c8644cc084": 200,
+    "messages_remaining": 0,
+    "profiles_remaining": 0,
+    "onboarding_remaining": 0,
+    "completed_at": "2026-11-03T16:27:22.585Z"
+  },
+  "fatal": null,
+  "diagnostics": {
+    "update_subscription": {
+      "join_status": "SUBSCRIBED",
+      "join_errors": [
+        null
+      ],
+      "system_errors": [
+        {
+          "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: UPDATE, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]",
+          "status": "error",
+          "extension": "postgres_changes",
+          "channel": "public:messages:room_id=eq.principal"
+        }
+      ],
+      "accepted": false
+    },
+    "listener_authenticated_read": {
+      "status": 200,
+      "rows": 1,
+      "error": null
+    },
+    "service_role_join": {
+      "status": "SUBSCRIBED",
+      "join_errors": [
+        null
+      ],
+      "payload": null
+    },
+    "service_role_delivery_msg1": {
+      "received": false,
+      "matches": 0,
+      "latency_ms": null
+    },
+    "listener_transcript_test1": [
+      {
+        "t": 207,
+        "dir": "open"
+      },
+      {
+        "t": 208,
+        "dir": "send",
+        "event": "phx_join"
+      },
+      {
+        "t": 367,
+        "dir": "join_ok",
+        "errors": [
+          null
+        ]
+      },
+      {
+        "t": 506,
+        "dir": "system_error",
+        "payload": {
+          "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]",
+          "status": "error",
+          "extension": "postgres_changes",
+          "channel": "public:messages:room_id=eq.principal"
+        }
+      }
+    ],
+    "svc_transcript_test1": [
+      {
+        "t": 381,
+        "dir": "open"
+      },
+      {
+        "t": 381,
+        "dir": "send",
+        "event": "phx_join"
+      },
+      {
+        "t": 632,
+        "dir": "join_ok",
+        "errors": [
+          null
+        ]
+      },
+      {
+        "t": 1122,
+        "dir": "system_error",
+        "payload": {
+          "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]",
+          "status": "error",
+          "extension": "postgres_changes",
+          "channel": "public:messages:room_id=eq.principal"
+        }
+      }
+    ],
+    "listener_transcript_tail": [
+      {
+        "t": 494,
+        "dir": "open"
+      },
+      {
+        "t": 495,
+        "dir": "send",
+        "event": "phx_join"
+      },
+      {
+        "t": 565,
+        "dir": "join_ok",
+        "errors": [
+          null
+        ]
+      },
+      {
+        "t": 740,
+        "dir": "system_error",
+        "payload": {
+          "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]",
+          "status": "error",
+          "extension": "postgres_changes",
+          "channel": "public:messages:room_id=eq.principal"
+        }
+      }
+    ]
+  },
+  "verdict_eligible": false,
+  "finished_at": "2026-11-03T16:27:22.585Z"
+}

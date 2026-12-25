@@ -1,0 +1,11 @@
+{
+  "_template": true,
+  "_note": "TEMPLATE ONLY. This map is NOT authoritative, NOT Production-certified, and MUST be rejected by the executor. Do not populate map entries from email, name, photo, or any heuristic. Only an authoritative certified Production identity mapping may populate a real map. Never place credential material in this file.",
+  "authoritative": false,
+  "production_certified": false,
+  "target_ref": "uvggszuvxdrdbaaedqyr",
+  "scope": "PRINCIPAL500_CHAT_MESSAGES_ONLY",
+  "evidence_sha256": null,
+  "credential_material": "NONE",
+  "map": {}
+}

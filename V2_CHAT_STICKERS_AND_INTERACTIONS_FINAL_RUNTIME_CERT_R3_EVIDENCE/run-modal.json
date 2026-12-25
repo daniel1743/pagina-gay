@@ -1,0 +1,146 @@
+{
+ "actionSheet": {
+  "title": "Acciones del mensaje",
+  "panel": {
+   "l": 0,
+   "t": 464,
+   "r": 390,
+   "b": 844,
+   "w": 390,
+   "h": 380
+  },
+  "insideViewport": true,
+  "close": {
+   "rect": {
+    "w": 44,
+    "h": 44
+   },
+   "visible": true
+  },
+  "focusInside": true,
+  "focusTag": "BUTTON[Reaccionar con ❤️]",
+  "inertChildren": 1,
+  "bodyChildren": 3,
+  "tabStayedInside": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "escapeClosed": true
+ },
+ "participantsDrawer": {
+  "title": "Personas en la sala",
+  "panel": {
+   "l": 0,
+   "t": 208,
+   "r": 390,
+   "b": 844,
+   "w": 390,
+   "h": 636
+  },
+  "insideViewport": true,
+  "close": {
+   "rect": {
+    "w": 36,
+    "h": 36
+   },
+   "visible": true
+  },
+  "focusInside": true,
+  "focusTag": "DIV",
+  "inertChildren": 1,
+  "bodyChildren": 3,
+  "tabStayedInside": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "escapeClosed": true
+ },
+ "notifProbe": {
+  "ready": true,
+  "total": 26,
+  "candidates": [
+   "Notificaciones",
+   "Notificaciones",
+   "Ver detalle",
+   "Ver detalle",
+   "Ver detalle"
+  ],
+  "body": "Saltar al contenido\nChactivo\n3\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nHOY\nSOLICITUDES DE C"
+ },
+ "notifications": {
+  "error": "no dialog",
+  "tabStayedInside": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "escapeClosed": true
+ },
+ "personasProbe": {
+  "ready": true,
+  "body": "Saltar al contenido\nChactivo\n1\nPersonas\n\nGente real con la que podrías tener una buena conversación.\n\nTodos\nEn línea\nInterés mutuo\nFavoritos\nSiguiendo\nBuscar personas\n\nSólo mostramos la comuna que cad",
+  "buttons": [
+   "Cambiar a tema oscuro",
+   "Notificaciones",
+   "Menú de cuenta",
+   "Cambiar a tema oscuro",
+   "Notificaciones",
+   "Menú de cuenta",
+   "Todos",
+   "En línea"
+  ]
+ },
+ "personas": {
+  "opener": "Vista rápida de Matías",
+  "title": "Vista rápida",
+  "panel": {
+   "l": 0,
+   "t": 84.3,
+   "r": 390,
+   "b": 844,
+   "w": 390,
+   "h": 759.8
+  },
+  "insideViewport": true,
+  "close": {
+   "rect": {
+    "w": 36,
+    "h": 36
+   },
+   "visible": true
+  },
+  "focusInside": true,
+  "focusTag": "DIV",
+  "inertChildren": 1,
+  "bodyChildren": 3,
+  "tabStayedInside": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "escapeClosed": true
+ },
+ "logs": []
+}

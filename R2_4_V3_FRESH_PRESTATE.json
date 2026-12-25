@@ -1,0 +1,25 @@
+{
+  "status": "FRESH_READ_ONLY_PRESTATE_V3",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T15:36:11.912243+00:00",
+  "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "tls": {
+    "sslmode": "verify-full",
+    "ca_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "stable_fingerprints": {
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba"
+  },
+  "legacy_deparser_md5": {
+    "send_private_request": "2f38cca3d325652846ab94a4aee513ed",
+    "respond_private_request": "597f750a610b812122fc5ecc7b2fe966"
+  },
+  "relation_oids": {
+    "private_requests": 18082,
+    "private_messages": 18054
+  },
+  "production_mutations": 0,
+  "apply_authorized": false
+}

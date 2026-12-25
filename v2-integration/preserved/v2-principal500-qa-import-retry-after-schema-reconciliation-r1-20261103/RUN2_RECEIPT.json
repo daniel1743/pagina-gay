@@ -1,0 +1,46 @@
+{
+  "executor": "PRINCIPAL500_QA_IMPORT_EXECUTOR_CANDIDATE_R1",
+  "source_dataset": "principal500",
+  "import_batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "source_hashes": {
+    "adapter_sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "opin_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "runner_plan_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+    "author_map_sha256": null
+  },
+  "started_at": "2026-11-03T15:10:20.492Z",
+  "finished_at": "2026-11-03T15:12:06.821Z",
+  "result": "PASS",
+  "applied": {
+    "batch_id": "principal500-qa-retry-r1-20261103-1210",
+    "rows_total": 500,
+    "inserts": 0,
+    "updates": 500,
+    "replies_resolved": 33,
+    "ledger_rows": 500,
+    "authors_null": 500,
+    "authors_mapped": 0
+  },
+  "post_checks": {
+    "PRINCIPAL_IMPORTED_ROWS": 500,
+    "LEGACY_IDS_UNIQUE": true,
+    "DUPLICATES": 0,
+    "ORDER_PRESERVED": true,
+    "TIMESTAMPS_PRESERVED": true,
+    "REPLIES_RESOLVED": 33,
+    "ROOM": "principal",
+    "FAKE_ACCOUNTS_CREATED": 0,
+    "FABRICATED_UUIDS": 0,
+    "OTHER_ROOMS_CHANGED": false,
+    "OPIN_IMPORTED": 0,
+    "LEDGER_ROWS": 500,
+    "LEDGER_IDS_UNIQUE": true,
+    "LEDGER_HASHES_VALID": true,
+    "PREEXISTING_PRINCIPAL_CHANGED": false,
+    "SELF_REPLIES": 0,
+    "REPLIES_OUTSIDE_BATCH": 0
+  },
+  "network_calls": 577
+}

@@ -1,0 +1,40 @@
+{
+  "status": "R2_5_STAGE_A_V2_BLOCKED_BY_PRESTATE_FINGERPRINT_MISMATCH",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "preflight_captured_at": "2026-10-24T00:50:49.592209+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "candidate": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+    "bytes": 8032,
+    "sha256": "f707d012597e878c6162061c61f1463349b501187b8b3439c05fdf106fa2dc49"
+  },
+  "rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+    "bytes": 1620,
+    "sha256": "8ad8d1e80399e3ea63f0a4b7280927f1afe72ba330a0d820c78590862704c062"
+  },
+  "observed_fingerprints": {
+    "send_private_message": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "respond_private_request": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6"
+  },
+  "expected_fingerprints": {
+    "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "mismatches": {
+    "respond_private_request": {
+      "expected": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+      "observed": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6"
+    },
+    "send_private_message": {
+      "expected": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba",
+      "observed": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02"
+    }
+  },
+  "production_mutations": 0,
+  "candidate_invocation_count": 0,
+  "authorization_consumed": false,
+  "rollback_executed": false
+}

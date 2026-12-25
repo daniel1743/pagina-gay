@@ -1,0 +1,40 @@
+{
+  "status": "R2_4_V3_APPLIED",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "artifact": {
+    "filename": "R2_4_COMBINED_RPC_DML_EXECUTABLE_V3.sql",
+    "bytes": 15828,
+    "sha256": "e26a831cb3cfae2e906b0721b62e66f1dee235a99a981145df31279117ce22cd"
+  },
+  "preflight": {
+    "captured_at": "2026-10-23T15:54:49.877934+00:00",
+    "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+    "stable_fingerprints": {
+      "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+      "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+      "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba"
+    }
+  },
+  "tls": {
+    "verify_full": true,
+    "host": "aws-0-us-east-2.pooler.supabase.com",
+    "ca_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "execution": {
+    "attempt_count": 1,
+    "retry_count": 0,
+    "exit_code": 0,
+    "stdout_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "started_at": "2026-10-23T15:55:04.396487+00:00",
+    "ended_at": "2026-10-23T15:55:07.234921+00:00"
+  },
+  "postcommit": {
+    "captured_at": "2026-10-23T15:55:14.400771+00:00",
+    "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+    "independent_connection": true,
+    "read_only": true
+  },
+  "rollback_executed": false,
+  "production_mutations": 1
+}

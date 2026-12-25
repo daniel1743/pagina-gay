@@ -1,0 +1,184 @@
+{
+  "gate": "V2_G0_CAPABILITIES_RECONCILIATION_PREFLIGHT_R1",
+  "mode": "STRICT_READ_ONLY",
+  "packet": "v2-integration/preserved/v2-g0-capabilities-reconciliation-preflight-r1-20261103",
+  "snapshot_utc": "2026-11-03T16:13:36Z",
+  "snapshot_local": "2026-11-03T13:13:36-03:00",
+  "previous_gate": {
+    "gate": "V2_G0_UNTRACKED_SCOPE_AND_PROTECTION_PREFLIGHT_R1",
+    "result": "PARTIAL / NAMED_PROTECTION_SCOPE_GAPS",
+    "carried": true
+  },
+  "repo": {
+    "root": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat",
+    "branch": "integrar-cambios",
+    "head": "f2d9d7d1ff793d9f43a59a1d8a1fbc5219375ddc",
+    "tracked_modified": 26,
+    "porcelain_lines": 1045,
+    "porcelain_note": "1044 at gate start, 1045 at gate close. The +1 is src/test/nonfunctional-control-cleanup.test.tsx created by the active writer at 2026-11-03T16:07:26Z, NOT by this gate: the whole packet lives under preserved/ which v2-integration/.gitignore:41 ignores (verified with git check-ignore)."
+  },
+  "canonical_manifest": {
+    "path": "v2-integration/approved/src/contracts/capabilities.json",
+    "capabilitiesRevision": "r11-rooms-20261102.1",
+    "contractVersion": "2.0.0-design.2",
+    "scopeRevision": "unbound",
+    "remoteCertification": false,
+    "sha256": "aa97172fd2ca504a025edca5ad337e1a178fb53163fe1ed18504480d22a472a8",
+    "sha256_matches_principal_gate_manifestSha256After": true,
+    "mtime_utc": "2026-11-02T21:33:46Z",
+    "features_total": 102,
+    "features_available": 26
+  },
+  "counts": {
+    "TOTAL_CAPABILITIES": 102,
+    "CERTIFIED_V2_0": 26,
+    "PENDING_V2_0": 15,
+    "PENDING_RECONCILIATION_FROM_ACTIVE_WRITER": 4,
+    "DEFERRED_V2_1": 46,
+    "NON_MANIFEST_DEFERRED_SURFACES": 3,
+    "EXCLUDED_NOT_NEEDED_V2": 15,
+    "STALE_OR_SUPERSEDED": 9,
+    "FALSE_BLOCKERS": 6,
+    "REAL_G0_BLOCKERS": 8,
+    "arithmetic_check": "26 + 15 + 46 + 15 = 102 (exact)"
+  },
+  "states": {
+    "PRINCIPAL500_QA_IMPORT": "CERTIFIED",
+    "PHOTO_WORKER_TYPE_SAFETY": "CANONICAL_CERTIFIED",
+    "BUN": "INSTALLED / SHELL_PATH_VARIANCE",
+    "ANTI_GRAVITY_WRITER": "NOT_DECLARED",
+    "V2_LAUNCH_V2_1_ENTRYPOINT_ISOLATION_R1": "REOPENED_BY_REGRESSION_EVIDENCE",
+    "PRIVATE_CHAT_CAPABILITIES": "PENDING_RECONCILIATION_FROM_ACTIVE_WRITER",
+    "REQUESTS_CAPABILITIES": "PENDING_RECONCILIATION_FROM_ACTIVE_WRITER",
+    "AHORA_CAPABILITIES": "PENDING_RECONCILIATION_FROM_ACTIVE_WRITER",
+    "ONBOARDING_CAPABILITY": "CERTIFIED_AVAILABLE",
+    "ONBOARDING_PRODUCT_FLOW": "BLOCKED_BY_DEP1_NORMS"
+  },
+  "verified_on_disk": {
+    "photo_worker_hashes": {
+      "engine_ts": "aebab990c2e8aef133fb0ccf3a3ee14f4608c7d6b62b8ead5c3fa5f50a2f3438",
+      "processor_ts": "92cd4ef5d0d571e8cc01b666fab5b6adbaa11c921e640b0bdbd510a38a752394",
+      "worker_ts": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992",
+      "match_canonical_apply": true
+    },
+    "bun": {
+      "path": "C:/Users/Lenovo/.bun/bin/bun.exe",
+      "version": "1.3.3",
+      "bunx_version": "1.3.3",
+      "on_path": false
+    },
+    "hidden_surfaces_confirmed": [
+      "src/routes/_app/chat/privados/index.tsx",
+      "src/routes/_app/chat/privados/$threadId.tsx",
+      "src/routes/_app/chat/solicitudes.tsx",
+      "src/routes/_app/opin/index.tsx",
+      "src/routes/_app/esencias/index.tsx"
+    ],
+    "residual_nav_exposure": {
+      "file": "src/components/v2/ChatParts.tsx:42-45",
+      "rendered_by": "src/components/v2/ChatShell.tsx:83",
+      "mounted_in": [
+        "src/routes/_app/chat/salas/index.tsx:8",
+        "src/routes/_app/chat/salas/$threadId.tsx:99"
+      ],
+      "tabs": ["/chat/salas", "/chat/privados", "/chat/solicitudes"],
+      "destination_fails_closed": true,
+      "data_leak": false
+    }
+  },
+  "backend_reality": {
+    "qa_project": "lbabocnkvdxjuddbaarn",
+    "production_project": "uvggszuvxdrdbaaedqyr",
+    "v2_substrate_sql_in_supabase_migrations": false,
+    "v2_substrate_locations": [
+      "v2-integration/preserved/p0-canonical-backend-sql-r1/V2_P0_ART01_APP_RULES_R1.sql",
+      "v2-integration/preserved/p0-canonical-backend-sql-r1/V2_P0_ART05_ONBOARDING_R1.sql",
+      "v2-integration/preserved/agent1-auth-profile-photo-20261025/migrations/drafts/003_onboarding_receipts_and_eligibility.sql"
+    ],
+    "certified_in_production": 0,
+    "blocks_g0": false,
+    "blocks_public_switch": true
+  },
+  "source_activity": {
+    "baseline_for_this_measurement_utc": "2026-11-02T22:22:00Z",
+    "writes_after_baseline": 13,
+    "distinct_files_written": 12,
+    "first_write_utc": "2026-11-03T14:40:37Z",
+    "last_write_utc": "2026-11-03T16:07:26Z",
+    "last_write_file": "src/test/nonfunctional-control-cleanup.test.tsx",
+    "writer_active_during_gate": true,
+    "attribution": {
+      "photo_worker_type_safety_apply": [
+        "src/server/photo/derivative/engine.ts",
+        "src/server/photo/derivative/processor.ts"
+      ],
+      "v2_1_isolation_repair": [
+        "src/routes/_app/chat/privados/index.tsx",
+        "src/routes/_app/chat/privados/$threadId.tsx",
+        "src/routes/_app/chat/solicitudes.tsx",
+        "src/routes/_app/ahora.tsx",
+        "src/routes/_app/personas.tsx",
+        "src/routes/_app/perfil.tsx",
+        "src/test/hidden-surfaces.test.tsx",
+        "src/test/residual-quick-wins.test.tsx",
+        "src/test/v2-1-entrypoint-isolation-regression.test.tsx"
+      ],
+      "nonfunctional_control_cleanup_in_progress": [
+        "src/routes/_app/personas.tsx (second write 2026-11-03T16:01:36Z)",
+        "src/test/nonfunctional-control-cleanup.test.tsx (new file 2026-11-03T16:07:26Z)"
+      ]
+    },
+    "precheck_quiet_baseline_stale": true,
+    "drift_statement": "The canonical tree was written DURING this gate (last write 2026-11-03T16:07:26Z, six minutes before the snapshot at 16:13:36Z). Every capability and route statement in this packet is therefore provisional by construction, which is exactly why no freeze is declared."
+  },
+  "safety": {
+    "SOURCE_CHANGED": "NO",
+    "GIT_CHANGED": "NO",
+    "GIT_ADD": "NO",
+    "COMMIT": "NO",
+    "PUSH": "NO",
+    "GITIGNORE_APPLIED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "BUILD": "NO",
+    "DEPLOY": "NO",
+    "E2E": "NO",
+    "G0_EXECUTED": "NO",
+    "FREEZE_HASH_PRODUCED": "NO",
+    "FILES_DELETED": 0,
+    "FILES_MOVED": 0,
+    "WRITES_OUTSIDE_PACKET": 0,
+    "SECRET_VALUES_READ": "NO",
+    "DESTRUCTIVE_ACTIONS": 0
+  },
+  "output_block": {
+    "GATE": "V2_G0_CAPABILITIES_RECONCILIATION_PREFLIGHT_R1",
+    "TOTAL_CAPABILITIES": 102,
+    "CERTIFIED_V2_0": 26,
+    "PENDING_V2_0": 15,
+    "DEFERRED_V2_1": 46,
+    "STALE_OR_SUPERSEDED": 9,
+    "PRINCIPAL500_STATE": "CERTIFIED",
+    "PHOTO_WORKER_TYPE_SAFETY_STATE": "CANONICAL_CERTIFIED",
+    "BUN_STATE": "INSTALLED / SHELL_PATH_VARIANCE",
+    "ANTI_GRAVITY_DEPENDENCIES": ["privateChat", "requests", "/ahora"],
+    "G0_B3_CAPABILITIES": "PARTIAL",
+    "SOURCE_CHANGED": "NO",
+    "GIT_CHANGED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "G0_EXECUTED": "NO",
+    "FINAL_VERDICT": "PARTIAL / NAMED_CAPABILITY_GAPS"
+  },
+  "final_verdict": "PARTIAL / NAMED_CAPABILITY_GAPS",
+  "final_verdict_note": "All 102 declared capabilities are classified with exact arithmetic (26 certified, 15 pending, 46 deferred, 15 excluded) and PRINCIPAL500, photo worker type safety and bun are corrected. The reconciliation itself is complete; G0-B3 cannot be called READY_FOR_FINAL_REFRESH yet because five named items remain open: two stale manifest copies, remoteCertification without a written decision, scopeRevision=unbound, the product.onboarding truth conflict, and the residual V2.1 nav tabs held by an active writer. This gate declares no freeze and produces no freeze hash.",
+  "accepts": [
+    "G0_CAPABILITIES_PREFLIGHT_RECONCILED",
+    "PARTIAL / NAMED_CAPABILITY_GAPS"
+  ],
+  "accepted_verdict": "PARTIAL / NAMED_CAPABILITY_GAPS",
+  "next_exact_action": "Owner writes the four one-line decisions (remoteCertification, scopeRevision, stale copies, product.onboarding) and Anti Gravity closes its writer declaration plus the two nav tabs; then a short final refresh recomputes counts and hashes. No capability work is pending on the 26 certified surfaces.",
+  "status": "COMPLETE"
+}
+
+

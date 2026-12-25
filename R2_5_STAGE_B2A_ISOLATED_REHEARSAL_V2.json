@@ -1,0 +1,66 @@
+{
+  "artifact": "R2_5_STAGE_B2A_ISOLATED_REHEARSAL_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "cluster": {
+    "engine": "PostgreSQL 17.11 (server_version_num 170011)",
+    "binaries": "C:/Users/Lenovo/PostgreSQL/17/bin",
+    "data_dir": "C:/Users/Lenovo/AppData/Local/Temp/r25b2a-work/pgdata",
+    "port": 55432,
+    "database": "r25b2a",
+    "init": "initdb -U postgres -A trust -E UTF8 --no-locale",
+    "rebuilt_from_scratch_for_this_authorization": true,
+    "production_untouched": true
+  },
+  "prestate_reproduction": "Before applying V2, the freshly rebuilt cluster reproduced all seven certified pre-apply fingerprints exactly.",
+  "local_binding": {
+    "substitutions": [
+      [
+        "current_database() <> 'postgres'",
+        "current_database() <> 'r25b2a'"
+      ],
+      [
+        "current_setting('server_version_num') <> '170006'",
+        "current_setting('server_version_num') <> '170011'"
+      ],
+      [
+        "to_regclass('public.profiles')::oid <> 17608",
+        "to_regclass('public.profiles')::oid <> 16408"
+      ],
+      [
+        "to_regclass('public.room_presence')::oid <> 18284",
+        "to_regclass('public.room_presence')::oid <> 16419"
+      ],
+      [
+        "to_regclass('public.blocks')::oid <> 18316",
+        "to_regclass('public.blocks')::oid <> 16428"
+      ],
+      [
+        "to_regclass('public.messages')::oid <> 17508",
+        "to_regclass('public.messages')::oid <> 16433"
+      ]
+    ],
+    "executable_diff_lines": [
+      21,
+      22
+    ],
+    "rollback_diff_lines": [
+      15
+    ],
+    "note": "Only environment-identity constants change; the first guard run correctly rejected a stale OID binding (R2_5_STAGE_B2A_RELATION_IDENTITY_DRIFT), which is itself evidence the guard is live."
+  },
+  "cycle": {
+    "apply_1": "COMMIT — every pre and post guard passed",
+    "poststate_apply_1": {
+      "r25_safe_profile_list(uuid,text,text,text,uuid,integer)": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "r25_safe_top_participants(uuid,text,integer)": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96"
+    },
+    "rollback": "COMMIT — both surfaces dropped (false,false), Stage A intact, raw policy intact",
+    "apply_2": "COMMIT — identical poststate fingerprints reproduced",
+    "poststate_apply_2": {
+      "r25_safe_profile_list(uuid,text,text,text,uuid,integer)": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "r25_safe_top_participants(uuid,text,integer)": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96"
+    }
+  },
+  "verdict": "REHEARSAL_PASS"
+}

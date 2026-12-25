@@ -1,0 +1,719 @@
+{
+  "gate": "V2_MVP_PROFILE_PEOPLE_SAFETY_QA_CLOSURE_R1",
+  "classification": "QA_ONLY",
+  "projectRef": "lbabocnkvdxjuddbaarn",
+  "startedAt": "2026-11-02T20:44:25.164Z",
+  "finishedAt": "2026-11-02T20:45:15.812Z",
+  "verdict": "PASS",
+  "fatal": null,
+  "checks": [
+    {
+      "name": "a.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": true,
+        "data": {
+          "confirmationRequired": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "A.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "b.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "b.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "B.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "c.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "c.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "C.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "C.RESTRICTED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_GET_OWN_ID",
+      "expected": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "actual": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_GET_OWN_DISPLAY_NAME",
+      "expected": "Actor A",
+      "actual": "Actor A",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_GET_OWN_PHOTO",
+      "expected": "blurred",
+      "actual": "blurred",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_GET_OWN_ONBOARDING",
+      "expected": "complete",
+      "actual": "complete",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_GET_OWN_NO_EMAIL",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_GET_OWN_NO_STORAGE_PATH",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_UPDATE_OWN",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_UPDATE_OWN_RETURN",
+      "expected": "Actor A Editado",
+      "actual": "Actor A Editado",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_UPDATE_FOREIGN_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_RLS_UPDATE_OWN_ALLOW",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_RLS_UPDATE_OWN_ONE_ROW",
+      "expected": "Actor A RLS",
+      "actual": "Actor A RLS",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_RLS_READ_OWN_ALLOWED_HTTP",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_RLS_READ_OWN_ALLOWED_ID",
+      "expected": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "actual": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_RLS_READ_PUBLIC_ALLOWED_HTTP",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_RLS_READ_PUBLIC_ALLOWED_ID",
+      "expected": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "actual": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_AUTHENTICATED_PRIVATE_READ_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_AUTHENTICATED_PRIVATE_READ_HTTP_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_AUTHENTICATED_INTERNAL_READ_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_ANON_PRIVATE_READ_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_PUBLIC_ID",
+      "expected": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "actual": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_PUBLIC_DISPLAY_NAME",
+      "expected": "Actor B",
+      "actual": "Actor B",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_PUBLIC_PHOTO",
+      "expected": "blurred",
+      "actual": "blurred",
+      "pass": true
+    },
+    {
+      "name": "PROFILE_PUBLIC_NO_EMAIL",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_PUBLIC_NO_PRIVATE_PATH",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_LIST_ELIGIBLE",
+      "expected": [
+        "9d5bb8c4-fab3-412d-995e-ece7ee83a501"
+      ],
+      "actual": [
+        "9d5bb8c4-fab3-412d-995e-ece7ee83a501"
+      ],
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_BLOCK_FILTER_QA",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_PRIVATE_DATA_NOT_EXPOSED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_LIST_GLOBAL_COUNT",
+      "expected": "observado",
+      "actual": 20,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_LEGACY_UNOWNED_ABSENT",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_SIGNED_OUT_HTTP",
+      "expected": "observado",
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_SIGNED_OUT_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_INELIGIBLE_DENIED",
+      "expected": "ONBOARDING_REQUIRED",
+      "actual": "ONBOARDING_REQUIRED",
+      "pass": true
+    },
+    {
+      "name": "PEOPLE_HIDDEN_FILTER",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_CREATE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_BETWEEN_A_B",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_BETWEEN_B_A",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_ROW_COUNT",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_IDEMPOTENT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_ROW_COUNT_AFTER_RETRY",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_EFFECTIVE_A_HIDES_B",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "BLOCK_EFFECTIVE_B_HIDES_A",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "A_CAN_OPEN_B_PUBLIC_PROFILE",
+      "expected": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "actual": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "pass": true
+    },
+    {
+      "name": "B_CAN_OPEN_A_PUBLIC_PROFILE",
+      "expected": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "actual": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "pass": true
+    },
+    {
+      "name": "A_BLOCKED_FLAGS_CLOSED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "B_BLOCKED_FLAGS_CLOSED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "B_CAN_INTERACT_WITH_A",
+      "expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "pass": true
+    },
+    {
+      "name": "SELF_BLOCK_DENIED",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "pass": true
+    },
+    {
+      "name": "FORGED_BLOCK_DIRECT_HTTP",
+      "expected": "observado",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "FORGED_BLOCK_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "UNBLOCK",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "UNBLOCK_BETWEEN",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "UNBLOCK_ROW_COUNT",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "UNBLOCK_RESTORES_DISCOVERY_A",
+      "expected": [
+        "9d5bb8c4-fab3-412d-995e-ece7ee83a501"
+      ],
+      "actual": [
+        "9d5bb8c4-fab3-412d-995e-ece7ee83a501"
+      ],
+      "pass": true
+    },
+    {
+      "name": "UNBLOCK_RESTORES_DISCOVERY_B",
+      "expected": [
+        "88ceb0ac-ac7f-490d-b5d8-eb3e05147357"
+      ],
+      "actual": [
+        "88ceb0ac-ac7f-490d-b5d8-eb3e05147357"
+      ],
+      "pass": true
+    },
+    {
+      "name": "UNBLOCK_IDEMPOTENT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_CREATE",
+      "expected": "received",
+      "actual": "received",
+      "pass": true
+    },
+    {
+      "name": "REPORT_ROW_COUNT",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "REPORT_REPORTER",
+      "expected": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "actual": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET",
+      "expected": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "actual": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET_USER",
+      "expected": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "actual": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "pass": true
+    },
+    {
+      "name": "REPORT_VALID_TARGET",
+      "expected": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "actual": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "pass": true
+    },
+    {
+      "name": "REPORT_CATEGORY",
+      "expected": "harassment",
+      "actual": "harassment",
+      "pass": true
+    },
+    {
+      "name": "REPORT_STATUS",
+      "expected": "received",
+      "actual": "received",
+      "pass": true
+    },
+    {
+      "name": "REPORT_STATE_INITIAL",
+      "expected": "received",
+      "actual": "received",
+      "pass": true
+    },
+    {
+      "name": "REPORT_SERVER_TIMESTAMP",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_IDEMPOTENT_ID",
+      "expected": "7689f86d-bc6f-408f-a0a0-9d5eee12ce8e",
+      "actual": "7689f86d-bc6f-408f-a0a0-9d5eee12ce8e",
+      "pass": true
+    },
+    {
+      "name": "REPORT_RETRY_IDEMPOTENT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_IDEMPOTENT_COUNT",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "REPORT_INVALID_CATEGORY_DENIED",
+      "expected": "INVALID_INPUT",
+      "actual": "INVALID_INPUT",
+      "pass": true
+    },
+    {
+      "name": "FORGED_REPORT_DIRECT_HTTP",
+      "expected": "observado",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "REPORT_OWNER_FORGERY_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_FORGED_REPORTER_DENIED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_SELF_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET_PATCH_HTTP",
+      "expected": "observado",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET_DELETE_HTTP",
+      "expected": "observado",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "REPORT_REPORTER_PATCH_HTTP",
+      "expected": "observado",
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET_CANNOT_MUTATE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET_CANNOT_PATCH",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_TARGET_CANNOT_DELETE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "REPORT_STATE_UNCHANGED",
+      "expected": "received",
+      "actual": "received",
+      "pass": true
+    },
+    {
+      "name": "BLOCK_MISSING_TARGET_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "REPORT_INVALID_TARGET_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "REPORT_NONEXISTENT_TARGET_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "PROFILE_PROTECTED_FIELDS_DENIED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "TEST_USERS_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "TEST_PROFILES_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "TEST_BLOCKS_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "TEST_REPORTS_REMAINING",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "actors": {
+    "A": {
+      "userId": "88ceb0ac-ac7f-490d-b5d8-eb3e05147357",
+      "status": "eligible",
+      "updatedDisplayName": "Actor A RLS"
+    },
+    "B": {
+      "userId": "9d5bb8c4-fab3-412d-995e-ece7ee83a501",
+      "status": "eligible",
+      "hiddenExercised": true
+    },
+    "C": {
+      "userId": "b2a9d20f-8bc5-4f8c-a8b1-5924ef5bfd0b",
+      "status": "restricted",
+      "eligible": false
+    },
+    "directExposure": {
+      "authenticatedStatus": 403,
+      "authenticatedEmailExposed": false,
+      "authenticatedInternalStatus": 403,
+      "authenticatedInternalExposed": false,
+      "anonymousStatus": 401,
+      "foreignUpdateStatus": 200,
+      "foreignUpdateRows": 0,
+      "ownUpdateStatus": 200,
+      "ownUpdateRows": 1
+    },
+    "protectedMutation": {
+      "status": 403,
+      "changed": false,
+      "before": {
+        "access_restricted": false,
+        "is_guest": false,
+        "profile_visible": true
+      },
+      "after": {
+        "access_restricted": false,
+        "is_guest": false,
+        "profile_visible": true
+      }
+    }
+  },
+  "directExposure": {
+    "authenticatedStatus": 403,
+    "authenticatedEmailExposed": false,
+    "authenticatedInternalStatus": 403,
+    "authenticatedInternalExposed": false,
+    "anonymousStatus": 401,
+    "foreignUpdateStatus": 200,
+    "foreignUpdateRows": 0,
+    "ownUpdateStatus": 200,
+    "ownUpdateRows": 1
+  },
+  "protectedMutation": {
+    "status": 403,
+    "changed": false,
+    "before": {
+      "access_restricted": false,
+      "is_guest": false,
+      "profile_visible": true
+    },
+    "after": {
+      "access_restricted": false,
+      "is_guest": false,
+      "profile_visible": true
+    }
+  },
+  "cleanup": {
+    "users": {
+      "88ceb0ac-ac7f-490d-b5d8-eb3e05147357": 200,
+      "9d5bb8c4-fab3-412d-995e-ece7ee83a501": 200,
+      "b2a9d20f-8bc5-4f8c-a8b1-5924ef5bfd0b": 200
+    },
+    "storage": {
+      "profile-original/88ceb0ac-ac7f-490d-b5d8-eb3e05147357/650c0a01-bc75-49fd-b942-988fb5f9e471/original.png": 200,
+      "profile-blurred/88ceb0ac-ac7f-490d-b5d8-eb3e05147357/08c7fd22-f66c-4841-9fb2-1b67e0081b47.jpg": 200,
+      "profile-original/9d5bb8c4-fab3-412d-995e-ece7ee83a501/572bb41c-3efc-4580-8a66-17c0c27dc925/original.png": 200,
+      "profile-blurred/9d5bb8c4-fab3-412d-995e-ece7ee83a501/0997c68a-3a17-45cc-a46e-30e5e0c45922.jpg": 200,
+      "profile-original/b2a9d20f-8bc5-4f8c-a8b1-5924ef5bfd0b/fb95a2d5-a10e-45ce-bcb1-67391bd549b7/original.png": 200,
+      "profile-blurred/b2a9d20f-8bc5-4f8c-a8b1-5924ef5bfd0b/0f706430-8a4e-4441-bbdd-54f714515f9e.jpg": 200
+    },
+    "reports": {
+      "7689f86d-bc6f-408f-a0a0-9d5eee12ce8e": 204
+    },
+    "authDeletesFailed": [],
+    "remaining": {
+      "users": 0,
+      "profiles": 0,
+      "blocks": 0,
+      "reports": 0
+    },
+    "completedAt": "2026-11-02T20:45:15.811Z"
+  }
+}

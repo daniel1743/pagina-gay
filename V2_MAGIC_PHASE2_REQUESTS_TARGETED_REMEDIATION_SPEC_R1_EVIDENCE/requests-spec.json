@@ -1,0 +1,76 @@
+{
+  "gate": "V2_MAGIC_PHASE2_REQUESTS_TARGETED_REMEDIATION_SPEC_R1",
+  "agent": "AGENTE 1 CIAN",
+  "mode": "READ_ONLY_EXACT_DELTA_MAPPING",
+  "canonical": "v2-integration/approved",
+  "sourceHashSealedR1": "50f99e297a751933f82311b57f462b8c04f8e39459d7ee01f953799b887e4f3d",
+  "sourceHashNow": "7da98224cd133d82de5e63e5d995d445414dcbb1a9bb2822f16fa136dabd9fc0",
+  "requestSliceSha256": "4396cd4a1eba3cbde8ba230e86e51b8f1fec606d42a29e32011ce5ed9b2b19f7",
+  "approvedChangedByThisGate": false,
+  "approvedChangedByOtherSession": ["src/components/v2/ProfileHeader.tsx", "src/routes/_app/perfil.tsx"],
+  "inputs": [
+    "V2_MAGIC_PHASE2_REQUESTS_ROOMS_PRIVADOS_OWNER_VISUAL_PROOF_R1.md",
+    "…_EVIDENCE/parity-register.json",
+    "…_EVIDENCE/chat-panes-captures.json",
+    "…_EVIDENCE/chat-panes-probe.json",
+    "…_EVIDENCE/chat-panes-states.json"
+  ],
+  "measuredAnchors": {
+    "magic": {
+      "390x844": { "panel": 390, "card": { "x": 12, "w": 366, "h": 222 }, "filterGroup": { "x": 12, "w": 366, "h": 44 }, "filterItem": { "w": 179, "h": 36 } },
+      "430x932": { "panel": 430, "card": { "x": 12, "w": 406, "h": 170 } },
+      "768x1024": { "panel": 340, "card": { "x": 12, "w": 315, "h": 222 } },
+      "1280x800": { "panel": 380, "card": { "x": 12, "w": 355, "h": 222 } },
+      "1440x900": { "panel": 380, "card": { "x": 12, "w": 355, "h": 222 }, "filterGroup": { "x": 12, "w": 355, "h": 44 }, "filterItem": { "w": 174, "h": 36 } }
+    },
+    "v2": {
+      "390x844": { "panel": 390, "card": { "x": 12, "w": 366, "h": 118 } },
+      "430x932": { "panel": 430, "card": { "x": 12, "w": 406, "h": 118 } },
+      "768x1024": { "panel": 339, "card": { "x": 8, "w": 323, "h": 118 } },
+      "1280x800": { "panel": 379, "card": { "x": 8, "w": 363, "h": 118 } },
+      "1440x900": { "panel": 379, "card": { "x": 8, "w": 363, "h": 118 }, "filterGroup": { "x": 0, "w": 379, "h": 44 }, "filterItem": { "w": 186, "h": 36 } }
+    }
+  },
+  "deltas": [
+    { "id": "RQ-01", "element": "MESSAGE_QUOTE", "severity": "HIGH", "classification": "BLOCKED_BY_CONTRACT", "file": "src/components/v2/RequestsPane.tsx", "visualPart": "NINGUNA_AÑADIBLE", "blockedPart": "cita del mensaje (PrivateRequestVM no expone texto)" },
+    { "id": "RQ-02", "element": "TIMESTAMP", "severity": "MEDIUM", "classification": "VISUAL_CORRECTABLE_NOW", "subDeltas": [{ "id": "RQ-02.b", "classification": "OWNER_DECISION_EXCLUSION", "reason": "color fg-subtle de Magic no es legible (gate a11y); se usa fg-muted" }] },
+    { "id": "RQ-03", "element": "STATUS_BADGE_POSITION", "severity": "MEDIUM", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-04", "element": "STATUS_BADGE_CONTENT", "severity": "MEDIUM", "classification": "BLOCKED_BY_DATA", "reason": "fixture expiresAt=null; expiryLabel() ya existe" },
+    { "id": "RQ-05", "element": "SECONDARY_LINE_CONTENT", "severity": "MEDIUM", "classification": "BLOCKED_BY_CONTRACT", "reason": "PrivateRequestVM no trae origen" },
+    { "id": "RQ-06", "element": "FILTER_TABS_COUNT_BADGE", "severity": "MEDIUM", "classification": "VISUAL_CORRECTABLE_NOW", "subDeltas": [{ "id": "RQ-06.b", "classification": "OWNER_DECISION_EXCLUSION", "reason": "magic usa accent; V2 usa accent-strong por contraste" }] },
+    { "id": "RQ-07", "element": "OVERFLOW_MENU", "severity": "MEDIUM", "classification": "BLOCKED_BY_CONTRACT" },
+    { "id": "RQ-08", "element": "AVATAR_CONTENT", "severity": "MEDIUM", "classification": "OWNER_DECISION_EXCLUSION" },
+    { "id": "RQ-09", "element": "ACTION_ORDER", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-10", "element": "ACTION_ICONS", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-11", "element": "ACTION_ROW_PLACEMENT", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-12", "element": "CARD_HORIZONTAL_INSET", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-13", "element": "CARD_INNER_PADDING", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-14", "element": "FILTER_TABS_CONTAINER", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW", "flag": "MEASUREMENT_CONFIRMATION_REQUIRED", "note": "registro: 379x44 @ x=0; con w-full+mx-3 el rect esperado es x=12 w=379 (desborda y se recorta). La corrección (wrapper px-3) es correcta bajo ambas lecturas." },
+    { "id": "RQ-15", "element": "NAME_TYPOGRAPHY", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-16", "element": "SECONDARY_LINE_TYPOGRAPHY", "severity": "LOW", "classification": "VISUAL_CORRECTABLE_NOW" },
+    { "id": "RQ-17", "element": "NAME_AGE_SUFFIX", "severity": "LOW", "classification": "BLOCKED_BY_CONTRACT" },
+    { "id": "RQ-18", "element": "EXPIRY_SUBLABEL", "severity": "LOW", "classification": "BLOCKED_BY_DATA" },
+    { "id": "RQ-19", "element": "RIGHT_PANEL_EXPLAINER_COPY", "severity": "LOW", "classification": "BLOCKED_BY_CONTRACT" },
+    { "id": "RQ-20", "element": "EMPTY_STATE_DESCRIPTION", "severity": "LOW", "classification": "BLOCKED_BY_CONTRACT" },
+    { "id": "RQ-21", "element": "SECTION_TABS_BADGE_COLOR", "severity": "LOW", "classification": "OWNER_DECISION_EXCLUSION" }
+  ],
+  "summary": {
+    "total": 21,
+    "correctableNow": ["RQ-02", "RQ-03", "RQ-06", "RQ-09", "RQ-10", "RQ-11", "RQ-12", "RQ-13", "RQ-14", "RQ-15", "RQ-16"],
+    "blockedByData": ["RQ-04", "RQ-18"],
+    "blockedByContract": ["RQ-01", "RQ-05", "RQ-07", "RQ-17", "RQ-19", "RQ-20"],
+    "ownerDecision": ["RQ-08", "RQ-21"],
+    "unclassified": 0
+  },
+  "files": {
+    "modify": ["src/components/v2/RequestsPane.tsx", "src/components/v2/RequestActions.tsx"],
+    "create": [],
+    "forbidden": ["src/components/v2/views.tsx", "src/components/v2/ChatShell.tsx", "src/components/v2/ChatParts.tsx", "src/components/v2/RoomsPane.tsx", "src/components/v2/RevealRequests.tsx", "src/contracts/*", "src/review/fixtures.ts"]
+  },
+  "guards": {
+    "privados": "FROZEN_100 — no reauditar, no modificar",
+    "personas": "views.tsx NO se toca: PersonRow lo comparten Personas, Ajustes/bloqueados y reveal",
+    "reveal": "RevealRequests.tsx y RevealActions no cambian",
+    "tests": ["src/test/request-actions.test.tsx (4)", "src/test/a11y-primitives.test.tsx J3"]
+  }
+}

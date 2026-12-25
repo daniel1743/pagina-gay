@@ -1,0 +1,521 @@
+{
+ "side": "magic",
+ "base": "http://127.0.0.1:4410",
+ "capturedAt": "2026-10-30T20:03:38.273Z",
+ "rows": [
+  {
+   "side": "magic",
+   "area": "ahora",
+   "viewport": "390x844",
+   "file": "magic-ahora-390x844.png",
+   "path": "/ahora",
+   "h1": "Hola, Daniel",
+   "headings": [
+    "H1:Hola, Daniel",
+    "H2:Continuar donde ibas",
+    "H2:Disponibles ahora",
+    "H2:Esencias",
+    "H2:OPIN para ti",
+    "H3:¿Alguien para un café este sábado?",
+    "H3:Gente para plan de fin de semana",
+    "H3:Compañero para trotar en el Bicentenario"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 8,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 3394,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Hola, DanielTienes 4 conversaciones esperándote. Continuar donde ibasVer chatDiego quiere conversar«Vi tu OPIN del San Cristóbal. ¿Conve"
+  },
+  {
+   "side": "magic",
+   "area": "personas",
+   "viewport": "390x844",
+   "file": "magic-personas-390x844.png",
+   "path": "/personas",
+   "h1": "Personas",
+   "headings": [
+    "H1:Personas"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1434,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoPersonasGente real con la que podrías tener una buena conversación.TodosEn l"
+  },
+  {
+   "side": "magic",
+   "area": "perfil",
+   "viewport": "390x844",
+   "file": "magic-perfil-390x844.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "En líneaDaniel, 28 Providencia, Santiago Disponible fines de semanaDiseñador, cerro los domingos y café de especialidad. Me gustan las conve",
+    "AjustesPrivacidadQuién ve tu perfil, fotos y presenciaNotificacionesPush, correo y qué te avisamosPersonas bloqueadasRevisa o desbloqueaSegu",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 2,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1599,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoEn líneaDaniel, 28 Providencia, Santiago Disponible fines de semanaDiseñador"
+  },
+  {
+   "side": "magic",
+   "area": "solicitudes",
+   "viewport": "390x844",
+   "file": "magic-solicitudes-390x844.png",
+   "path": "/chat/solicitudes",
+   "h1": "Chat",
+   "headings": [
+    "H1:Chat"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "ChatSalasPrivados2Solicitudes2Recibidas2EnviadasActivo recientementeDiego, 31hace 1 hDesde tu OPIN «Subir el San Cristóbal el domingo»«Vi tu",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 947,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoChatSalasPrivados2Solicitudes2Recibidas2EnviadasActivo recientementeDiego, 3"
+  },
+  {
+   "side": "magic",
+   "area": "salas",
+   "viewport": "390x844",
+   "file": "magic-salas-390x844.png",
+   "path": "/chat/salas",
+   "h1": "Chat",
+   "headings": [
+    "H1:Chat"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "ChatSalasPrivados2Solicitudes2Chat Principal18:24Andrés: Recuerden: buena onda y respeto, como siempre ✨Santiago13:10Felipe: ¿Alguien sabe s",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 893,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoChatSalasPrivados2Solicitudes2Chat Principal18:24Andrés: Recuerden: buena on"
+  },
+  {
+   "side": "magic",
+   "area": "notificaciones",
+   "viewport": "390x844",
+   "file": "magic-notificaciones-390x844.png",
+   "path": "/notificaciones",
+   "h1": "Notificaciones",
+   "headings": [
+    "H1:Notificaciones",
+    "H2:Hoy",
+    "H2:Antes"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1343,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoNotificacionesMarcar todas como leídasTodasNo leídas3HoyDiego quiere convers"
+  },
+  {
+   "side": "magic",
+   "area": "legal",
+   "viewport": "390x844",
+   "file": "magic-legal-390x844.png",
+   "path": "/legal/normas",
+   "h1": "Normas de comunidad",
+   "headings": [
+    "H1:Normas de comunidad",
+    "H2:Respeto primero",
+    "H2:Consentimiento",
+    "H2:Personas reales",
+    "H2:Mayores de edad"
+   ],
+   "navs": [
+    "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuenta",
+    "Términos de usoPolítica de privacidadPolítica de cookiesNormas de comunidadCentro de seguridad",
+    "TérminosPrivacidadCookiesNormasSeguridadPreferencias de cookies"
+   ],
+   "cards": 0,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1366,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuentaVolver a AjustesTérminos de usoPolítica de privacidadPolítica de cookiesNormas de comunidadCentro de seguridadBorrador — pendiente de revisión jurídica. Este texto descr"
+  },
+  {
+   "side": "magic",
+   "area": "ajustes",
+   "viewport": "390x844",
+   "file": "magic-ajustes-390x844.png",
+   "path": "/ajustes/privacidad",
+   "h1": "Ajustes",
+   "headings": [
+    "H2:Privacidad"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 1,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1136,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3AjustesPrivacidadNotificacionesBloqueadosSeguridadCuenta Política de privacidad Centro de seguridad← AjustesPrivacidadTú decides qué com"
+  },
+  {
+   "side": "magic",
+   "area": "landing",
+   "viewport": "390x844",
+   "file": "magic-landing-390x844.png",
+   "path": "/ahora",
+   "h1": "Hola, Daniel",
+   "headings": [
+    "H1:Hola, Daniel",
+    "H2:Continuar donde ibas",
+    "H2:Disponibles ahora",
+    "H2:Esencias",
+    "H2:OPIN para ti",
+    "H3:¿Alguien para un café este sábado?",
+    "H3:Gente para plan de fin de semana",
+    "H3:Compañero para trotar en el Bicentenario"
+   ],
+   "navs": [
+    "Chatactivo3",
+    "AhoraOPIN4ChatPersonasPerfil"
+   ],
+   "cards": 8,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 3394,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Hola, DanielTienes 4 conversaciones esperándote. Continuar donde ibasVer chatDiego quiere conversar«Vi tu OPIN del San Cristóbal. ¿Conve"
+  },
+  {
+   "side": "magic",
+   "area": "notfound",
+   "viewport": "390x844",
+   "file": "magic-notfound-390x844.png",
+   "path": "/ruta-que-no-existe-xyz",
+   "h1": "Esta página no existe",
+   "headings": [
+    "H1:Esta página no existe"
+   ],
+   "navs": [
+    "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuenta"
+   ],
+   "cards": 0,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "innerH": 844,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuentaEsta página no existePuede que el enlace esté mal escrito o que el contenido ya no esté disponible.Volver al inicio"
+  },
+  {
+   "side": "magic",
+   "area": "ahora",
+   "viewport": "1440x900",
+   "file": "magic-ahora-1440x900.png",
+   "path": "/ahora",
+   "h1": "Hola, Daniel",
+   "headings": [
+    "H1:Hola, Daniel",
+    "H2:Continuar donde ibas",
+    "H2:Disponibles ahora",
+    "H2:Esencias",
+    "H2:OPIN para ti",
+    "H3:¿Alguien para un café este sábado?",
+    "H3:Gente para plan de fin de semana",
+    "H3:Compañero para trotar en el Bicentenario"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil"
+   ],
+   "cards": 8,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1812,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Hola, DanielTienes 4 conversaciones esperándote. Continuar donde ibasVer chatDiego quiere conversar«Vi tu OPIN del San Cristóbal. ¿Conve"
+  },
+  {
+   "side": "magic",
+   "area": "personas",
+   "viewport": "1440x900",
+   "file": "magic-personas-1440x900.png",
+   "path": "/personas",
+   "h1": "Personas",
+   "headings": [
+    "H1:Personas"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1064,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoPersonasGente real con la que podrías tener una buena conversación.TodosEn l"
+  },
+  {
+   "side": "magic",
+   "area": "perfil",
+   "viewport": "1440x900",
+   "file": "magic-perfil-1440x900.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "headings": [
+    "H1:Daniel, 28",
+    "H2:Ajustes"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil",
+    "En líneaDaniel, 28 Providencia, Santiago Disponible fines de semanaDiseñador, cerro los domingos y café de especialidad. Me gustan las conve",
+    "AjustesPrivacidadQuién ve tu perfil, fotos y presenciaNotificacionesPush, correo y qué te avisamosPersonas bloqueadasRevisa o desbloqueaSegu"
+   ],
+   "cards": 1,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoEn líneaDaniel, 28 Providencia, Santiago Disponible fines de semanaDiseñador"
+  },
+  {
+   "side": "magic",
+   "area": "solicitudes",
+   "viewport": "1440x900",
+   "file": "magic-solicitudes-1440x900.png",
+   "path": "/chat/solicitudes",
+   "h1": "Chat",
+   "headings": [
+    "H1:Chat",
+    "H2:Así funcionan las solicitudes"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil",
+    "ChatSalasPrivados2Solicitudes2Recibidas2EnviadasActivo recientementeDiego, 31hace 1 hDesde tu OPIN «Subir el San Cristóbal el domingo»«Vi tu"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoChatSalasPrivados2Solicitudes2Recibidas2EnviadasActivo recientementeDiego, 3"
+  },
+  {
+   "side": "magic",
+   "area": "salas",
+   "viewport": "1440x900",
+   "file": "magic-salas-1440x900.png",
+   "path": "/chat/salas",
+   "h1": "Chat",
+   "headings": [
+    "H1:Chat",
+    "H2:Elige una sala"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil",
+    "ChatSalasPrivados2Solicitudes2Chat Principal18:24Andrés: Recuerden: buena onda y respeto, como siempre ✨Santiago13:10Felipe: ¿Alguien sabe s"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoChatSalasPrivados2Solicitudes2Chat Principal18:24Andrés: Recuerden: buena on"
+  },
+  {
+   "side": "magic",
+   "area": "notificaciones",
+   "viewport": "1440x900",
+   "file": "magic-notificaciones-1440x900.png",
+   "path": "/notificaciones",
+   "h1": "Notificaciones",
+   "headings": [
+    "H1:Notificaciones",
+    "H2:Hoy",
+    "H2:Antes"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1049,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Instala ChatactivoVista previa del flujo · prototipoVer cómoNotificacionesMarcar todas como leídasTodasNo leídas3HoyDiego quiere convers"
+  },
+  {
+   "side": "magic",
+   "area": "legal",
+   "viewport": "1440x900",
+   "file": "magic-legal-1440x900.png",
+   "path": "/legal/normas",
+   "h1": "Normas de comunidad",
+   "headings": [
+    "H1:Normas de comunidad",
+    "H2:Respeto primero",
+    "H2:Consentimiento",
+    "H2:Personas reales",
+    "H2:Mayores de edad"
+   ],
+   "navs": [
+    "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuenta",
+    "Términos de usoPolítica de privacidadPolítica de cookiesNormas de comunidadCentro de seguridad",
+    "TérminosPrivacidadCookiesNormasSeguridadPreferencias de cookies"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1058,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuentaVolver a AjustesTérminos de usoPolítica de privacidadPolítica de cookiesNormas de comunidadCentro de seguridadBorrador — pendiente de revisión jurídica. Este texto descr"
+  },
+  {
+   "side": "magic",
+   "area": "ajustes",
+   "viewport": "1440x900",
+   "file": "magic-ajustes-1440x900.png",
+   "path": "/ajustes/privacidad",
+   "h1": "Ajustes",
+   "headings": [
+    "H1:Ajustes",
+    "H2:Privacidad"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil",
+    "AjustesPrivacidadNotificacionesBloqueadosSeguridadCuenta Política de privacidad Centro de seguridad"
+   ],
+   "cards": 1,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3AjustesPrivacidadNotificacionesBloqueadosSeguridadCuenta Política de privacidad Centro de seguridad← AjustesPrivacidadTú decides qué com"
+  },
+  {
+   "side": "magic",
+   "area": "landing",
+   "viewport": "1440x900",
+   "file": "magic-landing-1440x900.png",
+   "path": "/ahora",
+   "h1": "Hola, Daniel",
+   "headings": [
+    "H1:Hola, Daniel",
+    "H2:Continuar donde ibas",
+    "H2:Disponibles ahora",
+    "H2:Esencias",
+    "H2:OPIN para ti",
+    "H3:¿Alguien para un café este sábado?",
+    "H3:Gente para plan de fin de semana",
+    "H3:Compañero para trotar en el Bicentenario"
+   ],
+   "navs": [
+    "ChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3Daniel",
+    "AhoraOPINChat4PersonasPerfil"
+   ],
+   "cards": 8,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1812,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "Saltar al contenidoChatactivoChatactivoConecta a tu maneraAhoraOPINChat4PersonasPerfil3DanielChatactivo3Hola, DanielTienes 4 conversaciones esperándote. Continuar donde ibasVer chatDiego quiere conversar«Vi tu OPIN del San Cristóbal. ¿Conve"
+  },
+  {
+   "side": "magic",
+   "area": "notfound",
+   "viewport": "1440x900",
+   "file": "magic-notfound-1440x900.png",
+   "path": "/ruta-que-no-existe-xyz",
+   "h1": "Esta página no existe",
+   "headings": [
+    "H1:Esta página no existe"
+   ],
+   "navs": [
+    "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuenta"
+   ],
+   "cards": 0,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "innerH": 900,
+   "overflowX": false,
+   "bodyBg": "rgb(246, 247, 251)",
+   "textSample": "ChatactivoConecta a tu maneraChatactivoEntrarIniciar sesiónCrear cuentaEsta página no existePuede que el enlace esté mal escrito o que el contenido ya no esté disponible.Volver al inicio"
+  }
+ ]
+}

@@ -1,0 +1,447 @@
+{
+  "generated_at": "2026-10-22T22:40:31.827586+00:00",
+  "base_commit": "4634076a",
+  "candidate_tree": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-ai-clean-candidate-20261022",
+  "build_succeeded": true,
+  "prebuild_guard": "PASS",
+  "postbuild_guard": "PASS",
+  "js_chunks_scanned": 74,
+  "html_pages_emitted": 15,
+  "entry_scripts_referenced": [
+    "/assets/index-4f3303f1.js"
+  ],
+  "findings": {
+    "private_secret_literals": [],
+    "public_by_design_literals": [
+      {
+        "path": "assets/App-11e31891.js",
+        "family": "google_api_key",
+        "sha256": "b834d9d352b0d3f39e89fb37f004b6c7e818664be63788c4eaf75feaa704342d",
+        "length": 39
+      },
+      {
+        "path": "assets/App-11e31891.js",
+        "family": "google_api_key",
+        "sha256": "b834d9d352b0d3f39e89fb37f004b6c7e818664be63788c4eaf75feaa704342d",
+        "length": 39
+      },
+      {
+        "path": "assets/App-11e31891.js",
+        "family": "supabase_service_role_jwt",
+        "sha256": "40b39895e8abd339db1751056cb574916c145f27aa363b07374f6aecd45c21be",
+        "length": 208
+      }
+    ],
+    "provider_endpoints": [],
+    "bearer_constructions": [
+      "assets/App-11e31891.js",
+      "assets/firebase-vendor-8538b43a.js"
+    ],
+    "service_role_jwt": [],
+    "ai_endpoint_refs": [
+      "assets/App-11e31891.js"
+    ]
+  },
+  "assertions": {
+    "no_private_provider_secret_in_any_chunk": true,
+    "no_direct_provider_endpoint": true,
+    "no_service_role_jwt": true,
+    "public_by_design_literals_only": true,
+    "server_ai_endpoint_wired": true,
+    "single_entry_bundle": true
+  },
+  "assets": [
+    {
+      "path": "assets/AdminCleanup-74c7620c.js",
+      "bytes": 5995,
+      "sha256": "92874a036493d0b6693fb71b9c0aa38b2035bebf365846c793907d20b3bb25cc"
+    },
+    {
+      "path": "assets/AdminPage-5015c00d.js",
+      "bytes": 613943,
+      "sha256": "35b02d3ec3b5b052061545e5ad84026cf519e1d99de297d3378029ec9289bdf6"
+    },
+    {
+      "path": "assets/AdminTicketsPage-aa9159d4.js",
+      "bytes": 12700,
+      "sha256": "895547e9ae2a9859e1f7a9cbac08e0b8a67c01abdfd4e10b50f51ca7144308c1"
+    },
+    {
+      "path": "assets/alert-circle-ff80990c.js",
+      "bytes": 244,
+      "sha256": "c9524b71d1e76b9db15e6c8e967d2c8ed3c9e9676d701f342756fe5f19a428c1"
+    },
+    {
+      "path": "assets/animation-vendor-4918ac4a.js",
+      "bytes": 103213,
+      "sha256": "35c90b06f6ba64e392dd56df1ebf6e8b8bd238691ce9e3b372af13add213bc2b"
+    },
+    {
+      "path": "assets/AnonymousChatPage-2541ae06.js",
+      "bytes": 7739,
+      "sha256": "f06b3187be83d4b0d98c5964a86eca61ac567c6f3165ac609ba51f7365997d6d"
+    },
+    {
+      "path": "assets/App-11e31891.js",
+      "bytes": 1913484,
+      "sha256": "79d0265b40be49518ad02795df5fc04008472bf73e8d94f670f226ddd5af4332"
+    },
+    {
+      "path": "assets/arrow-left-80c9f9ff.js",
+      "bytes": 159,
+      "sha256": "d35c484ca13a1627a35a795679de0fcbab0865aed2035dc65f702831ae63cdc7"
+    },
+    {
+      "path": "assets/arrow-right-e3b95977.js",
+      "bytes": 159,
+      "sha256": "1e294afaa8e3719b38fc2c38da7fbb59c5e51877e64438a088090aa00f22c579"
+    },
+    {
+      "path": "assets/AuthPage-fe856276.js",
+      "bytes": 9877,
+      "sha256": "3c45aaa434958c4f70301531970baf051a09c17bc7429c113a6ddd114ee4f638"
+    },
+    {
+      "path": "assets/badge-2fab569b.js",
+      "bytes": 1345,
+      "sha256": "8b171adcd03195bc000598fb81c19b3aa170d5052cb3b08d20dea5b8c89ef171"
+    },
+    {
+      "path": "assets/badgeService-f28f3d52.js",
+      "bytes": 836,
+      "sha256": "f7c12ef604d8e65245e55464a32238d84f55f5e1a833cea7c660b76c85b2f012"
+    },
+    {
+      "path": "assets/BaulPage-12b536eb.js",
+      "bytes": 1921,
+      "sha256": "c6719db090c04c5d2955bf05fa5f68c982ce1cdb1ff0a30356c12edd86d0e519"
+    },
+    {
+      "path": "assets/calendar-fc342449.js",
+      "bytes": 312,
+      "sha256": "1243876a6a32b6ba2691a8d7f443ff3e272acb8bd85bbc29f7b4d814736e55c3"
+    },
+    {
+      "path": "assets/ChatDemo-791ebd54.js",
+      "bytes": 3247,
+      "sha256": "19d62f358b318b007ce6e419b54870264e357cc1fd30631e6bcfabdae922ad98"
+    },
+    {
+      "path": "assets/ChatPage-dbf03b45.js",
+      "bytes": 358407,
+      "sha256": "aa760e562e4ce1b7900e4d7245c2546de825a16c3bda5a71ae8660d478718efc"
+    },
+    {
+      "path": "assets/chatService-b9613b46.js",
+      "bytes": 45207,
+      "sha256": "5be75ed9aa27423d6bf080ccbd5b2c2a80b8549ddd6a73fa88e01bf7c39ab7d4"
+    },
+    {
+      "path": "assets/check-circle-f6bf5768.js",
+      "bytes": 187,
+      "sha256": "ab8f5c0bf5ad50af6ff12a3ec0d39187a363c935295bf012d368fa6b4a98711d"
+    },
+    {
+      "path": "assets/chevron-down-555718f8.js",
+      "bytes": 122,
+      "sha256": "e3c1fe4f0c81bdd792bac8b662740f31238b9af0d3edbabb01173ae790da0bed"
+    },
+    {
+      "path": "assets/Clock01Icon-91b9bac4.js",
+      "bytes": 233,
+      "sha256": "468bb22a8f955ebf3c9733791a37ff6d1c1e4cd463eeb7def8b3a0b57694c8b1"
+    },
+    {
+      "path": "assets/CommunityPolicyCompactNotice-ce0e19ed.js",
+      "bytes": 1783,
+      "sha256": "de5dd8510313e2a027efeddea6a37ff88a43325a67f00fea05a3712770529374"
+    },
+    {
+      "path": "assets/CommunityPolicyPage-e0f50352.js",
+      "bytes": 3092,
+      "sha256": "247a3043218f44ebaa40abf99336c7b0d1eac9ad163fb05de09d7165fc43e5c5"
+    },
+    {
+      "path": "assets/EarthIcon-1ff6b6b7.js",
+      "bytes": 810,
+      "sha256": "481f3356beae84325433a09fa1d9276de155460ccd94a5855b6c89a887ce12a3"
+    },
+    {
+      "path": "assets/eventosService-84c00560.js",
+      "bytes": 22745,
+      "sha256": "6ffb1ae7abbcd745d904886b5c69258171742c7491f3a144a401fac4f398b218"
+    },
+    {
+      "path": "assets/eye-de4982b2.js",
+      "bytes": 194,
+      "sha256": "8c939d6ea9e1f014f32a67a99411e3ac7fb881898269a18fa4219354a5309a2f"
+    },
+    {
+      "path": "assets/eye-off-d4c57e96.js",
+      "bytes": 393,
+      "sha256": "1c7beafbad99e189dda9343d4b001a29a0db1ee6d4d17247a60c0ee015262400"
+    },
+    {
+      "path": "assets/FAQPage-2fe6aad0.js",
+      "bytes": 5682,
+      "sha256": "57d7714dff418989d130c8dcac9424a82d19e36154cf412f82c60a291b7aa522"
+    },
+    {
+      "path": "assets/file-text-b390305a.js",
+      "bytes": 391,
+      "sha256": "8f3209c10174b4ee71be37ac931af36f36887de48f396cde80ef3d0859ed6324"
+    },
+    {
+      "path": "assets/filter-81bb3bcf.js",
+      "bytes": 156,
+      "sha256": "a4dd8a5dfe163b2cd1825ee6af6ed3510ea6fc1588206d9f216e2c2d4020a8c2"
+    },
+    {
+      "path": "assets/firebase-vendor-8538b43a.js",
+      "bytes": 691302,
+      "sha256": "227010952310909a47d0b3e8e16ee6806fbee66fedeb32ca1634c4a6762bfafb"
+    },
+    {
+      "path": "assets/flame-3a565617.js",
+      "bytes": 273,
+      "sha256": "13930a8f302fb7a2f2117dcea45a60629a8646ff95344a6e9bb3c2f90fe4816a"
+    },
+    {
+      "path": "assets/forumService-7af8b17f.js",
+      "bytes": 5670,
+      "sha256": "4f98620ab76d4390dc80f12b2ed326a93ed9bb2108e576f70190e8b510607f2d"
+    },
+    {
+      "path": "assets/GlobalLandingPage-ec98291e.js",
+      "bytes": 7921,
+      "sha256": "0bc4f0bf2b5e44c06f0a03ad0bfff73229500ad3eddc1f12f9f6358b432b2761"
+    },
+    {
+      "path": "assets/GuestUsernameModal-2f1b147e.js",
+      "bytes": 11742,
+      "sha256": "712984c82813b0f8eb960d74a83ffe74b5298b021e3b60a0a77c7a65d93b0dc1"
+    },
+    {
+      "path": "assets/hash-c8745276.js",
+      "bytes": 291,
+      "sha256": "29179c23b92c70d2530973c2472b54b6a7acc443729d8c68e90ecd3630f1b0e9"
+    },
+    {
+      "path": "assets/HeartIcon-36bdc61b.js",
+      "bytes": 420,
+      "sha256": "d208c31b90868c4c753e90dfbc2fbd3bb3afe05f527e59729539a2e3bd221320"
+    },
+    {
+      "path": "assets/HeteroLandingPage-927a3bfd.js",
+      "bytes": 16560,
+      "sha256": "82e18c211a6412d05dcdee920b7d7dc988f3ab48ca24a428725c9f3b5b444e05"
+    },
+    {
+      "path": "assets/index-4f3303f1.js",
+      "bytes": 14685,
+      "sha256": "2cfc22050b86c44488ed805840c3772ce76c2d8a2ea90e90fc43368862254576"
+    },
+    {
+      "path": "assets/LobbyPage-e3143c47.js",
+      "bytes": 90909,
+      "sha256": "83603cd0d2888c65f25d2dbe5556efd9e927228411cea3d5214f118b8bbd2e0b"
+    },
+    {
+      "path": "assets/map-pin-fbc823b8.js",
+      "bytes": 194,
+      "sha256": "bd7768b4101489d9a6b36c0ee8cc293668893a48254f978ff2152262fa3754d6"
+    },
+    {
+      "path": "assets/Mas30LandingPage-9d3f00b1.js",
+      "bytes": 11511,
+      "sha256": "0443d8ce8c2f76912487e8e1547264a3414bd84e6c8c26553ec39a7ee659db31"
+    },
+    {
+      "path": "assets/OpinComposerPage-009f80d0.js",
+      "bytes": 13698,
+      "sha256": "987a86d118166c161c2a596b3225ccc341ecee5dbbe862b89d00094d06b2293b"
+    },
+    {
+      "path": "assets/OpinFeedPage-7150ec9c.js",
+      "bytes": 92567,
+      "sha256": "84f3917cfad63786f14d5f758c6271576fa28df8106b750079f43a84c7f82602"
+    },
+    {
+      "path": "assets/opinService-ab90568c.js",
+      "bytes": 21238,
+      "sha256": "60af6041904f5ad29a75c4f21ccad98d1659ac02fdf381ff8267c1d2f0955a6e"
+    },
+    {
+      "path": "assets/pause-circle-11f1279f.js",
+      "bytes": 240,
+      "sha256": "68db2ac4e449dc5d6a0a0f51e7ee18bb4bb50be8c21c2c7108fab178f6aca2e4"
+    },
+    {
+      "path": "assets/pen-square-7c466d09.js",
+      "bytes": 240,
+      "sha256": "f5fff0bb09392446557c35848d352772bb8314d3d6dfbb7ee16d6094f414a277"
+    },
+    {
+      "path": "assets/plus-34939994.js",
+      "bytes": 148,
+      "sha256": "8b8c23a1fbd68309437e72479d822a3d5a12f0b41be4b9df73c88f47129e2559"
+    },
+    {
+      "path": "assets/PremiumPage-362f85ae.js",
+      "bytes": 5330,
+      "sha256": "ec24b4499e79cfda7c3e85f0b0bb9615facbe84538e3aae4773567a11c299324"
+    },
+    {
+      "path": "assets/PriorityPill-27afa957.js",
+      "bytes": 8100,
+      "sha256": "3f28e4cbed53bdbbd6eeb699e1f40062553295879c0b728deaac29173e7e7ecd"
+    },
+    {
+      "path": "assets/ProfilePage-9a2bb70f.js",
+      "bytes": 42011,
+      "sha256": "9a209a5b7df54cbcf669846d7025fa185dfbaa034173ee82e18791104dd56273"
+    },
+    {
+      "path": "assets/ProfileViewPage-05e552d3.js",
+      "bytes": 12280,
+      "sha256": "524e76e4e41de32870ad801f59c340ae661ff010e34725639407f376fd763aa5"
+    },
+    {
+      "path": "assets/radio-group-ed683506.js",
+      "bytes": 1442,
+      "sha256": "7d8f68ba978914f669db21eb2716bdf47fe0e9888f4588f29f56df006223f104"
+    },
+    {
+      "path": "assets/react-vendor-927f567a.js",
+      "bytes": 176520,
+      "sha256": "aeead9627090a4180a429c836c5df8d37684dd071b8615d67ac70aef431856eb"
+    },
+    {
+      "path": "assets/reportService-39ab996a.js",
+      "bytes": 5702,
+      "sha256": "95c2e3cf39e2c63433c0e9c6d145c7e059f769f65df82084fbd215a3062448a0"
+    },
+    {
+      "path": "assets/SantiagoLandingPage-d784893e.js",
+      "bytes": 8374,
+      "sha256": "9290efae369a6456bf35730eed57f7463cec12142016cf33be88ee424abae47f"
+    },
+    {
+      "path": "assets/save-74dbccc6.js",
+      "bytes": 275,
+      "sha256": "c4fcdebdc3d35bef2e31681e7773f621085fe3b48e458928cecebd5f4628edd6"
+    },
+    {
+      "path": "assets/shield-alert-8f1a2d52.js",
+      "bytes": 227,
+      "sha256": "4dab2a51cf225152ec31a11c0c0f323a9f91cab36a8e67f543ca5ff18e55e35b"
+    },
+    {
+      "path": "assets/shield-check-4dbb1356.js",
+      "bytes": 398,
+      "sha256": "060d0076fdd38861807c0ee8492f846e6cc5ff3096afc5ff09a5f48055ec5b40"
+    },
+    {
+      "path": "assets/sliders-horizontal-844ebf90.js",
+      "bytes": 579,
+      "sha256": "b8f04eb8bf90037eebcdbf7c2e5decc6bc9e584afe3daa07d258f4e17e87a3d7"
+    },
+    {
+      "path": "assets/SparklesIcon-e64063a4.js",
+      "bytes": 1297,
+      "sha256": "eb2f329c20a2ae2e845dd7882b3fe80f4e4385cea4573e58809d206d81962136"
+    },
+    {
+      "path": "assets/tabs-8d82be4b.js",
+      "bytes": 1911,
+      "sha256": "8b03d5fa1d4ceb3816122a90f4d75bec76cdc93f69879ae5dc99ec89c2d66f85"
+    },
+    {
+      "path": "assets/TestLandingPage-d60b3221.js",
+      "bytes": 926,
+      "sha256": "86719158db82d8e99176de71f0d89182cd69aebf1fd665f2c6ff64658b12b98d"
+    },
+    {
+      "path": "assets/TestModalPage-39bd900b.js",
+      "bytes": 2447,
+      "sha256": "3bd5fe35c691d0c6483acf117d93d805d71a546afd6653739a7cdc7aaff80842"
+    },
+    {
+      "path": "assets/textarea-29e59223.js",
+      "bytes": 1082,
+      "sha256": "4d6257d86756bb368969a2e9b6566bc1caa810e794107cd8d953ff81b31f82ea"
+    },
+    {
+      "path": "assets/ThreadDetailPage-c6a16ba7.js",
+      "bytes": 7682,
+      "sha256": "40df6525a74e5f8faa00180ffe8b1e47da3119ebbf0c7241778b3ca9425acc7e"
+    },
+    {
+      "path": "assets/TicketDetailPage-0d0d01e2.js",
+      "bytes": 26959,
+      "sha256": "8403f3b022754ac1f11478215e8cd69c5993fff6c0bb9fee95a71f456623d59d"
+    },
+    {
+      "path": "assets/ticketService-52558e2f.js",
+      "bytes": 20192,
+      "sha256": "dabe77e219ddfc135e51b8e9f5534c59a5a7ed50394cbee7bcd48267291c9c53"
+    },
+    {
+      "path": "assets/ui-vendor-db4d55b3.js",
+      "bytes": 148728,
+      "sha256": "137853ce7304a28e335e600f60d99681a53898d2cbeae1f17b9898e54dd41073"
+    },
+    {
+      "path": "assets/user-plus-ad62a05d.js",
+      "bytes": 304,
+      "sha256": "b9470b978525421f2ebddc6473efc6db5440ded3577fd146533b88ab2f597e80"
+    },
+    {
+      "path": "assets/UserActionsModal-7e338479.js",
+      "bytes": 23588,
+      "sha256": "0e5dce93d041c190d98f23d7c46db05856ce6b7ea03ba73399abd27f30ed2f86"
+    },
+    {
+      "path": "assets/utils-vendor-3ea39fd8.js",
+      "bytes": 44819,
+      "sha256": "13ff5e0b4f8e67844d5215e6a73ad8898ebc0e01599b05a6d4ac8e8dcac557ef"
+    },
+    {
+      "path": "assets/volume-x-24cf3934.js",
+      "bytes": 636,
+      "sha256": "92ab62927d0e7015a96bf3b6f93b57e3519056c35616959564069106e07b6a1d"
+    },
+    {
+      "path": "assets/x-circle-6dfce7df.js",
+      "bytes": 196,
+      "sha256": "66cb2333611649c93b84fe3419967a052b511176881141fc4e8505a64476120a"
+    },
+    {
+      "path": "firebase-messaging-sw.js",
+      "bytes": 1789,
+      "sha256": "79fc379f99c4ce10258df9c6a0019e240bb5d445a3debae9f0a21a5cdb4d9436"
+    }
+  ],
+  "manifest_sha256": "bb9ea15e32e11c94ca93a4c22d570fe007a5e7319f605a29f7e1b3943b1348d5",
+  "jwt_roles_found_in_dist": {
+    "anon": 1
+  },
+  "service_role_jwt_present": false,
+  "guard_rules": [
+    "private provider key patterns (sk-proj/svcacct/admin, sk-alnum, sk-hex32, sk-ant)",
+    "VITE_* provider variable names/assignments",
+    "VITE_* provider env vars at build time",
+    "direct provider endpoints (api.openai.com, api.deepseek.com, dashscope.aliyuncs.com)",
+    "service_role JWT (decoded role claim)"
+  ],
+  "guard_coverage": [
+    "dist (all emitted chunks, recursive)",
+    "public",
+    "src",
+    "v2-integration/approved/src"
+  ],
+  "notes": [
+    "The supabase_service_role_jwt family label is shape-based; the decoded claim in the candidate is anon, never service_role.",
+    "Firebase Web API key and Supabase anon key are public by design and expected in the browser bundle."
+  ]
+}

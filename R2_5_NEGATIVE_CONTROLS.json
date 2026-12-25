@@ -1,0 +1,16 @@
+{
+  "status": "NEGATIVE_CONTROLS_STRUCTURAL_PASS",
+  "controls": [
+    "R2_1 invariant preserved",
+    "PUBLIC_USERS_P0 invariant preserved",
+    "R2_2 invariant preserved",
+    "R2_3 invariant preserved",
+    "R2_4 invariant preserved",
+    "B01 stable fingerprint preserved",
+    "PROFILES_F1 preserved",
+    "profile/presence/block policy inventory captured",
+    "no production mutation path invoked"
+  ],
+  "runtime_mutation_controls": "not executed",
+  "production_mutations": 0
+}

@@ -1,0 +1,167 @@
+{
+  "gate": "V2_PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFICATION_R1",
+  "mode": "READ_ONLY_PREFLIGHT",
+  "target": "lbabocnkvdxjuddbaarn",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "checkedAt": "2026-11-03T16:57:37.557Z",
+  "targetGuard": {
+    "urlExactQa": true,
+    "serviceRoleRef": "lbabocnkvdxjuddbaarn",
+    "serviceRoleRole": "service_role"
+  },
+  "checks": {
+    "openapi": {
+      "status": 200,
+      "rpcCount": 53,
+      "requiredRpcsPresent": {
+        "photo_begin_upload": true,
+        "photo_activate": true,
+        "photo_set_derivative": true,
+        "photo_authorize_original": true,
+        "photo_request_reveal": true,
+        "photo_respond_reveal": true,
+        "person_card": true,
+        "is_eligible": true,
+        "onboarding_accept_policy_age": true,
+        "onboarding_complete": true
+      },
+      "photoRpcSurface": [
+        "is_eligible",
+        "onboarding_accept_policy_age",
+        "onboarding_complete",
+        "onboarding_get_state",
+        "onboarding_requirement_state",
+        "person_card",
+        "photo_activate",
+        "photo_authorize_original",
+        "photo_begin_upload",
+        "photo_cancel",
+        "photo_cancel_reveal",
+        "photo_fail",
+        "photo_get_operation",
+        "photo_get_rules",
+        "photo_list_reveal_requests",
+        "photo_operation_vm",
+        "photo_request_reveal",
+        "photo_respond_reveal",
+        "photo_reveal_vm",
+        "photo_revoke_reveal",
+        "photo_rules",
+        "photo_set_derivative",
+        "safety_block",
+        "safety_blocked_between",
+        "safety_list_blocked",
+        "safety_report",
+        "safety_report_status",
+        "safety_unblock"
+      ],
+      "expiryOrCleanupRpcs": []
+    },
+    "buckets": {
+      "original": {
+        "status": 200,
+        "public": false,
+        "limit": 10485760
+      },
+      "blurred": {
+        "status": 200,
+        "public": false,
+        "limit": 4194304
+      }
+    }
+  },
+  "contract": {
+    "profile_photo_versions": {
+      "columns": [
+        "id",
+        "profile_id",
+        "version_no",
+        "state",
+        "original_bucket",
+        "original_path",
+        "original_mime",
+        "original_bytes",
+        "blurred_bucket",
+        "blurred_path",
+        "blurred_bytes",
+        "process_error",
+        "created_at",
+        "ready_at",
+        "retired_at"
+      ],
+      "statesDeclaredByOpenApi": {
+        "default": "pending_upload",
+        "format": "text",
+        "type": "string"
+      },
+      "expiryLikeColumns": [],
+      "hasRetiredAt": true,
+      "hasReadyAt": true
+    },
+    "photo_reveal_requests": {
+      "columns": [
+        "id",
+        "owner_profile_id",
+        "viewer_profile_id",
+        "photo_version_id",
+        "state",
+        "message",
+        "revision",
+        "requested_at",
+        "decided_at",
+        "expires_at",
+        "invalidated_reason",
+        "last_client_mutation_id"
+      ],
+      "hasExpiresAt": true,
+      "stateDeclaredByOpenApi": {
+        "default": "pending",
+        "format": "text",
+        "type": "string"
+      }
+    },
+    "liveStateDistribution": {
+      "ready": 32,
+      "failed": 3,
+      "retired": 31
+    },
+    "retiredRows": {
+      "total": 31,
+      "withRetiredAt": 31,
+      "withoutRetiredAt": 0
+    },
+    "liveRevealStateDistribution": {
+      "revoked": 8,
+      "invalidated": 20
+    },
+    "expiredStateRowsEverObserved": 0,
+    "grantedRowsWithExpiresAt": 0,
+    "workerEntrypointsFromCode": {
+      "watchMode": "bun worker.ts (poll processing; no sweep)",
+      "sweepDryRun": "bun worker.ts --sweep",
+      "sweepApply": "bun worker.ts --sweep --apply --profile <uuid> --older-than-minutes <n>",
+      "purgeRetiredOptIn": "--purge-retired (flag; not a product rule)",
+      "scheduledCleanupDaemon": "NONE",
+      "maintenancePlannerSource": "approved/src/server/photo/derivative/maintenance.ts",
+      "orphanScanSource": "approved/src/server/photo/derivative/orphan-scan.ts (READ_ONLY)",
+      "note": "retired is NOT purged unless --purge-retired is passed explicitly; the planner labels retired as \"sin regla de purga\"."
+    }
+  },
+  "counts": {
+    "profiles": 36,
+    "profile_photo_versions": 66,
+    "photo_reveal_requests": 28,
+    "photo_reveal_events": 125,
+    "blocks": 0,
+    "onboarding_policy_receipts": 32,
+    "onboarding_completions": 30,
+    "notifications": 23,
+    "storageOriginalTopLevel": 1,
+    "storageBlurredTopLevel": 1
+  },
+  "limitations": [
+    "Preflight is read-only and does not invoke RPCs.",
+    "Storage list returns top-level entries only; object-level measurement happens in the executable gate.",
+    "CHECK constraints and trigger bodies are read from canonical SQL, not from PostgREST."
+  ]
+}

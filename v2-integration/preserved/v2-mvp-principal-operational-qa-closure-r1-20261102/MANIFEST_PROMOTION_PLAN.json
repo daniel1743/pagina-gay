@@ -1,0 +1,43 @@
+{
+  "gate": "V2_MVP_PRINCIPAL_OPERATIONAL_QA_CLOSURE_R1",
+  "manifestPath": "approved/src/contracts/capabilities.json",
+  "manifestRevisionBefore": "r10-profile-people-safety-20261102.3",
+  "manifestRevisionAfter": "r11-rooms-20261102.1",
+  "manifestSha256Before": "a78bc1873a413de99f4ac060b606c562e7e81323b6583ecacf4239b1e396cbba",
+  "manifestSha256After": "aa97172fd2ca504a025edca5ad337e1a178fb53163fe1ed18504480d22a472a8",
+  "capabilitiesAvailableBefore": 23,
+  "capabilitiesAvailableAfter": 26,
+  "promoted": [
+    {
+      "operation": "rooms.list",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PRINCIPAL_QA_EVIDENCE.json: PRINCIPAL_EXISTS, ONLY_ONE_ACTIVE_PRINCIPAL, ROOMS_LIST_ELIGIBLE, ROOMS_LIST_ELIGIBLE_B, ROOMS_LIST_RESTRICTED_DENIED, ROOMS_LIST_INELIGIBLE_DENIED, ROOMS_LIST_SIGNED_OUT_DENIED."
+    },
+    {
+      "operation": "rooms.listMessages",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PRINCIPAL_QA_EVIDENCE.json: ROOMS_LIST_MESSAGES_ELIGIBLE, ROOMS_LIST_MESSAGES_ELIGIBLE_B, ROOMS_LIST_MESSAGES_RESTRICTED_DENIED, ROOMS_LIST_MESSAGES_INELIGIBLE_DENIED, ROOMS_LIST_MESSAGES_INACTIVE_ROOM_DENIED, ROOMS_LIST_MESSAGES_PRIVATE_DATA_NOT_EXPOSED."
+    },
+    {
+      "operation": "rooms.send",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PRINCIPAL_QA_EVIDENCE.json: ROOMS_SEND_ELIGIBLE, ROOMS_SEND_PERSISTED, ROOMS_SEND_REREAD_FROM_OTHER_ACTOR, ROOMS_SEND_RETRY_IDEMPOTENT, ROOMS_SEND_ROW_COUNT_AFTER_RETRY=1, ROOMS_SEND_FOREIGN_CLIENT_ID_DENIED=CONFLICT, ROOMS_SEND_FORGED_ACTOR_DENIED=403."
+    }
+  ],
+  "notPromoted": [
+    "privateChat.*",
+    "opin.*",
+    "premium.*",
+    "requests.*"
+  ],
+  "productTruthReconciled": {
+    "product.rooms": "NOT_CERTIFIED -> CERTIFIED",
+    "salas": "CLOSED -> SERVED",
+    "diferencia": "CLOSED -> SERVED"
+  },
+  "productionCandidate": false,
+  "productionApplied": false
+}

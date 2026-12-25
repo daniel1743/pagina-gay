@@ -1,0 +1,54 @@
+{
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "production_ref_rejected": true,
+  "batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "captured_at": "2026-11-03T15:13:23.271Z",
+  "http_method_counts": {
+    "GET": 4,
+    "HEAD": 12
+  },
+  "writes": 0,
+  "content_selected": false,
+  "batch": {
+    "rows": 500,
+    "distinct_legacy_ids": 500,
+    "rooms": [
+      "principal"
+    ],
+    "author_non_null": 0,
+    "client_id_non_null": 0,
+    "edited_at_non_null": 0,
+    "legacy_source_values": [
+      "firebase"
+    ],
+    "min_created_at": "2026-10-15T13:14:42.548+00:00",
+    "max_created_at": "2026-11-02T18:01:19.22+00:00",
+    "distinct_created_at": 500,
+    "reply_rows": 33,
+    "self_replies": 0,
+    "replies_outside_batch": 0
+  },
+  "ledger": {
+    "rows": 500,
+    "distinct_legacy_ids": 500,
+    "valid_payload_hashes": 500
+  },
+  "counts": {
+    "messages_total": 500,
+    "messages_excluding_batch": 0,
+    "room_counts": {
+      "qa-room-off-20261028222314": 0,
+      "qa-room-off-20261028222649": 0,
+      "principal": 500,
+      "qa-room-1-20261028222314": 0,
+      "qa-room-2-20261028222314": 0,
+      "qa-room-1-20261028222649": 0,
+      "qa-room-2-20261028222649": 0
+    },
+    "profiles": 36,
+    "opin_posts": 0,
+    "opin_comments": 0,
+    "import_ledger_total": 500,
+    "import_ledger_batch": 500
+  }
+}

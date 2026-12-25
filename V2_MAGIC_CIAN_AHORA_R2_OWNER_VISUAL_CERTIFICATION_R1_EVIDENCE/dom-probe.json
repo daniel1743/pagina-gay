@@ -1,0 +1,79 @@
+{
+  "url": "http://127.0.0.1:4390/__review?embed=1&path=/ahora&theme=light&plan=free&res=normal&notif=granted&stage=complete&audit=full",
+  "results": {
+    "PROBE_1440x900": {
+      "containerWidth": 1280,
+      "mainWidth": 1440,
+      "docScrollWidth": 1440,
+      "vw": 1440,
+      "headings": [
+        "Hola, Daniel",
+        "Continuar donde ibas",
+        "Disponibles ahora",
+        "Esencias",
+        "OPIN para ti",
+        "Salas con conversación",
+        "Novedades"
+      ],
+      "opinGridCols": "394.656px 394.672px 394.656px",
+      "opinCardCount": 5,
+      "demoDataImgs": 25,
+      "tuEsencia": true,
+      "dashedCards": 1,
+      "roomsY": 1756,
+      "novedadesY": 1777,
+      "availableItems": [
+        {
+          "x": 1009,
+          "y": 257
+        },
+        {
+          "x": 1009,
+          "y": 343
+        },
+        {
+          "x": 1009,
+          "y": 429
+        }
+      ],
+      "availableFlex": "block/row"
+    },
+    "PROBE_390x844": {
+      "containerWidth": 390,
+      "mainWidth": 390,
+      "docScrollWidth": 390,
+      "vw": 390,
+      "headings": [
+        "Hola, Daniel",
+        "Continuar donde ibas",
+        "Disponibles ahora",
+        "Esencias",
+        "OPIN para ti",
+        "Salas con conversación",
+        "Novedades"
+      ],
+      "opinGridCols": "358px",
+      "opinCardCount": 5,
+      "demoDataImgs": 25,
+      "tuEsencia": true,
+      "dashedCards": 1,
+      "roomsY": 3272,
+      "novedadesY": 3553,
+      "availableItems": [
+        {
+          "x": 33,
+          "y": 641
+        },
+        {
+          "x": 189,
+          "y": 641
+        },
+        {
+          "x": 345,
+          "y": 641
+        }
+      ],
+      "availableFlex": "flex/row"
+    }
+  }
+}

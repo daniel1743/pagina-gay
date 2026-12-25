@@ -1,0 +1,49 @@
+{
+  "status": "R2_5_STAGE_A_V3_PRODUCTION_APPLY_GATE_READ_ONLY_PASS",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-24T01:57:35.777530+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da",
+  "tls": {
+    "invariant_query_exit_code": 0,
+    "fingerprint_query_exit_code": 0,
+    "verify_full": true,
+    "ca_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "invariant_query_at": "2026-10-24T01:58:29.584068+00:00",
+    "fingerprint_query_at": "2026-10-24T01:58:15.477059+00:00"
+  },
+  "candidate": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V3.sql",
+    "bytes": 8032,
+    "frozen": true,
+    "sha256": "e32fbc6b27841ba039645e5c4ccca527629d966aa5012f8fa31487c4dee8f892"
+  },
+  "rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V3.sql",
+    "bytes": 1620,
+    "authorized": false,
+    "sha256": "4b015cbe37bc4b76744a12000255ba3d851c5e6e573fa515a1fed61c1822ff2e"
+  },
+  "fingerprints": {
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "respond_private_request": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "manifest_match": true,
+    "send_private_message": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02"
+  },
+  "safe_stage_a": {
+    "r25_safe_profile_read_exists": false,
+    "r25_safe_presence_read_exists": false
+  },
+  "preserved": {
+    "PUBLIC_USERS_P0_client_insert_anon": false,
+    "PUBLIC_USERS_P0_client_insert_authenticated": false,
+    "R2_4_send_request_full_fingerprint": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "R2_2_helper_prosrc_sha256": "ada4886b2058be12e5cadf6a33377874a9380eeef050d7d38c043beaf7fb3422",
+    "R2_1_notifications_client_insert": false
+  },
+  "production_mutations": 0,
+  "rows_read": 0,
+  "apply_attempted": 0,
+  "rollback_attempted": 0,
+  "authorization_received": false,
+  "state": "AWAITING_NEW_EXPLICIT_OWNER_PRODUCTION_AUTHORIZATION"
+}

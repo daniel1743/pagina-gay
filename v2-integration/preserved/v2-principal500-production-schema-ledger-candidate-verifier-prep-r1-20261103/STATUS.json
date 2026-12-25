@@ -1,0 +1,134 @@
+{
+  "gate": "V2_PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_CANDIDATE_VERIFIER_PREP_R1",
+  "owner": "CIAN / AGENTE 1",
+  "date": "2026-11-03",
+  "mode": "STRICT_OFFLINE_READ_ONLY_ULTRA_LIGHT",
+  "predecessor_gate": "V2_PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_ACCEPTANCE_CONTRACT_R1",
+  "predecessor_verdict": "PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_ACCEPTANCE_CONTRACT_READY",
+  "target_ref": "uvggszuvxdrdbaaedqyr",
+  "qa_ref": "lbabocnkvdxjuddbaaarn",
+  "real_candidate_evaluated": false,
+  "sql_candidate_written": false,
+  "verifier": {
+    "tool": "tools/verify-schema-ledger-candidate.mjs",
+    "dependencies": ["node:fs", "node:process", "node:url"],
+    "network": false,
+    "executes_sql": false,
+    "writes_files": false,
+    "modes": ["--candidate", "--catalog", "--self-test"],
+    "static_checks": 29,
+    "catalog_checks": 20,
+    "self_test": "PASS"
+  },
+  "messages_verifier": {
+    "ready": true,
+    "required_columns": 14,
+    "added_columns_checked": 5,
+    "compatibility_checks": [
+      "author_id nullable",
+      "username historical-compatible",
+      "M02_USERNAME_UNAVAILABLE absent",
+      "legacy identity unique index",
+      "reply_to_id FK",
+      "same-room reply integrity"
+    ],
+    "forbidden_column": "is_historical"
+  },
+  "import_ledger_verifier": {
+    "ready": true,
+    "columns": 11,
+    "primary_key": "id bigint identity",
+    "unique": ["source_system", "entity_type", "legacy_id"],
+    "constraints": ["payload_hash 64-hex", "status value set"],
+    "timestamps": ["imported_at default now()"],
+    "rls_and_grants": true,
+    "postgrest_exposure": true,
+    "on_conflict_compatibility": true
+  },
+  "nullability_checks": {
+    "ready": true,
+    "author_id": "must be nullable",
+    "username": "nullable or non-identity default",
+    "status": "NOT NULL default imported",
+    "imported_at": "NOT NULL default now()"
+  },
+  "integrity_checks": {
+    "ready": true,
+    "messages_legacy_identity_uidx": true,
+    "reply_fk": true,
+    "same_room_trigger": true,
+    "ledger_unique": true,
+    "ledger_checks": true
+  },
+  "run1_run2_acceptance": {
+    "ready": true,
+    "run1": {
+      "inserts": 500,
+      "batch_row_updates": 0,
+      "reply_patches": 33,
+      "ledger_rows": 500,
+      "verifier": "31/31"
+    },
+    "run2": {
+      "inserts": 0,
+      "batch_row_updates": 500,
+      "reply_patches": 33,
+      "ledger_rows": 500,
+      "verifier": "31/31"
+    },
+    "duplicates": 0,
+    "fake_users": 0,
+    "principal_isolation": "preserved",
+    "opin": "unchanged",
+    "third_run": "forbidden"
+  },
+  "hard_stops": {
+    "ready": true,
+    "count": 17,
+    "any_failed_check_is_stop": true,
+    "input_error_is_stop": true
+  },
+  "catalog_snapshot": {
+    "required_for_full_acceptance": true,
+    "provided_in_this_gate": false,
+    "capture_mode": "READ_ONLY",
+    "live_contact": false
+  },
+  "safety": {
+    "source_changed": false,
+    "qa_contacted": false,
+    "production_contacted": false,
+    "sql_executed": false,
+    "sql_candidate_written": false,
+    "m02_repaired": false,
+    "ledger_created": false,
+    "network_calls": 0,
+    "build": false,
+    "full_suite": false,
+    "previous_packages_duplicated": false
+  },
+  "package_files": [
+    "README.md",
+    "VERIFIER_SPEC.md",
+    "CATALOG_SNAPSHOT_CONTRACT.md",
+    "RUN1_RUN2_ACCEPTANCE.md",
+    "HARD_STOPS.md",
+    "STATUS.json",
+    "SHA256SUMS.txt",
+    "tools/verify-schema-ledger-candidate.mjs"
+  ],
+  "required_output": {
+    "GATE": "V2_PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_CANDIDATE_VERIFIER_PREP_R1",
+    "MESSAGES_VERIFIER_READY": "YES",
+    "IMPORT_LEDGER_VERIFIER_READY": "YES",
+    "NULLABILITY_CHECKS_READY": "YES",
+    "INTEGRITY_CHECKS_READY": "YES",
+    "RUN1_RUN2_ACCEPTANCE_READY": "YES",
+    "HARD_STOPS_READY": "YES",
+    "SOURCE_CHANGED": "NO",
+    "QA_CONTACTED": "NO",
+    "PRODUCTION_CONTACTED": "NO",
+    "SQL_EXECUTED": "NO",
+    "FINAL_VERDICT": "PRINCIPAL500_SCHEMA_LEDGER_CANDIDATE_VERIFIER_READY"
+  }
+}

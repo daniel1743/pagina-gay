@@ -1,0 +1,15 @@
+{
+  "name": "@chactivo/photo-worker",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Dedicated photo derivative worker (sharp/libvips) for the V2 photo pipeline.",
+  "scripts": {
+    "start": "bun worker.ts --interval-ms 5000",
+    "once": "bun worker.ts --once",
+    "sweep": "bun worker.ts --sweep"
+  },
+  "dependencies": {
+    "sharp": "^0.35.5"
+  }
+}

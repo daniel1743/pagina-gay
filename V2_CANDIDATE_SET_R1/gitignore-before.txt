@@ -1,0 +1,8 @@
+node_modules/
+.build/
+.env
+.env.local
+incoming/*
+!incoming/.gitkeep
+approved/*
+!approved/.gitkeep

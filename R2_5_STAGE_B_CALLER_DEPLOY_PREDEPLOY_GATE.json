@@ -1,0 +1,84 @@
+{
+  "artifact": "R2_5_STAGE_B_CALLER_DEPLOY_PREDEPLOY_GATE",
+  "task": "R2_5_STAGE_B_CALLER_MIGRATION_DEPLOY",
+  "checked_at": "2026-10-24",
+  "verdict": "GATE_FAILED_UNBOUNDED_DEPLOYMENT_DELTA",
+  "deployment_started": false,
+  "production_mutations": 0,
+  "checks": [
+    { "id": "candidate_file_count", "expected": 25, "observed": 25, "pass": true },
+    { "id": "candidate_aggregate", "expected": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2", "observed": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2", "pass": true },
+    { "id": "candidate_files_unchanged", "observed": "25/25 hashes match the frozen manifest", "pass": true },
+    { "id": "no_unrelated_files_in_deployment_delta", "observed": "FAIL — the deployment unit is the whole application; the worktree carries 156 modified + 581 untracked paths that are not part of the frozen candidate", "pass": false },
+    { "id": "production_matches_certified_baseline", "observed": "FAIL — the live production build predates the Supabase migration entirely", "pass": false },
+    { "id": "b2a_rpcs_present", "observed": "owner-attested 2026-10-24 (R2_5_STAGE_B2A_POSTSTATE_PASS); not re-verified, the agent has no production SQL channel", "pass": true },
+    { "id": "b2a_fingerprints", "observed": "8cb493f6… and e3174af1… per the owner poststate report", "pass": true },
+    { "id": "stage_a_surfaces", "observed": "7194f9d7… and 780fa3f7… present per the same report", "pass": true },
+    { "id": "deployment_target_identity", "observed": "Vercel project prj_oKQg9eRLMkkySlPU4HGLr0Gg23bk (pagina-gay.), aliases chactivo.com and www.chactivo.com", "pass": true },
+    { "id": "current_application_build", "observed": "not run — stopped before build because the delta guard had already failed", "pass": null },
+    { "id": "frozen_caller_tests", "observed": "not run — stopped before deployment", "pass": null }
+  ],
+  "production_evidence": {
+    "provider": "Vercel",
+    "team": "daniels-projects-29fb139e",
+    "project": "pagina-gay.",
+    "project_id": "prj_oKQg9eRLMkkySlPU4HGLr0Gg23bk",
+    "production_domain": "chactivo.com",
+    "latest_production_deployment": {
+      "id": "dpl_Bco8wHbMJrLudAuQTf6UVUm8w95Z",
+      "created": "2026-08-27",
+      "age_days": 58,
+      "uploaded_by": "jesslol1743-8242",
+      "deployments_in_project_total": 3,
+      "newest_deployment_age_days": 58
+    },
+    "live_bundle_probe": {
+      "url": "https://chactivo.com/",
+      "entry_asset": "/assets/index-bc764c90.js",
+      "entry_asset_bytes": 1668196,
+      "marker_counts": { "supabase": 0, "firebase": 62, "room_presence": 0, "r25_safe": 0 },
+      "conclusion": "The live production application runs the legacy Firebase build; it contains no Supabase client, no room_presence access and no safe RPC call."
+    },
+    "firebase_hosting_project": "chat-gay-3016f (legacy; chactivo.com resolves to Vercel, Server: Vercel)"
+  },
+  "worktree_evidence": {
+    "path": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat",
+    "branch": "integrar-cambios",
+    "head": "4634076a547962c3584cf1a09f1ac8c967cacffd",
+    "head_date": "2026-09-27",
+    "modified_paths": 156,
+    "untracked_paths": 581,
+    "total_paths_outside_candidate": 737
+  },
+  "why_the_deployment_cannot_be_bounded": [
+    "Vercel deploys a whole application build, not an arbitrary set of 25 files; there is no per-file deployment unit.",
+    "The live production build is 58 days old and Firebase-based, older than HEAD (2026-09-27) and far older than the worktree the candidate was certified in.",
+    "Deploying from this worktree would ship 737 paths that are not part of the frozen candidate, including the entire pending Supabase migration and unrelated visual work, which the packet forbids as unrelated source delta.",
+    "A Git-integrated deployment would require a commit and push, both explicitly forbidden; the existing channel is CLI upload, which ships the whole directory.",
+    "The candidate's callers assume the Supabase runtime; production has no Supabase client at all, so a 25-file overlay could not function there."
+  ],
+  "authorizations_honoured": {
+    "deployment": false,
+    "database_ddl_dml": false,
+    "rpc_creation_or_modification": false,
+    "candidate_modification": false,
+    "unrelated_ui_work": false,
+    "stage_c": false,
+    "raw_policy_retirement": false,
+    "raw_surface_retirement": false,
+    "production_data_manipulation": false,
+    "commit": false,
+    "push": false,
+    "rollback": false
+  },
+  "states_not_emitted": [
+    "R2_5_STAGE_B_CALLER_MIGRATION_DEPLOYED",
+    "R2_5_STAGE_B_RUNTIME_PASS",
+    "READY_FOR_R2_5_STAGE_C_PREPARATION",
+    "R2_5_STAGE_C_STARTED",
+    "R2_5_COMPLETE",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "PRODUCTION_READY"
+  ]
+}

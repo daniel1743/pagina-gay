@@ -1,0 +1,219 @@
+{
+  "gate": "V2_PHOTO_PRODUCTION_CUTOVER_READINESS_DELTA_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "mode": "STRICT READ_ONLY / OFFLINE PRODUCTION PREPARATION",
+  "targets": {
+    "qa": {
+      "ref": "lbabocnkvdxjuddbaarn",
+      "mutatedInThisGate": "NO"
+    },
+    "production": {
+      "ref": "uvggszuvxdrdbaaedqyr",
+      "contacted": "NO",
+      "changed": "NO",
+      "lastCatalogMeasurement": "2026-11-03T13:40:28Z"
+    }
+  },
+  "inputs": {
+    "V2_PHOTO_UPLOAD_PROCESSING_PRIVACY_QA_CLOSURE_R1": "CERTIFIED / FROZEN_100",
+    "V2_PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFICATION_R1": "PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFIED",
+    "V2_PHOTO_CLIENT_UPLOAD_RLS_QA_RECONCILIATION_R1": "PHOTO_CLIENT_UPLOAD_RLS_RECONCILIATION_READY",
+    "V2_PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFICATION_R1": "PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFIED",
+    "V2_PHOTO_P1_CANONICAL_PRODUCTION_PACKAGE_R1": "PHOTO_P1_CANONICAL_PACKAGE_READY",
+    "V2_PHOTO_WORKER_TYPE_SAFETY_CANONICAL_APPLY_R1": "PHOTO_WORKER_TYPE_SAFETY_CANONICAL_CERTIFIED",
+    "V2_PHOTO_WORKER_HOST_PROVISIONING_AND_OPERATIONS_PREP_R1": "PHOTO_WORKER_HOST_OPERATIONS_PACKAGE_READY"
+  },
+  "corrections": {
+    "CLIENT_UPLOAD_RLS_ABSENT_IN_QA": "FALSE_POSITIVE_HARNESS_INDUCED / CLOSED",
+    "newStoragePolicyCreated": "NO",
+    "canonicalPolicy": "profile_original_owner_insert",
+    "canonicalPolicyBlockSha256": "d1ce2d6bc893117649287f630c65469230e3c0d7b7ff80c97d75da524ee8ef68"
+  },
+  "productionSubstrate": {
+    "tablesTotal": 31,
+    "photoDomainTablesPresent": 0,
+    "photoDomainTablesExpected": 9,
+    "p1TablesPresent": 0,
+    "p1TablesExpected": 4,
+    "rpcsTotal": 25,
+    "photoRpcsPresent": 0,
+    "photoRpcsExpected": 19,
+    "buckets": ["user-media"],
+    "photoBucketsPresent": 0,
+    "photoBucketsExpected": 2,
+    "blocksTable": "PRESENT",
+    "profilesP2ColumnsMissing": ["email", "access_restricted", "age", "age_rule_version", "community_policy_accepted_at", "community_policy_version"]
+  },
+  "candidates": {
+    "p1Migration": {
+      "file": "v2-photo-p1-canonical-production-package-r1-20261103/PHOTO_P1_CANONICAL_CANDIDATE.sql",
+      "sha256": "6542b7aae12ffdc835fdd0479cae0a10848a65179497d57dbfa01c82701b3972",
+      "executed": "NO"
+    },
+    "verifier": {
+      "file": "v2-photo-p1-canonical-production-package-r1-20261103/PHOTO_P1_VERIFIER_READONLY.sql",
+      "sha256": "cd0f04568ab40c398b15b9e1531b3f676c73e434b174a10325b3d2237034d021",
+      "checks": 29,
+      "localResult": "PASS 29/29",
+      "executedInProduction": "NO"
+    },
+    "rollback": {
+      "file": "v2-photo-p1-canonical-production-package-r1-20261103/PHOTO_P1_ROLLBACK.sql",
+      "sha256": "2fbab03bce8ac8d1ada16ee3fd39d2282cdb08d8ca2879b9998489ba0a2bf008",
+      "behaviorWithRows": "ABORT_AND_REQUIRE_OWNER_DECISION",
+      "behaviorWithObjects": "ABORT_AND_REQUIRE_OWNER_DECISION",
+      "deletesUserObjects": "NO"
+    },
+    "workerPatch": {
+      "file": "v2-photo-p1-canonical-production-package-r1-20261103/PHOTO_WORKER_PRODUCTION_PATCH_CANDIDATE.diff",
+      "sha256": "212de2d61e95f4d0213c9bb81fac34143a9f9adeaf10beab989a69f9f30d2678",
+      "applied": "NO",
+      "gitApplyCheck": "PASS"
+    }
+  },
+  "host": {
+    "package": "PHOTO_WORKER_HOST_OPERATIONS_PACKAGE_READY",
+    "HOST_ASSIGNED": "NO",
+    "HOST_CONTACTED": "NO",
+    "HOST_CHANGED": "NO",
+    "HOST_PROVISIONED": "NO",
+    "WORKER_INSTALLED": "NO",
+    "WORKER_STARTED": "NO",
+    "REQUIRED_OS": "Linux + systemd + cgroup v2 >= 240 (Debian 12 / Ubuntu 22.04+)",
+    "ARCH": "x86_64 | aarch64",
+    "BUN": "1.3.x at /usr/local/bin/bun",
+    "RAM": "unit cap 1G; host 2G recommended (measured peak 304MB @40MP)",
+    "DISK": ">=1G free; ~93MB release measured",
+    "SERVICE_USER": "chactivo-photo",
+    "WORKDIR": "/opt/chactivo/release/approved",
+    "ENV_FILE": "/etc/chactivo/photo-worker.env (root:chactivo-photo 0640)",
+    "LOG_DIR": "NONE (journald only)",
+    "PRODUCTION_REF_GUARD": "RUNTIME_TARGET absent or production; QA_ALLOWED_REF absent; service JWT ref=uvggszuvxdrdbaaedqyr"
+  },
+  "sequence": {
+    "proposedSteps": 15,
+    "correctedSteps": 17,
+    "plusWindowPrerequisite": 1,
+    "plusCleanup": 1,
+    "executed": "NO",
+    "file": "PRODUCTION_SEQUENCE.md"
+  },
+  "hardStops": {
+    "minimumRequired": 11,
+    "defined": 28,
+    "executed": "NO",
+    "file": "HARD_STOP_MATRIX.md"
+  },
+  "lifecycleContract": {
+    "states": ["pending_upload", "processing", "ready", "failed", "retired"],
+    "replacement": "prior ready -> retired (retired_at set); grants of that version -> invalidated/photo_replaced; new version does not inherit grants",
+    "photoVersionExpiry": "NONE",
+    "automaticPurge": "NONE",
+    "automaticBlurredDeletion": "NO",
+    "signedUrlTtlSeconds": 30,
+    "signedUrlRevocable": "NO",
+    "grantTtlSeconds": 604800,
+    "grantExpiry": "LAZY_READ_TIME",
+    "expiredStateWriter": "NONE",
+    "storageDeleteVisibility": "EVENTUALLY_CONSISTENT (~37s observed in QA)"
+  },
+  "purgeDebt": {
+    "class": "POSTLAUNCH / OPERATIONS DEBT",
+    "purgeRetired": "OPERATOR_OPT_IN",
+    "purgeRequiresProfile": "YES",
+    "deletes": "retired original only",
+    "retains": ["retired blurred derivative", "retired DB row"],
+    "originalPathAfterPurge": "DANGLING (orphan scan reports db_row_without_object; no auto-repair)",
+    "concreteMvpRisk": "NONE_FOUND"
+  },
+  "verificationPlan": {
+    "designed": "YES",
+    "executed": "NO",
+    "checks": 20,
+    "thirdPartyPresentationDependency": "P2 is_eligible (MORADO)",
+    "file": "PRODUCTION_VERIFICATION_PLAN.md"
+  },
+  "ledgerDelta": {
+    "rows": 23,
+    "classes": {
+      "RESOLVED_BY_LATER_GATE": 4,
+      "FALSE_POSITIVE": 1,
+      "STILL_OPEN": 9,
+      "HOST_DEPENDENT": 2,
+      "PRODUCTION_WINDOW_PENDING": 5,
+      "V2_1_DEFERRED": 2
+    }
+  },
+  "v2_0_blockers": [
+    "PRODUCTION_AUTHORIZATION_ABSENT",
+    "PRODUCTION_WINDOW_NOT_OPEN",
+    "PHOTO_P1_NOT_APPLIED",
+    "WORKER_PATCH_NOT_APPLIED",
+    "HOST_NOT_ASSIGNED",
+    "P2_IS_ELIGIBLE_ABSENT"
+  ],
+  "v2_1_deferred": [
+    "Reveal / original-photo request domain",
+    "Reveal frontend"
+  ],
+  "operationsDebt": [
+    "no photo-version expiry",
+    "no automatic retired purge",
+    "blurred derivatives always retained",
+    "retired DB rows retained",
+    "lazy grant expiry; expired state unused",
+    "storage deletion visibility lag",
+    "pre-issued signed URL residual <= 30s"
+  ],
+  "automationUsed": {
+    "productionNetworkContact": "NO",
+    "sqlExecution": "NO",
+    "supabaseCliAgainstProduction": "NO",
+    "managementApi": "NO",
+    "storageMutation": "NO",
+    "hostProvisioning": "NO",
+    "sourceEdits": "NO",
+    "gitCommit": "NO",
+    "push": "NO",
+    "deploy": "NO"
+  },
+  "qaBaselinePreserved": {
+    "qaChanged": "NO",
+    "qaMutations": "NONE_IN_THIS_GATE"
+  },
+  "namedLimitations": [
+    "Production catalog is a prior read-only measurement (2026-11-03T13:40:28Z); it must be recaptured inside the authorized window.",
+    "Neither QA nor Production policy text is readable from this environment (no SQL channel); behavior is certified, text is reconstructed from the canonical candidate.",
+    "P2 (is_eligible, person_card, onboarding) is absent in Production; blurred presentation to third parties fails closed until MORADO promotes P2.",
+    "Worker host checks (systemd, sharp load, env file) cannot run until a Linux host is assigned.",
+    "The verification plan is design-only; no Production actor or artifact exists.",
+    "Historical 20261102 candidates are superseded and must not be executed."
+  ],
+  "outputBlock": {
+    "GATE": "V2_PHOTO_PRODUCTION_CUTOVER_READINESS_DELTA_R1",
+    "QA_PHOTO_STATE": "CERTIFIED (upload/processing/privacy FROZEN_100; block/grant invalidation CERTIFIED; client upload RLS RECONCILED; retirement/expiry CERTIFIED)",
+    "PRODUCTION_PACKAGE": "PHOTO_P1_CANONICAL_PACKAGE_READY (6542b7aa...) + worker patch candidate (212de2d6...)",
+    "PRODUCTION_SUBSTRATE": "ABSENT (0/4 P1 tables, 0/9 photo tables, 0/19 photo RPCs, 0/2 buckets; user-media only)",
+    "HOST_PACKAGE": "PHOTO_WORKER_HOST_OPERATIONS_PACKAGE_READY",
+    "HOST_ASSIGNED": "NO",
+    "CLIENT_UPLOAD_POLICY": "profile_original_owner_insert (INSERT, authenticated, own folder) — canonical preserved; false positive closed; no new policy",
+    "BLOCK_INVALIDATION": "PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFIED (QA); Production pending P1",
+    "RETIREMENT_LIFECYCLE": "PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFIED (QA); no automatic expiry/purge; Production contract documented",
+    "WORKER_TYPE_SAFETY": "PHOTO_WORKER_TYPE_SAFETY_CANONICAL_CERTIFIED",
+    "PRODUCTION_SEQUENCE_READY": "YES (17 steps + window prerequisite + cleanup; corrected from the proposed 15)",
+    "HARD_STOPS_DEFINED": "YES (11 required, 28 total)",
+    "PRODUCTION_VERIFIER_PLAN": "DESIGNED_NOT_EXECUTED (20 checks)",
+    "V2_0_BLOCKERS": "PRODUCTION_AUTHORIZATION_ABSENT / PRODUCTION_WINDOW_NOT_OPEN / PHOTO_P1_NOT_APPLIED / WORKER_PATCH_NOT_APPLIED / HOST_NOT_ASSIGNED / P2_IS_ELIGIBLE_ABSENT",
+    "V2_1_DEFERRED": "Reveal / original-photo request domain + reveal frontend",
+    "OPERATIONS_DEBT": "POSTLAUNCH: purge/expiry/lazy grant expiry/storage visibility/signed-URL residual",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CONTACTED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "SOURCE_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "FINAL_VERDICT": "PHOTO_PRODUCTION_CUTOVER_READINESS_RECONCILED"
+  },
+  "final_verdict": "PHOTO_PRODUCTION_CUTOVER_READINESS_RECONCILED"
+}

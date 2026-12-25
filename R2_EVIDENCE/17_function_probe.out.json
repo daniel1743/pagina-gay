@@ -1,0 +1,119 @@
+{
+    "messages_rows": 0,
+    "transaction_read_only": "on",
+    "create_system_notification": null,
+    "functions_named_notification": null,
+    "messages_user_id_not_in_auth_users": 0,
+    "public_functions_writing_r2_tables": [
+        {
+            "name": "get_or_create_direct_conversation",
+            "touches": [
+                "conversations",
+                "conversation_members",
+                "profiles",
+                "blocks"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "target_user_id uuid"
+        },
+        {
+            "name": "is_conversation_member",
+            "touches": [
+                "conversation_members"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": false,
+                "authenticated": true
+            },
+            "identity_arguments": "target_conversation_id uuid, target_user_id uuid"
+        },
+        {
+            "name": "is_conversation_member",
+            "touches": [
+                "conversation_members"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "p_conversation_id uuid"
+        },
+        {
+            "name": "mark_private_conversation_read",
+            "touches": [
+                "conversation_members"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "target_conversation_id uuid"
+        },
+        {
+            "name": "mark_private_message_receipts",
+            "touches": [
+                "private_messages",
+                "conversation_members"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "target_conversation_id uuid, target_message_ids uuid[], mark_read boolean"
+        },
+        {
+            "name": "respond_private_request",
+            "touches": [
+                "notifications",
+                "private_requests"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "target_request_id uuid, accept_request boolean"
+        },
+        {
+            "name": "send_private_message",
+            "touches": [
+                "notifications",
+                "private_messages",
+                "conversations",
+                "conversation_members",
+                "blocks"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb"
+        },
+        {
+            "name": "send_private_request",
+            "touches": [
+                "notifications",
+                "private_requests",
+                "profiles",
+                "blocks"
+            ],
+            "security_definer": true,
+            "effective_execute": {
+                "anon": true,
+                "authenticated": true
+            },
+            "identity_arguments": "target_user_id uuid, request_message text"
+        }
+    ],
+    "views_writing_or_reading_r2_tables": null,
+    "messages_user_id_not_in_public_users": 0
+}

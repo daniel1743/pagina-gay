@@ -1,0 +1,1237 @@
+{
+  "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_PREFLIGHT",
+  "mode": "APPLY_PREFLIGHT_ONLY",
+  "project": {
+    "ref": "uvggszuvxdrdbaaedqyr",
+    "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+    "status": "ACTIVE_HEALTHY",
+    "TLS_verified": true,
+    "redirects_allowed": false,
+    "receipt": {
+      "method": "GET",
+      "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+      "started_at": "2026-10-22T20:21:55.755352+00:00",
+      "tls_verified": true,
+      "redirects_allowed": false,
+      "request_sha256": null,
+      "SQL_sha256": null,
+      "read_only_parameter": null,
+      "http_status": 200,
+      "response_headers": {
+        "Date": "Thu, 22 Oct 2026 20:21:56 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "CF-Ray": "a4eb3612be35798c-SCL"
+      },
+      "ended_at": "2026-10-22T20:21:56.226914+00:00",
+      "response_bytes": 375,
+      "response_sha256": "68b188662de21acb03e428948afbe508f57bbd9b3b9d1bb4bf6dc7853ad02d4d"
+    },
+    "credentials_exported": false
+  },
+  "header": {
+    "database": "postgres",
+    "isolation": "read committed",
+    "captured_at": "2026-10-22T20:21:56.80056+00:00",
+    "session_user": "supabase_read_only_user",
+    "execution_role": "supabase_read_only_user",
+    "server_version_num": "170006",
+    "transaction_read_only": "on"
+  },
+  "initial_catalog_sha256_server_jsonb_text": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+  "raw_response_sha256": "1b9ffac2a7b0997a2dbc3614fe9bfb4f37768bde30247f5193bb6312be085d33",
+  "select_sha256": "881ee976554f69a45c5fb67a171b4f9f996f896dae0fa6a9a07e7932e2904f81",
+  "fresh_vs_R2_review": {
+    "different_sections": [],
+    "exact_catalog_match": true,
+    "baseline_sha256": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+    "fresh_sha256": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9"
+  },
+  "notifications": {
+    "acl": [
+      "postgres=arwdDxtm/postgres",
+      "anon=arwdDxtm/postgres",
+      "authenticated=arwdDxtm/postgres",
+      "service_role=arwdDxtm/postgres"
+    ],
+    "oid": "17529",
+    "rls": true,
+    "kind": "r",
+    "name": "notifications",
+    "root": true,
+    "owner": "postgres",
+    "rules": null,
+    "schema": "public",
+    "columns": [
+      {
+        "num": 1,
+        "name": "id",
+        "type": "uuid",
+        "default": "gen_random_uuid()",
+        "identity": "",
+        "not_null": true,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 2,
+        "name": "user_id",
+        "type": "uuid",
+        "default": null,
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 3,
+        "name": "title",
+        "type": "text",
+        "default": null,
+        "identity": "",
+        "not_null": true,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 4,
+        "name": "message",
+        "type": "text",
+        "default": null,
+        "identity": "",
+        "not_null": true,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 5,
+        "name": "type",
+        "type": "text",
+        "default": "'info'::text",
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 6,
+        "name": "read",
+        "type": "boolean",
+        "default": "false",
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 7,
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "default": "now()",
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 8,
+        "name": "actor_id",
+        "type": "uuid",
+        "default": null,
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 9,
+        "name": "notification_type",
+        "type": "text",
+        "default": "'system'::text",
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 10,
+        "name": "body",
+        "type": "text",
+        "default": "''::text",
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 11,
+        "name": "resource_type",
+        "type": "text",
+        "default": null,
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 12,
+        "name": "resource_id",
+        "type": "uuid",
+        "default": null,
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      },
+      {
+        "num": 13,
+        "name": "is_read",
+        "type": "boolean",
+        "default": "false",
+        "identity": "",
+        "not_null": false,
+        "generated": "",
+        "column_acl": null
+      }
+    ],
+    "indexes": [
+      {
+        "oid": "17538",
+        "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+      },
+      {
+        "oid": "17547",
+        "definition": "CREATE INDEX idx_notifications_user_read ON public.notifications USING btree (user_id, read)"
+      },
+      {
+        "oid": "18426",
+        "definition": "CREATE INDEX notifications_user_unread_idx ON public.notifications USING btree (user_id, is_read, created_at DESC)"
+      }
+    ],
+    "force_rls": false,
+    "constraints": [
+      {
+        "oid": "17539",
+        "name": "notifications_pkey",
+        "type": "p",
+        "deferred": false,
+        "validated": true,
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "referenced_table": null,
+        "referenced_schema": null
+      },
+      {
+        "oid": "17540",
+        "name": "notifications_user_id_fkey",
+        "type": "f",
+        "deferred": false,
+        "validated": true,
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+        "referenced_table": "users",
+        "referenced_schema": "public"
+      }
+    ],
+    "replica_identity": "d"
+  },
+  "policies": [
+    {
+      "oid": "17556",
+      "name": "Users can read own notifications",
+      "check": null,
+      "roles": [
+        "PUBLIC"
+      ],
+      "table": "notifications",
+      "using": "(auth.uid() = user_id)",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "17557",
+      "name": "Anyone can create notifications",
+      "check": "true",
+      "roles": [
+        "PUBLIC"
+      ],
+      "table": "notifications",
+      "using": null,
+      "schema": "public",
+      "command": "a",
+      "permissive": true
+    },
+    {
+      "oid": "17558",
+      "name": "Users can update own notifications",
+      "check": null,
+      "roles": [
+        "PUBLIC"
+      ],
+      "table": "notifications",
+      "using": "(auth.uid() = user_id)",
+      "schema": "public",
+      "command": "w",
+      "permissive": true
+    },
+    {
+      "oid": "18477",
+      "name": "notifications_own_read",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "notifications",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "18478",
+      "name": "notifications_own_update",
+      "check": "(user_id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "notifications",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "w",
+      "permissive": true
+    },
+    {
+      "oid": "18479",
+      "name": "notifications_own_delete",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "notifications",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "d",
+      "permissive": true
+    },
+    {
+      "oid": "25812",
+      "name": "notifications_owner_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "notifications",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "r",
+      "permissive": true
+    },
+    {
+      "oid": "25813",
+      "name": "notifications_owner_update",
+      "check": "(user_id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "notifications",
+      "using": "(user_id = auth.uid())",
+      "schema": "public",
+      "command": "w",
+      "permissive": true
+    }
+  ],
+  "effective_relation_privileges": [
+    {
+      "role": "anon",
+      "table": "notifications",
+      "DELETE": true,
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "schema": "public",
+      "TRIGGER": true,
+      "MAINTAIN": true,
+      "TRUNCATE": true,
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "DELETE": true,
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "schema": "public",
+      "TRIGGER": true,
+      "MAINTAIN": true,
+      "TRUNCATE": true,
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "DELETE": true,
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "schema": "public",
+      "TRIGGER": true,
+      "MAINTAIN": true,
+      "TRUNCATE": true,
+      "REFERENCES": true
+    }
+  ],
+  "effective_column_privileges": [
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "user_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "user_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "user_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "title",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "title",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "title",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "message",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "message",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "message",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "read",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "read",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "read",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "created_at",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "created_at",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "created_at",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "actor_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "actor_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "actor_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "notification_type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "notification_type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "notification_type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "body",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "body",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "body",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "resource_type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "resource_type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "resource_type",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "resource_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "resource_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "resource_id",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "anon",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "is_read",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "authenticated",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "is_read",
+      "schema": "public",
+      "REFERENCES": true
+    },
+    {
+      "role": "service_role",
+      "table": "notifications",
+      "INSERT": true,
+      "SELECT": true,
+      "UPDATE": true,
+      "column": "is_read",
+      "schema": "public",
+      "REFERENCES": true
+    }
+  ],
+  "triggers": [
+    {
+      "oid": "17543",
+      "name": "RI_ConstraintTrigger_c_17543",
+      "table": "notifications",
+      "schema": "public",
+      "enabled": "O",
+      "internal": true,
+      "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17543\" AFTER INSERT ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_ins\"()",
+      "function_oid": "1644"
+    },
+    {
+      "oid": "17544",
+      "name": "RI_ConstraintTrigger_c_17544",
+      "table": "notifications",
+      "schema": "public",
+      "enabled": "O",
+      "internal": true,
+      "definition": "CREATE CONSTRAINT TRIGGER \"RI_ConstraintTrigger_c_17544\" AFTER UPDATE ON public.notifications FROM users NOT DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION \"RI_FKey_check_upd\"()",
+      "function_oid": "1645"
+    }
+  ],
+  "publication_tables": [
+    {
+      "pubname": "supabase_realtime",
+      "attnames": [
+        "id",
+        "user_id",
+        "title",
+        "message",
+        "type",
+        "read",
+        "created_at",
+        "actor_id",
+        "notification_type",
+        "body",
+        "resource_type",
+        "resource_id",
+        "is_read"
+      ],
+      "rowfilter": null,
+      "tablename": "notifications",
+      "schemaname": "public"
+    }
+  ],
+  "supplement": {
+    "database": "postgres",
+    "read_only": "on",
+    "target_oid": "17529",
+    "captured_at": "2026-10-22T20:21:57.778827+00:00",
+    "publication": [
+      {
+        "name": "supabase_realtime",
+        "owner": "postgres",
+        "delete": true,
+        "insert": true,
+        "update": true,
+        "truncate": true,
+        "all_tables": false,
+        "via_partition_root": false
+      }
+    ],
+    "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+    "server_port": 5432,
+    "cluster_name": "main",
+    "database_oid": "5",
+    "public_insert": false,
+    "execution_role": "supabase_read_only_user",
+    "trigger_metadata": [
+      {
+        "name": "RI_ConstraintTrigger_c_17543",
+        "type": 5,
+        "enabled": "O",
+        "function": "\"RI_FKey_check_ins\"()",
+        "internal": true,
+        "constraint_definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_17544",
+        "type": 17,
+        "enabled": "O",
+        "function": "\"RI_FKey_check_upd\"()",
+        "internal": true,
+        "constraint_definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+      }
+    ],
+    "schema_privileges": [
+      {
+        "acl": [
+          "supabase_admin=UC/supabase_admin",
+          "anon=U/supabase_admin",
+          "authenticated=U/supabase_admin",
+          "service_role=U/supabase_admin",
+          "supabase_auth_admin=UC/supabase_admin",
+          "dashboard_user=UC/supabase_admin",
+          "postgres=U/supabase_admin"
+        ],
+        "name": "auth",
+        "role": "anon",
+        "owner": "supabase_admin",
+        "usage": true,
+        "create": false
+      },
+      {
+        "acl": [
+          "supabase_admin=UC/supabase_admin",
+          "anon=U/supabase_admin",
+          "authenticated=U/supabase_admin",
+          "service_role=U/supabase_admin",
+          "supabase_auth_admin=UC/supabase_admin",
+          "dashboard_user=UC/supabase_admin",
+          "postgres=U/supabase_admin"
+        ],
+        "name": "auth",
+        "role": "authenticated",
+        "owner": "supabase_admin",
+        "usage": true,
+        "create": false
+      },
+      {
+        "acl": [
+          "supabase_admin=UC/supabase_admin",
+          "anon=U/supabase_admin",
+          "authenticated=U/supabase_admin",
+          "service_role=U/supabase_admin",
+          "supabase_auth_admin=UC/supabase_admin",
+          "dashboard_user=UC/supabase_admin",
+          "postgres=U/supabase_admin"
+        ],
+        "name": "auth",
+        "role": "postgres",
+        "owner": "supabase_admin",
+        "usage": true,
+        "create": false
+      },
+      {
+        "acl": [
+          "supabase_admin=UC/supabase_admin",
+          "anon=U/supabase_admin",
+          "authenticated=U/supabase_admin",
+          "service_role=U/supabase_admin",
+          "supabase_auth_admin=UC/supabase_admin",
+          "dashboard_user=UC/supabase_admin",
+          "postgres=U/supabase_admin"
+        ],
+        "name": "auth",
+        "role": "service_role",
+        "owner": "supabase_admin",
+        "usage": true,
+        "create": false
+      },
+      {
+        "acl": [
+          "pg_database_owner=UC/pg_database_owner",
+          "postgres=U/pg_database_owner",
+          "=U/pg_database_owner",
+          "anon=U/pg_database_owner",
+          "authenticated=U/pg_database_owner",
+          "service_role=U/pg_database_owner"
+        ],
+        "name": "public",
+        "role": "anon",
+        "owner": "pg_database_owner",
+        "usage": true,
+        "create": false
+      },
+      {
+        "acl": [
+          "pg_database_owner=UC/pg_database_owner",
+          "postgres=U/pg_database_owner",
+          "=U/pg_database_owner",
+          "anon=U/pg_database_owner",
+          "authenticated=U/pg_database_owner",
+          "service_role=U/pg_database_owner"
+        ],
+        "name": "public",
+        "role": "authenticated",
+        "owner": "pg_database_owner",
+        "usage": true,
+        "create": false
+      },
+      {
+        "acl": [
+          "pg_database_owner=UC/pg_database_owner",
+          "postgres=U/pg_database_owner",
+          "=U/pg_database_owner",
+          "anon=U/pg_database_owner",
+          "authenticated=U/pg_database_owner",
+          "service_role=U/pg_database_owner"
+        ],
+        "name": "public",
+        "role": "postgres",
+        "owner": "pg_database_owner",
+        "usage": true,
+        "create": true
+      },
+      {
+        "acl": [
+          "pg_database_owner=UC/pg_database_owner",
+          "postgres=U/pg_database_owner",
+          "=U/pg_database_owner",
+          "anon=U/pg_database_owner",
+          "authenticated=U/pg_database_owner",
+          "service_role=U/pg_database_owner"
+        ],
+        "name": "public",
+        "role": "service_role",
+        "owner": "pg_database_owner",
+        "usage": true,
+        "create": false
+      }
+    ],
+    "server_version_num": "170006",
+    "public_column_insert": false,
+    "missing_rpc_inventory": [
+      {
+        "name": "admin_broadcast_system_notification",
+        "signatures": null
+      },
+      {
+        "name": "create_system_notification",
+        "signatures": null
+      }
+    ]
+  },
+  "known_server_producers": [
+    {
+      "oid": "25792",
+      "name": "respond_private_request",
+      "owner": "postgres",
+      "binary": null,
+      "schema": "public",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  request_row public.private_requests%rowtype;\r\n  conversation_row record;\r\n  next_conversation_id uuid := null;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  select r.* into request_row\r\n  from public.private_requests r\r\n  where r.id = target_request_id and r.to_user_id = actor_id\r\n  for update;\r\n  if request_row.id is null then raise exception 'REQUEST_NOT_FOUND'; end if;\r\n  if request_row.status <> 'pending' then raise exception 'REQUEST_NOT_PENDING'; end if;\r\n\r\n  if not accept_request then\r\n    update public.private_requests set status = 'rejected', updated_at = now() where id = request_row.id;\r\n    return query select false, null::uuid;\r\n    return;\r\n  end if;\r\n\r\n  select * into conversation_row\r\n  from public.get_or_create_direct_conversation(request_row.from_user_id);\r\n  next_conversation_id := conversation_row.conversation_id;\r\n\r\n  update public.private_requests\r\n  set status = 'accepted', conversation_id = next_conversation_id, updated_at = now()\r\n  where id = request_row.id;\r\n\r\n  insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n  values (request_row.from_user_id, actor_id, 'private_request_accepted', 'Invitación aceptada', 'Tu invitación a privado fue aceptada.', 'conversation', next_conversation_id, false);\r\n\r\n  return query select true, next_conversation_id;\r\nend;\r\n",
+      "raw_acl": [
+        "=X/postgres",
+        "postgres=X/postgres",
+        "anon=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "language": "plpgsql",
+      "proconfig": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION public.respond_private_request(target_request_id uuid, accept_request boolean)\n RETURNS TABLE(accepted boolean, conversation_id uuid)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  request_row public.private_requests%rowtype;\r\n  conversation_row record;\r\n  next_conversation_id uuid := null;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  select r.* into request_row\r\n  from public.private_requests r\r\n  where r.id = target_request_id and r.to_user_id = actor_id\r\n  for update;\r\n  if request_row.id is null then raise exception 'REQUEST_NOT_FOUND'; end if;\r\n  if request_row.status <> 'pending' then raise exception 'REQUEST_NOT_PENDING'; end if;\r\n\r\n  if not accept_request then\r\n    update public.private_requests set status = 'rejected', updated_at = now() where id = request_row.id;\r\n    return query select false, null::uuid;\r\n    return;\r\n  end if;\r\n\r\n  select * into conversation_row\r\n  from public.get_or_create_direct_conversation(request_row.from_user_id);\r\n  next_conversation_id := conversation_row.conversation_id;\r\n\r\n  update public.private_requests\r\n  set status = 'accepted', conversation_id = next_conversation_id, updated_at = now()\r\n  where id = request_row.id;\r\n\r\n  insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n  values (request_row.from_user_id, actor_id, 'private_request_accepted', 'Invitación aceptada', 'Tu invitación a privado fue aceptada.', 'conversation', next_conversation_id, false);\r\n\r\n  return query select true, next_conversation_id;\r\nend;\r\n$function$\n",
+      "volatility": "v",
+      "client_execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "security_definer": true,
+      "identity_arguments": "target_request_id uuid, accept_request boolean",
+      "definition_sha256": "3a0082aed379fb8a1a19e18ec4c81d8ffe4d01377134f67a1e88466d76e0ae02",
+      "source_sha256": "94b17775034c2e5fadd1ea043a0ceea80668e3d6726924c8a224489295c940d1",
+      "requires_client_table_INSERT_inside_definer": false,
+      "reason": "SQL executes with owner postgres privileges; caller EXECUTE and product checks remain separate."
+    },
+    {
+      "oid": "25788",
+      "name": "send_private_message",
+      "owner": "postgres",
+      "binary": null,
+      "schema": "public",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  message_row public.private_messages%rowtype;\r\n  normalized_type text := lower(coalesce(target_message_type, 'text'));\r\n  normalized_content text := btrim(coalesce(target_content, ''));\r\n  normalized_bucket text := nullif(btrim(coalesce(target_media_bucket, '')), '');\r\n  normalized_path text := nullif(btrim(coalesce(target_media_path, '')), '');\r\n  normalized_mime text := lower(nullif(btrim(coalesce(target_media_mime, '')), ''));\r\n  normalized_reply jsonb := null;\r\n  inserted_now boolean := false;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if target_conversation_id is null then raise exception 'INVALID_CONVERSATION'; end if;\r\n  if target_client_id is null or char_length(target_client_id) < 8 or char_length(target_client_id) > 160 then raise exception 'INVALID_CLIENT_ID'; end if;\r\n  if normalized_type not in ('text', 'image') then raise exception 'INVALID_MESSAGE_TYPE'; end if;\r\n  if not public.is_conversation_member(target_conversation_id, actor_id) then raise exception 'USER_NOT_CHAT_PARTICIPANT'; end if;\r\n  if exists (\r\n    select 1\r\n    from public.blocks b\r\n    where (\r\n      b.blocker_id = actor_id\r\n      and b.blocked_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)\r\n    ) or (\r\n      b.blocked_id = actor_id\r\n      and b.blocker_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)\r\n    )\r\n  ) then raise exception 'BLOCKED'; end if;\r\n\r\n  if target_reply_to is not null then\r\n    if jsonb_typeof(target_reply_to) <> 'object'\r\n       or nullif(btrim(target_reply_to ->> 'messageId'), '') is null\r\n       or char_length(target_reply_to ->> 'messageId') > 120 then\r\n      raise exception 'INVALID_REPLY';\r\n    end if;\r\n    normalized_reply := jsonb_build_object(\r\n      'messageId', left(btrim(target_reply_to ->> 'messageId'), 120),\r\n      'username', left(coalesce(nullif(btrim(target_reply_to ->> 'username'), ''), 'Usuario'), 80),\r\n      'content', left(coalesce(target_reply_to ->> 'content', ''), 500),\r\n      'type', left(coalesce(nullif(btrim(target_reply_to ->> 'type'), ''), 'text'), 20)\r\n    );\r\n  end if;\r\n\r\n  if normalized_type = 'text' then\r\n    if normalized_content = '' or char_length(normalized_content) > 2000 then raise exception 'INVALID_MESSAGE_CONTENT'; end if;\r\n    normalized_bucket := null;\r\n    normalized_path := null;\r\n    normalized_mime := null;\r\n    target_media_size := null;\r\n  else\r\n    if normalized_bucket <> 'chat-private'\r\n       or normalized_path is null\r\n       or split_part(normalized_path, '/', 1) <> target_conversation_id::text\r\n       or split_part(normalized_path, '/', 2) <> actor_id::text\r\n       or normalized_mime not in ('image/jpeg', 'image/png', 'image/webp')\r\n       or target_media_size is null\r\n       or target_media_size < 1\r\n       or target_media_size > 143360 then\r\n      raise exception 'INVALID_PRIVATE_IMAGE';\r\n    end if;\r\n    normalized_content := 'Imagen';\r\n  end if;\r\n\r\n  insert into public.private_messages (\r\n    conversation_id, sender_id, client_id, content, message_type,\r\n    media_path, media_bucket, media_mime, media_size, reply_to\r\n  )\r\n  values (\r\n    target_conversation_id, actor_id, left(target_client_id, 160), normalized_content, normalized_type,\r\n    normalized_path, normalized_bucket, normalized_mime, target_media_size, normalized_reply\r\n  )\r\n  on conflict (conversation_id, sender_id, client_id) do nothing\r\n  returning * into message_row;\r\n\r\n  if message_row.id is null then\r\n    select pm.* into message_row\r\n    from public.private_messages pm\r\n    where pm.conversation_id = target_conversation_id\r\n      and pm.sender_id = actor_id\r\n      and pm.client_id = left(target_client_id, 160)\r\n    limit 1;\r\n    if message_row.id is null then raise exception 'MESSAGE_INSERT_FAILED'; end if;\r\n  else\r\n    inserted_now := true;\r\n  end if;\r\n\r\n  if inserted_now then\r\n    update public.conversations\r\n    set last_message_id = message_row.id,\r\n        last_message_at = message_row.created_at,\r\n        last_message_preview = case when normalized_type = 'image' then 'Imagen' else left(normalized_content, 160) end,\r\n        last_message_type = normalized_type,\r\n        last_message_sender_id = actor_id,\r\n        updated_at = now()\r\n    where id = target_conversation_id;\r\n\r\n    insert into public.private_message_receipts (private_message_id, user_id, delivered_at, read_at)\r\n    select message_row.id, cm.user_id,\r\n      case when cm.user_id = actor_id then now() else null end,\r\n      case when cm.user_id = actor_id then now() else null end\r\n    from public.conversation_members cm\r\n    where cm.conversation_id = target_conversation_id and cm.left_at is null\r\n    on conflict (private_message_id, user_id) do nothing;\r\n\r\n    insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n    select cm.user_id, actor_id, 'private_message', 'Nuevo mensaje privado',\r\n      case when normalized_type = 'image' then 'Te enviaron una imagen.' else left(normalized_content, 500) end,\r\n      'private_message', message_row.id, false\r\n    from public.conversation_members cm\r\n    where cm.conversation_id = target_conversation_id\r\n      and cm.left_at is null\r\n      and cm.user_id <> actor_id;\r\n  end if;\r\n\r\n  return query select message_row.id, message_row.created_at, message_row.client_id, inserted_now;\r\nend;\r\n",
+      "raw_acl": [
+        "=X/postgres",
+        "postgres=X/postgres",
+        "anon=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "language": "plpgsql",
+      "proconfig": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION public.send_private_message(target_conversation_id uuid, target_client_id text, target_content text DEFAULT ''::text, target_message_type text DEFAULT 'text'::text, target_media_path text DEFAULT NULL::text, target_media_bucket text DEFAULT NULL::text, target_media_mime text DEFAULT NULL::text, target_media_size integer DEFAULT NULL::integer, target_reply_to jsonb DEFAULT NULL::jsonb)\n RETURNS TABLE(message_id uuid, created_at timestamp with time zone, client_id text, inserted boolean)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  message_row public.private_messages%rowtype;\r\n  normalized_type text := lower(coalesce(target_message_type, 'text'));\r\n  normalized_content text := btrim(coalesce(target_content, ''));\r\n  normalized_bucket text := nullif(btrim(coalesce(target_media_bucket, '')), '');\r\n  normalized_path text := nullif(btrim(coalesce(target_media_path, '')), '');\r\n  normalized_mime text := lower(nullif(btrim(coalesce(target_media_mime, '')), ''));\r\n  normalized_reply jsonb := null;\r\n  inserted_now boolean := false;\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if target_conversation_id is null then raise exception 'INVALID_CONVERSATION'; end if;\r\n  if target_client_id is null or char_length(target_client_id) < 8 or char_length(target_client_id) > 160 then raise exception 'INVALID_CLIENT_ID'; end if;\r\n  if normalized_type not in ('text', 'image') then raise exception 'INVALID_MESSAGE_TYPE'; end if;\r\n  if not public.is_conversation_member(target_conversation_id, actor_id) then raise exception 'USER_NOT_CHAT_PARTICIPANT'; end if;\r\n  if exists (\r\n    select 1\r\n    from public.blocks b\r\n    where (\r\n      b.blocker_id = actor_id\r\n      and b.blocked_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)\r\n    ) or (\r\n      b.blocked_id = actor_id\r\n      and b.blocker_id in (select cm.user_id from public.conversation_members cm where cm.conversation_id = target_conversation_id and cm.left_at is null and cm.user_id <> actor_id)\r\n    )\r\n  ) then raise exception 'BLOCKED'; end if;\r\n\r\n  if target_reply_to is not null then\r\n    if jsonb_typeof(target_reply_to) <> 'object'\r\n       or nullif(btrim(target_reply_to ->> 'messageId'), '') is null\r\n       or char_length(target_reply_to ->> 'messageId') > 120 then\r\n      raise exception 'INVALID_REPLY';\r\n    end if;\r\n    normalized_reply := jsonb_build_object(\r\n      'messageId', left(btrim(target_reply_to ->> 'messageId'), 120),\r\n      'username', left(coalesce(nullif(btrim(target_reply_to ->> 'username'), ''), 'Usuario'), 80),\r\n      'content', left(coalesce(target_reply_to ->> 'content', ''), 500),\r\n      'type', left(coalesce(nullif(btrim(target_reply_to ->> 'type'), ''), 'text'), 20)\r\n    );\r\n  end if;\r\n\r\n  if normalized_type = 'text' then\r\n    if normalized_content = '' or char_length(normalized_content) > 2000 then raise exception 'INVALID_MESSAGE_CONTENT'; end if;\r\n    normalized_bucket := null;\r\n    normalized_path := null;\r\n    normalized_mime := null;\r\n    target_media_size := null;\r\n  else\r\n    if normalized_bucket <> 'chat-private'\r\n       or normalized_path is null\r\n       or split_part(normalized_path, '/', 1) <> target_conversation_id::text\r\n       or split_part(normalized_path, '/', 2) <> actor_id::text\r\n       or normalized_mime not in ('image/jpeg', 'image/png', 'image/webp')\r\n       or target_media_size is null\r\n       or target_media_size < 1\r\n       or target_media_size > 143360 then\r\n      raise exception 'INVALID_PRIVATE_IMAGE';\r\n    end if;\r\n    normalized_content := 'Imagen';\r\n  end if;\r\n\r\n  insert into public.private_messages (\r\n    conversation_id, sender_id, client_id, content, message_type,\r\n    media_path, media_bucket, media_mime, media_size, reply_to\r\n  )\r\n  values (\r\n    target_conversation_id, actor_id, left(target_client_id, 160), normalized_content, normalized_type,\r\n    normalized_path, normalized_bucket, normalized_mime, target_media_size, normalized_reply\r\n  )\r\n  on conflict (conversation_id, sender_id, client_id) do nothing\r\n  returning * into message_row;\r\n\r\n  if message_row.id is null then\r\n    select pm.* into message_row\r\n    from public.private_messages pm\r\n    where pm.conversation_id = target_conversation_id\r\n      and pm.sender_id = actor_id\r\n      and pm.client_id = left(target_client_id, 160)\r\n    limit 1;\r\n    if message_row.id is null then raise exception 'MESSAGE_INSERT_FAILED'; end if;\r\n  else\r\n    inserted_now := true;\r\n  end if;\r\n\r\n  if inserted_now then\r\n    update public.conversations\r\n    set last_message_id = message_row.id,\r\n        last_message_at = message_row.created_at,\r\n        last_message_preview = case when normalized_type = 'image' then 'Imagen' else left(normalized_content, 160) end,\r\n        last_message_type = normalized_type,\r\n        last_message_sender_id = actor_id,\r\n        updated_at = now()\r\n    where id = target_conversation_id;\r\n\r\n    insert into public.private_message_receipts (private_message_id, user_id, delivered_at, read_at)\r\n    select message_row.id, cm.user_id,\r\n      case when cm.user_id = actor_id then now() else null end,\r\n      case when cm.user_id = actor_id then now() else null end\r\n    from public.conversation_members cm\r\n    where cm.conversation_id = target_conversation_id and cm.left_at is null\r\n    on conflict (private_message_id, user_id) do nothing;\r\n\r\n    insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n    select cm.user_id, actor_id, 'private_message', 'Nuevo mensaje privado',\r\n      case when normalized_type = 'image' then 'Te enviaron una imagen.' else left(normalized_content, 500) end,\r\n      'private_message', message_row.id, false\r\n    from public.conversation_members cm\r\n    where cm.conversation_id = target_conversation_id\r\n      and cm.left_at is null\r\n      and cm.user_id <> actor_id;\r\n  end if;\r\n\r\n  return query select message_row.id, message_row.created_at, message_row.client_id, inserted_now;\r\nend;\r\n$function$\n",
+      "volatility": "v",
+      "client_execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "security_definer": true,
+      "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb",
+      "definition_sha256": "9674b085b2dff304c1bf4f1bdd006b3cb3f9ff0a004bd1858019e068abd20517",
+      "source_sha256": "3c29dca6bf6a369db1db3a184ac5a514e5676be714004c7942b0ad41bb0262ef",
+      "requires_client_table_INSERT_inside_definer": false,
+      "reason": "SQL executes with owner postgres privileges; caller EXECUTE and product checks remain separate."
+    },
+    {
+      "oid": "25791",
+      "name": "send_private_request",
+      "owner": "postgres",
+      "binary": null,
+      "schema": "public",
+      "source": "\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  existing_id uuid;\r\n  new_id uuid;\r\n  normalized_message text := nullif(left(btrim(coalesce(request_message, '')), 500), '');\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if target_user_id is null or target_user_id = actor_id then raise exception 'SELF_REQUEST_NOT_ALLOWED'; end if;\r\n  if not exists (select 1 from public.profiles where id = target_user_id) then raise exception 'TARGET_USER_NOT_FOUND'; end if;\r\n  if exists (\r\n    select 1 from public.blocks b\r\n    where (b.blocker_id = actor_id and b.blocked_id = target_user_id)\r\n       or (b.blocker_id = target_user_id and b.blocked_id = actor_id)\r\n  ) then raise exception 'BLOCKED'; end if;\r\n\r\n  select r.id into existing_id\r\n  from public.private_requests r\r\n  where r.from_user_id = actor_id\r\n    and r.to_user_id = target_user_id\r\n    and r.status = 'pending'\r\n  limit 1;\r\n  if existing_id is not null then\r\n    return query select existing_id, false;\r\n    return;\r\n  end if;\r\n\r\n  begin\r\n    insert into public.private_requests (from_user_id, to_user_id, status, message)\r\n    values (actor_id, target_user_id, 'pending', normalized_message)\r\n    returning id into new_id;\r\n  exception when unique_violation then\r\n    select r.id into new_id\r\n    from public.private_requests r\r\n    where r.from_user_id = actor_id\r\n      and r.to_user_id = target_user_id\r\n      and r.status = 'pending'\r\n    limit 1;\r\n    return query select new_id, false;\r\n    return;\r\n  end;\r\n\r\n  insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n  values (\r\n    target_user_id,\r\n    actor_id,\r\n    'private_request',\r\n    'Nueva invitación a privado',\r\n    coalesce(normalized_message, 'Alguien quiere conversar contigo en privado.'),\r\n    'private_request',\r\n    new_id,\r\n    false\r\n  );\r\n\r\n  return query select new_id, true;\r\nend;\r\n",
+      "raw_acl": [
+        "=X/postgres",
+        "postgres=X/postgres",
+        "anon=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "language": "plpgsql",
+      "proconfig": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION public.send_private_request(target_user_id uuid, request_message text DEFAULT NULL::text)\n RETURNS TABLE(request_id uuid, created boolean)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'auth', 'pg_temp'\nAS $function$\r\ndeclare\r\n  actor_id uuid := auth.uid();\r\n  existing_id uuid;\r\n  new_id uuid;\r\n  normalized_message text := nullif(left(btrim(coalesce(request_message, '')), 500), '');\r\nbegin\r\n  if actor_id is null then raise exception 'NOT_AUTHENTICATED'; end if;\r\n  if target_user_id is null or target_user_id = actor_id then raise exception 'SELF_REQUEST_NOT_ALLOWED'; end if;\r\n  if not exists (select 1 from public.profiles where id = target_user_id) then raise exception 'TARGET_USER_NOT_FOUND'; end if;\r\n  if exists (\r\n    select 1 from public.blocks b\r\n    where (b.blocker_id = actor_id and b.blocked_id = target_user_id)\r\n       or (b.blocker_id = target_user_id and b.blocked_id = actor_id)\r\n  ) then raise exception 'BLOCKED'; end if;\r\n\r\n  select r.id into existing_id\r\n  from public.private_requests r\r\n  where r.from_user_id = actor_id\r\n    and r.to_user_id = target_user_id\r\n    and r.status = 'pending'\r\n  limit 1;\r\n  if existing_id is not null then\r\n    return query select existing_id, false;\r\n    return;\r\n  end if;\r\n\r\n  begin\r\n    insert into public.private_requests (from_user_id, to_user_id, status, message)\r\n    values (actor_id, target_user_id, 'pending', normalized_message)\r\n    returning id into new_id;\r\n  exception when unique_violation then\r\n    select r.id into new_id\r\n    from public.private_requests r\r\n    where r.from_user_id = actor_id\r\n      and r.to_user_id = target_user_id\r\n      and r.status = 'pending'\r\n    limit 1;\r\n    return query select new_id, false;\r\n    return;\r\n  end;\r\n\r\n  insert into public.notifications (user_id, actor_id, type, title, message, resource_type, resource_id, is_read)\r\n  values (\r\n    target_user_id,\r\n    actor_id,\r\n    'private_request',\r\n    'Nueva invitación a privado',\r\n    coalesce(normalized_message, 'Alguien quiere conversar contigo en privado.'),\r\n    'private_request',\r\n    new_id,\r\n    false\r\n  );\r\n\r\n  return query select new_id, true;\r\nend;\r\n$function$\n",
+      "volatility": "v",
+      "client_execute": [
+        {
+          "role": "anon",
+          "execute": true
+        },
+        {
+          "role": "authenticated",
+          "execute": true
+        },
+        {
+          "role": "service_role",
+          "execute": true
+        }
+      ],
+      "security_definer": true,
+      "identity_arguments": "target_user_id uuid, request_message text",
+      "definition_sha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30",
+      "source_sha256": "cefec8f0dd2980ba897bbcc7e17a8154014fac6d1b3aa475a0d2ac94b03321f0",
+      "requires_client_table_INSERT_inside_definer": false,
+      "reason": "SQL executes with owner postgres privileges; caller EXECUTE and product checks remain separate."
+    }
+  ],
+  "runtime_role_attributes": [
+    {
+      "name": "anon",
+      "login": false,
+      "inherit": true,
+      "bypassrls": false,
+      "superuser": false
+    },
+    {
+      "name": "authenticated",
+      "login": false,
+      "inherit": true,
+      "bypassrls": false,
+      "superuser": false
+    },
+    {
+      "name": "postgres",
+      "login": true,
+      "inherit": true,
+      "bypassrls": true,
+      "superuser": false
+    },
+    {
+      "name": "service_role",
+      "login": false,
+      "inherit": true,
+      "bypassrls": true,
+      "superuser": false
+    }
+  ],
+  "final_independent_readonly_recheck": {
+    "project_ref": "uvggszuvxdrdbaaedqyr",
+    "database_host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+    "catalog_header": {
+      "database": "postgres",
+      "isolation": "read committed",
+      "captured_at": "2026-10-22T20:36:07.05218+00:00",
+      "session_user": "supabase_read_only_user",
+      "execution_role": "supabase_read_only_user",
+      "server_version_num": "170006",
+      "transaction_read_only": "on"
+    },
+    "catalog_sha256": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+    "catalog_exact_match_initial": true,
+    "supplement_exact_match_excluding_capture_time": true,
+    "supplement_timestamp": "2026-10-22T20:36:07.711304+00:00",
+    "production_mutations": 0,
+    "receipts": [
+      {
+        "method": "GET",
+        "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr",
+        "started_at": "2026-10-22T20:36:05.935310+00:00",
+        "tls_verified": true,
+        "redirects_allowed": false,
+        "request_sha256": null,
+        "SQL_sha256": null,
+        "read_only_parameter": null,
+        "http_status": 200,
+        "response_headers": {
+          "Date": "Thu, 22 Oct 2026 20:36:06 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "CF-Ray": "a4eb4ad429e5e9a5-SCL"
+        },
+        "ended_at": "2026-10-22T20:36:06.490168+00:00",
+        "response_bytes": 375,
+        "response_sha256": "68b188662de21acb03e428948afbe508f57bbd9b3b9d1bb4bf6dc7853ad02d4d"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr/database/query/read-only",
+        "started_at": "2026-10-22T20:36:06.494336+00:00",
+        "tls_verified": true,
+        "redirects_allowed": false,
+        "request_sha256": "4d796c4517595a445692fd705ce2e67e26877ec716cb51f96ee5b958d6388842",
+        "SQL_sha256": "881ee976554f69a45c5fb67a171b4f9f996f896dae0fa6a9a07e7932e2904f81",
+        "read_only_parameter": null,
+        "http_status": 201,
+        "response_headers": {
+          "Date": "Thu, 22 Oct 2026 20:36:07 GMT",
+          "Content-Type": "application/json",
+          "CF-Ray": "a4eb4ad68c0fe797-SCL"
+        },
+        "ended_at": "2026-10-22T20:36:07.178203+00:00",
+        "response_bytes": 381508,
+        "response_sha256": "38a838b1dce3114001e7a2214a34a890a97e335e2e7e57464fea66a886bef7d5"
+      },
+      {
+        "method": "POST",
+        "url": "https://api.supabase.com/v1/projects/uvggszuvxdrdbaaedqyr/database/query/read-only",
+        "started_at": "2026-10-22T20:36:07.197193+00:00",
+        "tls_verified": true,
+        "redirects_allowed": false,
+        "request_sha256": "b1d2f192b0be89b0f7d83dc120710c4ee3c756a0cfc62317e66162e6b2f90b4b",
+        "SQL_sha256": "d73eb910cd282c020961ffdbdb8437220c63990a601da2181e3a67c8bd5c81b3",
+        "read_only_parameter": null,
+        "http_status": 201,
+        "response_headers": {
+          "Date": "Thu, 22 Oct 2026 20:36:07 GMT",
+          "Content-Type": "application/json",
+          "CF-Ray": "a4eb4adae937b9b5-SCL"
+        },
+        "ended_at": "2026-10-22T20:36:07.554101+00:00",
+        "response_bytes": 3605,
+        "response_sha256": "247a08a1c5e8812970408e7157b1d2a6e5c126d5e4412f550d5f1f4700edbb4f"
+      }
+    ]
+  },
+  "private_full_catalog_file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-1-notification-preflight-20261022\\fresh-catalog.json",
+  "production_business_rows_read": 0,
+  "production_mutations": 0,
+  "note": "Catalog snapshots and effective privileges are evidence of structural exposure. No client exploit or production product RPC was executed."
+}

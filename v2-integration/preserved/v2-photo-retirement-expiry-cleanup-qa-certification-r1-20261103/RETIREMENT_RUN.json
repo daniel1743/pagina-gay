@@ -1,0 +1,6779 @@
+{
+  "gate": "V2_PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFICATION_R1",
+  "target": "lbabocnkvdxjuddbaarn",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "run": "20261103170638",
+  "startedAt": "2026-11-03T17:06:38.183Z",
+  "calls": [
+    {
+      "seq": 1,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profiles?select=*&order=id.asc",
+      "label": "profiles",
+      "status": 200,
+      "response": {
+        "rows": 36
+      }
+    },
+    {
+      "seq": 2,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?select=*&order=id.asc",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 66
+      }
+    },
+    {
+      "seq": 3,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?select=*&order=id.asc",
+      "label": "photo_reveal_requests",
+      "status": 200,
+      "response": {
+        "rows": 28
+      }
+    },
+    {
+      "seq": 4,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?select=*&order=id.asc",
+      "label": "photo_reveal_events",
+      "status": 200,
+      "response": {
+        "rows": 125
+      }
+    },
+    {
+      "seq": 5,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/blocks?select=*&order=blocker_id.asc",
+      "label": "blocks",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 6,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_policy_receipts?select=*&order=user_id.asc",
+      "label": "onboarding_policy_receipts",
+      "status": 200,
+      "response": {
+        "rows": 32
+      }
+    },
+    {
+      "seq": 7,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_completions?select=*&order=user_id.asc",
+      "label": "onboarding_completions",
+      "status": 200,
+      "response": {
+        "rows": 30
+      }
+    },
+    {
+      "seq": 8,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/notifications?select=*&order=id.asc",
+      "label": "notifications",
+      "status": 200,
+      "response": {
+        "rows": 23
+      }
+    },
+    {
+      "seq": 9,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 10,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 9
+      }
+    },
+    {
+      "seq": 11,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/05bcdb3c-981a-4df7-a24a-caef02be7843/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 12,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/0aa23c32-dd82-436e-bf02-181f474434a1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 13,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/19041397-e047-4322-b9df-5ef3c18fa56f/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 14,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/3358924e-4e17-452a-aecd-bee1eef8cdf1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 15,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/6d20b78e-70b3-447c-b023-6a17213f3bb0/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 16,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/75f3909d-bee7-43f5-a3cc-6cc80470c02c/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 17,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/910999a2-329d-4f5c-a5ac-b8a125926b9c/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 18,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/cb3a5478-d280-4006-9235-ee9e8baf5a16/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 19,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/f09d6d1e-bf65-4075-abf6-687a1c136ce9/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 20,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 21,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 22,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/0aa23c32-dd82-436e-bf02-181f474434a1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 23,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profiles?select=*&limit=1",
+      "label": "count:profiles",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 24,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?select=*&limit=1",
+      "label": "count:profile_photo_versions",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 25,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?select=*&limit=1",
+      "label": "count:photo_reveal_requests",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 26,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?select=*&limit=1",
+      "label": "count:photo_reveal_events",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 27,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/blocks?select=*&limit=1",
+      "label": "count:blocks",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 28,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_policy_receipts?select=*&limit=1",
+      "label": "count:onboarding_policy_receipts",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 29,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_completions?select=*&limit=1",
+      "label": "count:onboarding_completions",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 30,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/notifications?select=*&limit=1",
+      "label": "count:notifications",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 31,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/",
+      "label": "openapi",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 32,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/bucket/profile-original",
+      "label": "bucket:original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 33,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/bucket/profile-blurred",
+      "label": "bucket:blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 34,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?select=*&state=eq.ready&limit=1",
+      "label": "count:profile_photo_versions",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 35,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/profiles",
+      "label": "profiles",
+      "status": 201,
+      "requestBody": {
+        "id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "username": "a_20261103170638",
+        "display_name": "Persona A",
+        "email": "rtqa-20261103170638-a@example.invalid",
+        "is_guest": false,
+        "profile_visible": true
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 36,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/profiles",
+      "label": "profiles",
+      "status": 201,
+      "requestBody": {
+        "id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+        "username": "b_20261103170638",
+        "display_name": "Persona B",
+        "email": "rtqa-20261103170638-b@example.invalid",
+        "is_guest": false,
+        "profile_visible": true
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 37,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_begin_upload",
+      "label": "photo_begin_upload",
+      "status": 200,
+      "requestBody": {
+        "p_byte_size": 458386,
+        "p_mime": "image/jpeg"
+      },
+      "response": {
+        "error": null,
+        "state": "pending_upload",
+        "uploadPath": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+        "operationId": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "uploadToken": null,
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        },
+        "uploadBucket": "profile-original"
+      }
+    },
+    {
+      "seq": 38,
+      "actor": "A",
+      "method": "POST",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "upload-client:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 39,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_activate",
+      "label": "photo_activate",
+      "status": 200,
+      "requestBody": {
+        "p_operation_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_expected_photo_version": null,
+        "p_client_mutation_id": "rtqa-20261103170638-a-activate-ef3d564c-baf7-4a6f-926b-d4cad9080f62"
+      },
+      "response": {
+        "error": null,
+        "state": "processing",
+        "operationId": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        }
+      }
+    },
+    {
+      "seq": 40,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.ef3d564c-baf7-4a6f-926b-d4cad9080f62&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 1,
+          "state": "ready",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:06:51.541287+00:00",
+          "ready_at": "2026-11-03T17:06:57.559886+00:00",
+          "retired_at": null
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 42,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/profile_photo_versions",
+      "label": "profile_photo_versions",
+      "status": 201,
+      "requestBody": {
+        "profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+        "version_no": 1,
+        "state": "ready",
+        "original_bucket": "profile-original",
+        "original_path": "qa/20261103170638/b-1.jpg",
+        "original_mime": "image/jpeg",
+        "original_bytes": 12345,
+        "blurred_bucket": "profile-blurred",
+        "blurred_path": "qa/20261103170638/b-1-blur.webp",
+        "blurred_bytes": 4321,
+        "ready_at": "2026-11-03T17:06:59.137Z"
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 43,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/current_policy_version",
+      "label": "current_policy_version",
+      "status": 200,
+      "requestBody": {},
+      "response": "2026-10-28"
+    },
+    {
+      "seq": 44,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/current_age_rule_version",
+      "label": "current_age_rule_version",
+      "status": 200,
+      "requestBody": {},
+      "response": "18_PLUS_V1"
+    },
+    {
+      "seq": 45,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/onboarding_accept_policy_age",
+      "label": "onboarding_accept_policy_age",
+      "status": 200,
+      "requestBody": {
+        "p_policy_version": "2026-10-28",
+        "p_age_rule_version": "18_PLUS_V1",
+        "p_age_attestation": true,
+        "p_client_mutation_id": "rtqa-20261103170638-a-policy"
+      },
+      "response": {
+        "error": null,
+        "stage": "photo",
+        "canRetry": true,
+        "canComplete": true,
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "requirements": [
+          {
+            "key": "age",
+            "satisfied": true,
+            "requiredVersion": "18_PLUS_V1"
+          },
+          {
+            "key": "auth_confirmation",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "photo",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "policy",
+            "satisfied": true,
+            "requiredVersion": "2026-10-28"
+          }
+        ],
+        "photoOperationId": null
+      }
+    },
+    {
+      "seq": 46,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/onboarding_complete",
+      "label": "onboarding_complete",
+      "status": 200,
+      "requestBody": {
+        "p_expected_photo_version": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_client_mutation_id": "rtqa-20261103170638-a-complete"
+      },
+      "response": {
+        "error": null,
+        "stage": "complete",
+        "canRetry": false,
+        "canComplete": false,
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "requirements": [
+          {
+            "key": "age",
+            "satisfied": true,
+            "requiredVersion": "18_PLUS_V1"
+          },
+          {
+            "key": "auth_confirmation",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "photo",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "policy",
+            "satisfied": true,
+            "requiredVersion": "2026-10-28"
+          }
+        ],
+        "photoOperationId": null
+      }
+    },
+    {
+      "seq": 47,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/current_policy_version",
+      "label": "current_policy_version",
+      "status": 200,
+      "requestBody": {},
+      "response": "2026-10-28"
+    },
+    {
+      "seq": 48,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/current_age_rule_version",
+      "label": "current_age_rule_version",
+      "status": 200,
+      "requestBody": {},
+      "response": "18_PLUS_V1"
+    },
+    {
+      "seq": 49,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/onboarding_accept_policy_age",
+      "label": "onboarding_accept_policy_age",
+      "status": 200,
+      "requestBody": {
+        "p_policy_version": "2026-10-28",
+        "p_age_rule_version": "18_PLUS_V1",
+        "p_age_attestation": true,
+        "p_client_mutation_id": "rtqa-20261103170638-b-policy"
+      },
+      "response": {
+        "error": null,
+        "stage": "photo",
+        "canRetry": true,
+        "canComplete": true,
+        "photoVersion": "8164dcbb-d254-4e9f-886e-9c0bdf211342",
+        "requirements": [
+          {
+            "key": "age",
+            "satisfied": true,
+            "requiredVersion": "18_PLUS_V1"
+          },
+          {
+            "key": "auth_confirmation",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "photo",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "policy",
+            "satisfied": true,
+            "requiredVersion": "2026-10-28"
+          }
+        ],
+        "photoOperationId": null
+      }
+    },
+    {
+      "seq": 50,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/onboarding_complete",
+      "label": "onboarding_complete",
+      "status": 200,
+      "requestBody": {
+        "p_expected_photo_version": "8164dcbb-d254-4e9f-886e-9c0bdf211342",
+        "p_client_mutation_id": "rtqa-20261103170638-b-complete"
+      },
+      "response": {
+        "error": null,
+        "stage": "complete",
+        "canRetry": false,
+        "canComplete": false,
+        "photoVersion": "8164dcbb-d254-4e9f-886e-9c0bdf211342",
+        "requirements": [
+          {
+            "key": "age",
+            "satisfied": true,
+            "requiredVersion": "18_PLUS_V1"
+          },
+          {
+            "key": "auth_confirmation",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "photo",
+            "satisfied": true,
+            "requiredVersion": null
+          },
+          {
+            "key": "policy",
+            "satisfied": true,
+            "requiredVersion": "2026-10-28"
+          }
+        ],
+        "photoOperationId": null
+      }
+    },
+    {
+      "seq": 51,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/is_eligible",
+      "label": "is_eligible",
+      "status": 200,
+      "requestBody": {
+        "p_uid": "8e18f79e-b2d7-460d-ac83-bdbc5c514228"
+      },
+      "response": true
+    },
+    {
+      "seq": 52,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/is_eligible",
+      "label": "is_eligible",
+      "status": 200,
+      "requestBody": {
+        "p_uid": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": true
+    },
+    {
+      "seq": 53,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_authorize_original",
+      "label": "photo_authorize_original",
+      "status": 400,
+      "requestBody": {
+        "p_photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": {
+        "code": "P0001",
+        "details": null,
+        "hint": null,
+        "message": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "seq": 54,
+      "actor": "b",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "download:profile-original",
+      "status": 400,
+      "response": null
+    },
+    {
+      "seq": 55,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_request_reveal",
+      "label": "photo_request_reveal",
+      "status": 200,
+      "requestBody": {
+        "p_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "p_photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_message": "retirement-gate V1",
+        "p_client_mutation_id": "rtqa-20261103170638-req-v1"
+      },
+      "response": {
+        "id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+        "state": "pending",
+        "canGrant": false,
+        "revision": "1",
+        "canCancel": true,
+        "canReject": false,
+        "canRevoke": false,
+        "direction": "outgoing",
+        "expiresAt": null,
+        "requestedAt": "2026-11-03T17:07:03.088518+00:00",
+        "counterparty": {
+          "id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "bio": null,
+          "city": null,
+          "photo": {
+            "alt": "Persona A",
+            "kind": "blurred",
+            "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+            "presentationHandle": "pv:ef3d564c-baf7-4a6f-926b-d4cad9080f62"
+          },
+          "canBlock": true,
+          "presence": "unknown",
+          "canReport": true,
+          "displayName": "Persona A",
+          "canOpenProfile": true,
+          "canStartPrivateChat": false,
+          "canRequestPrivateChat": true
+        },
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62"
+      }
+    },
+    {
+      "seq": 56,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_respond_reveal",
+      "label": "photo_respond_reveal",
+      "status": 200,
+      "requestBody": {
+        "p_request_id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+        "p_expected_revision": 1,
+        "p_decision": "grant",
+        "p_client_mutation_id": "rtqa-20261103170638-grant-v1"
+      },
+      "response": {
+        "id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+        "state": "granted",
+        "canGrant": false,
+        "revision": "2",
+        "canCancel": false,
+        "canReject": false,
+        "canRevoke": true,
+        "direction": "incoming",
+        "expiresAt": "2026-11-10T17:07:03.292123+00:00",
+        "requestedAt": "2026-11-03T17:07:03.088518+00:00",
+        "counterparty": {
+          "id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "bio": null,
+          "city": null,
+          "photo": {
+            "alt": "Persona B",
+            "kind": "blurred",
+            "photoVersion": "8164dcbb-d254-4e9f-886e-9c0bdf211342",
+            "presentationHandle": "pv:8164dcbb-d254-4e9f-886e-9c0bdf211342"
+          },
+          "canBlock": true,
+          "presence": "unknown",
+          "canReport": true,
+          "displayName": "Persona B",
+          "canOpenProfile": true,
+          "canStartPrivateChat": false,
+          "canRequestPrivateChat": true
+        },
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62"
+      }
+    },
+    {
+      "seq": 57,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?id=eq.a086b258-72f5-4a73-bc14-4b986d8a5f2f&select=*",
+      "label": "get:request",
+      "status": 200,
+      "response": [
+        {
+          "id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+          "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "state": "granted",
+          "message": "retirement-gate V1",
+          "revision": 2,
+          "requested_at": "2026-11-03T17:07:03.088518+00:00",
+          "decided_at": "2026-11-03T17:07:03.292123+00:00",
+          "expires_at": "2026-11-10T17:07:03.292123+00:00",
+          "invalidated_reason": null,
+          "last_client_mutation_id": "rtqa-20261103170638-grant-v1"
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_authorize_original",
+      "label": "photo_authorize_original",
+      "status": 200,
+      "requestBody": {
+        "p_photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": [
+        {
+          "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+          "request_id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f"
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/sign/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "sign:profile-original",
+      "status": 200,
+      "requestBody": {
+        "expiresIn": 30
+      },
+      "response": null
+    },
+    {
+      "seq": 60,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_begin_upload",
+      "label": "photo_begin_upload",
+      "status": 200,
+      "requestBody": {
+        "p_byte_size": 458386,
+        "p_mime": "image/jpeg"
+      },
+      "response": {
+        "error": null,
+        "state": "pending_upload",
+        "uploadPath": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+        "operationId": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "uploadToken": null,
+        "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        },
+        "uploadBucket": "profile-original"
+      }
+    },
+    {
+      "seq": 61,
+      "actor": "A",
+      "method": "POST",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+      "label": "upload-client:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 62,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/sign/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "sign:profile-original",
+      "status": 200,
+      "requestBody": {
+        "expiresIn": 30
+      },
+      "response": null
+    },
+    {
+      "seq": 63,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_activate",
+      "label": "photo_activate",
+      "status": 200,
+      "requestBody": {
+        "p_operation_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "p_expected_photo_version": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_client_mutation_id": "rtqa-20261103170638-a-activate-c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+      },
+      "response": {
+        "error": null,
+        "state": "processing",
+        "operationId": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        }
+      }
+    },
+    {
+      "seq": 64,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.c0851f7b-e8e7-4575-8e26-0d8a7224f1e9&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 2,
+          "state": "ready",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:07:04.761906+00:00",
+          "ready_at": "2026-11-03T17:07:09.166166+00:00",
+          "retired_at": null
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.ef3d564c-baf7-4a6f-926b-d4cad9080f62&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 1,
+          "state": "retired",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:06:51.541287+00:00",
+          "ready_at": "2026-11-03T17:06:57.559886+00:00",
+          "retired_at": "2026-11-03T17:07:09.166166+00:00"
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?profile_id=eq.8e18f79e-b2d7-460d-ac83-bdbc5c514228&state=eq.ready&select=id,version_no",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 67,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 68,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_authorize_original",
+      "label": "photo_authorize_original",
+      "status": 400,
+      "requestBody": {
+        "p_photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": {
+        "code": "P0001",
+        "details": null,
+        "hint": null,
+        "message": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "seq": 69,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_request_reveal",
+      "label": "photo_request_reveal",
+      "status": 400,
+      "requestBody": {
+        "p_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "p_photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "p_message": "retired V1",
+        "p_client_mutation_id": "rtqa-20261103170638-req-v1-retired"
+      },
+      "response": {
+        "code": "P0001",
+        "details": null,
+        "hint": null,
+        "message": "PHOTO_VERSION_CHANGED"
+      }
+    },
+    {
+      "seq": 70,
+      "actor": "b",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "download:profile-original",
+      "status": 400,
+      "response": null
+    },
+    {
+      "seq": 71,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/person_card",
+      "label": "person_card",
+      "status": 200,
+      "requestBody": {
+        "p_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228"
+      },
+      "response": {
+        "id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "bio": null,
+        "city": null,
+        "photo": {
+          "alt": "Persona A",
+          "kind": "blurred",
+          "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+        },
+        "canBlock": true,
+        "presence": "unknown",
+        "canReport": true,
+        "displayName": "Persona A",
+        "canOpenProfile": true,
+        "canStartPrivateChat": false,
+        "canRequestPrivateChat": true
+      }
+    },
+    {
+      "seq": 72,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_get_operation",
+      "label": "photo_get_operation",
+      "status": 200,
+      "requestBody": {
+        "p_operation_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62"
+      },
+      "response": {
+        "error": null,
+        "state": "retired",
+        "operationId": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "photoVersion": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        }
+      }
+    },
+    {
+      "seq": 73,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_get_operation",
+      "label": "photo_get_operation",
+      "status": 200,
+      "requestBody": {
+        "p_operation_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+      },
+      "response": {
+        "error": null,
+        "state": "ready",
+        "operationId": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "presentation": {
+          "alt": "Persona A",
+          "kind": "blurred",
+          "revealState": "none",
+          "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "canOpenOriginal": true,
+          "canRequestReveal": false,
+          "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+        }
+      }
+    },
+    {
+      "seq": 74,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_authorize_original",
+      "label": "photo_authorize_original",
+      "status": 400,
+      "requestBody": {
+        "p_photo_version_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "p_viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": {
+        "code": "P0001",
+        "details": null,
+        "hint": null,
+        "message": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "seq": 75,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?id=eq.a086b258-72f5-4a73-bc14-4b986d8a5f2f&select=*",
+      "label": "get:request",
+      "status": 200,
+      "response": [
+        {
+          "id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+          "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "state": "invalidated",
+          "message": "retirement-gate V1",
+          "revision": 3,
+          "requested_at": "2026-11-03T17:07:03.088518+00:00",
+          "decided_at": "2026-11-03T17:07:09.166166+00:00",
+          "expires_at": "2026-11-10T17:07:03.292123+00:00",
+          "invalidated_reason": "photo_replaced",
+          "last_client_mutation_id": "rtqa-20261103170638-grant-v1"
+        }
+      ]
+    },
+    {
+      "seq": 76,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?request_id=eq.a086b258-72f5-4a73-bc14-4b986d8a5f2f&select=id,action,actor_profile_id,target_revision&order=id.asc",
+      "label": "photo_reveal_events",
+      "status": 200,
+      "response": {
+        "rows": 4
+      }
+    },
+    {
+      "seq": 77,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?photo_version_id=eq.c0851f7b-e8e7-4575-8e26-0d8a7224f1e9&state=eq.granted&select=id",
+      "label": "photo_reveal_requests",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 78,
+      "actor": "b",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_request_reveal",
+      "label": "photo_request_reveal",
+      "status": 200,
+      "requestBody": {
+        "p_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "p_photo_version_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "p_message": "explicit V2 grant",
+        "p_client_mutation_id": "rtqa-20261103170638-req-v2"
+      },
+      "response": {
+        "id": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+        "state": "pending",
+        "canGrant": false,
+        "revision": "1",
+        "canCancel": true,
+        "canReject": false,
+        "canRevoke": false,
+        "direction": "outgoing",
+        "expiresAt": null,
+        "requestedAt": "2026-11-03T17:07:41.824326+00:00",
+        "counterparty": {
+          "id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "bio": null,
+          "city": null,
+          "photo": {
+            "alt": "Persona A",
+            "kind": "blurred",
+            "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+            "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+          },
+          "canBlock": true,
+          "presence": "unknown",
+          "canReport": true,
+          "displayName": "Persona A",
+          "canOpenProfile": true,
+          "canStartPrivateChat": false,
+          "canRequestPrivateChat": true
+        },
+        "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+      }
+    },
+    {
+      "seq": 79,
+      "actor": "a",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_respond_reveal",
+      "label": "photo_respond_reveal",
+      "status": 200,
+      "requestBody": {
+        "p_request_id": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+        "p_expected_revision": 1,
+        "p_decision": "grant",
+        "p_client_mutation_id": "rtqa-20261103170638-grant-v2"
+      },
+      "response": {
+        "id": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+        "state": "granted",
+        "canGrant": false,
+        "revision": "2",
+        "canCancel": false,
+        "canReject": false,
+        "canRevoke": true,
+        "direction": "incoming",
+        "expiresAt": "2026-11-10T17:07:42.114996+00:00",
+        "requestedAt": "2026-11-03T17:07:41.824326+00:00",
+        "counterparty": {
+          "id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "bio": null,
+          "city": null,
+          "photo": {
+            "alt": "Persona B",
+            "kind": "blurred",
+            "photoVersion": "8164dcbb-d254-4e9f-886e-9c0bdf211342",
+            "presentationHandle": "pv:8164dcbb-d254-4e9f-886e-9c0bdf211342"
+          },
+          "canBlock": true,
+          "presence": "unknown",
+          "canReport": true,
+          "displayName": "Persona B",
+          "canOpenProfile": true,
+          "canStartPrivateChat": false,
+          "canRequestPrivateChat": true
+        },
+        "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+      }
+    },
+    {
+      "seq": 80,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?id=eq.f1d89fb9-e09c-4830-b681-590eb6baf814&select=*",
+      "label": "get:request",
+      "status": 200,
+      "response": [
+        {
+          "id": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+          "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "photo_version_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "state": "granted",
+          "message": "explicit V2 grant",
+          "revision": 2,
+          "requested_at": "2026-11-03T17:07:41.824326+00:00",
+          "decided_at": "2026-11-03T17:07:42.114996+00:00",
+          "expires_at": "2026-11-10T17:07:42.114996+00:00",
+          "invalidated_reason": null,
+          "last_client_mutation_id": "rtqa-20261103170638-grant-v2"
+        }
+      ]
+    },
+    {
+      "seq": 81,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_authorize_original",
+      "label": "photo_authorize_original",
+      "status": 200,
+      "requestBody": {
+        "p_photo_version_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "p_viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": [
+        {
+          "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+          "request_id": "f1d89fb9-e09c-4830-b681-590eb6baf814"
+        }
+      ]
+    },
+    {
+      "seq": 82,
+      "actor": "service_role",
+      "method": "PATCH",
+      "path": "/rest/v1/photo_reveal_requests?id=eq.f1d89fb9-e09c-4830-b681-590eb6baf814",
+      "label": "photo_reveal_requests?id=eq.f1d89fb9-e09c-4830-b681-590eb6baf814",
+      "status": 200,
+      "requestBody": {
+        "expires_at": "2026-11-03T17:07:41.738Z"
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 83,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?id=eq.f1d89fb9-e09c-4830-b681-590eb6baf814&select=*",
+      "label": "get:request",
+      "status": 200,
+      "response": [
+        {
+          "id": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+          "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "photo_version_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "state": "granted",
+          "message": "explicit V2 grant",
+          "revision": 2,
+          "requested_at": "2026-11-03T17:07:41.824326+00:00",
+          "decided_at": "2026-11-03T17:07:42.114996+00:00",
+          "expires_at": "2026-11-03T17:07:41.738+00:00",
+          "invalidated_reason": null,
+          "last_client_mutation_id": "rtqa-20261103170638-grant-v2"
+        }
+      ]
+    },
+    {
+      "seq": 84,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/rest/v1/rpc/photo_authorize_original",
+      "label": "photo_authorize_original",
+      "status": 400,
+      "requestBody": {
+        "p_photo_version_id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "p_viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b"
+      },
+      "response": {
+        "code": "P0001",
+        "details": null,
+        "hint": null,
+        "message": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "seq": 85,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?profile_id=eq.8e18f79e-b2d7-460d-ac83-bdbc5c514228&select=id,version_no,state,retired_at,ready_at,original_path,blurred_path,original_bytes,blurred_bytes&order=version_no.asc",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 86,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 87,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 88,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 89,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 90,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?profile_id=eq.8e18f79e-b2d7-460d-ac83-bdbc5c514228&select=id,version_no,state,retired_at,ready_at,original_path,blurred_path,original_bytes,blurred_bytes&order=version_no.asc",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 91,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 92,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 93,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 94,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 95,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 96,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 97,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 98,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 99,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 100,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 101,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 102,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 103,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 104,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 105,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 106,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 107,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 108,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 109,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 110,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 111,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 400,
+      "response": null
+    },
+    {
+      "seq": 112,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?profile_id=eq.8e18f79e-b2d7-460d-ac83-bdbc5c514228&select=id,version_no,state,retired_at,ready_at,original_path,blurred_path,original_bytes,blurred_bytes&order=version_no.asc",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 113,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 400,
+      "response": null
+    },
+    {
+      "seq": 114,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 115,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 116,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 117,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.c0851f7b-e8e7-4575-8e26-0d8a7224f1e9&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 2,
+          "state": "ready",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:07:04.761906+00:00",
+          "ready_at": "2026-11-03T17:07:09.166166+00:00",
+          "retired_at": null
+        }
+      ]
+    },
+    {
+      "seq": 118,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.ef3d564c-baf7-4a6f-926b-d4cad9080f62&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 1,
+          "state": "retired",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:06:51.541287+00:00",
+          "ready_at": "2026-11-03T17:06:57.559886+00:00",
+          "retired_at": "2026-11-03T17:07:09.166166+00:00"
+        }
+      ]
+    },
+    {
+      "seq": 119,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?select=*&actor_profile_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&limit=1",
+      "label": "count:photo_reveal_events",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 120,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?profile_id=eq.8e18f79e-b2d7-460d-ac83-bdbc5c514228&select=id,version_no,state,retired_at,ready_at,original_path,blurred_path,original_bytes,blurred_bytes&order=version_no.asc",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 121,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+      "label": "read:profile-original",
+      "status": 400,
+      "response": null
+    },
+    {
+      "seq": 122,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 123,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-original/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+      "label": "read:profile-original",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 124,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/storage/v1/object/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+      "label": "read:profile-blurred",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 125,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?select=*&actor_profile_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&limit=1",
+      "label": "count:photo_reveal_events",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 126,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.ef3d564c-baf7-4a6f-926b-d4cad9080f62&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 1,
+          "state": "retired",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:06:51.541287+00:00",
+          "ready_at": "2026-11-03T17:06:57.559886+00:00",
+          "retired_at": "2026-11-03T17:07:09.166166+00:00"
+        }
+      ]
+    },
+    {
+      "seq": 127,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?id=eq.c0851f7b-e8e7-4575-8e26-0d8a7224f1e9&select=*",
+      "label": "get:version",
+      "status": 200,
+      "response": [
+        {
+          "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "version_no": 2,
+          "state": "ready",
+          "original_bucket": "profile-original",
+          "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+          "original_mime": "image/jpeg",
+          "original_bytes": 458386,
+          "blurred_bucket": "profile-blurred",
+          "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+          "blurred_bytes": 1974,
+          "process_error": null,
+          "created_at": "2026-11-03T17:07:04.761906+00:00",
+          "ready_at": "2026-11-03T17:07:09.166166+00:00",
+          "retired_at": null
+        }
+      ]
+    },
+    {
+      "seq": 128,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/storage/v1/object/profile-original",
+      "label": "delete:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefixes": [
+          "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+          "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg"
+        ]
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 129,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/storage/v1/object/profile-blurred",
+      "label": "delete:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefixes": [
+          "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+          "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp"
+        ]
+      },
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 130,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/photo_reveal_events?request_id=in.(a086b258-72f5-4a73-bc14-4b986d8a5f2f,f1d89fb9-e09c-4830-b681-590eb6baf814)",
+      "label": "cleanup:events-by-request",
+      "status": 200,
+      "response": {
+        "rows": 7
+      }
+    },
+    {
+      "seq": 131,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/photo_reveal_events?actor_profile_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)",
+      "label": "cleanup:events-by-actor",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 132,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/photo_reveal_requests?or=(owner_profile_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b),viewer_profile_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b))",
+      "label": "cleanup:requests",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 133,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/blocks?or=(blocker_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b),blocked_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b))",
+      "label": "cleanup:blocks",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 134,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/onboarding_completions?user_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)",
+      "label": "cleanup:onboarding_completions",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 135,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/onboarding_policy_receipts?user_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)",
+      "label": "cleanup:onboarding_policy_receipts",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 136,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/notifications?or=(user_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b),actor_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b))",
+      "label": "cleanup:notifications",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 137,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/profile_photo_versions?profile_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)",
+      "label": "cleanup:versions",
+      "status": 200,
+      "response": {
+        "rows": 3
+      }
+    },
+    {
+      "seq": 138,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/rest/v1/profiles?id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)",
+      "label": "cleanup:profiles",
+      "status": 200,
+      "response": {
+        "rows": 2
+      }
+    },
+    {
+      "seq": 139,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/auth/v1/admin/users/8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+      "label": "cleanup:auth_user",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 140,
+      "actor": "service_role",
+      "method": "DELETE",
+      "path": "/auth/v1/admin/users/ca216473-e826-4187-a8f5-8fe611bed93b",
+      "label": "cleanup:auth_user",
+      "status": 200,
+      "response": null
+    },
+    {
+      "seq": 141,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profiles?id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&select=id",
+      "label": "profiles",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 142,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?profile_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&select=id",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 143,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?or=(owner_profile_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b),viewer_profile_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b))&select=id",
+      "label": "photo_reveal_requests",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 144,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?actor_profile_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&select=id",
+      "label": "photo_reveal_events",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 145,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/blocks?or=(blocker_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b),blocked_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b))&select=blocker_id",
+      "label": "blocks",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 146,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_policy_receipts?user_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&select=user_id",
+      "label": "onboarding_policy_receipts",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 147,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_completions?user_id=in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b)&select=user_id",
+      "label": "onboarding_completions",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 148,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/notifications?or=(user_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b),actor_id.in.(8e18f79e-b2d7-460d-ac83-bdbc5c514228,ca216473-e826-4187-a8f5-8fe611bed93b))&select=id",
+      "label": "notifications",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 149,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 150,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 9
+      }
+    },
+    {
+      "seq": 151,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/05bcdb3c-981a-4df7-a24a-caef02be7843/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 152,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/0aa23c32-dd82-436e-bf02-181f474434a1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 153,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/19041397-e047-4322-b9df-5ef3c18fa56f/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 154,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/3358924e-4e17-452a-aecd-bee1eef8cdf1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 155,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/6d20b78e-70b3-447c-b023-6a17213f3bb0/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 156,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/75f3909d-bee7-43f5-a3cc-6cc80470c02c/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 157,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/910999a2-329d-4f5c-a5ac-b8a125926b9c/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 158,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/cb3a5478-d280-4006-9235-ee9e8baf5a16/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 159,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/f09d6d1e-bf65-4075-abf6-687a1c136ce9/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 160,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 161,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 162,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/0aa23c32-dd82-436e-bf02-181f474434a1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 163,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/auth/v1/admin/users/8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+      "label": "verify:auth_user",
+      "status": 404,
+      "response": null
+    },
+    {
+      "seq": 164,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/auth/v1/admin/users/ca216473-e826-4187-a8f5-8fe611bed93b",
+      "label": "verify:auth_user",
+      "status": 404,
+      "response": null
+    },
+    {
+      "seq": 165,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profiles?select=*&order=id.asc",
+      "label": "profiles",
+      "status": 200,
+      "response": {
+        "rows": 36
+      }
+    },
+    {
+      "seq": 166,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?select=*&order=id.asc",
+      "label": "profile_photo_versions",
+      "status": 200,
+      "response": {
+        "rows": 66
+      }
+    },
+    {
+      "seq": 167,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?select=*&order=id.asc",
+      "label": "photo_reveal_requests",
+      "status": 200,
+      "response": {
+        "rows": 28
+      }
+    },
+    {
+      "seq": 168,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?select=*&order=id.asc",
+      "label": "photo_reveal_events",
+      "status": 200,
+      "response": {
+        "rows": 125
+      }
+    },
+    {
+      "seq": 169,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/blocks?select=*&order=blocker_id.asc",
+      "label": "blocks",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 170,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_policy_receipts?select=*&order=user_id.asc",
+      "label": "onboarding_policy_receipts",
+      "status": 200,
+      "response": {
+        "rows": 32
+      }
+    },
+    {
+      "seq": 171,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_completions?select=*&order=user_id.asc",
+      "label": "onboarding_completions",
+      "status": 200,
+      "response": {
+        "rows": 30
+      }
+    },
+    {
+      "seq": 172,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/notifications?select=*&order=id.asc",
+      "label": "notifications",
+      "status": 200,
+      "response": {
+        "rows": 23
+      }
+    },
+    {
+      "seq": 173,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 174,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 9
+      }
+    },
+    {
+      "seq": 175,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/05bcdb3c-981a-4df7-a24a-caef02be7843/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 176,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/0aa23c32-dd82-436e-bf02-181f474434a1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 177,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/19041397-e047-4322-b9df-5ef3c18fa56f/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 178,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/3358924e-4e17-452a-aecd-bee1eef8cdf1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 179,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/6d20b78e-70b3-447c-b023-6a17213f3bb0/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 180,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/75f3909d-bee7-43f5-a3cc-6cc80470c02c/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 181,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/910999a2-329d-4f5c-a5ac-b8a125926b9c/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 182,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/cb3a5478-d280-4006-9235-ee9e8baf5a16/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 183,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-original",
+      "label": "list:profile-original",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/f09d6d1e-bf65-4075-abf6-687a1c136ce9/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 184,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 185,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 186,
+      "actor": "service_role",
+      "method": "POST",
+      "path": "/storage/v1/object/list/profile-blurred",
+      "label": "list:profile-blurred",
+      "status": 200,
+      "requestBody": {
+        "prefix": "f4375d1c-778f-4c24-907c-3991678847cb/0aa23c32-dd82-436e-bf02-181f474434a1/",
+        "limit": 1000,
+        "offset": 0,
+        "sortBy": {
+          "column": "name",
+          "order": "asc"
+        }
+      },
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 187,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profiles?select=*&limit=1",
+      "label": "count:profiles",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 188,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/profile_photo_versions?select=*&limit=1",
+      "label": "count:profile_photo_versions",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 189,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_requests?select=*&limit=1",
+      "label": "count:photo_reveal_requests",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 190,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/photo_reveal_events?select=*&limit=1",
+      "label": "count:photo_reveal_events",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 191,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/blocks?select=*&limit=1",
+      "label": "count:blocks",
+      "status": 200,
+      "response": {
+        "rows": 0
+      }
+    },
+    {
+      "seq": 192,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_policy_receipts?select=*&limit=1",
+      "label": "count:onboarding_policy_receipts",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 193,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/onboarding_completions?select=*&limit=1",
+      "label": "count:onboarding_completions",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    },
+    {
+      "seq": 194,
+      "actor": "service_role",
+      "method": "GET",
+      "path": "/rest/v1/notifications?select=*&limit=1",
+      "label": "count:notifications",
+      "status": 206,
+      "response": {
+        "rows": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "case": "SETUP",
+      "name": "V1 client upload uses the real authenticated path (no x-upsert)",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "used": "client_authenticated_no_upsert",
+        "clientError": null
+      },
+      "note": null
+    },
+    {
+      "case": "SETUP",
+      "name": "V1 reaches ready through real activate + single processPhotoJob",
+      "pass": true,
+      "detail": {
+        "activate": {
+          "status": 200,
+          "state": "processing"
+        },
+        "process": {
+          "outcome": "activated",
+          "versionId": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+          "path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+          "bytes": 1974
+        },
+        "state": "ready"
+      },
+      "note": null
+    },
+    {
+      "case": "SETUP",
+      "name": "V1 blurred derivative exists in the private bucket",
+      "pass": true,
+      "detail": {
+        "blurredPath": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+        "bytes": 1974
+      },
+      "note": null
+    },
+    {
+      "case": "BASELINE",
+      "name": "without a grant, authorize(V1,B) denies",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "error": "NOT_AUTHORIZED"
+      },
+      "note": null
+    },
+    {
+      "case": "BASELINE",
+      "name": "without a grant, B gets no direct Storage bytes",
+      "pass": true,
+      "detail": {
+        "status": 400
+      },
+      "note": null
+    },
+    {
+      "case": "PRE",
+      "name": "A explicitly grants V1 to B; grant row carries a 7-day expiry",
+      "pass": true,
+      "detail": {
+        "state": "granted",
+        "expires_at": "2026-11-10T17:07:03.292123+00:00",
+        "decided_at": "2026-11-03T17:07:03.292123+00:00"
+      },
+      "note": null
+    },
+    {
+      "case": "PRE",
+      "name": "authorize(V1,B) allows exactly one grant row",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rows": 1
+      },
+      "note": null
+    },
+    {
+      "case": "PRE",
+      "name": "pre-replacement signed URL serves the fixture bytes",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bytes": 458386,
+        "shaMatches": true
+      },
+      "note": null
+    },
+    {
+      "case": "1 REPLACEMENT_STATE",
+      "name": "V2 is active/current (ready)",
+      "pass": true,
+      "detail": {
+        "state": "ready"
+      },
+      "note": null
+    },
+    {
+      "case": "1 REPLACEMENT_STATE",
+      "name": "V1 is retired after replacement",
+      "pass": true,
+      "detail": {
+        "state": "retired"
+      },
+      "note": null
+    },
+    {
+      "case": "1 REPLACEMENT_STATE",
+      "name": "V1 retired_at is recorded",
+      "pass": true,
+      "detail": {
+        "retiredAt": "2026-11-03T17:07:09.166166+00:00"
+      },
+      "note": null
+    },
+    {
+      "case": "1 REPLACEMENT_STATE",
+      "name": "exactly one ready version exists for A (single active invariant)",
+      "pass": true,
+      "detail": {
+        "readyRows": [
+          {
+            "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+            "version_no": 2
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "case": "1 REPLACEMENT_STATE",
+      "name": "version numbers are monotonic (V1=1, V2=2)",
+      "pass": true,
+      "detail": {
+        "v1": 1,
+        "v2": 2
+      },
+      "note": null
+    },
+    {
+      "case": "1 REPLACEMENT_STATE",
+      "name": "V2 blurred derivative exists",
+      "pass": true,
+      "detail": {
+        "bytes": 1974
+      },
+      "note": null
+    },
+    {
+      "case": "2 OLD_ORIGINAL_ACCESS",
+      "name": "authorize(V1,B) is DENIED after replacement",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "error": "NOT_AUTHORIZED"
+      },
+      "note": null
+    },
+    {
+      "case": "2 OLD_ORIGINAL_ACCESS",
+      "name": "a new reveal request for retired V1 is rejected",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "error": "PHOTO_VERSION_CHANGED"
+      },
+      "note": null
+    },
+    {
+      "case": "2 OLD_ORIGINAL_ACCESS",
+      "name": "the real server handler issues NO new signature for V1 original",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "signCalls": 0
+      },
+      "note": null
+    },
+    {
+      "case": "2 OLD_ORIGINAL_ACCESS",
+      "name": "B gets no direct Storage bytes for V1 original",
+      "pass": true,
+      "detail": {
+        "status": 400
+      },
+      "note": null
+    },
+    {
+      "case": "2 OLD_ORIGINAL_ACCESS",
+      "name": "a pre-issued signed URL expires on its own TTL (residual documented)",
+      "pass": true,
+      "detail": {
+        "immediate": 200,
+        "afterExpiry": 400,
+        "ttl": 30
+      },
+      "note": null
+    },
+    {
+      "case": "3 OLD_BLURRED_PRESENTATION",
+      "name": "person_card presents V2 as the current photo",
+      "pass": true,
+      "detail": {
+        "photo": {
+          "alt": "Persona A",
+          "kind": "blurred",
+          "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+        }
+      },
+      "note": null
+    },
+    {
+      "case": "3 OLD_BLURRED_PRESENTATION",
+      "name": "operation VM for V1 is retired/none (not presented)",
+      "pass": true,
+      "detail": {
+        "state": "retired",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        }
+      },
+      "note": null
+    },
+    {
+      "case": "3 OLD_BLURRED_PRESENTATION",
+      "name": "operation VM for V2 is ready/blurred",
+      "pass": true,
+      "detail": {
+        "state": "ready",
+        "presentation": {
+          "alt": "Persona A",
+          "kind": "blurred",
+          "revealState": "none",
+          "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "canOpenOriginal": true,
+          "canRequestReveal": false,
+          "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+        }
+      },
+      "note": null
+    },
+    {
+      "case": "3 OLD_BLURRED_PRESENTATION",
+      "name": "the real handler serves V2 blurred bytes",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bytes": 1974,
+        "hashMatches": true
+      },
+      "note": null
+    },
+    {
+      "case": "3 OLD_BLURRED_PRESENTATION",
+      "name": "the real handler refuses V1 blurred (404, no signature)",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "signCalls": 0
+      },
+      "note": null
+    },
+    {
+      "case": "4 REPLACEMENT_GRANTS",
+      "name": "V1 grant is invalidated with reason photo_replaced",
+      "pass": true,
+      "detail": {
+        "state": "invalidated",
+        "reason": "photo_replaced",
+        "revision": 3
+      },
+      "note": null
+    },
+    {
+      "case": "4 REPLACEMENT_GRANTS",
+      "name": "an invalidate event is recorded for the V1 request",
+      "pass": true,
+      "detail": {
+        "events": [
+          "request",
+          "grant",
+          "read_original",
+          "invalidate"
+        ]
+      },
+      "note": null
+    },
+    {
+      "case": "4 REPLACEMENT_GRANTS",
+      "name": "V2 does NOT inherit V1 access (authorize denied before any V2 grant)",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "grantedRows": 0
+      },
+      "note": null
+    },
+    {
+      "case": "5 EXPIRY_CONTRACT",
+      "name": "the canonical grant TTL is real and measured (~7 days)",
+      "pass": true,
+      "detail": {
+        "ttlSeconds": 604800,
+        "expiresAt": "2026-11-10T17:07:42.114996+00:00"
+      },
+      "note": null
+    },
+    {
+      "case": "5 EXPIRY_CONTRACT",
+      "name": "a live explicit V2 grant authorizes (no inheritance, but explicit works)",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rows": 1
+      },
+      "note": null
+    },
+    {
+      "case": "5 EXPIRY_CONTRACT",
+      "name": "authorize denies once expires_at is in the past",
+      "pass": true,
+      "detail": {
+        "status": 400
+      },
+      "note": null
+    },
+    {
+      "case": "5 EXPIRY_CONTRACT",
+      "name": "expiry is lazy: the row stays granted, no sweeper rewrites it",
+      "pass": true,
+      "detail": {
+        "state": "granted"
+      },
+      "note": null
+    },
+    {
+      "case": "5 EXPIRY_CONTRACT",
+      "name": "photo versions have NO certified expiry/TTL/purge contract",
+      "pass": true,
+      "detail": {
+        "columns": [
+          "id",
+          "profile_id",
+          "version_no",
+          "state",
+          "original_bucket",
+          "original_path",
+          "original_mime",
+          "original_bytes",
+          "blurred_bucket",
+          "blurred_path",
+          "blurred_bytes",
+          "process_error",
+          "created_at",
+          "ready_at",
+          "retired_at"
+        ],
+        "expiryLikeColumns": [],
+        "expiryOrCleanupRpcs": [],
+        "scheduledCleanupDaemon": "NONE",
+        "retiredPurgeDefault": "NO"
+      },
+      "note": null
+    },
+    {
+      "case": "6 CLEANUP_SWEEP",
+      "name": "default sweep executes successfully",
+      "pass": true,
+      "detail": {
+        "status": 0,
+        "stderr": ""
+      },
+      "note": null
+    },
+    {
+      "case": "6 CLEANUP_SWEEP",
+      "name": "default sweep deletes nothing for retired V1 (no product purge rule)",
+      "pass": true,
+      "detail": {
+        "actions": 0,
+        "skipped": 107,
+        "candidates": {
+          "db_row_without_object": 32,
+          "object_without_db_row": 1,
+          "original_without_derivative": 1,
+          "derivative_without_live_version": 1,
+          "stale_processing": 0,
+          "failed_with_residual_objects": 0,
+          "retired_with_objects": 9,
+          "inconsistent_path": 64
+        }
+      },
+      "note": null
+    },
+    {
+      "case": "6 CLEANUP_SWEEP",
+      "name": "default sweep leaves DB rows and all four objects untouched",
+      "pass": true,
+      "detail": {
+        "rowsSame": true,
+        "objectsSame": true
+      },
+      "note": null
+    },
+    {
+      "case": "6 CLEANUP_SWEEP",
+      "name": "--purge-retired is an explicit operator opt-in and executes",
+      "pass": true,
+      "detail": {
+        "status": 0,
+        "results": [
+          {
+            "action": {
+              "kind": "delete_object",
+              "bucket": "profile-original",
+              "path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+              "profileId": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+              "detail": "objeto de versión retired (purga autorizada)"
+            },
+            "ok": true
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "case": "6 CLEANUP_SWEEP",
+      "name": "--purge-retired deletes ONLY the retired original; derivative is retained",
+      "pass": true,
+      "detail": {
+        "v1Original": 400,
+        "v1Blurred": 200,
+        "v2Original": 200,
+        "v2Blurred": 200,
+        "propagationElapsedMs": 36981,
+        "samples": [
+          {
+            "at": "2026-11-03T17:08:11.966Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:14.448Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:16.665Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:18.979Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:21.171Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:23.338Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:25.573Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:27.874Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:30.175Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:32.459Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:34.737Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:36.923Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:39.204Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:41.436Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:43.623Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:46.085Z",
+            "status": 200,
+            "bytes": 458386
+          },
+          {
+            "at": "2026-11-03T17:08:48.532Z",
+            "status": 400,
+            "bytes": 88
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "case": "6 CLEANUP_SWEEP",
+      "name": "the active V2 photo and both DB rows survive the sweep",
+      "pass": true,
+      "detail": {
+        "rowsSame": true
+      },
+      "note": null
+    },
+    {
+      "case": "7 IDEMPOTENCY",
+      "name": "second identical sweep performs no further deletion",
+      "pass": true,
+      "detail": {
+        "status": 0,
+        "actions": 0
+      },
+      "note": null
+    },
+    {
+      "case": "7 IDEMPOTENCY",
+      "name": "no foreign deletion and no object drift on the second run",
+      "pass": true,
+      "detail": {
+        "same": true
+      },
+      "note": null
+    },
+    {
+      "case": "7 IDEMPOTENCY",
+      "name": "no duplicate event explosion, no resurrected version, active state intact",
+      "pass": true,
+      "detail": {
+        "eventsBefore": 7,
+        "eventsAfter": 7,
+        "v1": "retired",
+        "v2": "ready"
+      },
+      "note": null
+    }
+  ],
+  "cases": {
+    "REPLACEMENT_STATE": {
+      "V1": {
+        "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "versionNo": 1,
+        "state": "retired",
+        "retiredAt": "2026-11-03T17:07:09.166166+00:00",
+        "readyAt": "2026-11-03T17:06:57.559886+00:00"
+      },
+      "V2": {
+        "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "versionNo": 2,
+        "state": "ready",
+        "retiredAt": null,
+        "readyAt": "2026-11-03T17:07:09.166166+00:00"
+      },
+      "readyRows": [
+        {
+          "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "version_no": 2
+        }
+      ],
+      "activate": {
+        "status": 200,
+        "state": "processing"
+      },
+      "process": {
+        "outcome": "activated",
+        "versionId": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+        "bytes": 1974
+      }
+    },
+    "OLD_ORIGINAL_ACCESS": {
+      "authorize_after_replacement": {
+        "status": 400,
+        "error": "NOT_AUTHORIZED"
+      },
+      "new_request_for_retired_version": {
+        "status": 400,
+        "error": "PHOTO_VERSION_CHANGED"
+      },
+      "real_handler_original": {
+        "status": 403,
+        "bytes": 86,
+        "sha256": "5a223c01c9ef81b87ee3119952cd5003dccbf51f39fc10665cae31d73d244d00",
+        "signCalls": []
+      },
+      "viewer_direct_storage": {
+        "status": 400,
+        "imageBytesServed": 0,
+        "errorEnvelopeBytes": 88
+      },
+      "pre_issued_signed_url": {
+        "sign_ttl_seconds": 30,
+        "signed_before_retirement_at": "2026-11-03T17:07:05.706Z",
+        "immediate_after_replacement": {
+          "status": 200,
+          "bytes": 458386,
+          "shaMatches": true,
+          "elapsed_ms": 6506
+        },
+        "after_own_ttl_expiry": {
+          "status": 400,
+          "bytes": 110
+        },
+        "classification": "STATELESS_STORAGE_CAPABILITY_BOUNDED_BY_ITS_OWN_TTL",
+        "note": "The signed URL was issued while V1 was active. It is a Storage-layer capability, not a DB grant; it cannot be revoked and dies with its own TTL."
+      }
+    },
+    "OLD_BLURRED_PRESENTATION": {
+      "person_card_photo": {
+        "alt": "Persona A",
+        "kind": "blurred",
+        "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+        "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+      },
+      "operation_V1": {
+        "state": "retired",
+        "presentation": {
+          "alt": "",
+          "kind": "none",
+          "photoVersion": null
+        }
+      },
+      "operation_V2": {
+        "state": "ready",
+        "presentation": {
+          "alt": "Persona A",
+          "kind": "blurred",
+          "revealState": "none",
+          "photoVersion": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+          "canOpenOriginal": true,
+          "canRequestReveal": false,
+          "presentationHandle": "pv:c0851f7b-e8e7-4575-8e26-0d8a7224f1e9"
+        }
+      },
+      "handler_blur_V2": {
+        "status": 200,
+        "bytes": 1974,
+        "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11",
+        "signCalls": [
+          "https://lbabocnkvdxjuddbaarn.supabase.co/storage/v1/object/sign/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+          "https://lbabocnkvdxjuddbaarn.supabase.co/storage/v1/object/sign/profile-blurred/8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp"
+        ]
+      },
+      "handler_blur_V1": {
+        "status": 404,
+        "bytes": 86,
+        "sha256": "04dd1e3f4209ca07dc420f890821a32ab3843d8106983668c5841835d6e81823",
+        "signCalls": []
+      },
+      "v2_blurred_sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+    },
+    "REPLACEMENT_GRANTS": {
+      "V1_request_after_replacement": {
+        "id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+        "owner_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "viewer_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+        "photo_version_id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+        "state": "invalidated",
+        "message": "retirement-gate V1",
+        "revision": 3,
+        "requested_at": "2026-11-03T17:07:03.088518+00:00",
+        "decided_at": "2026-11-03T17:07:09.166166+00:00",
+        "expires_at": "2026-11-10T17:07:03.292123+00:00",
+        "invalidated_reason": "photo_replaced",
+        "last_client_mutation_id": "rtqa-20261103170638-grant-v1"
+      },
+      "V1_events": [
+        {
+          "id": 222,
+          "action": "request",
+          "actor_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "target_revision": 1
+        },
+        {
+          "id": 223,
+          "action": "grant",
+          "actor_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "target_revision": 2
+        },
+        {
+          "id": 224,
+          "action": "read_original",
+          "actor_profile_id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+          "target_revision": 2
+        },
+        {
+          "id": 225,
+          "action": "invalidate",
+          "actor_profile_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+          "target_revision": 3
+        }
+      ],
+      "authorize_V2_before_any_V2_grant": {
+        "status": 400,
+        "error": "NOT_AUTHORIZED"
+      },
+      "granted_rows_for_V2_before_request": []
+    },
+    "EXPIRY_CONTRACT": {
+      "PHOTO_VERSION_EXPIRY": "NO_CERTIFIED_EXPIRY_CONTRACT",
+      "PHOTO_VERSION_EXPIRY_EVIDENCE": {
+        "columns": [
+          "id",
+          "profile_id",
+          "version_no",
+          "state",
+          "original_bucket",
+          "original_path",
+          "original_mime",
+          "original_bytes",
+          "blurred_bucket",
+          "blurred_path",
+          "blurred_bytes",
+          "process_error",
+          "created_at",
+          "ready_at",
+          "retired_at"
+        ],
+        "expiryLikeColumns": [],
+        "expiryOrCleanupRpcs": [],
+        "scheduledCleanupDaemon": "NONE",
+        "retiredPurgeDefault": "NO"
+      },
+      "REVEAL_GRANT_EXPIRY": "CERTIFIED_LAZY_7D_DEFAULT",
+      "REVEAL_GRANT_EXPIRY_EVIDENCE": {
+        "source": "photo_respond_reveal: coalesce(p_expires_at, now() + interval '7 days')",
+        "enforcement": "photo_authorize_original: (r.expires_at is null or r.expires_at > now())",
+        "V1_grant_expires_at": "2026-11-10T17:07:03.292123+00:00",
+        "V1_grant_decided_at": "2026-11-03T17:07:03.292123+00:00",
+        "V2_grant_ttl_seconds_measured": 604800,
+        "V2_grant_state_before_expiry": "granted",
+        "authorize_with_live_V2_grant": {
+          "status": 200,
+          "rows": 1
+        },
+        "expiry_patch": {
+          "status": 200,
+          "rows": 1
+        },
+        "V2_grant_state_after_expires_at_in_past": "granted",
+        "authorize_after_expiry": {
+          "status": 400,
+          "error": "NOT_AUTHORIZED"
+        },
+        "expired_state_rows_ever_swept_to_expired": "NONE_OBSERVED_PREFLIGHT"
+      },
+      "TRIGGER": "LAZY_READ_TIME; no worker flips state to expired"
+    },
+    "CLEANUP_SWEEP": {
+      "default": {
+        "sweep": {
+          "status": 0,
+          "stderr": "",
+          "report": {
+            "at": "2026-11-03T17:07:51.919Z",
+            "service": "photo-worker",
+            "event": "sweep.report",
+            "versions": 69,
+            "objects": 14,
+            "complete": true,
+            "candidateCounts": {
+              "db_row_without_object": 32,
+              "object_without_db_row": 1,
+              "original_without_derivative": 1,
+              "derivative_without_live_version": 1,
+              "stale_processing": 0,
+              "failed_with_residual_objects": 0,
+              "retired_with_objects": 9,
+              "inconsistent_path": 64
+            },
+            "findings": 108,
+            "plan": {
+              "actions": 0,
+              "skipped": 107,
+              "actionsDetail": []
+            }
+          },
+          "applied": {
+            "at": "2026-11-03T17:07:51.919Z",
+            "service": "photo-worker",
+            "event": "sweep.applied",
+            "results": []
+          },
+          "logLines": 3
+        },
+        "before": {
+          "rows": [
+            {
+              "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+              "version_no": 1,
+              "state": "retired",
+              "retired_at": "2026-11-03T17:07:09.166166+00:00",
+              "ready_at": "2026-11-03T17:06:57.559886+00:00",
+              "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+              "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+              "original_bytes": 458386,
+              "blurred_bytes": 1974
+            },
+            {
+              "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+              "version_no": 2,
+              "state": "ready",
+              "retired_at": null,
+              "ready_at": "2026-11-03T17:07:09.166166+00:00",
+              "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+              "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+              "original_bytes": 458386,
+              "blurred_bytes": 1974
+            }
+          ],
+          "objects": {
+            "v1Original": {
+              "status": 200,
+              "bytes": 458386,
+              "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6"
+            },
+            "v1Blurred": {
+              "status": 200,
+              "bytes": 1974,
+              "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+            },
+            "v2Original": {
+              "status": 200,
+              "bytes": 458386,
+              "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6"
+            },
+            "v2Blurred": {
+              "status": 200,
+              "bytes": 1974,
+              "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+            }
+          },
+          "rowsHash": "384ff77b2324010a90d63459033abaf46eea4a77d56c38bbe3252643cfa01154",
+          "objectsHash": "4dc229e3f0af6854b95fdefb8401c903f669f43c6b25878937aa7ca0a0f3c0a7"
+        },
+        "after": {
+          "rows": [
+            {
+              "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+              "version_no": 1,
+              "state": "retired",
+              "retired_at": "2026-11-03T17:07:09.166166+00:00",
+              "ready_at": "2026-11-03T17:06:57.559886+00:00",
+              "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+              "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+              "original_bytes": 458386,
+              "blurred_bytes": 1974
+            },
+            {
+              "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+              "version_no": 2,
+              "state": "ready",
+              "retired_at": null,
+              "ready_at": "2026-11-03T17:07:09.166166+00:00",
+              "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+              "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+              "original_bytes": 458386,
+              "blurred_bytes": 1974
+            }
+          ],
+          "objects": {
+            "v1Original": {
+              "status": 200,
+              "bytes": 458386,
+              "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6"
+            },
+            "v1Blurred": {
+              "status": 200,
+              "bytes": 1974,
+              "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+            },
+            "v2Original": {
+              "status": 200,
+              "bytes": 458386,
+              "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6"
+            },
+            "v2Blurred": {
+              "status": 200,
+              "bytes": 1974,
+              "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+            }
+          },
+          "rowsHash": "384ff77b2324010a90d63459033abaf46eea4a77d56c38bbe3252643cfa01154",
+          "objectsHash": "4dc229e3f0af6854b95fdefb8401c903f669f43c6b25878937aa7ca0a0f3c0a7"
+        }
+      },
+      "purge_retired_opt_in": {
+        "sweep": {
+          "status": 0,
+          "stderr": "",
+          "report": {
+            "at": "2026-11-03T17:08:11.037Z",
+            "service": "photo-worker",
+            "event": "sweep.report",
+            "versions": 69,
+            "objects": 14,
+            "complete": true,
+            "candidateCounts": {
+              "db_row_without_object": 32,
+              "object_without_db_row": 1,
+              "original_without_derivative": 1,
+              "derivative_without_live_version": 1,
+              "stale_processing": 0,
+              "failed_with_residual_objects": 0,
+              "retired_with_objects": 9,
+              "inconsistent_path": 64
+            },
+            "findings": 108,
+            "plan": {
+              "actions": 1,
+              "skipped": 106,
+              "actionsDetail": [
+                {
+                  "kind": "delete_object",
+                  "bucket": "profile-original",
+                  "path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+                  "profileId": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+                  "detail": "objeto de versión retired (purga autorizada)"
+                }
+              ]
+            }
+          },
+          "applied": {
+            "at": "2026-11-03T17:08:11.347Z",
+            "service": "photo-worker",
+            "event": "sweep.applied",
+            "results": [
+              {
+                "action": {
+                  "kind": "delete_object",
+                  "bucket": "profile-original",
+                  "path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+                  "profileId": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+                  "detail": "objeto de versión retired (purga autorizada)"
+                },
+                "ok": true
+              }
+            ]
+          },
+          "logLines": 3
+        },
+        "after": {
+          "rows": [
+            {
+              "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+              "version_no": 1,
+              "state": "retired",
+              "retired_at": "2026-11-03T17:07:09.166166+00:00",
+              "ready_at": "2026-11-03T17:06:57.559886+00:00",
+              "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/original.jpg",
+              "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+              "original_bytes": 458386,
+              "blurred_bytes": 1974
+            },
+            {
+              "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+              "version_no": 2,
+              "state": "ready",
+              "retired_at": null,
+              "ready_at": "2026-11-03T17:07:09.166166+00:00",
+              "original_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+              "blurred_path": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+              "original_bytes": 458386,
+              "blurred_bytes": 1974
+            }
+          ],
+          "objects": {
+            "v1Original": {
+              "status": 400,
+              "bytes": 88,
+              "sha256": "9d2505709301f205e4135106c7c92c66a58d85a1009b5b823475c6a047de1a9c"
+            },
+            "v1Blurred": {
+              "status": 200,
+              "bytes": 1974,
+              "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+            },
+            "v2Original": {
+              "status": 200,
+              "bytes": 458386,
+              "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6"
+            },
+            "v2Blurred": {
+              "status": 200,
+              "bytes": 1974,
+              "sha256": "5b282d13dcc4f175b172cebefccd0006b0f0e614645260b6433147d9161c6e11"
+            }
+          },
+          "rowsHash": "384ff77b2324010a90d63459033abaf46eea4a77d56c38bbe3252643cfa01154",
+          "objectsHash": "ddae24d03b673cdaddb6856db26b9b6241935bc957707708f7fdd2beeb981283"
+        },
+        "v1_original_absence_propagation": {
+          "reached": true,
+          "elapsedMs": 36981,
+          "samples": [
+            {
+              "at": "2026-11-03T17:08:11.966Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:14.448Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:16.665Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:18.979Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:21.171Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:23.338Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:25.573Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:27.874Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:30.175Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:32.459Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:34.737Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:36.923Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:39.204Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:41.436Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:43.623Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:46.085Z",
+              "status": 200,
+              "bytes": 458386
+            },
+            {
+              "at": "2026-11-03T17:08:48.532Z",
+              "status": 400,
+              "bytes": 88
+            }
+          ],
+          "last": {
+            "status": 400,
+            "bytes": 88,
+            "sha256": "9d2505709301f205e4135106c7c92c66a58d85a1009b5b823475c6a047de1a9c"
+          }
+        }
+      }
+    },
+    "IDEMPOTENCY": {
+      "sweep": {
+        "status": 0,
+        "stderr": "",
+        "report": {
+          "at": "2026-11-03T17:09:09.850Z",
+          "service": "photo-worker",
+          "event": "sweep.report",
+          "versions": 69,
+          "objects": 13,
+          "complete": true,
+          "candidateCounts": {
+            "db_row_without_object": 32,
+            "object_without_db_row": 1,
+            "original_without_derivative": 1,
+            "derivative_without_live_version": 1,
+            "stale_processing": 0,
+            "failed_with_residual_objects": 0,
+            "retired_with_objects": 9,
+            "inconsistent_path": 64
+          },
+          "findings": 108,
+          "plan": {
+            "actions": 0,
+            "skipped": 106,
+            "actionsDetail": []
+          }
+        },
+        "applied": {
+          "at": "2026-11-03T17:09:09.851Z",
+          "service": "photo-worker",
+          "event": "sweep.applied",
+          "results": []
+        },
+        "logLines": 3
+      },
+      "before": {
+        "rowsHash": "384ff77b2324010a90d63459033abaf46eea4a77d56c38bbe3252643cfa01154",
+        "objectsHash": "ddae24d03b673cdaddb6856db26b9b6241935bc957707708f7fdd2beeb981283",
+        "events": 7
+      },
+      "after": {
+        "rowsHash": "384ff77b2324010a90d63459033abaf46eea4a77d56c38bbe3252643cfa01154",
+        "objectsHash": "ddae24d03b673cdaddb6856db26b9b6241935bc957707708f7fdd2beeb981283",
+        "events": 7
+      },
+      "V1_state": "retired",
+      "V2_state": "ready"
+    },
+    "UNRELATED_DATA": {
+      "tableDiff": {
+        "profiles": {
+          "before": 36,
+          "after": 36,
+          "hashBefore": "b30e46adebb8480d879c7d59d47770d338f0801abe458b7b38d5020bb125d95b",
+          "hashAfter": "b30e46adebb8480d879c7d59d47770d338f0801abe458b7b38d5020bb125d95b",
+          "identical": true
+        },
+        "profile_photo_versions": {
+          "before": 66,
+          "after": 66,
+          "hashBefore": "05afdc9bb32267b5b5ab34d2d525cbd5cae5f7ca77f017b8d2e904d2f351a3f2",
+          "hashAfter": "05afdc9bb32267b5b5ab34d2d525cbd5cae5f7ca77f017b8d2e904d2f351a3f2",
+          "identical": true
+        },
+        "photo_reveal_requests": {
+          "before": 28,
+          "after": 28,
+          "hashBefore": "a183a33b72e1ac2e5f983251bbc9ee228a62ee60524338b20c0d31943de1b664",
+          "hashAfter": "a183a33b72e1ac2e5f983251bbc9ee228a62ee60524338b20c0d31943de1b664",
+          "identical": true
+        },
+        "photo_reveal_events": {
+          "before": 125,
+          "after": 125,
+          "hashBefore": "6be33ae9eab114a9e31d55c75a443889522c16b6c7df96a626e87ffb6addb67a",
+          "hashAfter": "6be33ae9eab114a9e31d55c75a443889522c16b6c7df96a626e87ffb6addb67a",
+          "identical": true
+        },
+        "blocks": {
+          "before": 0,
+          "after": 0,
+          "hashBefore": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hashAfter": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "identical": true
+        },
+        "onboarding_policy_receipts": {
+          "before": 32,
+          "after": 32,
+          "hashBefore": "a70c608238e95ad642d6958a235be8f4e6add97c1d2d2d627522fb0a908223be",
+          "hashAfter": "a70c608238e95ad642d6958a235be8f4e6add97c1d2d2d627522fb0a908223be",
+          "identical": true
+        },
+        "onboarding_completions": {
+          "before": 30,
+          "after": 30,
+          "hashBefore": "fe5a13531f7221a27d2b82d7c65b7cc200412d2125b953c41b361bb2e4ef5169",
+          "hashAfter": "fe5a13531f7221a27d2b82d7c65b7cc200412d2125b953c41b361bb2e4ef5169",
+          "identical": true
+        },
+        "notifications": {
+          "before": 23,
+          "after": 23,
+          "hashBefore": "741aff8aaed65888d4dd54ffa35b54dddb2a85eea3318db4560db19c8215cca1",
+          "hashAfter": "741aff8aaed65888d4dd54ffa35b54dddb2a85eea3318db4560db19c8215cca1",
+          "identical": true
+        }
+      },
+      "storage": {
+        "originalBefore": 9,
+        "originalAfter": 9,
+        "blurredBefore": 1,
+        "blurredAfter": 1,
+        "identical": true,
+        "originalAdded": [],
+        "originalRemoved": [],
+        "blurredAdded": [],
+        "blurredRemoved": []
+      },
+      "totals": {
+        "profiles": 36,
+        "profile_photo_versions": 66,
+        "photo_reveal_requests": 28,
+        "photo_reveal_events": 125,
+        "blocks": 0,
+        "onboarding_policy_receipts": 32,
+        "onboarding_completions": 30,
+        "notifications": 23,
+        "total_profiles": 36,
+        "total_profile_photo_versions": 66,
+        "total_photo_reveal_requests": 28,
+        "total_photo_reveal_events": 125,
+        "total_blocks": 0,
+        "total_onboarding_policy_receipts": 32,
+        "total_onboarding_completions": 30,
+        "total_notifications": 23
+      }
+    }
+  },
+  "flags": {
+    "REPLACEMENT_STATE": "PASS",
+    "OLD_ORIGINAL_ACCESS": "PASS",
+    "OLD_BLURRED_PRESENTATION": "PASS",
+    "REPLACEMENT_GRANTS": "PASS",
+    "EXPIRY_CONTRACT": "PASS",
+    "CLEANUP_SWEEP": "PASS",
+    "IDEMPOTENCY": "PASS",
+    "UNRELATED_DATA_CHANGED": "NO",
+    "CLEANUP": "PASS",
+    "SWEEP_EXECUTED": "YES",
+    "PHOTO_V1_STATE_AFTER_REPLACEMENT": "retired",
+    "PHOTO_V2_STATE": "ready",
+    "FINAL": "PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFIED"
+  },
+  "cleanup": {
+    "at": "2026-11-03T17:09:11.270Z",
+    "steps": [
+      {
+        "step": "storage_original",
+        "status": 200,
+        "json": [
+          {
+            "name": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg",
+            "bucket_id": "profile-original",
+            "owner": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+            "owner_id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+            "version": "963a9fb2-dab0-4e76-b7bd-aa00efaddfd7",
+            "id": "47c4fb75-c25d-4d78-80a2-b2b7c5a0011d",
+            "updated_at": "2026-11-03T17:07:05.389Z",
+            "created_at": "2026-11-03T17:07:05.389Z",
+            "last_accessed_at": "2026-11-03T17:07:05.389Z",
+            "metadata": {
+              "eTag": "\"516cf3c83d2a8db5b29715ffe2215725\"",
+              "size": 458386,
+              "mimetype": "image/jpeg",
+              "cacheControl": "no-cache",
+              "lastModified": "2026-11-03T17:07:06.000Z",
+              "contentLength": 458386,
+              "httpStatusCode": 200
+            },
+            "user_metadata": {},
+            "archived_at": null,
+            "is_delete_marker": false,
+            "is_versioned": false
+          }
+        ],
+        "buf": {
+          "type": "Buffer",
+          "data": [
+            91,
+            123,
+            34,
+            110,
+            97,
+            109,
+            101,
+            34,
+            58,
+            34,
+            56,
+            101,
+            49,
+            56,
+            102,
+            55,
+            57,
+            101,
+            45,
+            98,
+            50,
+            100,
+            55,
+            45,
+            52,
+            54,
+            48,
+            100,
+            45,
+            97,
+            99,
+            56,
+            51,
+            45,
+            98,
+            100,
+            98,
+            99,
+            53,
+            99,
+            53,
+            49,
+            52,
+            50,
+            50,
+            56,
+            47,
+            102,
+            48,
+            51,
+            102,
+            101,
+            55,
+            99,
+            99,
+            45,
+            50,
+            97,
+            52,
+            50,
+            45,
+            52,
+            102,
+            97,
+            48,
+            45,
+            98,
+            97,
+            102,
+            49,
+            45,
+            57,
+            97,
+            98,
+            53,
+            57,
+            100,
+            52,
+            50,
+            102,
+            56,
+            49,
+            100,
+            47,
+            111,
+            114,
+            105,
+            103,
+            105,
+            110,
+            97,
+            108,
+            46,
+            106,
+            112,
+            103,
+            34,
+            44,
+            34,
+            98,
+            117,
+            99,
+            107,
+            101,
+            116,
+            95,
+            105,
+            100,
+            34,
+            58,
+            34,
+            112,
+            114,
+            111,
+            102,
+            105,
+            108,
+            101,
+            45,
+            111,
+            114,
+            105,
+            103,
+            105,
+            110,
+            97,
+            108,
+            34,
+            44,
+            34,
+            111,
+            119,
+            110,
+            101,
+            114,
+            34,
+            58,
+            34,
+            56,
+            101,
+            49,
+            56,
+            102,
+            55,
+            57,
+            101,
+            45,
+            98,
+            50,
+            100,
+            55,
+            45,
+            52,
+            54,
+            48,
+            100,
+            45,
+            97,
+            99,
+            56,
+            51,
+            45,
+            98,
+            100,
+            98,
+            99,
+            53,
+            99,
+            53,
+            49,
+            52,
+            50,
+            50,
+            56,
+            34,
+            44,
+            34,
+            111,
+            119,
+            110,
+            101,
+            114,
+            95,
+            105,
+            100,
+            34,
+            58,
+            34,
+            56,
+            101,
+            49,
+            56,
+            102,
+            55,
+            57,
+            101,
+            45,
+            98,
+            50,
+            100,
+            55,
+            45,
+            52,
+            54,
+            48,
+            100,
+            45,
+            97,
+            99,
+            56,
+            51,
+            45,
+            98,
+            100,
+            98,
+            99,
+            53,
+            99,
+            53,
+            49,
+            52,
+            50,
+            50,
+            56,
+            34,
+            44,
+            34,
+            118,
+            101,
+            114,
+            115,
+            105,
+            111,
+            110,
+            34,
+            58,
+            34,
+            57,
+            54,
+            51,
+            97,
+            57,
+            102,
+            98,
+            50,
+            45,
+            100,
+            97,
+            98,
+            48,
+            45,
+            52,
+            101,
+            55,
+            54,
+            45,
+            98,
+            55,
+            98,
+            100,
+            45,
+            97,
+            97,
+            48,
+            48,
+            101,
+            102,
+            97,
+            100,
+            100,
+            102,
+            100,
+            55,
+            34,
+            44,
+            34,
+            105,
+            100,
+            34,
+            58,
+            34,
+            52,
+            55,
+            99,
+            52,
+            102,
+            98,
+            55,
+            53,
+            45,
+            99,
+            50,
+            53,
+            100,
+            45,
+            52,
+            100,
+            55,
+            56,
+            45,
+            56,
+            48,
+            97,
+            50,
+            45,
+            98,
+            50,
+            98,
+            55,
+            99,
+            53,
+            97,
+            48,
+            48,
+            49,
+            49,
+            100,
+            34,
+            44,
+            34,
+            117,
+            112,
+            100,
+            97,
+            116,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            53,
+            46,
+            51,
+            56,
+            57,
+            90,
+            34,
+            44,
+            34,
+            99,
+            114,
+            101,
+            97,
+            116,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            53,
+            46,
+            51,
+            56,
+            57,
+            90,
+            34,
+            44,
+            34,
+            108,
+            97,
+            115,
+            116,
+            95,
+            97,
+            99,
+            99,
+            101,
+            115,
+            115,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            53,
+            46,
+            51,
+            56,
+            57,
+            90,
+            34,
+            44,
+            34,
+            109,
+            101,
+            116,
+            97,
+            100,
+            97,
+            116,
+            97,
+            34,
+            58,
+            123,
+            34,
+            101,
+            84,
+            97,
+            103,
+            34,
+            58,
+            34,
+            92,
+            34,
+            53,
+            49,
+            54,
+            99,
+            102,
+            51,
+            99,
+            56,
+            51,
+            100,
+            50,
+            97,
+            56,
+            100,
+            98,
+            53,
+            98,
+            50,
+            57,
+            55,
+            49,
+            53,
+            102,
+            102,
+            101,
+            50,
+            50,
+            49,
+            53,
+            55,
+            50,
+            53,
+            92,
+            34,
+            34,
+            44,
+            34,
+            115,
+            105,
+            122,
+            101,
+            34,
+            58,
+            52,
+            53,
+            56,
+            51,
+            56,
+            54,
+            44,
+            34,
+            109,
+            105,
+            109,
+            101,
+            116,
+            121,
+            112,
+            101,
+            34,
+            58,
+            34,
+            105,
+            109,
+            97,
+            103,
+            101,
+            47,
+            106,
+            112,
+            101,
+            103,
+            34,
+            44,
+            34,
+            99,
+            97,
+            99,
+            104,
+            101,
+            67,
+            111,
+            110,
+            116,
+            114,
+            111,
+            108,
+            34,
+            58,
+            34,
+            110,
+            111,
+            45,
+            99,
+            97,
+            99,
+            104,
+            101,
+            34,
+            44,
+            34,
+            108,
+            97,
+            115,
+            116,
+            77,
+            111,
+            100,
+            105,
+            102,
+            105,
+            101,
+            100,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            54,
+            46,
+            48,
+            48,
+            48,
+            90,
+            34,
+            44,
+            34,
+            99,
+            111,
+            110,
+            116,
+            101,
+            110,
+            116,
+            76,
+            101,
+            110,
+            103,
+            116,
+            104,
+            34,
+            58,
+            52,
+            53,
+            56,
+            51,
+            56,
+            54,
+            44,
+            34,
+            104,
+            116,
+            116,
+            112,
+            83,
+            116,
+            97,
+            116,
+            117,
+            115,
+            67,
+            111,
+            100,
+            101,
+            34,
+            58,
+            50,
+            48,
+            48,
+            125,
+            44,
+            34,
+            117,
+            115,
+            101,
+            114,
+            95,
+            109,
+            101,
+            116,
+            97,
+            100,
+            97,
+            116,
+            97,
+            34,
+            58,
+            123,
+            125,
+            44,
+            34,
+            97,
+            114,
+            99,
+            104,
+            105,
+            118,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            110,
+            117,
+            108,
+            108,
+            44,
+            34,
+            105,
+            115,
+            95,
+            100,
+            101,
+            108,
+            101,
+            116,
+            101,
+            95,
+            109,
+            97,
+            114,
+            107,
+            101,
+            114,
+            34,
+            58,
+            102,
+            97,
+            108,
+            115,
+            101,
+            44,
+            34,
+            105,
+            115,
+            95,
+            118,
+            101,
+            114,
+            115,
+            105,
+            111,
+            110,
+            101,
+            100,
+            34,
+            58,
+            102,
+            97,
+            108,
+            115,
+            101,
+            125,
+            93
+          ]
+        },
+        "text": "[{\"name\":\"8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/original.jpg\",\"bucket_id\":\"profile-original\",\"owner\":\"8e18f79e-b2d7-460d-ac83-bdbc5c514228\",\"owner_id\":\"8e18f79e-b2d7-460d-ac83-bdbc5c514228\",\"version\":\"963a9fb2-dab0-4e76-b7bd-aa00efaddfd7\",\"id\":\"47c4fb75-c25d-4d78-80a2-b2b7c5a0011d\",\"updated_at\":\"2026-11-03T17:07:05.389Z\",\"created_at\":\"2026-11-03T17:07:05.389Z\",\"last_accessed_at\":\"2026-11-03T17:07:05.389Z\",\"metadata\":{\"eTag\":\"\\\"516cf3c83d2a8db5b29715ffe2215725\\\"\",\"size\":458386,\"mimetype\":\"image/jpeg\",\"cacheControl\":\"no-cache\",\"lastModified\":\"2026-11-03T17:07:06.000Z\",\"contentLength\":458386,\"httpStatusCode\":200},\"user_metadata\":{},\"archived_at\":null,\"is_delete_marker\":false,\"is_versioned\":false}]",
+        "headers": {
+          "date": "Tue, 03 Nov 2026 17:09:11 GMT",
+          "content-type": "application/json; charset=utf-8",
+          "transfer-encoding": "chunked",
+          "connection": "keep-alive",
+          "access-control-allow-origin": "*",
+          "x-content-type-options": "nosniff",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-encoding": "gzip",
+          "set-cookie": [
+            "__cf_bm=tlc.o2ZQnfEkrYWuaE_Z7oMNNampK7u7dE_O9Z0kmeY-1793725751.3777142-1.0.1.1-lru66vcMfnL9tPnoMulxMRcTC8sW2zDu1bm4SAOtd8QTl1BReFsfQbZHLIDhxgh4zPn7EidahwXDBb.YlleXKNdwjyQKN1ItPTFLQY0f74un.vR9EglzqmuqNqRmdAOr; HttpOnly; SameSite=None; Secure; Path=/; Domain=supabase.co; Expires=Tue, 03 Nov 2026 17:39:11 GMT"
+          ],
+          "cf-ray": "a54cfc3a1e2aaf4c-SCL",
+          "cf-cache-status": "DYNAMIC",
+          "server": "cloudflare",
+          "sb-gateway-mode": "direct",
+          "sb-gateway-version": "1",
+          "sb-jwt-alg": "HS256",
+          "sb-jwt-iss": "supabase",
+          "sb-project-ref": "lbabocnkvdxjuddbaarn",
+          "sb-request-id": "01a1a262-e054-7ef5-8423-672096eea706",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      },
+      {
+        "step": "storage_blurred",
+        "status": 200,
+        "json": [
+          {
+            "name": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp",
+            "bucket_id": "profile-blurred",
+            "owner": "",
+            "owner_id": "",
+            "version": "ff037261-b37c-4e38-a3a2-0f72cda5f014",
+            "id": "a9481500-5ea2-4ede-a0cc-00c951b066da",
+            "updated_at": "2026-11-03T17:07:08.959Z",
+            "created_at": "2026-11-03T17:07:08.959Z",
+            "last_accessed_at": "2026-11-03T17:07:08.959Z",
+            "metadata": {
+              "eTag": "\"e2f1702deb3d675a7cba0dae662386d3\"",
+              "size": 1974,
+              "mimetype": "image/webp",
+              "cacheControl": "max-age=0",
+              "lastModified": "2026-11-03T17:07:09.000Z",
+              "contentLength": 1974,
+              "httpStatusCode": 200
+            },
+            "user_metadata": {},
+            "archived_at": null,
+            "is_delete_marker": false,
+            "is_versioned": false
+          },
+          {
+            "name": "8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp",
+            "bucket_id": "profile-blurred",
+            "owner": "",
+            "owner_id": "",
+            "version": "58a039a3-5958-45b9-bbc7-0b81863661f1",
+            "id": "428318ac-4fcb-42d2-9fd7-ae930bd34644",
+            "updated_at": "2026-11-03T17:06:57.022Z",
+            "created_at": "2026-11-03T17:06:57.022Z",
+            "last_accessed_at": "2026-11-03T17:06:57.022Z",
+            "metadata": {
+              "eTag": "\"e2f1702deb3d675a7cba0dae662386d3\"",
+              "size": 1974,
+              "mimetype": "image/webp",
+              "cacheControl": "max-age=0",
+              "lastModified": "2026-11-03T17:06:57.000Z",
+              "contentLength": 1974,
+              "httpStatusCode": 200
+            },
+            "user_metadata": {},
+            "archived_at": null,
+            "is_delete_marker": false,
+            "is_versioned": false
+          }
+        ],
+        "buf": {
+          "type": "Buffer",
+          "data": [
+            91,
+            123,
+            34,
+            110,
+            97,
+            109,
+            101,
+            34,
+            58,
+            34,
+            56,
+            101,
+            49,
+            56,
+            102,
+            55,
+            57,
+            101,
+            45,
+            98,
+            50,
+            100,
+            55,
+            45,
+            52,
+            54,
+            48,
+            100,
+            45,
+            97,
+            99,
+            56,
+            51,
+            45,
+            98,
+            100,
+            98,
+            99,
+            53,
+            99,
+            53,
+            49,
+            52,
+            50,
+            50,
+            56,
+            47,
+            102,
+            48,
+            51,
+            102,
+            101,
+            55,
+            99,
+            99,
+            45,
+            50,
+            97,
+            52,
+            50,
+            45,
+            52,
+            102,
+            97,
+            48,
+            45,
+            98,
+            97,
+            102,
+            49,
+            45,
+            57,
+            97,
+            98,
+            53,
+            57,
+            100,
+            52,
+            50,
+            102,
+            56,
+            49,
+            100,
+            47,
+            98,
+            108,
+            117,
+            114,
+            114,
+            101,
+            100,
+            46,
+            119,
+            101,
+            98,
+            112,
+            34,
+            44,
+            34,
+            98,
+            117,
+            99,
+            107,
+            101,
+            116,
+            95,
+            105,
+            100,
+            34,
+            58,
+            34,
+            112,
+            114,
+            111,
+            102,
+            105,
+            108,
+            101,
+            45,
+            98,
+            108,
+            117,
+            114,
+            114,
+            101,
+            100,
+            34,
+            44,
+            34,
+            111,
+            119,
+            110,
+            101,
+            114,
+            34,
+            58,
+            34,
+            34,
+            44,
+            34,
+            111,
+            119,
+            110,
+            101,
+            114,
+            95,
+            105,
+            100,
+            34,
+            58,
+            34,
+            34,
+            44,
+            34,
+            118,
+            101,
+            114,
+            115,
+            105,
+            111,
+            110,
+            34,
+            58,
+            34,
+            102,
+            102,
+            48,
+            51,
+            55,
+            50,
+            54,
+            49,
+            45,
+            98,
+            51,
+            55,
+            99,
+            45,
+            52,
+            101,
+            51,
+            56,
+            45,
+            97,
+            51,
+            97,
+            50,
+            45,
+            48,
+            102,
+            55,
+            50,
+            99,
+            100,
+            97,
+            53,
+            102,
+            48,
+            49,
+            52,
+            34,
+            44,
+            34,
+            105,
+            100,
+            34,
+            58,
+            34,
+            97,
+            57,
+            52,
+            56,
+            49,
+            53,
+            48,
+            48,
+            45,
+            53,
+            101,
+            97,
+            50,
+            45,
+            52,
+            101,
+            100,
+            101,
+            45,
+            97,
+            48,
+            99,
+            99,
+            45,
+            48,
+            48,
+            99,
+            57,
+            53,
+            49,
+            98,
+            48,
+            54,
+            54,
+            100,
+            97,
+            34,
+            44,
+            34,
+            117,
+            112,
+            100,
+            97,
+            116,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            56,
+            46,
+            57,
+            53,
+            57,
+            90,
+            34,
+            44,
+            34,
+            99,
+            114,
+            101,
+            97,
+            116,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            56,
+            46,
+            57,
+            53,
+            57,
+            90,
+            34,
+            44,
+            34,
+            108,
+            97,
+            115,
+            116,
+            95,
+            97,
+            99,
+            99,
+            101,
+            115,
+            115,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            56,
+            46,
+            57,
+            53,
+            57,
+            90,
+            34,
+            44,
+            34,
+            109,
+            101,
+            116,
+            97,
+            100,
+            97,
+            116,
+            97,
+            34,
+            58,
+            123,
+            34,
+            101,
+            84,
+            97,
+            103,
+            34,
+            58,
+            34,
+            92,
+            34,
+            101,
+            50,
+            102,
+            49,
+            55,
+            48,
+            50,
+            100,
+            101,
+            98,
+            51,
+            100,
+            54,
+            55,
+            53,
+            97,
+            55,
+            99,
+            98,
+            97,
+            48,
+            100,
+            97,
+            101,
+            54,
+            54,
+            50,
+            51,
+            56,
+            54,
+            100,
+            51,
+            92,
+            34,
+            34,
+            44,
+            34,
+            115,
+            105,
+            122,
+            101,
+            34,
+            58,
+            49,
+            57,
+            55,
+            52,
+            44,
+            34,
+            109,
+            105,
+            109,
+            101,
+            116,
+            121,
+            112,
+            101,
+            34,
+            58,
+            34,
+            105,
+            109,
+            97,
+            103,
+            101,
+            47,
+            119,
+            101,
+            98,
+            112,
+            34,
+            44,
+            34,
+            99,
+            97,
+            99,
+            104,
+            101,
+            67,
+            111,
+            110,
+            116,
+            114,
+            111,
+            108,
+            34,
+            58,
+            34,
+            109,
+            97,
+            120,
+            45,
+            97,
+            103,
+            101,
+            61,
+            48,
+            34,
+            44,
+            34,
+            108,
+            97,
+            115,
+            116,
+            77,
+            111,
+            100,
+            105,
+            102,
+            105,
+            101,
+            100,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            55,
+            58,
+            48,
+            57,
+            46,
+            48,
+            48,
+            48,
+            90,
+            34,
+            44,
+            34,
+            99,
+            111,
+            110,
+            116,
+            101,
+            110,
+            116,
+            76,
+            101,
+            110,
+            103,
+            116,
+            104,
+            34,
+            58,
+            49,
+            57,
+            55,
+            52,
+            44,
+            34,
+            104,
+            116,
+            116,
+            112,
+            83,
+            116,
+            97,
+            116,
+            117,
+            115,
+            67,
+            111,
+            100,
+            101,
+            34,
+            58,
+            50,
+            48,
+            48,
+            125,
+            44,
+            34,
+            117,
+            115,
+            101,
+            114,
+            95,
+            109,
+            101,
+            116,
+            97,
+            100,
+            97,
+            116,
+            97,
+            34,
+            58,
+            123,
+            125,
+            44,
+            34,
+            97,
+            114,
+            99,
+            104,
+            105,
+            118,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            110,
+            117,
+            108,
+            108,
+            44,
+            34,
+            105,
+            115,
+            95,
+            100,
+            101,
+            108,
+            101,
+            116,
+            101,
+            95,
+            109,
+            97,
+            114,
+            107,
+            101,
+            114,
+            34,
+            58,
+            102,
+            97,
+            108,
+            115,
+            101,
+            44,
+            34,
+            105,
+            115,
+            95,
+            118,
+            101,
+            114,
+            115,
+            105,
+            111,
+            110,
+            101,
+            100,
+            34,
+            58,
+            102,
+            97,
+            108,
+            115,
+            101,
+            125,
+            44,
+            123,
+            34,
+            110,
+            97,
+            109,
+            101,
+            34,
+            58,
+            34,
+            56,
+            101,
+            49,
+            56,
+            102,
+            55,
+            57,
+            101,
+            45,
+            98,
+            50,
+            100,
+            55,
+            45,
+            52,
+            54,
+            48,
+            100,
+            45,
+            97,
+            99,
+            56,
+            51,
+            45,
+            98,
+            100,
+            98,
+            99,
+            53,
+            99,
+            53,
+            49,
+            52,
+            50,
+            50,
+            56,
+            47,
+            49,
+            101,
+            49,
+            48,
+            53,
+            50,
+            57,
+            54,
+            45,
+            101,
+            49,
+            98,
+            51,
+            45,
+            52,
+            56,
+            102,
+            98,
+            45,
+            97,
+            53,
+            48,
+            49,
+            45,
+            98,
+            57,
+            53,
+            102,
+            49,
+            98,
+            51,
+            55,
+            48,
+            52,
+            50,
+            53,
+            47,
+            98,
+            108,
+            117,
+            114,
+            114,
+            101,
+            100,
+            46,
+            119,
+            101,
+            98,
+            112,
+            34,
+            44,
+            34,
+            98,
+            117,
+            99,
+            107,
+            101,
+            116,
+            95,
+            105,
+            100,
+            34,
+            58,
+            34,
+            112,
+            114,
+            111,
+            102,
+            105,
+            108,
+            101,
+            45,
+            98,
+            108,
+            117,
+            114,
+            114,
+            101,
+            100,
+            34,
+            44,
+            34,
+            111,
+            119,
+            110,
+            101,
+            114,
+            34,
+            58,
+            34,
+            34,
+            44,
+            34,
+            111,
+            119,
+            110,
+            101,
+            114,
+            95,
+            105,
+            100,
+            34,
+            58,
+            34,
+            34,
+            44,
+            34,
+            118,
+            101,
+            114,
+            115,
+            105,
+            111,
+            110,
+            34,
+            58,
+            34,
+            53,
+            56,
+            97,
+            48,
+            51,
+            57,
+            97,
+            51,
+            45,
+            53,
+            57,
+            53,
+            56,
+            45,
+            52,
+            53,
+            98,
+            57,
+            45,
+            98,
+            98,
+            99,
+            55,
+            45,
+            48,
+            98,
+            56,
+            49,
+            56,
+            54,
+            51,
+            54,
+            54,
+            49,
+            102,
+            49,
+            34,
+            44,
+            34,
+            105,
+            100,
+            34,
+            58,
+            34,
+            52,
+            50,
+            56,
+            51,
+            49,
+            56,
+            97,
+            99,
+            45,
+            52,
+            102,
+            99,
+            98,
+            45,
+            52,
+            50,
+            100,
+            50,
+            45,
+            57,
+            102,
+            100,
+            55,
+            45,
+            97,
+            101,
+            57,
+            51,
+            48,
+            98,
+            100,
+            51,
+            52,
+            54,
+            52,
+            52,
+            34,
+            44,
+            34,
+            117,
+            112,
+            100,
+            97,
+            116,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            54,
+            58,
+            53,
+            55,
+            46,
+            48,
+            50,
+            50,
+            90,
+            34,
+            44,
+            34,
+            99,
+            114,
+            101,
+            97,
+            116,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            54,
+            58,
+            53,
+            55,
+            46,
+            48,
+            50,
+            50,
+            90,
+            34,
+            44,
+            34,
+            108,
+            97,
+            115,
+            116,
+            95,
+            97,
+            99,
+            99,
+            101,
+            115,
+            115,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            54,
+            58,
+            53,
+            55,
+            46,
+            48,
+            50,
+            50,
+            90,
+            34,
+            44,
+            34,
+            109,
+            101,
+            116,
+            97,
+            100,
+            97,
+            116,
+            97,
+            34,
+            58,
+            123,
+            34,
+            101,
+            84,
+            97,
+            103,
+            34,
+            58,
+            34,
+            92,
+            34,
+            101,
+            50,
+            102,
+            49,
+            55,
+            48,
+            50,
+            100,
+            101,
+            98,
+            51,
+            100,
+            54,
+            55,
+            53,
+            97,
+            55,
+            99,
+            98,
+            97,
+            48,
+            100,
+            97,
+            101,
+            54,
+            54,
+            50,
+            51,
+            56,
+            54,
+            100,
+            51,
+            92,
+            34,
+            34,
+            44,
+            34,
+            115,
+            105,
+            122,
+            101,
+            34,
+            58,
+            49,
+            57,
+            55,
+            52,
+            44,
+            34,
+            109,
+            105,
+            109,
+            101,
+            116,
+            121,
+            112,
+            101,
+            34,
+            58,
+            34,
+            105,
+            109,
+            97,
+            103,
+            101,
+            47,
+            119,
+            101,
+            98,
+            112,
+            34,
+            44,
+            34,
+            99,
+            97,
+            99,
+            104,
+            101,
+            67,
+            111,
+            110,
+            116,
+            114,
+            111,
+            108,
+            34,
+            58,
+            34,
+            109,
+            97,
+            120,
+            45,
+            97,
+            103,
+            101,
+            61,
+            48,
+            34,
+            44,
+            34,
+            108,
+            97,
+            115,
+            116,
+            77,
+            111,
+            100,
+            105,
+            102,
+            105,
+            101,
+            100,
+            34,
+            58,
+            34,
+            50,
+            48,
+            50,
+            54,
+            45,
+            49,
+            49,
+            45,
+            48,
+            51,
+            84,
+            49,
+            55,
+            58,
+            48,
+            54,
+            58,
+            53,
+            55,
+            46,
+            48,
+            48,
+            48,
+            90,
+            34,
+            44,
+            34,
+            99,
+            111,
+            110,
+            116,
+            101,
+            110,
+            116,
+            76,
+            101,
+            110,
+            103,
+            116,
+            104,
+            34,
+            58,
+            49,
+            57,
+            55,
+            52,
+            44,
+            34,
+            104,
+            116,
+            116,
+            112,
+            83,
+            116,
+            97,
+            116,
+            117,
+            115,
+            67,
+            111,
+            100,
+            101,
+            34,
+            58,
+            50,
+            48,
+            48,
+            125,
+            44,
+            34,
+            117,
+            115,
+            101,
+            114,
+            95,
+            109,
+            101,
+            116,
+            97,
+            100,
+            97,
+            116,
+            97,
+            34,
+            58,
+            123,
+            125,
+            44,
+            34,
+            97,
+            114,
+            99,
+            104,
+            105,
+            118,
+            101,
+            100,
+            95,
+            97,
+            116,
+            34,
+            58,
+            110,
+            117,
+            108,
+            108,
+            44,
+            34,
+            105,
+            115,
+            95,
+            100,
+            101,
+            108,
+            101,
+            116,
+            101,
+            95,
+            109,
+            97,
+            114,
+            107,
+            101,
+            114,
+            34,
+            58,
+            102,
+            97,
+            108,
+            115,
+            101,
+            44,
+            34,
+            105,
+            115,
+            95,
+            118,
+            101,
+            114,
+            115,
+            105,
+            111,
+            110,
+            101,
+            100,
+            34,
+            58,
+            102,
+            97,
+            108,
+            115,
+            101,
+            125,
+            93
+          ]
+        },
+        "text": "[{\"name\":\"8e18f79e-b2d7-460d-ac83-bdbc5c514228/f03fe7cc-2a42-4fa0-baf1-9ab59d42f81d/blurred.webp\",\"bucket_id\":\"profile-blurred\",\"owner\":\"\",\"owner_id\":\"\",\"version\":\"ff037261-b37c-4e38-a3a2-0f72cda5f014\",\"id\":\"a9481500-5ea2-4ede-a0cc-00c951b066da\",\"updated_at\":\"2026-11-03T17:07:08.959Z\",\"created_at\":\"2026-11-03T17:07:08.959Z\",\"last_accessed_at\":\"2026-11-03T17:07:08.959Z\",\"metadata\":{\"eTag\":\"\\\"e2f1702deb3d675a7cba0dae662386d3\\\"\",\"size\":1974,\"mimetype\":\"image/webp\",\"cacheControl\":\"max-age=0\",\"lastModified\":\"2026-11-03T17:07:09.000Z\",\"contentLength\":1974,\"httpStatusCode\":200},\"user_metadata\":{},\"archived_at\":null,\"is_delete_marker\":false,\"is_versioned\":false},{\"name\":\"8e18f79e-b2d7-460d-ac83-bdbc5c514228/1e105296-e1b3-48fb-a501-b95f1b370425/blurred.webp\",\"bucket_id\":\"profile-blurred\",\"owner\":\"\",\"owner_id\":\"\",\"version\":\"58a039a3-5958-45b9-bbc7-0b81863661f1\",\"id\":\"428318ac-4fcb-42d2-9fd7-ae930bd34644\",\"updated_at\":\"2026-11-03T17:06:57.022Z\",\"created_at\":\"2026-11-03T17:06:57.022Z\",\"last_accessed_at\":\"2026-11-03T17:06:57.022Z\",\"metadata\":{\"eTag\":\"\\\"e2f1702deb3d675a7cba0dae662386d3\\\"\",\"size\":1974,\"mimetype\":\"image/webp\",\"cacheControl\":\"max-age=0\",\"lastModified\":\"2026-11-03T17:06:57.000Z\",\"contentLength\":1974,\"httpStatusCode\":200},\"user_metadata\":{},\"archived_at\":null,\"is_delete_marker\":false,\"is_versioned\":false}]",
+        "headers": {
+          "date": "Tue, 03 Nov 2026 17:09:11 GMT",
+          "content-type": "application/json; charset=utf-8",
+          "transfer-encoding": "chunked",
+          "connection": "keep-alive",
+          "access-control-allow-origin": "*",
+          "x-content-type-options": "nosniff",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-encoding": "gzip",
+          "set-cookie": [
+            "__cf_bm=g_q0fKFEt8PINDDJ2vwPdXPXrHQ6qZTQbIgG5KktWL8-1793725751.6190662-1.0.1.1-YsNKyLKpVHjRQzWIuml8AsrxShYusLfWfg5NpWdJfdAPmOYG3wdFOX0fNDbAtHzSziYsbI0Bw5GvZkYrw6Tdv3tx7wFgr86rFNsPy3.Ar2cLurUEgw22SPgJFrr0XiJ.; HttpOnly; SameSite=None; Secure; Path=/; Domain=supabase.co; Expires=Tue, 03 Nov 2026 17:39:11 GMT"
+          ],
+          "cf-ray": "a54cfc3b9a53af4c-SCL",
+          "cf-cache-status": "DYNAMIC",
+          "server": "cloudflare",
+          "sb-gateway-mode": "direct",
+          "sb-gateway-version": "1",
+          "sb-jwt-alg": "HS256",
+          "sb-jwt-iss": "supabase",
+          "sb-project-ref": "lbabocnkvdxjuddbaarn",
+          "sb-request-id": "01a1a262-e146-73ec-b2cc-c3b2db20746c",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      },
+      {
+        "step": "events_by_request",
+        "status": 200,
+        "rows": 7
+      },
+      {
+        "step": "events_by_actor",
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "step": "reveal_requests",
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "step": "blocks",
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "step": "onboarding_completions",
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "step": "onboarding_policy_receipts",
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "step": "notifications",
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "step": "profile_photo_versions",
+        "status": 200,
+        "rows": 3
+      },
+      {
+        "step": "profiles",
+        "status": 200,
+        "rows": 2
+      },
+      {
+        "step": "auth_user",
+        "id": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "status": 200
+      },
+      {
+        "step": "auth_user",
+        "id": "ca216473-e826-4187-a8f5-8fe611bed93b",
+        "status": 200
+      }
+    ],
+    "syntheticIds": {
+      "users": [
+        "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+        "ca216473-e826-4187-a8f5-8fe611bed93b"
+      ]
+    },
+    "syntheticRemaining": {
+      "profiles": 0,
+      "profile_photo_versions": 0,
+      "photo_reveal_requests": 0,
+      "photo_reveal_events": 0,
+      "blocks": 0,
+      "onboarding_policy_receipts": 0,
+      "onboarding_completions": 0,
+      "notifications": 0,
+      "storage_original_synthetic": 0,
+      "storage_blurred_synthetic": 0,
+      "storage_exact_paths_remaining": 0,
+      "auth_users": [
+        404,
+        404
+      ]
+    },
+    "SYNTHETIC_DB_ROWS": 0,
+    "SYNTHETIC_STORAGE_OBJECTS": 0,
+    "AUTH_USERS_REMAINING": 0,
+    "unrelated": {
+      "tables": {
+        "profiles": {
+          "before": 36,
+          "after": 36,
+          "hashBefore": "b30e46adebb8480d879c7d59d47770d338f0801abe458b7b38d5020bb125d95b",
+          "hashAfter": "b30e46adebb8480d879c7d59d47770d338f0801abe458b7b38d5020bb125d95b",
+          "identical": true
+        },
+        "profile_photo_versions": {
+          "before": 66,
+          "after": 66,
+          "hashBefore": "05afdc9bb32267b5b5ab34d2d525cbd5cae5f7ca77f017b8d2e904d2f351a3f2",
+          "hashAfter": "05afdc9bb32267b5b5ab34d2d525cbd5cae5f7ca77f017b8d2e904d2f351a3f2",
+          "identical": true
+        },
+        "photo_reveal_requests": {
+          "before": 28,
+          "after": 28,
+          "hashBefore": "a183a33b72e1ac2e5f983251bbc9ee228a62ee60524338b20c0d31943de1b664",
+          "hashAfter": "a183a33b72e1ac2e5f983251bbc9ee228a62ee60524338b20c0d31943de1b664",
+          "identical": true
+        },
+        "photo_reveal_events": {
+          "before": 125,
+          "after": 125,
+          "hashBefore": "6be33ae9eab114a9e31d55c75a443889522c16b6c7df96a626e87ffb6addb67a",
+          "hashAfter": "6be33ae9eab114a9e31d55c75a443889522c16b6c7df96a626e87ffb6addb67a",
+          "identical": true
+        },
+        "blocks": {
+          "before": 0,
+          "after": 0,
+          "hashBefore": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hashAfter": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "identical": true
+        },
+        "onboarding_policy_receipts": {
+          "before": 32,
+          "after": 32,
+          "hashBefore": "a70c608238e95ad642d6958a235be8f4e6add97c1d2d2d627522fb0a908223be",
+          "hashAfter": "a70c608238e95ad642d6958a235be8f4e6add97c1d2d2d627522fb0a908223be",
+          "identical": true
+        },
+        "onboarding_completions": {
+          "before": 30,
+          "after": 30,
+          "hashBefore": "fe5a13531f7221a27d2b82d7c65b7cc200412d2125b953c41b361bb2e4ef5169",
+          "hashAfter": "fe5a13531f7221a27d2b82d7c65b7cc200412d2125b953c41b361bb2e4ef5169",
+          "identical": true
+        },
+        "notifications": {
+          "before": 23,
+          "after": 23,
+          "hashBefore": "741aff8aaed65888d4dd54ffa35b54dddb2a85eea3318db4560db19c8215cca1",
+          "hashAfter": "741aff8aaed65888d4dd54ffa35b54dddb2a85eea3318db4560db19c8215cca1",
+          "identical": true
+        }
+      },
+      "storage": {
+        "originalBefore": 9,
+        "originalAfter": 9,
+        "blurredBefore": 1,
+        "blurredAfter": 1,
+        "identical": true,
+        "originalAdded": [],
+        "originalRemoved": [],
+        "blurredAdded": [],
+        "blurredRemoved": []
+      },
+      "totals": {
+        "profiles": 36,
+        "profile_photo_versions": 66,
+        "photo_reveal_requests": 28,
+        "photo_reveal_events": 125,
+        "blocks": 0,
+        "onboarding_policy_receipts": 32,
+        "onboarding_completions": 30,
+        "notifications": 23,
+        "total_profiles": 36,
+        "total_profile_photo_versions": 66,
+        "total_photo_reveal_requests": 28,
+        "total_photo_reveal_events": 125,
+        "total_blocks": 0,
+        "total_onboarding_policy_receipts": 32,
+        "total_onboarding_completions": 30,
+        "total_notifications": 23
+      }
+    },
+    "UNRELATED_DATA_CHANGED": "NO",
+    "CLEANUP": "PASS"
+  },
+  "baselineCounts": {
+    "profiles": 36,
+    "profile_photo_versions": 66,
+    "photo_reveal_requests": 28,
+    "photo_reveal_events": 125,
+    "blocks": 0,
+    "onboarding_policy_receipts": 32,
+    "onboarding_completions": 30,
+    "notifications": 23,
+    "total_profiles": 36,
+    "total_profile_photo_versions": 66,
+    "total_photo_reveal_requests": 28,
+    "total_photo_reveal_events": 125,
+    "total_blocks": 0,
+    "total_onboarding_policy_receipts": 32,
+    "total_onboarding_completions": 30,
+    "total_notifications": 23
+  },
+  "preconditions": {
+    "TARGET_REF": "lbabocnkvdxjuddbaarn",
+    "PRODUCTION_REF_IS_DIFFERENT": true,
+    "PHOTO_PIPELINE_READY": true,
+    "REQUIRED_RPCS_PRESENT": true,
+    "profile_original_private": true,
+    "profile_blurred_private": true,
+    "retentionRpcPresent": false
+  },
+  "fixture": {
+    "bytes": 458386,
+    "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6",
+    "width": 960,
+    "height": 720,
+    "mime": "image/jpeg"
+  },
+  "actors": {
+    "OWNER_A": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+    "VIEWER_B": "ca216473-e826-4187-a8f5-8fe611bed93b",
+    "allSynthetic": true,
+    "policyVersion": "2026-10-28",
+    "ageRuleVersion": "18_PLUS_V1",
+    "allEligible": true
+  },
+  "grants": {
+    "V1": {
+      "requestId": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+      "state": "granted",
+      "revision": 2,
+      "decidedAt": "2026-11-03T17:07:03.292123+00:00",
+      "expiresAt": "2026-11-10T17:07:03.292123+00:00"
+    },
+    "V2": {
+      "requestId": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+      "state": "granted",
+      "revision": 2,
+      "decidedAt": "2026-11-03T17:07:42.114996+00:00",
+      "expiresAt": "2026-11-10T17:07:42.114996+00:00",
+      "ttlSeconds": 604800
+    }
+  },
+  "aborted": null,
+  "finishedAt": "2026-11-03T17:09:25.851Z"
+}

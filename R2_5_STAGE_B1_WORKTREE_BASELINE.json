@@ -1,0 +1,21 @@
+{
+  "worktree_path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\gay chat",
+  "branch": "integrar-cambios",
+  "head": "4634076a547962c3584cf1a09f1ac8c967cacffd",
+  "dirty": true,
+  "preexisting_dirty_status": true,
+  "task_changed_files": [
+    "src/services/r25SafeReadService.js",
+    "tests/r25-safe-read-adapter.test.js"
+  ],
+  "task_changed_file_hashes": {
+    "src/services/r25SafeReadService.js": {
+      "bytes": 2363,
+      "sha256": "8b802312d27af47fd64c343841dd107bd582817034a3b91631560e2004c9536a"
+    },
+    "tests/r25-safe-read-adapter.test.js": {
+      "bytes": 1455,
+      "sha256": "899bd86f0d9c15e63ff9c264df4ac36f3463b5c64060929e228d9b88ec172e91"
+    }
+  }
+}

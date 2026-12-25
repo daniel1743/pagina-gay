@@ -1,0 +1,292 @@
+{
+ "gate": "V2_MAGIC_CIAN_OWNER_VISUAL_REVIEW_BATCH_AHORA_FAQ_SSR_R1",
+ "capturedAt": "2026-10-30T20:26:50.695Z",
+ "urls": {
+  "magic": "http://127.0.0.1:4410",
+  "v2": "http://127.0.0.1:4390",
+  "ssr": "http://127.0.0.1:4394",
+  "ahoraReview": "http://127.0.0.1:4390/__review?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete&audit=full"
+ },
+ "shots": [
+  {
+   "name": "magic-ahora-390x844",
+   "url": "http://127.0.0.1:4410/ahora",
+   "file": "magic-ahora-390x844.png"
+  },
+  {
+   "name": "v2-ahora-390x844",
+   "url": "http://127.0.0.1:4390/__review?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete&audit=full",
+   "file": "v2-ahora-390x844.png"
+  },
+  {
+   "name": "magic-ahora-1440x900",
+   "url": "http://127.0.0.1:4410/ahora",
+   "file": "magic-ahora-1440x900.png"
+  },
+  {
+   "name": "v2-ahora-1440x900",
+   "url": "http://127.0.0.1:4390/__review?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete&audit=full",
+   "file": "v2-ahora-1440x900.png"
+  },
+  {
+   "name": "v2-faq-390x844",
+   "url": "http://127.0.0.1:4390/faq",
+   "file": "v2-faq-390x844.png"
+  },
+  {
+   "name": "ssr-390x844",
+   "url": "http://127.0.0.1:4394/ssr-error.html",
+   "file": "ssr-390x844.png"
+  },
+  {
+   "name": "v2-faq-1440x900",
+   "url": "http://127.0.0.1:4390/faq",
+   "file": "v2-faq-1440x900.png"
+  },
+  {
+   "name": "ssr-1440x900",
+   "url": "http://127.0.0.1:4394/ssr-error.html",
+   "file": "ssr-1440x900.png"
+  }
+ ],
+ "ahora": {
+  "mobile": {
+   "path": "/__review",
+   "search": "?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete&audit=full",
+   "h1": "Hola, Daniel",
+   "h2": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Salas con conversación"
+   ],
+   "availableNowHeading": true,
+   "availableNowCards": 4,
+   "availableNames": [
+    "Contenido no disponibleEn líneaMatíasSan",
+    "Contenido no disponibleEn líneaValentina",
+    "Contenido no disponibleEn líneaAndrésPro",
+    "Contenido no disponibleEn líneaFelipePro"
+   ],
+   "cardCount": 17,
+   "continueTiles": [
+    {
+     "text": "Contenido no disponibleDiego quiere conversar22 octSolicitud",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 0
+    },
+    {
+     "text": "Contenido no disponibleValentina quiere conversar22 octSolicitud",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 0
+    },
+    {
+     "text": "Contenido no disponibleCamilaHola, ¿cómo va tu día?2",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 1
+    },
+    {
+     "text": "Contenido no disponibleDiego¡Bien! Recién salgo del trabajo.",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 0
+    },
+    {
+     "text": "Contenido no disponibleEn líneaValentina¿Te tinca el café que dijiste en OPIN?",
+     "hasAvatar": true,
+     "dots": 1,
+     "unread": 0
+    }
+   ],
+   "sections": 3,
+   "docW": 390,
+   "innerW": 390,
+   "overflowX": false,
+   "docH": 1565,
+   "textSample": "Hola, DanielTienes 3 conversaciones esperándote.Continuar donde ibasVer chatContenido no disponibleDiego quiere conversar22 octSolicitudContenido no disponibleValentina quiere conversar22 octSolicitudContenido no disponi"
+  },
+  "desktop": {
+   "path": "/__review",
+   "search": "?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&photo=blurred&notif=granted&stage=complete&audit=full",
+   "h1": "Hola, Daniel",
+   "h2": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Salas con conversación"
+   ],
+   "availableNowHeading": true,
+   "availableNowCards": 4,
+   "availableNames": [
+    "Contenido no disponibleEn líneaMatíasSan",
+    "Contenido no disponibleEn líneaValentina",
+    "Contenido no disponibleEn líneaAndrésPro",
+    "Contenido no disponibleEn líneaFelipePro"
+   ],
+   "cardCount": 17,
+   "continueTiles": [
+    {
+     "text": "Contenido no disponibleDiego quiere conversar22 octSolicitud",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 0
+    },
+    {
+     "text": "Contenido no disponibleValentina quiere conversar22 octSolicitud",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 0
+    },
+    {
+     "text": "Contenido no disponibleCamilaHola, ¿cómo va tu día?2",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 1
+    },
+    {
+     "text": "Contenido no disponibleDiego¡Bien! Recién salgo del trabajo.",
+     "hasAvatar": true,
+     "dots": 0,
+     "unread": 0
+    },
+    {
+     "text": "Contenido no disponibleEn líneaValentina¿Te tinca el café que dijiste en OPIN?",
+     "hasAvatar": true,
+     "dots": 1,
+     "unread": 0
+    }
+   ],
+   "sections": 3,
+   "docW": 1440,
+   "innerW": 1440,
+   "overflowX": false,
+   "docH": 1134,
+   "textSample": "Hola, DanielTienes 3 conversaciones esperándote.Continuar donde ibasVer chatContenido no disponibleDiego quiere conversar22 octSolicitudContenido no disponibleValentina quiere conversar22 octSolicitudContenido no disponi"
+  }
+ },
+ "faq": {
+  "mobile": {
+   "path": "/faq",
+   "h1": "Preguntas frecuentes",
+   "headerBg": "rgb(11, 16, 32)",
+   "headerText": "ChactivoConecta a tu maneraChactivoFAQNormasEntrarIniciar sesiónCrear cuenta",
+   "ctas": [
+    "Saltar a preguntas frecuentes",
+    "ChactivoConecta a tu maneraChactivo",
+    "FAQ",
+    "Normas",
+    "EntrarIniciar sesión",
+    "Crear cuenta",
+    "Crear cuenta gratis",
+    "Iniciar sesión",
+    "Ver normas",
+    "Ayuda y soporteQué está habilitado hoy y qué todavía no."
+   ],
+   "details": 10,
+   "questions": 10,
+   "docW": 390,
+   "innerW": 390,
+   "overflowX": false,
+   "docH": 2477,
+   "textSample": "AyudaPreguntas frecuentesRespuestas claras sobre privacidad, registro, costo, moderación y seguridad en Chactivo.Crear cuenta gratisIniciar sesiónVer normasChactivo es sólo para personas mayores de 18"
+  },
+  "desktop": {
+   "path": "/faq",
+   "h1": "Preguntas frecuentes",
+   "headerBg": "rgb(11, 16, 32)",
+   "headerText": "ChactivoConecta a tu maneraChactivoFAQNormasEntrarIniciar sesiónCrear cuenta",
+   "ctas": [
+    "Saltar a preguntas frecuentes",
+    "ChactivoConecta a tu maneraChactivo",
+    "FAQ",
+    "Normas",
+    "EntrarIniciar sesión",
+    "Crear cuenta",
+    "Crear cuenta gratis",
+    "Iniciar sesión",
+    "Ver normas",
+    "Ayuda y soporteQué está habilitado hoy y qué todavía no."
+   ],
+   "details": 10,
+   "questions": 10,
+   "docW": 1440,
+   "innerW": 1440,
+   "overflowX": false,
+   "docH": 2126,
+   "textSample": "AyudaPreguntas frecuentesRespuestas claras sobre privacidad, registro, costo, moderación y seguridad en Chactivo.Crear cuenta gratisIniciar sesiónVer normasChactivo es sólo para personas mayores de 18"
+  }
+ },
+ "ssr": {
+  "mobile": {
+   "path": "/ssr-error.html",
+   "title": "Esta página no cargó · Chactivo",
+   "h1": "Esta página no cargó",
+   "headerVisible": true,
+   "brandText": "Chactivo               Conecta a tu manera",
+   "logo": {
+    "src": "/favicon-chactivo.svg",
+    "complete": true,
+    "w": 920,
+    "h": 1290
+   },
+   "primary": {
+    "text": "Reintentar",
+    "onclick": "location.reload()"
+   },
+   "links": [
+    {
+     "text": "Chactivo               Conecta a tu manera",
+     "href": "/"
+    },
+    {
+     "text": "Ir al inicio",
+     "href": "/"
+    },
+    {
+     "text": "Ir al inicio",
+     "href": "/"
+    }
+   ],
+   "docW": 390,
+   "innerW": 390,
+   "overflowX": false,
+   "docH": 844
+  },
+  "desktop": {
+   "path": "/ssr-error.html",
+   "title": "Esta página no cargó · Chactivo",
+   "h1": "Esta página no cargó",
+   "headerVisible": true,
+   "brandText": "Chactivo               Conecta a tu manera",
+   "logo": {
+    "src": "/favicon-chactivo.svg",
+    "complete": true,
+    "w": 920,
+    "h": 1290
+   },
+   "primary": {
+    "text": "Reintentar",
+    "onclick": "location.reload()"
+   },
+   "links": [
+    {
+     "text": "Chactivo               Conecta a tu manera",
+     "href": "/"
+    },
+    {
+     "text": "Ir al inicio",
+     "href": "/"
+    },
+    {
+     "text": "Ir al inicio",
+     "href": "/"
+    }
+   ],
+   "docW": 1440,
+   "innerW": 1440,
+   "overflowX": false,
+   "docH": 900
+  }
+ }
+}

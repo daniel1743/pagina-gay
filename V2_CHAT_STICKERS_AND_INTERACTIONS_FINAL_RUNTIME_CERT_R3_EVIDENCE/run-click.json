@@ -1,0 +1,32 @@
+{
+ "desktopClickBubble": {
+  "dialog": false,
+  "dialogTitle": null,
+  "reply": false,
+  "lastEvent": null
+ },
+ "desktopClickResponder": {
+  "dialog": false,
+  "dialogTitle": null,
+  "reply": false,
+  "lastEvent": null,
+  "events": [
+   "pointerdown:path.[object SVGAnimatedString]",
+   "pointerup:LI.group flex min-w-0 gap-2.5 fle",
+   "click:LI.group flex min-w-0 gap-2.5 fle"
+  ]
+ },
+ "jsClickResponder": {
+  "dialog": false,
+  "dialogTitle": null,
+  "reply": true,
+  "lastEvent": null
+ },
+ "mobileTapBubble": {
+  "dialog": false,
+  "dialogTitle": null,
+  "reply": false,
+  "lastEvent": null
+ },
+ "logs": []
+}

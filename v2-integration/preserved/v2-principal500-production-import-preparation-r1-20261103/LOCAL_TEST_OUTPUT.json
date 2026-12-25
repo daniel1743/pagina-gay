@@ -1,0 +1,377 @@
+{
+  "gate": "V2_PRINCIPAL500_PRODUCTION_IMPORT_PREPARATION_R1",
+  "mode": "LOCAL_OFFLINE",
+  "generated_at": "2026-11-03T16:04:54.506Z",
+  "production_contacted": false,
+  "qa_contacted": false,
+  "network_calls": 0,
+  "tests_total": 64,
+  "tests_passed": 64,
+  "tests_failed": 0,
+  "sections": [
+    {
+      "section": "A",
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "section": "B",
+      "total": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "section": "C",
+      "total": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "section": "D",
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "section": "E",
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "section": "F",
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "section": "G",
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "results": [
+    {
+      "section": "A",
+      "name": "CONTRACT_TARGET_IS_PRODUCTION",
+      "status": "PASS"
+    },
+    {
+      "section": "A",
+      "name": "GENERATED_BATCH_ID_FORMAT",
+      "status": "PASS"
+    },
+    {
+      "section": "A",
+      "name": "CORPUS_HASH_MATCH",
+      "status": "PASS"
+    },
+    {
+      "section": "A",
+      "name": "CORPUS_TAMPER_DETECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "A",
+      "name": "REAL_PLAN_VALID",
+      "status": "PASS"
+    },
+    {
+      "section": "A",
+      "name": "REAL_BATCH_BUILD",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "QA_TARGET_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "UNKNOWN_TARGET_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "MISSING_TARGET_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "QA_ENV_REF_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "MISSING_DEPENDENCY_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "DEPENDENCY_WRONG_STATUS_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "DEPENDENCY_EXPIRED_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "MISSING_AUTHORIZATION_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "AUTHORIZATION_TARGET_MISMATCH_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "AUTHORIZATION_BATCH_MISMATCH_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "AUTHORIZATION_RUN_KIND_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "AUTHORIZATION_SECRET_FIELD_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "AUTHORIZATION_CREDENTIAL_MATERIAL_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "BATCH_ID_FORMAT_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "CLI_MODE_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "CLI_AUTHORIZATION_FLAG_MISSING_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "CLI_QA_TARGET_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "B",
+      "name": "CLI_TARGET_CONFIRMATION_MISMATCH_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_499_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_501_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_DUPLICATE_LEGACY_ID_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_BROKEN_REPLY_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_FOREIGN_ROOM_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_OPIN_ACCIDENTAL_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "PLAN_FAKE_AUTHOR_UUID_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "AUTHOR_MAP_NOT_PRODUCTION_CERTIFIED_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "AUTHOR_MAP_SECRET_FIELD_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "C",
+      "name": "VALID_AUTHOR_MAP_APPLIED",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "FIRST_RUN_INSERTS_500",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "RUN1_REPEAT_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "RUN2_REQUIRES_PRIOR_RECEIPT",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "RUN2_UPDATES_500_NO_INSERTS",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "THIRD_RUN_FORBIDDEN",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "FOREIGN_BATCH_COLLISION_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "PARTIAL_PRIOR_BATCH_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "D",
+      "name": "REMOTE_DUPLICATE_LEGACY_ID_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_ZERO_STATE_PASS",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_EXISTING_UNRELATED_MESSAGES_PASS",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_RERUN_STATE_PASS",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_MISSING_CLIENT_ID_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_IS_HISTORICAL_PRESENT_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_QA_TARGET_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_PARTIAL_BATCH_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "E",
+      "name": "PRECHECK_FOREIGN_BATCH_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_PASS_FIRST_RUN",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_PASS_PREEXISTING_MESSAGES",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_BROKEN_REPLY_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_PROFILE_CHANGE_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_OTHER_ROOM_CHANGE_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_FAKE_AUTHOR_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_MISSING_LEDGER_FAIL",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_QA_TARGET_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "F",
+      "name": "VERIFIER_VALID_AUTHOR_MAP_PASS",
+      "status": "PASS"
+    },
+    {
+      "section": "G",
+      "name": "WRITE_BOUNDARY_FOREIGN_ROOM_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "G",
+      "name": "WRITE_BOUNDARY_PATCH_KEY_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "G",
+      "name": "WRITE_BOUNDARY_LEDGER_BATCH_MISMATCH_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "section": "G",
+      "name": "NO_DELETE_METHOD_EXPOSED",
+      "status": "PASS"
+    },
+    {
+      "section": "G",
+      "name": "DRY_RUN_NO_NETWORK",
+      "status": "PASS"
+    }
+  ]
+}

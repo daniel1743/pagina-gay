@@ -1,0 +1,103 @@
+{
+  "deliverable": "PUBLIC_USERS_DEPENDENCY_GRAPH",
+  "task": "CHACTIVO_V2_R2_PUBLIC_USERS_LEGACY_CONTAINMENT_PREFLIGHT",
+  "captured_at_utc": "2026-10-22T22:59:19.409476+00:00",
+  "source": "pg_depend + pg_constraint + pg_proc + pg_rewrite + pg_publication_tables, production read-only",
+  "method_note": "Unqualified references were searched too (prosrc and view definitions matched on the word 'users', not only 'public.users'), so an unqualified dependency cannot hide behind the qualification.",
+
+  "nodes": {
+    "public.users": { "kind": "table", "oid": 17485, "rows": 0, "role": "legacy identity mirror, unused" },
+    "public.messages": { "kind": "table", "rows": 0, "columns_touching_users": ["user_id (nullable uuid)"] },
+    "public.notifications": { "kind": "table", "rows": 0, "columns_touching_users": ["user_id (uuid, not null)"] },
+    "auth.users": { "kind": "table", "rows": 4, "role": "canonical Supabase identity" },
+    "public.profiles": { "kind": "table", "rows": 4, "role": "canonical V2 identity surface" },
+    "public.handle_new_user_profile()": { "kind": "function", "security_definer": true, "owner": "postgres", "touches_public_users": false },
+    "public.profiles_id_fkey": { "kind": "constraint", "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE" }
+  },
+
+  "edges": [
+    {
+      "from": "public.messages",
+      "via": "messages_user_id_fkey (oid 17524)",
+      "to": "public.users",
+      "on_delete": "SET NULL",
+      "on_update": "NO ACTION",
+      "data_volume": 0,
+      "writer": "none in application code (client writes author_id, not user_id)",
+      "breaks_if_contained": false,
+      "why": "Containment does not alter or drop the FK. Nullable column; no row uses it."
+    },
+    {
+      "from": "public.notifications",
+      "via": "notifications_user_id_fkey (oid 17540)",
+      "to": "public.users",
+      "on_delete": "CASCADE",
+      "on_update": "NO ACTION",
+      "data_volume": 0,
+      "writer": "no active producer; R2_1 revoked client INSERT (only postgres/service_role may insert)",
+      "breaks_if_contained": false,
+      "why": "Containment does not alter or drop the FK, and does not touch notifications at all."
+    },
+    {
+      "from": "auth.users",
+      "via": "on_auth_user_created_profile trigger",
+      "to": "public.profiles",
+      "via_function": "public.handle_new_user_profile() SECURITY DEFINER",
+      "data_volume": "4 auth users -> 4 profiles",
+      "touches_public_users": false
+    },
+    {
+      "from": "public.profiles",
+      "via": "profiles_id_fkey",
+      "to": "auth.users",
+      "on_delete": "CASCADE",
+      "data_volume": 4
+    }
+  ],
+
+  "explicitly_rechecked": {
+    "notifications.user_id": "present, FK to public.users, 0 rows, no INSERT path for clients after R2_1",
+    "messages.user_id": "present, nullable, FK to public.users, 0 rows, not written by application code"
+  },
+
+  "pg_depend_objects_referencing_users": [
+    "constraint messages_user_id_fkey on table messages",
+    "constraint notifications_user_id_fkey on table notifications",
+    "constraint users_email_key on table users",
+    "constraint users_pkey on table users",
+    "default value for column created_at of table users",
+    "default value for column id of table users",
+    "default value for column is_premium of table users",
+    "default value for column role of table users",
+    "default value for column updated_at of table users",
+    "default value for column verified of table users",
+    "index idx_users_email",
+    "policy Anyone can create user on table users",
+    "policy Users can read all profiles on table users",
+    "policy Users can update own profile on table users",
+    "toast table pg_toast.pg_toast_17485",
+    "type users"
+  ],
+
+  "views_referencing_users": [],
+  "materialized_views_referencing_users": [],
+  "functions_referencing_users": [],
+  "policies_referencing_users_anywhere": [],
+  "realtime_publication_membership": [],
+  "trigger_hits_on_word_users": [
+    {
+      "table": "auth.users",
+      "trigger": "on_auth_user_created_profile",
+      "note": "a trigger on auth.users, not on public.users; it creates profiles and never touches public.users"
+    }
+  ],
+
+  "conclusion": {
+    "external_structural_dependents": 2,
+    "external_data_dependents": 0,
+    "consumers_outside_the_database": 0,
+    "exclusive_dependency_on_public_users_state": false,
+    "safe_to_contain_at_the_privilege_layer": true,
+    "why": "The only inbound references are two foreign keys owned by tables that are themselves empty. No view, function, trigger, policy, publication or data row depends on public.users. Revoking client privileges and dropping its policies changes no structure and no data."
+  }
+}

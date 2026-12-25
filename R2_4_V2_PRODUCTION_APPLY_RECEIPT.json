@@ -1,0 +1,29 @@
+{
+  "status": "STOP_CANDIDATE_GUARD_FAILURE_NO_COMMIT",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T15:36:11.912243+00:00",
+  "catalog_sha256_before": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "catalog_sha256_after": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "production_mutations": 0,
+  "candidate": {
+    "filename": "R2_4_COMBINED_RPC_DML_EXECUTABLE_V2.sql",
+    "bytes": 11942,
+    "sha256": "598f386bd68b7bcce396bb821853a722e7044210f4baf89ba7f962d9d2336537",
+    "authorized_sha256": "598f386bd68b7bcce396bb821853a722e7044210f4baf89ba7f962d9d2336537"
+  },
+  "failure": {
+    "sqlstate": null,
+    "message": "R2_4_COMBINED_SEND_REQUEST_DRIFT",
+    "expected_md5": "fe6118766be17a39e064f728d140366c",
+    "observed_pg_get_functiondef_md5": "2f38cca3d325652846ab94a4aee513ed",
+    "phase": "prestate guard before any mutation"
+  },
+  "apply_attempt_count": 1,
+  "retry_count": 0,
+  "rollback_executed": false,
+  "tls": {
+    "verify_full": true,
+    "host": "aws-0-us-east-2.pooler.supabase.com",
+    "ca_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  }
+}

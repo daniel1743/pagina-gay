@@ -1,0 +1,41 @@
+{
+ "base": "http://127.0.0.1:4390",
+ "root": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/v2-integration/approved",
+ "rows": [
+  {
+   "file": "src/review/ReviewRoomThread.tsx",
+   "http": 200,
+   "servedSrcSha": "5dd014a6a8b64ce6b0de128eb0349d0e79d1513ec2acfde9ba01edf86290250f",
+   "diskSha": "5dd014a6a8b64ce6b0de128eb0349d0e79d1513ec2acfde9ba01edf86290250f",
+   "equal": true
+  },
+  {
+   "file": "src/review/stickers.tsx",
+   "http": 200,
+   "servedSrcSha": "021fe22519cb6b901500e7bc353c9bb7dde64f8bbf29c4562bec625fe6607086",
+   "diskSha": "021fe22519cb6b901500e7bc353c9bb7dde64f8bbf29c4562bec625fe6607086",
+   "equal": true
+  },
+  {
+   "file": "src/components/v2/ChatParts.tsx",
+   "http": 200,
+   "servedSrcSha": "f83b80fc2e6df7bd1e6d28f34dd5e968260e1bdfb038074bca54e8944368c1e9",
+   "diskSha": "f83b80fc2e6df7bd1e6d28f34dd5e968260e1bdfb038074bca54e8944368c1e9",
+   "equal": true
+  },
+  {
+   "file": "src/components/v2/chat-swipe.ts",
+   "http": 200,
+   "servedSrcSha": "0231908a3363c2a41908bb3644e992c52e826ce269474a1e4e92668abf0a73f1",
+   "diskSha": "0231908a3363c2a41908bb3644e992c52e826ce269474a1e4e92668abf0a73f1",
+   "equal": true
+  },
+  {
+   "file": "src/components/v2/ui/Modal.tsx",
+   "http": 200,
+   "servedSrcSha": "ed00c3f2a1edd1d3cdc300e6581dd70514d225c3e64b924bf6115a7489a1bc5c",
+   "diskSha": "ed00c3f2a1edd1d3cdc300e6581dd70514d225c3e64b924bf6115a7489a1bc5c",
+   "equal": true
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+  "gate": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_REPAIR_VERIFIER_PREP_R1",
+  "runner": "LOCAL_VERIFIER_TESTS.mjs",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "network_calls": 0,
+  "production_contacted": false,
+  "qa_contacted": false,
+  "baseline": {
+    "final_verdict": "PRINCIPAL_CONSUMPTION_REPAIR_VERIFIER_READY",
+    "verifier_ready": true,
+    "checks": {
+      "REACTIONS_FAIL_SOFT": {
+        "status": "PASS",
+        "code": "BASE_MESSAGES_RENDER_WITHOUT_REACTIONS_TABLE"
+      },
+      "PAGINATION_AVAILABLE": {
+        "status": "PASS",
+        "code": "PAGINATION_REACHES_FULL_CORPUS"
+      },
+      "REPLY_WRITE_CONTRACT": {
+        "status": "PASS",
+        "code": "WRITE_CONTRACT_USES_REPLY_TO_ID"
+      },
+      "REPLY_READ_CONTRACT": {
+        "status": "PASS",
+        "code": "HISTORICAL_REPLIES_RENDERABLE_33_33"
+      }
+    },
+    "source_inventory": {
+      "chat_service": {
+        "rel": "src/services/supabaseChatService.js",
+        "sha256": "0453aa9f24b8985397e0a6d00256e03ff76579b9527560fa47709251f193b79b",
+        "bytes": 22576
+      },
+      "chat_facade": {
+        "rel": "src/services/chatService.js",
+        "sha256": "81aa0dbca256b118eff43c33fdec208997f05e1b430982f0a3685ef4b3a253c6",
+        "bytes": 50556
+      },
+      "chat_page": {
+        "rel": "src/pages/ChatPage.jsx",
+        "sha256": "d1fcca46382f036658da2e738e893693e5ac88244d70732e21dcacdc0cc5cd45",
+        "bytes": 334999
+      },
+      "chat_messages": {
+        "rel": "src/components/chat/ChatMessages.jsx",
+        "sha256": "21d00cc2861afe7f49700d23ee1194a4edd60c1847f2d96ea9df78a50eb8cace",
+        "bytes": 57531
+      },
+      "message_quote": {
+        "rel": "src/components/chat/MessageQuote.jsx",
+        "sha256": "e4aecccc6c556721fc64aa6ae27abb06935ba2fc241ba727f5ac5337f47fa8f2",
+        "bytes": 1438
+      },
+      "chat_input": {
+        "rel": "src/components/chat/ChatInput.jsx",
+        "sha256": "0371fbefd737d22462f0ad80b2041f81723e990383a64a5c4af0edd37e08e46e",
+        "bytes": 72342
+      }
+    },
+    "source_changed": false
+  },
+  "results": [
+    {
+      "test": "QA_REF_ACCEPTED",
+      "status": "PASS"
+    },
+    {
+      "test": "PRODUCTION_REF_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "EXTRA_A_QA_REF_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "UNKNOWN_REF_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "MALFORMED_URL_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "POST_METHOD_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "PATCH_METHOD_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "DELETE_METHOD_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "NON_REST_PATH_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "REPAIRED_CONTRACT_ALL_PASS",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_REACTION_THROW_DISCARDS_BASE_MESSAGES",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_NO_PAGINATION_RETURNS_ONLY_100",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_CURSOR_REPEAT_FAILS",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_CURSOR_SKIP_FAILS",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_WRITE_USES_REPLY_TO_FAILS",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_MAPPER_IGNORES_REPLY_TO_ID_FAILS",
+      "status": "PASS"
+    },
+    {
+      "test": "NEGATIVE_REPLY_TARGET_MISSING_FAILS",
+      "status": "PASS"
+    },
+    {
+      "test": "QA_READONLY_PLAN_IS_NETWORK_FREE",
+      "status": "PASS"
+    },
+    {
+      "test": "REAL_SOURCE_ANALYZED_READ_ONLY",
+      "status": "PASS"
+    },
+    {
+      "test": "REAL_SOURCE_HASH_STABLE",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "artifact": "R2_5_STAGE_B2A_PREAPPLY_GATE",
+  "task": "R2_5_STAGE_B2A_PRODUCTION_APPLY_V2",
+  "checked_at": "2026-10-24",
+  "where": "LOCAL_ONLY",
+  "verdict": "PREAPPLY_GATE_PASS_EXECUTION_CHANNEL_MISSING",
+  "project_identity": {
+    "required": "uvggszuvxdrdbaaedqyr",
+    "supabase_temp_project_ref": "uvggszuvxdrdbaaedqyr",
+    "capture_header_project_ref": "uvggszuvxdrdbaaedqyr",
+    "match": true
+  },
+  "artifacts": {
+    "executable": {
+      "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+      "bytes_expected": 17267,
+      "bytes_actual": 17267,
+      "sha256_expected": "4300051bb365d9a5815251f508416527a73b1842cce2949bb4322f5e3a8c6a5f",
+      "sha256_actual": "4300051bb365d9a5815251f508416527a73b1842cce2949bb4322f5e3a8c6a5f",
+      "match": true
+    },
+    "rollback": {
+      "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+      "bytes_actual": 4503,
+      "sha256_actual": "bcc14fcbaf708b813427642f131c980ec77bfc8a2f615a225cffc26459608f70",
+      "match": true,
+      "execution_authorized": false
+    },
+    "guard_manifest": {
+      "file": "R2_5_STAGE_B2A_BACKEND_GUARD_MANIFEST_V2.json",
+      "bytes_actual": 8463,
+      "sha256_expected": "5cd4a31780832435fba7fa5eff4c065762697a87d71aadd7848da34b0fe60c8a",
+      "sha256_actual": "5cd4a31780832435fba7fa5eff4c065762697a87d71aadd7848da34b0fe60c8a",
+      "match": true
+    },
+    "freeze": {
+      "file": "R2_5_STAGE_B2A_FREEZE_V2.json",
+      "bytes_actual": 3447,
+      "sha256_expected": "83f33a152b7032c59dc4435292c4deb296a7d7f590e515914bf4e0de930e18de",
+      "sha256_actual": "83f33a152b7032c59dc4435292c4deb296a7d7f590e515914bf4e0de930e18de",
+      "match": true
+    },
+    "freeze_aggregate": {
+      "expected": "ec7acb003be0be7d007115df71254e378d3092472210a0642d89ae4ffc626df5",
+      "recomputed": "ec7acb003be0be7d007115df71254e378d3092472210a0642d89ae4ffc626df5",
+      "files": 14,
+      "match": true
+    }
+  },
+  "executable_internal_expectations": {
+    "stage_a_profile_read": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72",
+    "stage_a_presence_read": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6",
+    "r24_respond": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "r24_message": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "r24_send_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "b01_definition": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+    "r22_helper_definition": "ada4886b2058be12e5cadf6a33377874a9380eeef050d7d38c043beaf7fb3422",
+    "all_match_certified": true,
+    "production_binding": {
+      "database": "postgres",
+      "server_version_num": "170006",
+      "relation_oids": { "profiles": 17608, "room_presence": 18284, "blocks": 18316, "messages": 17508 }
+    }
+  },
+  "surface_absence": {
+    "source": "certified fresh capture 2026-10-24T17:58:25Z (owner manual SQL editor, read only)",
+    "r25_safe_profile_list_count": 0,
+    "r25_safe_top_participants_count": 0,
+    "note": "Absence is certified as of the capture. The executable re-verifies it inside the apply transaction (R2_5_STAGE_B2A_SURFACE_COLLISION)."
+  },
+  "local_rehearsal_equivalence": {
+    "prestate": "7/7 certified fingerprints reproduced on a from-scratch PostgreSQL 17.11 cluster",
+    "apply": "COMMIT with every pre and post guard passing",
+    "poststate": {
+      "r25_safe_profile_list": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "r25_safe_top_participants": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96"
+    },
+    "rollback": "both surfaces absent, Stage A and raw policy intact",
+    "reapply": "identical poststate fingerprints"
+  },
+  "execution_channel": {
+    "production_db_url": "unset",
+    "production_db_password": "unset",
+    "supabase_access_token": "unset",
+    "cli_auth_token": "absent",
+    "service_role_key_present_in_env_local": true,
+    "service_role_can_execute_ddl_via_postgrest": false,
+    "agent_can_execute_production_sql": false,
+    "reason": "No authorized production execution credential exists in this environment; the standing credential rule forbids searching for or extracting one.",
+    "precedent": "CH01_A5_2_STEP2_APPLY_EXECUTION_BLOCKED.md — same block, owner-run channel chosen"
+  },
+  "conclusion": "Every local precondition required by the packet passes. The apply itself cannot be started from this environment; it must be executed by the owner (Supabase SQL editor or psql with the owner's own ephemeral credential)."
+}

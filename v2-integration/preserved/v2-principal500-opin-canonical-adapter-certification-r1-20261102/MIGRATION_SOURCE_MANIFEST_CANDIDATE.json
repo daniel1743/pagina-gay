@@ -1,0 +1,151 @@
+{
+  "manifest": "MIGRATION_SOURCE_MANIFEST_CANDIDATE",
+  "gate": "V2_PRINCIPAL500_OPIN_CANONICAL_ADAPTER_CERTIFICATION_R1",
+  "generated_at": "2026-11-02T22:55:02Z",
+  "canonical_manifest_overwritten": false,
+  "canonical_exports_frozen": true,
+  "canonical_exports_changed": false,
+  "sources": [
+    {
+      "dataset": "principal",
+      "role": "chat",
+      "path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\chactivo_legacy_exports_R1\\principal500_export.json",
+      "bytes": 321721,
+      "sha256": "4e00e755b61e81ddef07037e719553f7586cff4edc9674e3d0478c6c52771853",
+      "rows": 500,
+      "selection": "last 500 messages of rooms/principal (frozen)",
+      "reextracted": false
+    },
+    {
+      "dataset": "opin_posts",
+      "role": "opin",
+      "path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\chactivo_legacy_exports_R1\\opin_historical_export_sanitized.json",
+      "bytes": 462535,
+      "sha256": "2c3de2a80fcf74582852b1e5a8620c224440d72d9d51466131c72cf50270019a",
+      "rows": 256,
+      "reextracted": false
+    },
+    {
+      "dataset": "opin_comments",
+      "role": "opin",
+      "path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\chactivo_legacy_exports_R1\\opin_historical_export_sanitized.json",
+      "bytes": 462535,
+      "sha256": "2c3de2a80fcf74582852b1e5a8620c224440d72d9d51466131c72cf50270019a",
+      "rows": 427,
+      "reextracted": false
+    }
+  ],
+  "totals": {
+    "source_rows": 1183,
+    "chat_messages": 500,
+    "opin_posts": 256,
+    "opin_comments": 427
+  },
+  "adapter": {
+    "version": "CANONICAL_TO_RUNNER_ADAPTER_R1",
+    "path": "v2-integration/preserved/v2-principal500-opin-canonical-adapter-certification-r1-20261102/CANONICAL_TO_RUNNER_ADAPTER.mjs",
+    "immutable_copy": "CANONICAL_TO_RUNNER_ADAPTER_CANDIDATE_R1.mjs",
+    "bytes": 13484,
+    "sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "tests": {
+      "path": "ADAPTER_TESTS.mjs",
+      "bytes": 21032,
+      "sha256": "204859f65ba2560f2b94814bc42a07dbf0746b99d4daee6a8c6eda53a741466d",
+      "tests": 26,
+      "passed": 26,
+      "failed": 0
+    }
+  },
+  "runner": {
+    "version": "V2_CHAT_OPIN_LEGACY_CONTENT_MIGRATION_RUNNER_R2",
+    "path": "scripts/v2-chat-opin-migration-runner.mjs",
+    "bytes": 30280,
+    "sha256": "c9fc8a3ec102fb0461a2f122c12e695ed7eac18ad5c350f158e856a212729ac2",
+    "modified": false
+  },
+  "adapted_outputs": [
+    {
+      "role": "chat",
+      "path": "chactivo_legacy_exports_R1/adapter_certification_r1/final/runner-input.chat.principal500.json",
+      "bytes": 302256,
+      "sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368"
+    },
+    {
+      "role": "opin",
+      "path": "chactivo_legacy_exports_R1/adapter_certification_r1/final/runner-input.opin.sanitized.json",
+      "bytes": 375839,
+      "sha256": "0ceb234bbc80ad28b0ca338c2fb676f834740ac51f053b2e2b709ee898ccbfc0"
+    }
+  ],
+  "plans": [
+    {
+      "run": 1,
+      "path": "chactivo_legacy_exports_R1/adapter_certification_r1/run1/migration-plan.json",
+      "bytes": 1441929,
+      "sha256": "c29018b515e94fd7decd10d5ac98c725aa39275ff6f17537377fd6a8af069a4e",
+      "insert": 1182,
+      "update": 0,
+      "quarantine": 1,
+      "duplicates": 0
+    },
+    {
+      "run": 2,
+      "path": "chactivo_legacy_exports_R1/adapter_certification_r1/run2/migration-plan.json",
+      "bytes": 1441932,
+      "sha256": "b06ea1c679b9368d87b370d5d3dd02e895af28a7b3de674c4b98d5d5f1744041",
+      "insert": 0,
+      "update": 1182,
+      "quarantine": 1,
+      "duplicates": 0
+    }
+  ],
+  "counts": {
+    "importable_rows": 1182,
+    "quarantined_rows": 1,
+    "duplicates_run1": 0,
+    "new_inserts_run2": 0,
+    "duplicates_run2": 0
+  },
+  "quarantine": [
+    {
+      "dataset": "opin_post",
+      "legacy_id_sha256_16": "f66b8720e796b243",
+      "idempotency_key_sha256_16": "9cba87dc353abafa",
+      "reason": "UNSUPPORTED_STATUS",
+      "runner_error": "INVALID_STATUS",
+      "content_printed": false
+    }
+  ],
+  "identity": {
+    "author_map_supplied": false,
+    "authoritative_mapping_available": false,
+    "legacy_unowned_rows": 1183,
+    "mapped_registered_rows": 0,
+    "fake_accounts_created": 0,
+    "fabricated_uuids": 0,
+    "historical_author_snapshot": true,
+    "profile_clickable_when_unmapped": false
+  },
+  "pii": {
+    "contact_value_emitted": false,
+    "contact_value_non_null_in_source": 0,
+    "redaction_markers_preserved": 28,
+    "pii_findings_runner": 0,
+    "pii_restored": false
+  },
+  "safety": {
+    "network": false,
+    "firebase_reads_executed": false,
+    "sql_changed": false,
+    "qa_changed": false,
+    "production_changed": false,
+    "deploy": false,
+    "execute_run": false
+  },
+  "import": {
+    "qa_import": false,
+    "production_import": false,
+    "qa_project_allowed": "lbabocnkvdxjuddbaarn",
+    "production_project_forbidden": "uvggszuvxdrdbaaedqyr"
+  }
+}

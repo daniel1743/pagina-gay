@@ -1,0 +1,65 @@
+{
+  "gate": "V2_NORMS_RECORDABLE_QA_CLOSURE_R1",
+  "status": "BLOCKED_OWNER_DECISION",
+  "qaProjectRef": "lbabocnkvdxjuddbaarn",
+  "productionRef": "uvggszuvxdrdbaaedqyr",
+  "productionTouched": false,
+  "sqlApplied": false,
+  "contractChanged": false,
+  "deploy": false,
+  "push": false,
+  "normsRecordable": "NO",
+  "onboardingCanComplete": "NO",
+  "ownerDecisionRequired": "NORMS_VERSION_APPROVAL",
+  "inventedVersion": false,
+  "policyEquatedToNorms": false,
+  "observedSubstrate": {
+    "platformSettings": {
+      "age_rule": "18_PLUS_V1",
+      "community_policy": "2026-10-28",
+      "photo_rules": "2026-10-28",
+      "norms": null
+    },
+    "normsReceiptTable": null,
+    "acceptNormsRpc": null,
+    "onboardingRpcPresent": [
+      "onboarding_accept_policy_age",
+      "onboarding_complete",
+      "onboarding_get_state",
+      "onboarding_requirement_state"
+    ],
+    "requirementKeys": [
+      "auth_confirmation",
+      "age",
+      "policy",
+      "photo"
+    ],
+    "stageOrder": [
+      "auth_confirmation",
+      "age_policy",
+      "photo",
+      "processing",
+      "complete",
+      "blocked"
+    ]
+  },
+  "targetSequence": [
+    "AGE/POLICY",
+    "NORMS_ACCEPTED_WITH_RECEIPT",
+    "PHOTO",
+    "ONBOARDING_COMPLETE",
+    "ELIGIBLE"
+  ],
+  "artifacts": {
+    "onePaste": "QA_NORMS_RECORDABLE_ONEPASTE.sql",
+    "rollback": "QA_NORMS_ROLLBACK.sql",
+    "verifier": "VERIFIER_READ_ONLY.sql",
+    "contractCandidate": "CONTRACT_CANDIDATE.md",
+    "currentState": "CURRENT_STATE.json"
+  },
+  "expectedEffectWhenApplied": "Todos los usuarios existentes quedan inelegibles hasta aceptar la versión vigente de Normas.",
+  "normsFrontStatus": "BLOCKED_OWNER_DECISION",
+  "normsBlockedBy": "OWNER_DECISION_REQUIRED = NORMS_VERSION_APPROVAL",
+  "normsResumeWhen": "owner entrega la versión legal aprobada/publicada de Normas",
+  "normsNextExactAction": "owner reemplaza <<NORMS_VERSION>> en QA_NORMS_RECORDABLE_ONEPASTE.sql, lo ejecuta una vez en lbabocnkvdxjuddbaarn y corre VERIFIER_READ_ONLY.sql"
+}

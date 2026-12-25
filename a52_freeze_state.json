@@ -1,0 +1,13 @@
+{
+  "activatedAt": "2026-10-20T15:59:19.613Z",
+  "state": {
+    "writes_denied": true,
+    "profile_writes_denied": true,
+    "profile_guard": true,
+    "schema_usage_denied": true,
+    "reads_allowed": true,
+    "rpc_denied": true
+  },
+  "enforced": true,
+  "profileBlocked": true
+}

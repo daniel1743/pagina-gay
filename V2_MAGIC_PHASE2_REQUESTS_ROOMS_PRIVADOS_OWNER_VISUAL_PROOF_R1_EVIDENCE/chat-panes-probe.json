@@ -1,0 +1,5337 @@
+{
+ "capturedAt": "2026-10-30T17:48:50.120Z",
+ "rows": [
+  {
+   "side": "MAGIC",
+   "surface": "REQUESTS",
+   "viewport": "390x844",
+   "path": "/chat/solicitudes",
+   "badges": [
+    {
+     "text": "Vence en 7 días",
+     "box": {
+      "x": 27,
+      "y": 308,
+      "w": 125,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    },
+    {
+     "text": "Vence en 2 días",
+     "box": {
+      "x": 27,
+      "y": 518,
+      "w": 126,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(255, 243, 219)",
+      "radius": 6,
+      "color": "rgb(196, 110, 0)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(196, 110, 0)"
+     }
+    },
+    {
+     "text": "Expirada",
+     "box": {
+      "x": 27,
+      "y": 722,
+      "w": 336,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": 0,
+      "color": "rgb(17, 22, 35)",
+      "pad": "0 0 0 0"
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Expirada",
+     "box": {
+      "x": 27,
+      "y": 722,
+      "w": 67,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "tabs": {
+    "tag": "DIV",
+    "role": "tablist",
+    "ariaLabel": "Secciones del chat",
+    "box": {
+     "x": 0,
+     "y": 56,
+     "w": 390,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 8,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": null,
+      "underline": null
+     },
+     {
+      "text": "Privados2",
+      "box": {
+       "x": 133,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 257,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": {
+       "box": {
+        "x": 273,
+        "y": 97,
+        "w": 93,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 9999
+      }
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 45
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 733
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 733
+      },
+      "cls": "md:flex md:h-[calc(100dvh-64px)]",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 809
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 865
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 0,
+   "rooms": [],
+   "ulBox": null,
+   "ulPad": null,
+   "gapBetweenRows": null,
+   "docH": 865,
+   "overflow": false
+  },
+  {
+   "side": "MAGIC",
+   "surface": "ROOMS",
+   "viewport": "390x844",
+   "path": "/chat/salas",
+   "badges": [],
+   "tabs": {
+    "tag": "DIV",
+    "role": "tablist",
+    "ariaLabel": "Secciones del chat",
+    "box": {
+     "x": 0,
+     "y": 68,
+     "w": 390,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 8,
+       "y": 68,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 24,
+        "y": 109,
+        "w": 93,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 9999
+      }
+     },
+     {
+      "text": "Privados2",
+      "box": {
+       "x": 133,
+       "y": 68,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 257,
+       "y": 68,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 68,
+       "w": 390,
+       "h": 45
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 68,
+       "w": 390,
+       "h": 679
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 68,
+       "w": 390,
+       "h": 679
+      },
+      "cls": "md:flex md:h-[calc(100dvh-64px)]",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 788
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 8,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 119,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 119,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 135,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 131,
+        "w": 263,
+        "h": 23
+       }
+      },
+      {
+       "text": "18:24",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 343,
+        "y": 135,
+        "w": 31,
+        "h": 18
+       }
+      },
+      {
+       "text": "Andrés:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(22, 150, 74)"
+       },
+       "box": {
+        "x": 72,
+        "y": 156,
+        "w": 54,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 50,
+       "y": 169,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 196,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 196,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 212,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 208,
+        "w": 266,
+        "h": 23
+       }
+      },
+      {
+       "text": "13:10",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 346,
+        "y": 212,
+        "w": 28,
+        "h": 18
+       }
+      },
+      {
+       "text": "Felipe:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 72,
+        "y": 233,
+        "w": 46,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 50,
+       "y": 246,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 272,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 272,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 288,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 284,
+        "w": 263,
+        "h": 23
+       }
+      },
+      {
+       "text": "12:00",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 343,
+        "y": 288,
+        "w": 31,
+        "h": 18
+       }
+      },
+      {
+       "text": "Matías:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 72,
+        "y": 309,
+        "w": 51,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 50,
+       "y": 322,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 119,
+    "w": 390,
+    "h": 612
+   },
+   "ulPad": "0px",
+   "gapBetweenRows": 0,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "MAGIC",
+   "surface": "ROOMS_SEL",
+   "viewport": "390x844",
+   "path": "/chat/salas/principal",
+   "badges": [],
+   "tabs": {
+    "tag": "DIV",
+    "role": "tablist",
+    "ariaLabel": "Secciones del chat",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": null
+     },
+     {
+      "text": "Privados2",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "cls": "w-full flex-col bg-surface md:w-[340px] md:shrink-",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 0
+      },
+      "cls": "md:flex md:h-[calc(100dvh-64px)]",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "min-w-0 flex-1",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 8,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgb(231, 239, 254)",
+      "current": "page"
+     },
+     "mark": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "18:24",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "Andrés:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(22, 150, 74)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "13:10",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "Felipe:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "12:00",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "Matías:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "ulPad": "0px",
+   "gapBetweenRows": 0,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "MAGIC",
+   "surface": "REQUESTS",
+   "viewport": "1440x900",
+   "path": "/chat/solicitudes",
+   "badges": [
+    {
+     "text": "Vence en 7 días",
+     "box": {
+      "x": 27,
+      "y": 379,
+      "w": 125,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    },
+    {
+     "text": "Vence en 2 días",
+     "box": {
+      "x": 27,
+      "y": 589,
+      "w": 126,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(255, 243, 219)",
+      "radius": 6,
+      "color": "rgb(196, 110, 0)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(196, 110, 0)"
+     }
+    },
+    {
+     "text": "Expirada",
+     "box": {
+      "x": 27,
+      "y": 793,
+      "w": 325,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": 0,
+      "color": "rgb(17, 22, 35)",
+      "pad": "0 0 0 0"
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Expirada",
+     "box": {
+      "x": 27,
+      "y": 793,
+      "w": 67,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "tabs": {
+    "tag": "DIV",
+    "role": "tablist",
+    "ariaLabel": "Secciones del chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": null,
+      "underline": null
+     },
+     {
+      "text": "Privados2",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": {
+       "box": {
+        "x": 265,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 9999
+      }
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "md:flex md:h-[calc(100dvh-64px)]",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 0,
+   "rooms": [],
+   "ulBox": null,
+   "ulPad": null,
+   "gapBetweenRows": null,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "MAGIC",
+   "surface": "ROOMS",
+   "viewport": "1440x900",
+   "path": "/chat/salas",
+   "badges": [],
+   "tabs": {
+    "tag": "DIV",
+    "role": "tablist",
+    "ariaLabel": "Secciones del chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 28,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 9999
+      }
+     },
+     {
+      "text": "Privados2",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "md:flex md:h-[calc(100dvh-64px)]",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 8,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 178,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 178,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 188,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 188,
+        "w": 244,
+        "h": 23
+       }
+      },
+      {
+       "text": "18:24",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 328,
+        "y": 192,
+        "w": 31,
+        "h": 18
+       }
+      },
+      {
+       "text": "Andrés:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(22, 150, 74)"
+       },
+       "box": {
+        "x": 76,
+        "y": 214,
+        "w": 54,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 54,
+       "y": 222,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 242,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 242,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 252,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 252,
+        "w": 247,
+        "h": 23
+       }
+      },
+      {
+       "text": "13:10",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 331,
+        "y": 256,
+        "w": 28,
+        "h": 18
+       }
+      },
+      {
+       "text": "Felipe:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 76,
+        "y": 278,
+        "w": 46,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 54,
+       "y": 286,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 306,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 306,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 316,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 316,
+        "w": 244,
+        "h": 23
+       }
+      },
+      {
+       "text": "12:00",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 328,
+        "y": 320,
+        "w": 31,
+        "h": 18
+       }
+      },
+      {
+       "text": "Matías:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 76,
+        "y": 342,
+        "w": 51,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 54,
+       "y": 350,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 178,
+    "w": 379,
+    "h": 512
+   },
+   "ulPad": "0px",
+   "gapBetweenRows": 0,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "MAGIC",
+   "surface": "ROOMS_SEL",
+   "viewport": "1440x900",
+   "path": "/chat/salas/principal",
+   "badges": [],
+   "tabs": {
+    "tag": "DIV",
+    "role": "tablist",
+    "ariaLabel": "Secciones del chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 28,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 9999
+      }
+     },
+     {
+      "text": "Privados2",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(124, 132, 150)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(255, 45, 149)",
+        "radius": 9999,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 16.5,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "w-full flex-col bg-surface md:w-[340px] md:shrink-",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "md:flex md:h-[calc(100dvh-64px)]",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(229, 231, 235)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 8,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 178,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 178,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgb(231, 239, 254)",
+      "current": "page"
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 188,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 188,
+        "w": 244,
+        "h": 23
+       }
+      },
+      {
+       "text": "18:24",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 328,
+        "y": 192,
+        "w": 31,
+        "h": 18
+       }
+      },
+      {
+       "text": "Andrés:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(22, 150, 74)"
+       },
+       "box": {
+        "x": 76,
+        "y": 214,
+        "w": 54,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 54,
+       "y": 222,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 242,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 242,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 252,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 252,
+        "w": 247,
+        "h": 23
+       }
+      },
+      {
+       "text": "13:10",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 331,
+        "y": 256,
+        "w": 28,
+        "h": 18
+       }
+      },
+      {
+       "text": "Felipe:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 76,
+        "y": 278,
+        "w": 46,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 54,
+       "y": 286,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 306,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 306,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 316,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 316,
+        "w": 244,
+        "h": 23
+       }
+      },
+      {
+       "text": "12:00",
+       "font": {
+        "size": 12,
+        "weight": "400",
+        "lh": 18,
+        "color": "rgb(124, 132, 150)"
+       },
+       "box": {
+        "x": 328,
+        "y": 320,
+        "w": 31,
+        "h": 18
+       }
+      },
+      {
+       "text": "Matías:",
+       "font": {
+        "size": 13.5,
+        "weight": "500",
+        "lh": 20.3,
+        "color": "rgb(196, 110, 0)"
+       },
+       "box": {
+        "x": 76,
+        "y": 342,
+        "w": 51,
+        "h": 16
+       }
+      }
+     ],
+     "presenceDot": {
+      "box": {
+       "x": 54,
+       "y": 350,
+       "w": 12,
+       "h": 12
+      },
+      "bg": "rgb(22, 150, 74)",
+      "ring": "rgb(255, 255, 255) 0px 0px 0px"
+     }
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 178,
+    "w": 379,
+    "h": 512
+   },
+   "ulPad": "0px",
+   "gapBetweenRows": 0,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "REQUESTS",
+   "viewport": "390x844",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsolicitudes&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "badges": [
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 287,
+      "y": 184,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": 0,
+      "color": "rgb(17, 22, 35)",
+      "pad": "0 0 0 0"
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 287,
+      "y": 184,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    },
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 287,
+      "y": 309,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": 0,
+      "color": "rgb(17, 22, 35)",
+      "pad": "0 0 0 0"
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 287,
+      "y": 309,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 56,
+     "w": 390,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 8,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": null,
+      "underline": null
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 133,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 257,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": {
+       "box": {
+        "x": 273,
+        "y": 97,
+        "w": 93,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 45
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 380
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 380
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 788
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 0,
+   "rooms": [],
+   "ulBox": null,
+   "ulPad": null,
+   "gapBetweenRows": null,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS",
+   "viewport": "390x844",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "badges": [],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 56,
+     "w": 390,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 8,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 24,
+        "y": 97,
+        "w": 93,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 133,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 257,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 45
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 377
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 377
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 788
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 4,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 111,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 111,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 127,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 123,
+        "w": 302,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 72,
+        "y": 146,
+        "w": 302,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 188,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 188,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 204,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 200,
+        "w": 302,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 72,
+        "y": 223,
+        "w": 302,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 264,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 264,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 280,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 276,
+        "w": 302,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 72,
+        "y": 299,
+        "w": 302,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 101,
+    "w": 390,
+    "h": 316
+   },
+   "ulPad": "10px 0px 0px",
+   "gapBetweenRows": 0,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS_FULL",
+   "viewport": "390x844",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas&theme=light&plan=free&res=normal&photo=blurred&notif=granted&audit=full",
+   "badges": [],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 56,
+     "w": 390,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 8,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 24,
+        "y": 97,
+        "w": 93,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 133,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 257,
+       "y": 56,
+       "w": 125,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 45
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 683
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 683
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 56,
+       "w": 390,
+       "h": 788
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 8,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 111,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 111,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 127,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 123,
+        "w": 302,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 72,
+        "y": 146,
+        "w": 302,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 188,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 188,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 204,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 200,
+        "w": 302,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 72,
+        "y": 223,
+        "w": 302,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 264,
+       "w": 390,
+       "h": 77
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 264,
+       "w": 390,
+       "h": 77
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 16,
+       "y": 280,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 72,
+        "y": 276,
+        "w": 302,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 72,
+        "y": 299,
+        "w": 302,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 101,
+    "w": 390,
+    "h": 622
+   },
+   "ulPad": "10px 0px 0px",
+   "gapBetweenRows": 0,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS_SEL",
+   "viewport": "390x844",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas%2Fr0&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "badges": [],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 8 0 8"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": null
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "cls": "w-full flex-col bg-surface md:w-[340px] md:shrink-",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 0
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "min-w-0 flex-1",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 390,
+       "h": 844
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 4,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgb(231, 239, 254)",
+      "current": "page"
+     },
+     "mark": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      }
+     },
+     "a": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "pad": "10px 16px",
+      "radius": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+       }
+      }
+     ],
+     "presenceDot": null
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "ulPad": "10px 0px 0px",
+   "gapBetweenRows": 0,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "REQUESTS",
+   "viewport": "1440x900",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsolicitudes&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "badges": [
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 280,
+      "y": 255,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": 0,
+      "color": "rgb(17, 22, 35)",
+      "pad": "0 0 0 0"
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 280,
+      "y": 255,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    },
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 280,
+      "y": 380,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": 0,
+      "color": "rgb(17, 22, 35)",
+      "pad": "0 0 0 0"
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Pendiente",
+     "box": {
+      "x": 280,
+      "y": 380,
+      "w": 74,
+      "h": 24
+     },
+     "surf": {
+      "bg": "rgb(239, 241, 246)",
+      "radius": 6,
+      "color": "rgb(80, 89, 108)",
+      "pad": "0 8 0 8"
+     },
+     "font": {
+      "size": 12,
+      "weight": "600",
+      "lh": 16,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": null,
+      "underline": null
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": {
+       "box": {
+        "x": 265,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 0,
+   "rooms": [],
+   "ulBox": null,
+   "ulPad": null,
+   "gapBetweenRows": null,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS",
+   "viewport": "1440x900",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "badges": [],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 28,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 4,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 178,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 178,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 188,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 188,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 212,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 242,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 242,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 252,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 252,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 276,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 306,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 306,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 316,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 316,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 340,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 172,
+    "w": 379,
+    "h": 262
+   },
+   "ulPad": "6px 0px 0px",
+   "gapBetweenRows": 0,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS_FULL",
+   "viewport": "1440x900",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas&theme=light&plan=free&res=normal&photo=blurred&notif=granted&audit=full",
+   "badges": [],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 28,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "flex w-full flex-col bg-surface md:w-[340px] md:sh",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1 pb-[calc(76px+env(safe-area-inset-b",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 8,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 178,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 178,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 188,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 188,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 212,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 242,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 242,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 252,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 252,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 276,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 306,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 306,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 316,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 316,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 340,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 172,
+    "w": 379,
+    "h": 518
+   },
+   "ulPad": "6px 0px 0px",
+   "gapBetweenRows": 0,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "V2",
+   "surface": "ROOMS_SEL",
+   "viewport": "1440x900",
+   "path": "/__review?embed=1&path=%2Fchat%2Fsalas%2Fr0&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+   "badges": [],
+   "tabs": {
+    "tag": "NAV",
+    "role": null,
+    "ariaLabel": "Secciones de chat",
+    "box": {
+     "x": 0,
+     "y": 127,
+     "w": 379,
+     "h": 45
+    },
+    "surf": {
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": 0,
+     "color": "rgb(17, 22, 35)",
+     "pad": "0 12 0 12"
+    },
+    "items": [
+     {
+      "text": "Salas",
+      "box": {
+       "x": 12,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(17, 22, 35)"
+      },
+      "badge": null,
+      "underline": {
+       "box": {
+        "x": 28,
+        "y": 168,
+        "w": 86,
+        "h": 3
+       },
+       "bg": "rgb(23, 98, 240)",
+       "radius": 33554400
+      }
+     },
+     {
+      "text": "Privados1",
+      "box": {
+       "x": 130,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "1",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     },
+     {
+      "text": "Solicitudes2",
+      "box": {
+       "x": 249,
+       "y": 127,
+       "w": 118,
+       "h": 44
+      },
+      "font": {
+       "size": 14.5,
+       "weight": "600",
+       "lh": 21.8,
+       "color": "rgb(80, 89, 108)"
+      },
+      "badge": {
+       "text": "2",
+       "surf": {
+        "bg": "rgb(224, 22, 124)",
+        "radius": 33554400,
+        "color": "rgb(255, 255, 255)",
+        "pad": "0 4 0 4"
+       },
+       "font": {
+        "size": 11,
+        "weight": "700",
+        "lh": 18,
+        "color": "rgb(255, 255, 255)"
+       }
+      },
+      "underline": null
+     }
+    ],
+    "ancestors": [
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 379,
+       "h": 108
+      },
+      "cls": "sticky top-14 z-[5] bg-surface md:static",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "ASIDE",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 380,
+       "h": 836
+      },
+      "cls": "w-full flex-col bg-surface md:w-[340px] md:shrink-",
+      "borderRight": "1px rgb(226, 229, 237)",
+      "bg": "rgb(255, 255, 255)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "w-full md:flex md:h-[calc(100dvh-4rem)]",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "MAIN",
+      "box": {
+       "x": 0,
+       "y": 64,
+       "w": 1440,
+       "h": 836
+      },
+      "cls": "min-w-0 flex-1",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "tag": "DIV",
+      "box": {
+       "x": 0,
+       "y": 0,
+       "w": 1440,
+       "h": 900
+      },
+      "cls": "flex min-h-screen w-full flex-col bg-canvas",
+      "borderRight": "0px rgb(226, 229, 237)",
+      "bg": "rgb(246, 247, 251)"
+     }
+    ]
+   },
+   "roomCount": 4,
+   "rooms": [
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 178,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 178,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgb(231, 239, 254)",
+      "current": "page"
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 188,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "radius": 12,
+       "color": "rgb(255, 255, 255)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Chat Principal",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 188,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 212,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 242,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 242,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 252,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(224, 239, 253)",
+       "radius": 12,
+       "color": "rgb(14, 116, 214)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Santiago",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 252,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 276,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    },
+    {
+     "li": {
+      "box": {
+       "x": 0,
+       "y": 306,
+       "w": 379,
+       "h": 64
+      }
+     },
+     "a": {
+      "box": {
+       "x": 8,
+       "y": 306,
+       "w": 363,
+       "h": 64
+      },
+      "pad": "10px 12px",
+      "radius": 12,
+      "bg": "rgba(0, 0, 0, 0)",
+      "current": null
+     },
+     "mark": {
+      "box": {
+       "x": 20,
+       "y": 316,
+       "w": 44,
+       "h": 44
+      },
+      "surf": {
+       "bg": "rgb(255, 230, 242)",
+       "radius": 12,
+       "color": "rgb(255, 45, 149)",
+       "pad": "0 0 0 0"
+      }
+     },
+     "wrapperBorderBottom": "none",
+     "lines": [
+      {
+       "text": "Conocer gente",
+       "font": {
+        "size": 15.5,
+        "weight": "600",
+        "lh": 23.3,
+        "color": "rgb(17, 22, 35)"
+       },
+       "box": {
+        "x": 76,
+        "y": 316,
+        "w": 283,
+        "h": 23
+       }
+      },
+      {
+       "text": "Sala abierta para conversar en vivo.",
+       "font": {
+        "size": 13.5,
+        "weight": "400",
+        "lh": 20.3,
+        "color": "rgb(80, 89, 108)"
+       },
+       "box": {
+        "x": 76,
+        "y": 340,
+        "w": 283,
+        "h": 20
+       }
+      }
+     ],
+     "presenceDot": null
+    }
+   ],
+   "ulBox": {
+    "x": 0,
+    "y": 172,
+    "w": 379,
+    "h": 262
+   },
+   "ulPad": "6px 0px 0px",
+   "gapBetweenRows": 0,
+   "docH": 900,
+   "overflow": false
+  }
+ ]
+}

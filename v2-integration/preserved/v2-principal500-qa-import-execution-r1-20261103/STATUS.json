@@ -1,0 +1,193 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_IMPORT_EXECUTION_R1",
+  "date": "2026-11-03",
+  "target": "lbabocnkvdxjuddbaarn",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "production_contacted": false,
+  "batch_id": "principal500-qa-r2-20261103-1428",
+  "final_verdict": "PARTIAL / NAMED_PRINCIPAL500_QA_IMPORT_FAILURES",
+  "blocked_by": "QA_MESSAGES_SCHEMA_MISSING_CLIENT_ID",
+  "foundation": {
+    "status": "REMOTE_QA_FOUNDATION_CERTIFIED_CLEAN",
+    "certified": true,
+    "source": "preserved/v2-qa-chat-opin-foundation-remote-repair-r1-20261103/STATUS.json",
+    "source_sha256": "7bf737c9a8b0be9271822e6c29e43c4bb7bc1671604ce982499e7ec42b234637",
+    "verifier_result": "PASS",
+    "verifier_pass_count": 38,
+    "verifier_fail_count": 0,
+    "fixtures_remaining": 0,
+    "ledger_receipts_remaining": 0,
+    "certified_at": "2026-11-03T14:18:35Z",
+    "duration_guard": "PASS"
+  },
+  "hash_guards": {
+    "executor_sha256": "8c2773a6220d3349c88a75ea58359be7907d8d8e1a58fb702490a6dea6d8ec3f",
+    "adapter_sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "opin_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "plan_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+    "all_match": true,
+    "frozen_package_checksums": "15/15 OK",
+    "foundation_package_checksums": "10/10 OK"
+  },
+  "dry_run": {
+    "executed": true,
+    "verdict": "PASS",
+    "network_calls": 0,
+    "transport_created": 0,
+    "rows": 500,
+    "replies": 33,
+    "authors_null": 500,
+    "authors_mapped": 0,
+    "opinions_rows": 0
+  },
+  "plan": {
+    "rows": 500,
+    "replies": 33,
+    "quarantine": 0,
+    "duplicates": 0,
+    "authors_null": 500,
+    "authors_mapped": 0,
+    "opin_rows": 0,
+    "room": "principal",
+    "client_id_non_null": 0
+  },
+  "remote_precheck": {
+    "executed": true,
+    "verdict": "FAIL",
+    "http_get": 24,
+    "http_head": 11,
+    "http_writes": 0,
+    "messages_total": 0,
+    "messages_principal": 0,
+    "batch_existing_rows": 0,
+    "legacy_ids_already_present": 0,
+    "legacy_ids_other_batch": 0,
+    "legacy_ids_other_room": 0,
+    "remote_duplicate_legacy_rows": 0,
+    "profiles": 36,
+    "ledger_total": 0,
+    "ledger_batch": 0,
+    "opin_posts_batch": 0,
+    "opin_comments_batch": 0,
+    "opin_posts_total": 0,
+    "opin_comments_total": 0,
+    "checks": {
+      "TARGET_IS_QA": true,
+      "PRODUCTION_REF_REJECTED": true,
+      "PLAN_ROWS_500": true,
+      "PLAN_REPLIES_33": true,
+      "BATCH_PREEXISTING_ROWS_ZERO": true,
+      "LEGACY_IDS_PREEXISTING_ZERO": true,
+      "LEGACY_ID_SAME_BATCH_ZERO": true,
+      "LEGACY_ID_OTHER_BATCH_ZERO": true,
+      "LEGACY_ID_OTHER_ROOM_ZERO": true,
+      "REMOTE_DUPLICATE_LEGACY_ZERO": true,
+      "OPIN_BATCH_ZERO": true,
+      "REQUIRED_COLUMNS_PRESENT": false,
+      "ZERO_WRITE_METHODS": true,
+      "NO_NON_READ_METHODS": true
+    }
+  },
+  "schema_probe": {
+    "messages_columns_present": [
+      "author_id",
+      "content",
+      "created_at",
+      "deleted_at",
+      "historical_author",
+      "id",
+      "import_batch",
+      "imported_at",
+      "legacy_message_id",
+      "legacy_source",
+      "media_bucket",
+      "media_mime",
+      "media_path",
+      "media_size",
+      "message_type",
+      "reply_to_id",
+      "room_id"
+    ],
+    "messages_columns_absent": [
+      "client_id",
+      "is_historical"
+    ],
+    "client_id_probe": "HTTP_400",
+    "is_historical_probe": "HTTP_400",
+    "evidence_source": "PostgREST OpenAPI description plus HEAD column probes"
+  },
+  "named_failures": [
+    {
+      "code": "EXECUTOR_INSERT_COLUMN_MISSING",
+      "column": "client_id",
+      "table": "messages",
+      "detail": "The frozen executor emits client_id in every insert row; QA messages has no client_id column. PostgREST would reject the insert with PGRST204.",
+      "repair_owner": "OWNER_MORADO"
+    },
+    {
+      "code": "R2_VERIFIER_COLUMN_MISSING",
+      "column": "is_historical",
+      "table": "messages",
+      "detail": "QA_POST_IMPORT_VERIFIER.md section 1 references messages.is_historical, which does not exist in QA. Either the column or the verifier contract must be reconciled.",
+      "repair_owner": "OWNER_MORADO"
+    },
+    {
+      "code": "QA_MESSAGES_SCHEMA_DRIFT",
+      "detail": "supabase/migrations/202608270002_chat_private_moderation.sql defines messages.client_id and messages.edited_at, but QA messages does not have either. QA is not a full replica of the application messages schema.",
+      "repair_owner": "OWNER_MORADO"
+    }
+  ],
+  "runs": {
+    "run1": {
+      "executed": false,
+      "reason": "PRECHECK_FAILED_BEFORE_WRITE",
+      "inserts": 0,
+      "updates": 0,
+      "duplicates": 0,
+      "quarantine": 0,
+      "batch_rows": 0,
+      "replies_resolved": 0,
+      "post_import_verifier": "NOT_EXECUTED"
+    },
+    "run2": {
+      "executed": false,
+      "reason": "RUN1_NOT_EXECUTED",
+      "new_inserts": "NOT_MEASURED",
+      "updates": "NOT_MEASURED",
+      "duplicates": "NOT_MEASURED",
+      "post_import_verifier": "NOT_EXECUTED"
+    }
+  },
+  "safety": {
+    "partial_import_state": false,
+    "remote_writes": 0,
+    "qa_changed_by_cian": false,
+    "production_read": "NO_REQUIRED",
+    "production_write": false,
+    "production_sql": false,
+    "sql_executed": false,
+    "import_executed": false,
+    "fake_users": 0,
+    "fabricated_uuids": 0,
+    "unrelated_messages_changed": 0,
+    "other_rooms_changed": false,
+    "profiles_changed": false,
+    "opin_changed": false,
+    "deploy": false,
+    "push": false,
+    "credentials_printed": false,
+    "content_printed": false,
+    "pii_printed": false
+  },
+  "frozen_artifacts": {
+    "executor_modified": false,
+    "adapter_modified": false,
+    "corpus_modified": false,
+    "plan_modified": false,
+    "r2_runbook_modified": false,
+    "candidate_package_modified": false
+  },
+  "next_exact_action": "OWNER_MORADO_DECISION_AND_SCHEMA_REPAIR_CLIENT_ID_AND_IS_HISTORICAL_THEN_RERUN_V2_PRINCIPAL500_QA_IMPORT_EXECUTION_R1",
+  "production_promotion": "FORBIDDEN_SEPARATE_GATE_REQUIRING_EXPLICIT_OWNER_AUTHORIZATION"
+}

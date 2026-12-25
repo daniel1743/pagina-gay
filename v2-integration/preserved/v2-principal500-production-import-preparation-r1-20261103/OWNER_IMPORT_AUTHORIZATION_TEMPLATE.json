@@ -1,0 +1,23 @@
+{
+  "_template": true,
+  "_note": "TEMPLATE ONLY. This file is NOT an authorization and MUST NOT be supplied to the Production executor. It is intentionally unauthorized, has no batch id, and no timestamp. The Owner must create a real authorization in the future authorized window. Never place a token, JWT, password, API key, or any credential material in this file.",
+  "authorization_type": "OWNER_EXPLICIT_IMPORT_AUTHORIZATION",
+  "status": "TEMPLATE_NOT_AUTHORIZED",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "batch_id": null,
+  "scope": "PRINCIPAL500_CHAT_MESSAGES_ONLY",
+  "authorized_by": null,
+  "authorized_at": null,
+  "expires_at": null,
+  "run_kinds_allowed": [],
+  "credential_material": "NONE",
+  "constraints": {
+    "source_rows": 500,
+    "replies": 33,
+    "opin_rows": 0,
+    "quarantine": 0,
+    "write_tables": ["messages", "import_ledger"],
+    "no_delete": true,
+    "no_third_run": true
+  }
+}

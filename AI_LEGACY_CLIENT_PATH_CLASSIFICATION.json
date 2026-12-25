@@ -1,0 +1,86 @@
+{
+  "task": "CHACTIVO_V2_AI_SERVER_ADAPTER_AND_CLEAN_DEPLOYMENT_PREFLIGHT",
+  "base_commit_examined": "4634076a",
+  "scope": "client-side modules listed by the packet, classified against the clean base tree (HEAD == origin/main src) and the local legacy branch",
+  "provider_credentials_present": false,
+  "entries": [
+    {
+      "path": "src/services/moderationAIService.js",
+      "exists_in_base": true,
+      "importers": ["src/pages/ChatPage.jsx", "src/services/antiSpamService.js"],
+      "classification": "REPLACED_BY_SERVER",
+      "ai_provider_calls_in_base": false,
+      "action": "Ambiguous band now calls /functions/v1/ai-moderate; hard local block, spam and escalation unchanged. Fail-open removed.",
+      "owner_capability_affected": "public_chat and private_chat message moderation"
+    },
+    {
+      "path": "src/services/openAIBotService.js",
+      "exists_in_base": false,
+      "exists_in_local_legacy_branch": true,
+      "importers": [],
+      "classification": "DEAD_LEGACY",
+      "ai_provider_calls_in_base": false,
+      "action": "Not present in the candidate tree and not referenced. Must never be reintroduced; it was the direct browser OpenAI client.",
+      "owner_capability_affected": "none"
+    },
+    {
+      "path": "src/services/multiProviderAIConversation.js",
+      "exists_in_base": false,
+      "exists_in_local_legacy_branch": true,
+      "importers": [],
+      "classification": "DEAD_LEGACY",
+      "ai_provider_calls_in_base": false,
+      "action": "Not present in the candidate tree and not referenced. Contains the legacy DeepSeek/OpenAI/Qwen browser chain.",
+      "owner_capability_affected": "none"
+    },
+    {
+      "path": "src/services/nicoBot.js",
+      "exists_in_base": false,
+      "exists_in_local_legacy_branch": true,
+      "importers": [],
+      "classification": "DEAD_LEGACY",
+      "ai_provider_calls_in_base": false,
+      "action": "Not present in the candidate tree and not referenced.",
+      "owner_capability_affected": "none"
+    },
+    {
+      "path": "src/services/chactivoAssistantService.js",
+      "exists_in_base": true,
+      "importers": ["src/components/admin/AdminAIInsightsPanel.jsx"],
+      "classification": "ADMIN_ONLY",
+      "sub_classification": "NEEDS_SEPARATE_ASSISTANT_ENDPOINT",
+      "ai_provider_calls_in_base": false,
+      "action": "Admin insights only, no provider calls in the base tree. Do NOT route through ai-moderate: assistant capability needs its own endpoint if it is ever re-enabled.",
+      "owner_capability_affected": "admin AI insights (currently local/heuristic)"
+    },
+    {
+      "path": "src/services/companionAIService.js",
+      "exists_in_base": true,
+      "importers": ["src/hooks/useCompanionAI.js"],
+      "classification": "CURRENTLY_USED",
+      "sub_classification": "NEEDS_SEPARATE_ASSISTANT_ENDPOINT",
+      "ai_provider_calls_in_base": false,
+      "action": "Companion widget is a conversational assistant, not moderation. No provider calls in the base tree; keep local fallbacks. A future assistant endpoint must be separate from ai-moderate.",
+      "owner_capability_affected": "companion widget responses"
+    },
+    {
+      "path": "src/services/moderationService.js",
+      "exists_in_base": true,
+      "importers": [
+        "src/services/moderationAIService.js",
+        "src/services/antiSpamService.js",
+        "src/services/chatService.js",
+        "src/components/admin/ModerationAlerts.jsx"
+      ],
+      "classification": "CURRENTLY_USED",
+      "ai_provider_calls_in_base": false,
+      "action": "Local moderation rules plus incident alerts. No provider credentials, no network AI. Left unchanged; it remains the deterministic tier.",
+      "owner_capability_affected": "moderation alerts and local rules"
+    }
+  ],
+  "assistant_vs_moderation_boundary": {
+    "rule": "ai-moderate answers one question: is this single message allowed? It must not serve assistant conversations, admin insights or bot roleplay.",
+    "separate_endpoints_needed_later": ["ai-assistant (companion/admin)", "ai-bot (bots, only if product revives them)"],
+    "implemented_in_this_packet": false
+  }
+}

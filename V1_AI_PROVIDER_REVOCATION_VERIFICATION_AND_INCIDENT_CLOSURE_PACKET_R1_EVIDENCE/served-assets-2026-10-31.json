@@ -1,0 +1,38 @@
+{
+ "gate": "V1_AI_PROVIDER_REVOCATION_VERIFICATION_AND_INCIDENT_CLOSURE_PACKET_R1 / GREEN-05",
+ "checkedAt": "2026-10-31T01:10:21.010Z",
+ "mode": "READ_ONLY_UNAUTHENTICATED_GET",
+ "credentialUsed": false,
+ "providerContacted": false,
+ "rows": [
+  {
+   "url": "https://chactivo.com/",
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "bytes": 21950,
+   "sha256": "579c6a5920013b8d978c026620be81433f538cd203463360ffd544e23015694d",
+   "knownIncidentAsset": null,
+   "skLiterals": 0
+  },
+  {
+   "url": "https://chactivo.com/assets/index-bc764c90.js",
+   "status": 404,
+   "type": "text/plain; charset=utf-8",
+   "bytes": 79,
+   "sha256": "fecc5aae0389872ebd8a3b7d158f2ec0d164083cf4c039779464186d40b6a4c6",
+   "knownIncidentAsset": null,
+   "skLiterals": 0
+  },
+  {
+   "url": "https://chactivo.com/assets/AdminPage-4fc558c7.js",
+   "status": 404,
+   "type": "text/plain; charset=utf-8",
+   "bytes": 79,
+   "sha256": "b777f2805fa18758ee5c1f7d35e32a458ba3b68d6366799157d378df2803abb4",
+   "knownIncidentAsset": null,
+   "skLiterals": 0
+  }
+ ],
+ "servedIncidentAssets": [],
+ "servedAssetsWithSkLiteralButUnknownHash": []
+}

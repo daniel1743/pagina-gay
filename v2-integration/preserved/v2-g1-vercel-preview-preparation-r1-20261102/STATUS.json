@@ -1,0 +1,179 @@
+{
+  "gate": "V2_G1_VERCEL_PREVIEW_PREPARATION_R1",
+  "role": "RELEASE / VERCEL / PREVIEW PREPARATION",
+  "mode": "PREPARATION_READ_ONLY",
+  "date": "2026-11-02",
+  "repo_root": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat",
+  "canonical_root": "v2-integration/approved",
+  "git_head_observed": "f2d9d7d1",
+  "package_dir": "v2-integration/preserved/v2-g1-vercel-preview-preparation-r1-20261102",
+
+  "confirmed": {
+    "canonical_root_confirmed": true,
+    "working_directory": "v2-integration/approved",
+    "package_manager": "bun@1.3.3",
+    "lockfile": "bun.lock",
+    "install_command": "bun install --frozen-lockfile",
+    "build_command_preview": "bun scripts/prepare-public-sitemap.mjs && vite build --mode qa",
+    "build_command_production_forbidden_here": "bun run build",
+    "nitro_preset_current": "cloudflare-module",
+    "nitro_preset_required_for_vercel": "vercel",
+    "nitro_preset_source_of_truth": "nitro/dist/_chunks/nitro.mjs:532 + _presets.mjs:1900-1913",
+    "output_dir_required": ".vercel/output",
+    "output_dir_current": ".output",
+    "build_output_api_version": 3,
+    "ssr_entry": "src/server.ts (tanstackStart.server.entry = 'server')",
+    "health_endpoint": "/api/health",
+    "health_present_in_source": true,
+    "health_present_in_current_artifact": false,
+    "current_artifact_stale": true,
+    "current_artifact_built_at": "2026-11-02T18:40:27.966Z",
+    "server_entry_mtime": "2026-11-02T19:31:42Z"
+  },
+
+  "readiness": {
+    "preview_env_matrix_ready": true,
+    "qa_ref_guard_ready": true,
+    "noindex_plan_ready": true,
+    "v1_v2_misdeploy_guard_ready": true,
+    "deploy_commands_ready": true,
+    "preview_verifier_ready": true,
+    "rollback_ready": true
+  },
+
+  "freeze": {
+    "code_changed": false,
+    "approved_changed": false,
+    "sql_changed": false,
+    "supabase_qa_changed": false,
+    "supabase_prod_changed": false,
+    "production_changed": false,
+    "vercel_changed": false,
+    "deploy": false,
+    "push": false,
+    "build_executed": false,
+    "g0_executed": false,
+    "g0_state": "G0_WAITING_FOR_FINAL_PRODUCT_WRITES"
+  },
+
+  "env": {
+    "qa_ref": "lbabocnkvdxjuddbaarn",
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_ref_rule": "PROHIBIDO en cualquier variable o peticion del preview",
+    "client_vars": [
+      "VITE_RUNTIME_TARGET",
+      "VITE_QA_ALLOWED_REF",
+      "VITE_SUPABASE_URL",
+      "VITE_SUPABASE_ANON_KEY",
+      "VITE_PUBLIC_INDEXABLE"
+    ],
+    "server_vars": [
+      "RUNTIME_TARGET",
+      "QA_ALLOWED_REF",
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ],
+    "build_vars": [
+      "NITRO_PRESET"
+    ],
+    "must_not_exist_in_preview": [
+      "VITE_LOCAL_VISUAL_QA",
+      "VITE_FIREBASE_*",
+      "VITE_ENABLE_SUPABASE",
+      "VITE_USE_*",
+      "any VITE_ prefixed secret"
+    ]
+  },
+
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "blocking-for-deploy",
+      "summary": "El preset Nitro vigente es cloudflare-module: un build en Vercel no emite .vercel/output.",
+      "evidence": "@lovable.dev/vite-tanstack-config dist/index.js:1184 (defaultPreset cloudflare-module) + nitro _chunks/nitro.mjs:532",
+      "resolution": "CANDIDATE 1 (NITRO_PRESET=vercel) o CANDIDATE 2 (vite.config.ts nitro.preset)",
+      "applied": false
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "summary": "El artefacto local .output es anterior a /api/health: un deploy --prebuilt publicaria un preview sin sonda.",
+      "evidence": ".output/nitro.json date 18:40:27 vs src/server.ts mtime 19:31:42; 0 ocurrencias de 'api/health' en _ssr/ssr.mjs",
+      "resolution": "rebuild despues del freeze + guarda pre-deploy P-5",
+      "applied": false
+    },
+    {
+      "id": "F-03",
+      "severity": "high",
+      "summary": "Un build QA no puede usar el script build de produccion: el guard lanza qa_in_production_build.",
+      "evidence": "src/shared/runtime-environment.ts:157-162 + vite.config.ts:39-47 + vite 8.1.5 resolveConfig(inlineConfig,'build','production','production')",
+      "resolution": "vite build --mode qa",
+      "applied": false
+    },
+    {
+      "id": "F-04",
+      "severity": "medium",
+      "summary": "El servidor prefiere VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY sobre SUPABASE_URL/SUPABASE_ANON_KEY: declarar ambos pares con valores distintos crea un desajuste latente.",
+      "evidence": "src/server/{photo,profile,people}/route.ts readEnv(...)",
+      "resolution": "declarar solo los VITE_* de QA + SUPABASE_SERVICE_ROLE_KEY",
+      "applied": false
+    },
+    {
+      "id": "F-05",
+      "severity": "informational",
+      "summary": "/api/health 404 no prueba V1: un build desfasado produce el mismo sintoma.",
+      "evidence": "sonda local del artefacto: /api/health 404 con SSR correcto",
+      "resolution": "matriz de decision en V1_V2_MISDEPLOY_GUARDS.md seccion 6",
+      "applied": false
+    }
+  ],
+
+  "blockers": [
+    { "id": "B-01", "state": "OPEN", "owner": "owner",
+      "summary": "v2-integration/approved tiene 0 archivos en Git; la ruta B exige push (prohibido aqui).",
+      "resume_when": "decision del owner: ruta A (CLI) o ruta B (versionar approved)" },
+    { "id": "B-02", "state": "OPEN_OUT_OF_SCOPE", "owner": "HG-03",
+      "summary": "Cabeceras de V1 ausentes en V2: 0/7. Requiere nitro.config.ts + routeRules.",
+      "resume_when": "gate HG-03" },
+    { "id": "B-03", "state": "MITIGATED_ON_PAPER", "owner": "ejecutor G1",
+      "summary": "Preset cloudflare-module sin .vercel/output.",
+      "resume_when": "aplicar CANDIDATE 1 tras freeze" },
+    { "id": "B-04", "state": "OPEN", "owner": "owner",
+      "summary": "bun no esta en PATH en esta maquina; el build lo invoca.",
+      "resume_when": "instalar bun 1.3.3 o usar build remoto de Vercel" },
+    { "id": "B-05", "state": "OPEN", "owner": "owner",
+      "summary": "No existe proyecto Vercel V2 ni .vercel/ en approved.",
+      "resume_when": "vercel link sobre approved con nombre nuevo" },
+    { "id": "B-06", "state": "PLANNED", "owner": "owner",
+      "summary": "VITE_PUBLIC_INDEXABLE=false en Preview.",
+      "resume_when": "creacion de variables de Preview" }
+  ],
+
+  "risks": [
+    { "id": "R-01", "summary": "Disco: 21.07 GB libres; ~640 MB por build." },
+    { "id": "R-02", "summary": "Preset vercel de nitro 3.0.260603-beta es beta: validar config.json antes de desplegar." },
+    { "id": "R-03", "summary": "El bundle contiene los dos refs de Supabase: un grep del ref de produccion da hit legitimo." },
+    { "id": "R-04", "summary": "prepare-public-sitemap.mjs escribe public/robots.txt y public/sitemap.xml durante el build." },
+    { "id": "R-05", "summary": "vercel link crea approved/.vercel/project.json; .vercel no esta en el .gitignore de approved." }
+  ],
+
+  "resume_points": [
+    { "front": "PREVIEW_BUILD", "state": "READY_NOT_EXECUTED",
+      "blocked_by": ["G0_FREEZE", "B-04", "B-03"],
+      "resume_when": "freeze declarado y bun disponible",
+      "next_exact_action": "aplicar CANDIDATE 1 y ejecutar: bun scripts/prepare-public-sitemap.mjs && vite build --mode qa (con NITRO_PRESET=vercel)" },
+    { "front": "PREVIEW_ENV", "state": "READY_NOT_EXECUTED",
+      "blocked_by": ["B-05"],
+      "resume_when": "proyecto Vercel V2 creado",
+      "next_exact_action": "crear las 9 variables de PREVIEW_ENV_MATRIX.md seccion 3 solo en Environment=Preview" },
+    { "front": "PREVIEW_DEPLOY", "state": "READY_NOT_EXECUTED",
+      "blocked_by": ["B-01", "B-05", "PREVIEW_BUILD"],
+      "resume_when": "proyecto enlazado y artefacto verificado",
+      "next_exact_action": "vercel deploy --prebuilt (sin --prod)" },
+    { "front": "PREVIEW_VERIFY", "state": "READY_NOT_EXECUTED",
+      "blocked_by": ["PREVIEW_DEPLOY"],
+      "resume_when": "URL de preview existe",
+      "next_exact_action": "ejecutar V-01..V-25 de PREVIEW_VERIFIER.md y guardar evidencia" }
+  ],
+
+  "verdict": "G1_PREVIEW_PACKAGE_READY"
+}

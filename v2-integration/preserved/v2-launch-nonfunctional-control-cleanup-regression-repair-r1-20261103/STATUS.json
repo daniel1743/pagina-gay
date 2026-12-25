@@ -1,0 +1,27 @@
+{
+  "gate": "V2_LAUNCH_NONFUNCTIONAL_CONTROL_CLEANUP_REGRESSION_REPAIR_R1",
+  "timestamp": "2026-11-03T13:14:00-03:00",
+  "verdict": "MVP_NONFUNCTIONAL_CONTROLS_CLEANED",
+  "controls_audited": 62,
+  "confirmed_nonfunctional": 6,
+  "removed": 6,
+  "hidden_v2_1": 4,
+  "disabled_with_valid_reason": 4,
+  "false_positives": 0,
+  "mvp_required_controls_preserved": true,
+  "verification": {
+    "typecheck": "PASS_0_ERRORS",
+    "targeted_tests_passed": 57,
+    "targeted_tests_total": 57,
+    "chat_fidelity": "PASS",
+    "full_suite": "NOT_FINAL_G0_SUITE",
+    "full_suite_baseline": "1023/1023 PASS"
+  },
+  "safety_guards": {
+    "source_changed": true,
+    "qa_changed": false,
+    "production_changed": false,
+    "deploy": false,
+    "push": false
+  }
+}

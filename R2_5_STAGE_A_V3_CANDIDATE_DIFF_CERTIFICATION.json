@@ -1,0 +1,23 @@
+{
+  "status": "V3_CANDIDATE_DIFF_CERTIFIED",
+  "v2": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+    "bytes": 8032,
+    "sha256": "f707d012597e878c6162061c61f1463349b501187b8b3439c05fdf106fa2dc49"
+  },
+  "v3": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V3.sql",
+    "bytes": 8032,
+    "sha256": "e32fbc6b27841ba039645e5c4ccca527629d966aa5012f8fa31487c4dee8f892"
+  },
+  "rollback_v3": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V3.sql",
+    "bytes": 1620,
+    "sha256": "4b015cbe37bc4b76744a12000255ba3d851c5e6e573fa515a1fed61c1822ff2e"
+  },
+  "functional_delta": "none",
+  "allowed_delta": [
+    "R2_4 fingerprint guard constants only"
+  ],
+  "production_executed": false
+}

@@ -1,0 +1,41 @@
+{
+  "gate": "V2_MVP_AUTH_RULES_ELIGIBILITY_QA_CLOSURE_R1",
+  "classification": "QA_ONLY",
+  "capabilitiesRevision": "r9-auth-rules-eligibility-20261102.1",
+  "manifestPath": "approved/src/contracts/capabilities.json",
+  "manifestSha256": "2f13a44b7189b5a25d296e5bc8a61c36c46e6fcdd40db6feb2195205faafca59",
+  "availableOperations": [
+    "app.getRules",
+    "auth.getState",
+    "auth.signIn",
+    "auth.signUp",
+    "auth.signOut",
+    "onboarding.getState",
+    "onboarding.acceptPolicyAge",
+    "onboarding.complete",
+    "photo.getRules",
+    "photo.beginUpload",
+    "photo.upload",
+    "photo.getOperation",
+    "photo.activate",
+    "photo.cancel",
+    "photo.readBlurred",
+    "photo.readOriginal"
+  ],
+  "promotedByThisGate": [
+    "app.getRules",
+    "auth.getState",
+    "auth.signIn",
+    "auth.signUp",
+    "auth.signOut",
+    "onboarding.getState",
+    "onboarding.acceptPolicyAge",
+    "onboarding.complete"
+  ],
+  "stillBlocked": [
+    "auth.requestRecovery",
+    "auth.completeRecovery"
+  ],
+  "qaEvidenceSha256": "caf8aa506b8e048e2c71f8a70f378e5964ecbc59b1b13d4d8f0e666c59bd4d3b",
+  "qaEvidenceVerdict": "PASS"
+}

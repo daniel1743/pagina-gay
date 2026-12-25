@@ -1,0 +1,8966 @@
+{
+ "side": "magic",
+ "base": "http://127.0.0.1:5210",
+ "capturedAt": "2026-10-30T19:24:13.307Z",
+ "viewports": [
+  [
+   390,
+   844,
+   true
+  ],
+  [
+   430,
+   932,
+   true
+  ],
+  [
+   768,
+   1024,
+   false
+  ],
+  [
+   1280,
+   800,
+   false
+  ],
+  [
+   1440,
+   900,
+   false
+  ]
+ ],
+ "rows": [
+  {
+   "side": "magic",
+   "viewport": "390x844",
+   "surface": "perfil",
+   "file": "magic-perfil-390x844.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "h1Box": {
+    "x": 16,
+    "y": 196,
+    "w": 358,
+    "h": 36
+   },
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)"
+   },
+   "heroCard": null,
+   "avatar": null,
+   "presenceDot": null,
+   "presenceTextBadge": true,
+   "actions": [
+    {
+     "text": "Editar perfil",
+     "tag": "BUTTON",
+     "box": {
+      "x": 16,
+      "y": 425,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "tag": "BUTTON",
+     "box": {
+      "x": 167,
+      "y": 425,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "actionRowGap": "8px",
+   "actionRowBox": {
+    "x": 16,
+    "y": 425,
+    "w": 358,
+    "h": 44
+   },
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "box": {
+     "x": 16,
+     "y": 236,
+     "w": 358,
+     "h": 44
+    },
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "bioToActions": 145,
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 20,
+      "y": 505,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 225,
+      "y": 505,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 315,
+      "y": 505,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabsNote": null,
+   "grid": null,
+   "settings": {
+    "row": {
+     "x": 17,
+     "y": 1062,
+     "w": 356,
+     "h": 70
+    },
+    "label": {
+     "text": "PrivacidadQuién ve tu perfil, ",
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    "list": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "rows": [
+     70,
+     71,
+     71,
+     71,
+     71
+    ]
+   },
+   "album": false,
+   "photoPerms": false,
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1517,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "390x844",
+   "surface": "ajustes-privacidad",
+   "file": "magic-ajustes-privacidad-390x844.png",
+   "path": "/ajustes/privacidad",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "navUl": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": "page",
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 16,
+     "y": 210,
+     "w": 346,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 16,
+     "y": 246,
+     "w": 346,
+     "h": 45
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 16,
+      "y": 342,
+      "w": 358,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 16,
+      "y": 420,
+      "w": 358,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 16,
+      "y": 552,
+      "w": 358,
+      "h": 49
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 16,
+      "y": 609,
+      "w": 358,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 33,
+      "y": 712,
+      "w": 324,
+      "h": 95
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 33,
+      "y": 726,
+      "w": 260,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 33,
+      "y": 806,
+      "w": 324,
+      "h": 96
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 33,
+      "y": 821,
+      "w": 260,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 33,
+      "y": 902,
+      "w": 324,
+      "h": 97
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfil",
+     "box": {
+      "x": 33,
+      "y": 917,
+      "w": 260,
+      "h": 45
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Revelar fotos de forma selectivaPróximamenteTú",
+     "box": {
+      "x": 33,
+      "y": 999,
+      "w": 324,
+      "h": 118
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Revelar fotos de forma selectivaPróximamente",
+     "box": {
+      "x": 33,
+      "y": 1014,
+      "w": 260,
+      "h": 45
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 16,
+      "y": 68,
+      "w": 358,
+      "h": 70
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "12px 8px 12px 12px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 711,
+      "w": 358,
+      "h": 408
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 127,
+     "scrollW": 176,
+     "font": {
+      "size": 12,
+      "weight": "400",
+      "lh": 16,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 127,
+     "scrollW": 176,
+     "clipped": true
+    }
+   ],
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1218,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "390x844",
+   "surface": "ajustes-notificaciones",
+   "file": "magic-ajustes-notificaciones-390x844.png",
+   "path": "/ajustes/notificaciones",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "navUl": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": "page",
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Notificaciones",
+    "box": {
+     "x": 16,
+     "y": 210,
+     "w": 346,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Te avisamos sólo de lo que te lleva a una conversación.",
+    "box": {
+     "x": 16,
+     "y": 246,
+     "w": 346,
+     "h": 45
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0,
+    24
+   ],
+   "rows": [
+    {
+     "text": "Solicitudes de conversaciónNuevas, aceptadas y",
+     "box": {
+      "x": 33,
+      "y": 620,
+      "w": 324,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversación",
+     "box": {
+      "x": 33,
+      "y": 634,
+      "w": 202,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privadosActivado",
+     "box": {
+      "x": 33,
+      "y": 694,
+      "w": 324,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privados",
+     "box": {
+      "x": 33,
+      "y": 709,
+      "w": 135,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPINActivado",
+     "box": {
+      "x": 33,
+      "y": 753,
+      "w": 324,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPIN",
+     "box": {
+      "x": 33,
+      "y": 768,
+      "w": 163,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuoActivado",
+     "box": {
+      "x": 33,
+      "y": 812,
+      "w": 324,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuo",
+     "box": {
+      "x": 33,
+      "y": 827,
+      "w": 99,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportesActivado",
+     "box": {
+      "x": 33,
+      "y": 871,
+      "w": 324,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportes",
+     "box": {
+      "x": 33,
+      "y": 886,
+      "w": 162,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Resumen por correoUn correo semanal con lo que",
+     "box": {
+      "x": 33,
+      "y": 930,
+      "w": 324,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Resumen por correo",
+     "box": {
+      "x": 33,
+      "y": 945,
+      "w": 257,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 16,
+      "y": 68,
+      "w": 358,
+      "h": 70
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "12px 8px 12px 12px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 311,
+      "w": 358,
+      "h": 284
+     },
+     "surface": {
+      "bg": "rgb(231, 239, 254)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "16px",
+      "gap": "16px/16px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(231, 239, 254)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 619,
+      "w": 358,
+      "h": 386
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 127,
+     "scrollW": 176,
+     "font": {
+      "size": 12,
+      "weight": "400",
+      "lh": 16,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 127,
+     "scrollW": 176,
+     "clipped": true
+    }
+   ],
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1105,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "390x844",
+   "surface": "ajustes-bloqueos",
+   "file": "magic-ajustes-bloqueos-390x844.png",
+   "path": "/ajustes/bloqueos",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 16,
+    "y": 162,
+    "w": 358,
+    "h": 409
+   },
+   "navUl": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 221,
+      "w": 356,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 273,
+      "w": 356,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 324,
+      "w": 356,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 376,
+      "w": 356,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 427,
+      "w": 356,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 20,
+      "y": 503,
+      "w": 350,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 20,
+      "y": 539,
+      "w": 350,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 17,
+      "y": 221,
+      "w": 356,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 17,
+      "y": 273,
+      "w": 356,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 17,
+      "y": 324,
+      "w": 356,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 17,
+      "y": 376,
+      "w": 356,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 17,
+      "y": 427,
+      "w": 356,
+      "h": 51
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 16,
+      "y": 68,
+      "w": 358,
+      "h": 70
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "12px 8px 12px 12px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 220,
+      "w": 358,
+      "h": 259
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 127,
+     "scrollW": 176,
+     "font": {
+      "size": 12,
+      "weight": "400",
+      "lh": 16,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 127,
+     "scrollW": 176,
+     "clipped": true
+    }
+   ],
+   "docW": 390,
+   "innerW": 390,
+   "docH": 844,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "430x932",
+   "surface": "perfil",
+   "file": "magic-perfil-430x932.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "h1Box": {
+    "x": 16,
+    "y": 278,
+    "w": 398,
+    "h": 36
+   },
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)"
+   },
+   "heroCard": null,
+   "avatar": null,
+   "presenceDot": null,
+   "presenceTextBadge": true,
+   "actions": [
+    {
+     "text": "Editar perfil",
+     "tag": "BUTTON",
+     "box": {
+      "x": 16,
+      "y": 483,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "tag": "BUTTON",
+     "box": {
+      "x": 167,
+      "y": 483,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "actionRowGap": "8px",
+   "actionRowBox": {
+    "x": 16,
+    "y": 483,
+    "w": 398,
+    "h": 44
+   },
+   "bio": {
+    "text": "Vista previa del flujo · prototipo",
+    "box": {
+     "x": 85,
+     "y": 105,
+     "w": 167,
+     "h": 16
+    },
+    "font": {
+     "size": 12,
+     "weight": "400",
+     "lh": 16,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "bioToActions": 362,
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 20,
+      "y": 563,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 225,
+      "y": 563,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 315,
+      "y": 563,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabsNote": null,
+   "grid": {
+    "cols": 2,
+    "gap": "12px",
+    "box": {
+     "x": 16,
+     "y": 678,
+     "w": 398,
+     "h": 398
+    },
+    "kids": 4,
+    "childSurface": {
+     "bg": "rgb(239, 241, 246)",
+     "border": "0px rgb(229, 231, 235)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    }
+   },
+   "settings": {
+    "row": {
+     "x": 17,
+     "y": 1147,
+     "w": 396,
+     "h": 70
+    },
+    "label": {
+     "text": "PrivacidadQuién ve tu perfil, ",
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    "list": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "rows": [
+     70,
+     71,
+     71,
+     71,
+     71
+    ]
+   },
+   "album": false,
+   "photoPerms": false,
+   "docW": 430,
+   "innerW": 430,
+   "docH": 1602,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "430x932",
+   "surface": "ajustes-privacidad",
+   "file": "magic-ajustes-privacidad-430x932.png",
+   "path": "/ajustes/privacidad",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "navUl": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": "page",
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 16,
+     "y": 210,
+     "w": 386,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 16,
+     "y": 246,
+     "w": 386,
+     "h": 45
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 16,
+      "y": 342,
+      "w": 398,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 16,
+      "y": 420,
+      "w": 398,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 16,
+      "y": 552,
+      "w": 398,
+      "h": 49
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 16,
+      "y": 609,
+      "w": 398,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 33,
+      "y": 712,
+      "w": 364,
+      "h": 95
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 33,
+      "y": 726,
+      "w": 300,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 33,
+      "y": 806,
+      "w": 364,
+      "h": 96
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 33,
+      "y": 821,
+      "w": 300,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 33,
+      "y": 902,
+      "w": 364,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfil",
+     "box": {
+      "x": 33,
+      "y": 917,
+      "w": 294,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Revelar fotos de forma selectivaPróximamenteTú",
+     "box": {
+      "x": 33,
+      "y": 977,
+      "w": 364,
+      "h": 118
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Revelar fotos de forma selectivaPróximamente",
+     "box": {
+      "x": 33,
+      "y": 992,
+      "w": 300,
+      "h": 45
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 16,
+      "y": 68,
+      "w": 398,
+      "h": 70
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "12px 8px 12px 12px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 711,
+      "w": 398,
+      "h": 385
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 167,
+     "scrollW": 176,
+     "font": {
+      "size": 12,
+      "weight": "400",
+      "lh": 16,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 167,
+     "scrollW": 176,
+     "clipped": true
+    }
+   ],
+   "docW": 430,
+   "innerW": 430,
+   "docH": 1196,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "430x932",
+   "surface": "ajustes-notificaciones",
+   "file": "magic-ajustes-notificaciones-430x932.png",
+   "path": "/ajustes/notificaciones",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "navUl": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": "page",
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Notificaciones",
+    "box": {
+     "x": 16,
+     "y": 210,
+     "w": 386,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Te avisamos sólo de lo que te lleva a una conversación.",
+    "box": {
+     "x": 16,
+     "y": 246,
+     "w": 386,
+     "h": 45
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0,
+    24
+   ],
+   "rows": [
+    {
+     "text": "Solicitudes de conversaciónNuevas, aceptadas y",
+     "box": {
+      "x": 33,
+      "y": 518,
+      "w": 364,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversación",
+     "box": {
+      "x": 33,
+      "y": 532,
+      "w": 202,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privadosActivado",
+     "box": {
+      "x": 33,
+      "y": 592,
+      "w": 364,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privados",
+     "box": {
+      "x": 33,
+      "y": 607,
+      "w": 135,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPINActivado",
+     "box": {
+      "x": 33,
+      "y": 651,
+      "w": 364,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPIN",
+     "box": {
+      "x": 33,
+      "y": 666,
+      "w": 163,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuoActivado",
+     "box": {
+      "x": 33,
+      "y": 710,
+      "w": 364,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuo",
+     "box": {
+      "x": 33,
+      "y": 725,
+      "w": 99,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportesActivado",
+     "box": {
+      "x": 33,
+      "y": 769,
+      "w": 364,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportes",
+     "box": {
+      "x": 33,
+      "y": 784,
+      "w": 162,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Resumen por correoUn correo semanal con lo que",
+     "box": {
+      "x": 33,
+      "y": 828,
+      "w": 364,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Resumen por correo",
+     "box": {
+      "x": 33,
+      "y": 843,
+      "w": 257,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 16,
+      "y": 68,
+      "w": 398,
+      "h": 70
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "12px 8px 12px 12px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 311,
+      "w": 398,
+      "h": 182
+     },
+     "surface": {
+      "bg": "rgb(231, 239, 254)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "16px",
+      "gap": "16px/16px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(231, 239, 254)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 517,
+      "w": 398,
+      "h": 386
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 167,
+     "scrollW": 176,
+     "font": {
+      "size": 12,
+      "weight": "400",
+      "lh": 16,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 167,
+     "scrollW": 176,
+     "clipped": true
+    }
+   ],
+   "docW": 430,
+   "innerW": 430,
+   "docH": 1003,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "430x932",
+   "surface": "ajustes-bloqueos",
+   "file": "magic-ajustes-bloqueos-430x932.png",
+   "path": "/ajustes/bloqueos",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 16,
+    "y": 162,
+    "w": 398,
+    "h": 409
+   },
+   "navUl": {
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 221,
+      "w": 396,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 273,
+      "w": 396,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 324,
+      "w": 396,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 376,
+      "w": 396,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 17,
+      "y": 427,
+      "w": 396,
+      "h": 51
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "14px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 20,
+      "y": 503,
+      "w": 390,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 20,
+      "y": 539,
+      "w": 390,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 17,
+      "y": 221,
+      "w": 396,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 17,
+      "y": 273,
+      "w": 396,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 17,
+      "y": 324,
+      "w": 396,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 17,
+      "y": 376,
+      "w": 396,
+      "h": 52
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 17,
+      "y": 427,
+      "w": 396,
+      "h": 51
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 16,
+      "y": 68,
+      "w": 398,
+      "h": 70
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "12px 8px 12px 12px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    },
+    {
+     "box": {
+      "x": 16,
+      "y": 220,
+      "w": 398,
+      "h": 259
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 167,
+     "scrollW": 176,
+     "font": {
+      "size": 12,
+      "weight": "400",
+      "lh": 16,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     }
+    }
+   ],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 167,
+     "scrollW": 176,
+     "clipped": true
+    }
+   ],
+   "docW": 430,
+   "innerW": 430,
+   "docH": 932,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "768x1024",
+   "surface": "perfil",
+   "file": "magic-perfil-768x1024.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "h1Box": {
+    "x": 140,
+    "y": 88,
+    "w": 604,
+    "h": 36
+   },
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)"
+   },
+   "heroCard": null,
+   "avatar": null,
+   "presenceDot": null,
+   "presenceTextBadge": true,
+   "actions": [
+    {
+     "text": "Editar perfil",
+     "tag": "BUTTON",
+     "box": {
+      "x": 24,
+      "y": 269,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "tag": "BUTTON",
+     "box": {
+      "x": 175,
+      "y": 269,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "actionRowGap": "8px",
+   "actionRowBox": {
+    "x": 24,
+    "y": 269,
+    "w": 720,
+    "h": 44
+   },
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "box": {
+     "x": 140,
+     "y": 128,
+     "w": 604,
+     "h": 20
+    },
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "bioToActions": 121,
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 28,
+      "y": 349,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 233,
+      "y": 349,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 323,
+      "y": 349,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabsNote": null,
+   "grid": null,
+   "settings": {
+    "row": {
+     "x": 25,
+     "y": 929,
+     "w": 718,
+     "h": 70
+    },
+    "label": {
+     "text": "PrivacidadQuién ve tu perfil, ",
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    "list": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "rows": [
+     70,
+     71,
+     71,
+     71,
+     71
+    ]
+   },
+   "album": false,
+   "photoPerms": false,
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1308,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "768x1024",
+   "surface": "ajustes-privacidad",
+   "file": "magic-ajustes-privacidad-768x1024.png",
+   "path": "/ajustes/privacidad",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 24,
+    "y": 88,
+    "w": 220,
+    "h": 775
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": "page",
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 189,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 231,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 274,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 316,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 28,
+      "y": 383,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 28,
+      "y": 419,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 276,
+     "y": 88,
+     "w": 456,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 276,
+     "y": 124,
+     "w": 456,
+     "h": 45
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 24,
+      "y": 189,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 24,
+      "y": 231,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 24,
+      "y": 274,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 24,
+      "y": 316,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 276,
+      "y": 220,
+      "w": 230,
+      "h": 93
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 514,
+      "y": 220,
+      "w": 230,
+      "h": 93
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 276,
+      "y": 375,
+      "w": 230,
+      "h": 135
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 514,
+      "y": 375,
+      "w": 230,
+      "h": 135
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 293,
+      "y": 542,
+      "w": 434,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 293,
+      "y": 556,
+      "w": 330,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 293,
+      "y": 616,
+      "w": 434,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 293,
+      "y": 631,
+      "w": 319,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 293,
+      "y": 690,
+      "w": 434,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 276,
+      "y": 541,
+      "w": 468,
+      "h": 322
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1024,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "768x1024",
+   "surface": "ajustes-notificaciones",
+   "file": "magic-ajustes-notificaciones-768x1024.png",
+   "path": "/ajustes/notificaciones",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 24,
+    "y": 88,
+    "w": 220,
+    "h": 627
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": "page",
+     "box": {
+      "x": 24,
+      "y": 189,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 231,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 274,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 316,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 28,
+      "y": 383,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 28,
+      "y": 419,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Notificaciones",
+    "box": {
+     "x": 276,
+     "y": 88,
+     "w": 393,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Te avisamos sólo de lo que te lleva a una conversación.",
+    "box": {
+     "x": 276,
+     "y": 124,
+     "w": 393,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0,
+    23
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 24,
+      "y": 189,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 24,
+      "y": 231,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 24,
+      "y": 274,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 24,
+      "y": 316,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversaciónNuevas, aceptadas y",
+     "box": {
+      "x": 293,
+      "y": 330,
+      "w": 434,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversación",
+     "box": {
+      "x": 293,
+      "y": 344,
+      "w": 202,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privadosActivado",
+     "box": {
+      "x": 293,
+      "y": 404,
+      "w": 434,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privados",
+     "box": {
+      "x": 293,
+      "y": 419,
+      "w": 135,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPINActivado",
+     "box": {
+      "x": 293,
+      "y": 463,
+      "w": 434,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPIN",
+     "box": {
+      "x": 293,
+      "y": 478,
+      "w": 163,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuoActivado",
+     "box": {
+      "x": 293,
+      "y": 522,
+      "w": 434,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuo",
+     "box": {
+      "x": 293,
+      "y": 537,
+      "w": 99,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportesActivado",
+     "box": {
+      "x": 293,
+      "y": 581,
+      "w": 434,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 276,
+      "y": 167,
+      "w": 468,
+      "h": 139
+     },
+     "surface": {
+      "bg": "rgb(231, 239, 254)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "16px",
+      "gap": "16px/16px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(231, 239, 254)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 276,
+      "y": 329,
+      "w": 468,
+      "h": 386
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1024,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "768x1024",
+   "surface": "ajustes-bloqueos",
+   "file": "magic-ajustes-bloqueos-768x1024.png",
+   "path": "/ajustes/bloqueos",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 24,
+    "y": 88,
+    "w": 220,
+    "h": 775
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 189,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 231,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 274,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 24,
+      "y": 316,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 28,
+      "y": 383,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 28,
+      "y": 419,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 276,
+     "y": 88,
+     "w": 456,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 276,
+     "y": 124,
+     "w": 456,
+     "h": 45
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 24,
+      "y": 189,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 24,
+      "y": 231,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 24,
+      "y": 274,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 24,
+      "y": 316,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 276,
+      "y": 220,
+      "w": 230,
+      "h": 93
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 514,
+      "y": 220,
+      "w": 230,
+      "h": 93
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 276,
+      "y": 375,
+      "w": 230,
+      "h": 135
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 514,
+      "y": 375,
+      "w": 230,
+      "h": 135
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 293,
+      "y": 542,
+      "w": 434,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 293,
+      "y": 556,
+      "w": 330,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 293,
+      "y": 616,
+      "w": 434,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 293,
+      "y": 631,
+      "w": 319,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 293,
+      "y": 690,
+      "w": 434,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 24,
+      "y": 146,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 276,
+      "y": 541,
+      "w": 468,
+      "h": 322
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1024,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1280x800",
+   "surface": "perfil",
+   "file": "magic-perfil-1280x800.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "h1Box": {
+    "x": 212,
+    "y": 96,
+    "w": 620,
+    "h": 36
+   },
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)"
+   },
+   "heroCard": null,
+   "avatar": null,
+   "presenceDot": null,
+   "presenceTextBadge": true,
+   "actions": [
+    {
+     "text": "Editar perfil",
+     "tag": "BUTTON",
+     "box": {
+      "x": 96,
+      "y": 277,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "tag": "BUTTON",
+     "box": {
+      "x": 247,
+      "y": 277,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "actionRowGap": "8px",
+   "actionRowBox": {
+    "x": 96,
+    "y": 277,
+    "w": 736,
+    "h": 44
+   },
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "box": {
+     "x": 212,
+     "y": 136,
+     "w": 620,
+     "h": 20
+    },
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "bioToActions": 121,
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 100,
+      "y": 357,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 305,
+      "y": 357,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 395,
+      "y": 357,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabsNote": null,
+   "grid": null,
+   "settings": {
+    "row": {
+     "x": 865,
+     "y": 135,
+     "w": 318,
+     "h": 70
+    },
+    "label": {
+     "text": "PrivacidadQuién ve tu perfil, ",
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    "list": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "rows": [
+     70,
+     71,
+     71,
+     71,
+     71
+    ]
+   },
+   "album": false,
+   "photoPerms": false,
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1280x800",
+   "surface": "ajustes-privacidad",
+   "file": "magic-ajustes-privacidad-1280x800.png",
+   "path": "/ajustes/privacidad",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 160,
+    "y": 96,
+    "w": 220,
+    "h": 645
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": "page",
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 164,
+      "y": 391,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 164,
+      "y": 427,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 412,
+     "y": 96,
+     "w": 477,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 412,
+     "y": 132,
+     "w": 477,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 160,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 160,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 160,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 160,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 412,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 770,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 412,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 770,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 429,
+      "y": 441,
+      "w": 674,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 429,
+      "y": 455,
+      "w": 330,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 429,
+      "y": 514,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 429,
+      "y": 529,
+      "w": 319,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 429,
+      "y": 589,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 412,
+      "y": 440,
+      "w": 708,
+      "h": 301
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1280x800",
+   "surface": "ajustes-notificaciones",
+   "file": "magic-ajustes-notificaciones-1280x800.png",
+   "path": "/ajustes/notificaciones",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 160,
+    "y": 96,
+    "w": 220,
+    "h": 564
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": "page",
+     "box": {
+      "x": 160,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 164,
+      "y": 391,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 164,
+      "y": 427,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Notificaciones",
+    "box": {
+     "x": 412,
+     "y": 96,
+     "w": 393,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Te avisamos sólo de lo que te lleva a una conversación.",
+    "box": {
+     "x": 412,
+     "y": 132,
+     "w": 393,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0,
+    23
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 160,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 160,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 160,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 160,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversaciónNuevas, aceptadas y",
+     "box": {
+      "x": 429,
+      "y": 275,
+      "w": 674,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversación",
+     "box": {
+      "x": 429,
+      "y": 289,
+      "w": 202,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privadosActivado",
+     "box": {
+      "x": 429,
+      "y": 349,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privados",
+     "box": {
+      "x": 429,
+      "y": 364,
+      "w": 135,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPINActivado",
+     "box": {
+      "x": 429,
+      "y": 408,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPIN",
+     "box": {
+      "x": 429,
+      "y": 423,
+      "w": 163,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuoActivado",
+     "box": {
+      "x": 429,
+      "y": 467,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuo",
+     "box": {
+      "x": 429,
+      "y": 482,
+      "w": 99,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportesActivado",
+     "box": {
+      "x": 429,
+      "y": 526,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 412,
+      "y": 175,
+      "w": 708,
+      "h": 76
+     },
+     "surface": {
+      "bg": "rgb(231, 239, 254)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "16px",
+      "gap": "16px/16px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(231, 239, 254)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 412,
+      "y": 274,
+      "w": 708,
+      "h": 386
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1280x800",
+   "surface": "ajustes-bloqueos",
+   "file": "magic-ajustes-bloqueos-1280x800.png",
+   "path": "/ajustes/bloqueos",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 160,
+    "y": 96,
+    "w": 220,
+    "h": 645
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 160,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 164,
+      "y": 391,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 164,
+      "y": 427,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 412,
+     "y": 96,
+     "w": 477,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 412,
+     "y": 132,
+     "w": 477,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 160,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 160,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 160,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 160,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 412,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 770,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 412,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 770,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 429,
+      "y": 441,
+      "w": 674,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 429,
+      "y": 455,
+      "w": 330,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 429,
+      "y": 514,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 429,
+      "y": 529,
+      "w": 319,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 429,
+      "y": 589,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 160,
+      "y": 154,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 412,
+      "y": 440,
+      "w": 708,
+      "h": 301
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 800,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1440x900",
+   "surface": "perfil",
+   "file": "magic-perfil-1440x900.png",
+   "path": "/perfil",
+   "h1": "Daniel, 28",
+   "h1Box": {
+    "x": 292,
+    "y": 96,
+    "w": 620,
+    "h": 36
+   },
+   "h1Font": {
+    "size": 30,
+    "weight": "800",
+    "lh": 36,
+    "ls": -0.7,
+    "color": "rgb(17, 22, 35)"
+   },
+   "heroCard": null,
+   "avatar": null,
+   "presenceDot": null,
+   "presenceTextBadge": true,
+   "actions": [
+    {
+     "text": "Editar perfil",
+     "tag": "BUTTON",
+     "box": {
+      "x": 176,
+      "y": 277,
+      "w": 143,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surface": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Ver como otros",
+     "tag": "BUTTON",
+     "box": {
+      "x": 327,
+      "y": 277,
+      "w": 169,
+      "h": 44
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "actionRowGap": "8px",
+   "actionRowBox": {
+    "x": 176,
+    "y": 277,
+    "w": 736,
+    "h": 44
+   },
+   "bio": {
+    "text": "Providencia, Santiago Disponible fines de semana",
+    "box": {
+     "x": 292,
+     "y": 136,
+     "w": 620,
+     "h": 20
+    },
+    "font": {
+     "size": 14,
+     "weight": "400",
+     "lh": 20,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "bioToActions": 121,
+   "tabs": [
+    {
+     "label": "Fotos",
+     "disabled": false,
+     "box": {
+      "x": 180,
+      "y": 357,
+      "w": 65,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Mis OPIN",
+     "disabled": false,
+     "box": {
+      "x": 385,
+      "y": 357,
+      "w": 90,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    },
+    {
+     "label": "Relaciones",
+     "disabled": false,
+     "box": {
+      "x": 475,
+      "y": 357,
+      "w": 102,
+      "h": 36
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 8,
+      "shadow": "none",
+      "pad": "0px 14px",
+      "gap": "6px/6px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "tabsNote": null,
+   "grid": null,
+   "settings": {
+    "row": {
+     "x": 945,
+     "y": 135,
+     "w": 318,
+     "h": 70
+    },
+    "label": {
+     "text": "PrivacidadQuién ve tu perfil, ",
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    "list": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "none",
+     "pad": "0px",
+     "gap": "normal/normal",
+     "maxW": "none"
+    },
+    "rows": [
+     70,
+     71,
+     71,
+     71,
+     71
+    ]
+   },
+   "album": false,
+   "photoPerms": false,
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1440x900",
+   "surface": "ajustes-privacidad",
+   "file": "magic-ajustes-privacidad-1440x900.png",
+   "path": "/ajustes/privacidad",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 240,
+    "y": 96,
+    "w": 220,
+    "h": 645
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": "page",
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 244,
+      "y": 391,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 244,
+      "y": 427,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 492,
+     "y": 96,
+     "w": 477,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 492,
+     "y": 132,
+     "w": 477,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 240,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 240,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 240,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 240,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 492,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 850,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 492,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 850,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 509,
+      "y": 441,
+      "w": 674,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 509,
+      "y": 455,
+      "w": 330,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 509,
+      "y": 514,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 509,
+      "y": 529,
+      "w": 319,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 509,
+      "y": 589,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 492,
+      "y": 440,
+      "w": 708,
+      "h": 301
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1440x900",
+   "surface": "ajustes-notificaciones",
+   "file": "magic-ajustes-notificaciones-1440x900.png",
+   "path": "/ajustes/notificaciones",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 240,
+    "y": 96,
+    "w": 220,
+    "h": 564
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": "page",
+     "box": {
+      "x": 240,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.06) 0px 1px 2px 0px, rgba(17, 22, 35, 0.04) 0px 1px 1px 0px",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 244,
+      "y": 391,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 244,
+      "y": 427,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Notificaciones",
+    "box": {
+     "x": 492,
+     "y": 96,
+     "w": 393,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Te avisamos sólo de lo que te lleva a una conversación.",
+    "box": {
+     "x": 492,
+     "y": 132,
+     "w": 393,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0,
+    23
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 240,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 240,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 240,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 240,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversaciónNuevas, aceptadas y",
+     "box": {
+      "x": 509,
+      "y": 275,
+      "w": 674,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Solicitudes de conversación",
+     "box": {
+      "x": 509,
+      "y": 289,
+      "w": 202,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privadosActivado",
+     "box": {
+      "x": 509,
+      "y": 349,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mensajes privados",
+     "box": {
+      "x": 509,
+      "y": 364,
+      "w": 135,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPINActivado",
+     "box": {
+      "x": 509,
+      "y": 408,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Respuestas a tus OPIN",
+     "box": {
+      "x": 509,
+      "y": 423,
+      "w": 163,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuoActivado",
+     "box": {
+      "x": 509,
+      "y": 467,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Interés mutuo",
+     "box": {
+      "x": 509,
+      "y": 482,
+      "w": 99,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Estado de tus reportesActivado",
+     "box": {
+      "x": 509,
+      "y": 526,
+      "w": 674,
+      "h": 59
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 492,
+      "y": 175,
+      "w": 708,
+      "h": 76
+     },
+     "surface": {
+      "bg": "rgb(231, 239, 254)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "16px",
+      "gap": "16px/16px",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgb(231, 239, 254)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 492,
+      "y": 274,
+      "w": 708,
+      "h": 386
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1440x900",
+   "surface": "ajustes-bloqueos",
+   "file": "magic-ajustes-bloqueos-1440x900.png",
+   "path": "/ajustes/bloqueos",
+   "containerMaxW": null,
+   "containerBox": null,
+   "containerPad": null,
+   "gridBox": null,
+   "gridCols": null,
+   "gridGap": null,
+   "navBox": {
+    "x": 240,
+    "y": 96,
+    "w": 220,
+    "h": 645
+   },
+   "navUl": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px rgb(226, 229, 237)",
+    "radius": 16,
+    "shadow": "none",
+    "pad": "0px",
+    "gap": "normal/normal",
+    "maxW": "none"
+   },
+   "navItems": [
+    {
+     "label": "Privacidad",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Notificaciones",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Bloqueados",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Seguridad",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Cuenta",
+     "current": null,
+     "box": {
+      "x": 240,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "10px 16px",
+      "gap": "12px/12px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 15,
+      "weight": "600",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Política de privacidad",
+     "current": null,
+     "box": {
+      "x": 244,
+      "y": 391,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    },
+    {
+     "label": "Centro de seguridad",
+     "current": null,
+     "box": {
+      "x": 244,
+      "y": 427,
+      "w": 212,
+      "h": 32
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(229, 231, 235)",
+      "radius": 0,
+      "shadow": "none",
+      "pad": "6px 0px",
+      "gap": "8px/8px",
+      "maxW": "none"
+     },
+     "font": {
+      "size": 14,
+      "weight": "400",
+      "lh": 20,
+      "ls": null,
+      "color": "rgb(80, 89, 108)"
+     },
+     "clipped": false
+    }
+   ],
+   "h2": {
+    "text": "Privacidad",
+    "box": {
+     "x": 492,
+     "y": 96,
+     "w": 477,
+     "h": 32
+    },
+    "font": {
+     "size": 24,
+     "weight": "800",
+     "lh": 32,
+     "ls": -0.6,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "desc": {
+    "text": "Tú decides qué compartes, quién lo ve y qué relaciones mantienes.",
+    "box": {
+     "x": 492,
+     "y": 132,
+     "w": 477,
+     "h": 23
+    },
+    "font": {
+     "size": 15,
+     "weight": "400",
+     "lh": 22.5,
+     "ls": null,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "sectionGaps": [
+    0
+   ],
+   "rows": [
+    {
+     "text": "Privacidad",
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Notificaciones",
+     "box": {
+      "x": 240,
+      "y": 197,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Bloqueados",
+     "box": {
+      "x": 240,
+      "y": 239,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Seguridad",
+     "box": {
+      "x": 240,
+      "y": 282,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Cuenta",
+     "box": {
+      "x": 240,
+      "y": 324,
+      "w": 220,
+      "h": 43
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Personas registradasApareces en Personas y sal",
+     "box": {
+      "x": 492,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo mis conversacionesNo apareces en Personas",
+     "box": {
+      "x": 850,
+      "y": 205,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Quienes ven mi perfil",
+     "box": {
+      "x": 492,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Sólo en conversaciones privadasTu foto princip",
+     "box": {
+      "x": 850,
+      "y": 338,
+      "w": 350,
+      "h": 70
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en líneaSi lo desactivas,",
+     "box": {
+      "x": 509,
+      "y": 441,
+      "w": 674,
+      "h": 74
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar cuando estoy en línea",
+     "box": {
+      "x": 509,
+      "y": 455,
+      "w": 330,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comunaNunca mostramos tu ubicación ",
+     "box": {
+      "x": 509,
+      "y": 514,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Mostrar mi comuna",
+     "box": {
+      "x": 509,
+      "y": 529,
+      "w": 319,
+      "h": 23
+     },
+     "font": {
+      "size": 15,
+      "weight": "500",
+      "lh": 22.5,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    },
+    {
+     "text": "Recibir comentarios privados en mi perfilSólo ",
+     "box": {
+      "x": 509,
+      "y": 589,
+      "w": 674,
+      "h": 75
+     },
+     "font": {
+      "size": 16,
+      "weight": "400",
+      "lh": 24,
+      "ls": null,
+      "color": "rgb(17, 22, 35)"
+     }
+    }
+   ],
+   "groups": [
+    {
+     "box": {
+      "x": 240,
+      "y": 154,
+      "w": 220,
+      "h": 213
+     },
+     "surface": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": false,
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    {
+     "box": {
+      "x": 492,
+      "y": 440,
+      "w": 708,
+      "h": 301
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "none",
+      "pad": "0px 16px",
+      "gap": "normal/normal",
+      "maxW": "none"
+     },
+     "divided": true,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px"
+    }
+   ],
+   "clipped": [],
+   "ellipsis": [
+    {
+     "text": "Vista previa del flujo · prototipo",
+     "clientW": 0,
+     "scrollW": 0,
+     "clipped": false
+    }
+   ],
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 900,
+   "overflow": false
+  }
+ ]
+}

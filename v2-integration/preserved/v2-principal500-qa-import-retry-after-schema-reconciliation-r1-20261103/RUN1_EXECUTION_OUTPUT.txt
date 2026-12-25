@@ -1,0 +1,18 @@
+{
+  "mode": "execute",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "applied": {
+    "batch_id": "principal500-qa-retry-r1-20261103-1210",
+    "rows_total": 500,
+    "inserts": 500,
+    "updates": 0,
+    "replies_resolved": 33,
+    "ledger_rows": 500,
+    "authors_null": 500,
+    "authors_mapped": 0
+  },
+  "post_verdict": "PASS",
+  "receipt": "RUN1_RECEIPT.json",
+  "network_calls": 84
+}

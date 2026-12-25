@@ -1,0 +1,98 @@
+[
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "get_or_create_direct_conversation",
+        "owner": "postgres",
+        "config": [
+            "search_path=public, auth, pg_temp"
+        ],
+        "volatility": "v",
+        "md5_definition": "9c9e734ce688a31b42873f1d771a6225",
+        "security_definer": true,
+        "identity_arguments": "target_user_id uuid"
+    },
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "is_conversation_member",
+        "owner": "postgres",
+        "config": [
+            "search_path=public"
+        ],
+        "volatility": "s",
+        "md5_definition": "1254cabcb5a718a598b7a5e843d90572",
+        "security_definer": true,
+        "identity_arguments": "p_conversation_id uuid"
+    },
+    {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "is_conversation_member",
+        "owner": "postgres",
+        "config": [
+            "search_path=public, pg_temp"
+        ],
+        "volatility": "s",
+        "md5_definition": "ca446fb529e6221b8ab4aff3abecf1a7",
+        "security_definer": true,
+        "identity_arguments": "target_conversation_id uuid, target_user_id uuid"
+    },
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "mark_private_message_receipts",
+        "owner": "postgres",
+        "config": [
+            "search_path=public, auth, pg_temp"
+        ],
+        "volatility": "v",
+        "md5_definition": "2c4e3e0d38b91577277081f8c80b7eab",
+        "security_definer": true,
+        "identity_arguments": "target_conversation_id uuid, target_message_ids uuid[], mark_read boolean"
+    },
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "protect_profile_system_fields",
+        "owner": "postgres",
+        "config": [
+            "search_path=public"
+        ],
+        "volatility": "v",
+        "md5_definition": "d9d069a21e3d98e9013fbd5b76db31c5",
+        "security_definer": false,
+        "identity_arguments": ""
+    },
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "respond_private_request",
+        "owner": "postgres",
+        "config": [
+            "search_path=public, auth, pg_temp"
+        ],
+        "volatility": "v",
+        "md5_definition": "d03bfe3ac94f79f824b63a1b94192aa5",
+        "security_definer": true,
+        "identity_arguments": "target_request_id uuid, accept_request boolean"
+    },
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "send_private_message",
+        "owner": "postgres",
+        "config": [
+            "search_path=public, auth, pg_temp"
+        ],
+        "volatility": "v",
+        "md5_definition": "afb8ad6e7cb676440291d23053481f04",
+        "security_definer": true,
+        "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb"
+    },
+    {
+        "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "name": "send_private_request",
+        "owner": "postgres",
+        "config": [
+            "search_path=public, auth, pg_temp"
+        ],
+        "volatility": "v",
+        "md5_definition": "a8e6d110c316687c97d8acf37a13e63a",
+        "security_definer": true,
+        "identity_arguments": "target_user_id uuid, request_message text"
+    }
+]

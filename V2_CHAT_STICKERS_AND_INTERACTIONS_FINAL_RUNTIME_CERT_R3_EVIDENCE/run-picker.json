@@ -1,0 +1,204 @@
+{
+ "w360": {
+  "trigger": {
+   "rect": {
+    "l": 52,
+    "t": 748,
+    "r": 96,
+    "b": 792,
+    "w": 44,
+    "h": 44
+   },
+   "expanded": "false"
+  },
+  "viewport": {
+   "w": 360,
+   "h": 800
+  },
+  "rect": {
+   "l": 52,
+   "t": 340.5,
+   "r": 372,
+   "b": 740,
+   "w": 320,
+   "h": 399.5
+  },
+  "textarea": {
+   "l": 96,
+   "t": 726,
+   "r": 258,
+   "b": 792
+  },
+  "overlap": {
+   "w": 162,
+   "h": 14,
+   "area": 2268
+  },
+  "offscreen": {
+   "left": 0,
+   "top": 0,
+   "right": 12,
+   "bottom": 0
+  },
+  "clipped": [],
+  "grid": {
+   "clientH": 352,
+   "scrollH": 1136,
+   "scrollable": true,
+   "rows": 47
+  },
+  "docOverflow": {
+   "body": 360,
+   "html": 360,
+   "innerWidth": 360,
+   "overflow": false
+  },
+  "css": {
+   "maxHeight": "448px",
+   "width": "320px",
+   "bottom": "52px",
+   "left": "0px",
+   "gridTemplateColumns": "72.5px 72.5px 72.5px 72.5px"
+  },
+  "stickers": 47,
+  "zIndex": "30"
+ },
+ "w390": {
+  "trigger": {
+   "rect": {
+    "l": 52,
+    "t": 792,
+    "r": 96,
+    "b": 836,
+    "w": 44,
+    "h": 44
+   },
+   "expanded": "false"
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "rect": {
+   "l": 52,
+   "t": 384.5,
+   "r": 372,
+   "b": 784,
+   "w": 320,
+   "h": 399.5
+  },
+  "textarea": {
+   "l": 96,
+   "t": 770,
+   "r": 288,
+   "b": 836
+  },
+  "overlap": {
+   "w": 192,
+   "h": 14,
+   "area": 2688
+  },
+  "offscreen": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "clipped": [],
+  "grid": {
+   "clientH": 352,
+   "scrollH": 1136,
+   "scrollable": true,
+   "rows": 47
+  },
+  "docOverflow": {
+   "body": 390,
+   "html": 390,
+   "innerWidth": 390,
+   "overflow": false
+  },
+  "css": {
+   "maxHeight": "448px",
+   "width": "320px",
+   "bottom": "52px",
+   "left": "0px",
+   "gridTemplateColumns": "72.5px 72.5px 72.5px 72.5px"
+  },
+  "stickers": 47,
+  "zIndex": "30"
+ },
+ "w430": {
+  "trigger": {
+   "rect": {
+    "l": 52,
+    "t": 880,
+    "r": 96,
+    "b": 924,
+    "w": 44,
+    "h": 44
+   },
+   "expanded": "false"
+  },
+  "viewport": {
+   "w": 430,
+   "h": 932
+  },
+  "rect": {
+   "l": 52,
+   "t": 472.5,
+   "r": 372,
+   "b": 872,
+   "w": 320,
+   "h": 399.5
+  },
+  "textarea": {
+   "l": 96,
+   "t": 858,
+   "r": 328,
+   "b": 924
+  },
+  "overlap": {
+   "w": 232,
+   "h": 14,
+   "area": 3248
+  },
+  "offscreen": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "clipped": [],
+  "grid": {
+   "clientH": 352,
+   "scrollH": 1136,
+   "scrollable": true,
+   "rows": 47
+  },
+  "docOverflow": {
+   "body": 430,
+   "html": 430,
+   "innerWidth": 430,
+   "overflow": false
+  },
+  "css": {
+   "maxHeight": "448px",
+   "width": "320px",
+   "bottom": "52px",
+   "left": "0px",
+   "gridTemplateColumns": "72.5px 72.5px 72.5px 72.5px"
+  },
+  "stickers": 47,
+  "zIndex": "30"
+ },
+ "desktop": {
+  "rect": {
+   "l": 432,
+   "t": 440.5,
+   "w": 320,
+   "h": 399.5
+  },
+  "inside": true
+ },
+ "logs": []
+}

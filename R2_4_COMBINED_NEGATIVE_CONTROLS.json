@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "production_mutations": 0,
+  "controls": [
+    {
+      "name": "wrong project binding",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "wrong database binding",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "candidate hash mismatch",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_1 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "public.users P0 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_2 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "R2_3 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "B01 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "profiles F1 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "respond source drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "send message source drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "send request drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "private_requests privilege drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "private_messages privilege drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "constraint drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "index drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "policy drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "unrelated catalog drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    }
+  ]
+}

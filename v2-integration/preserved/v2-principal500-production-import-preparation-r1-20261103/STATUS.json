@@ -1,0 +1,127 @@
+{
+  "gate": "V2_PRINCIPAL500_PRODUCTION_IMPORT_PREPARATION_R1",
+  "owner": "CIAN / AGENTE 1",
+  "mode": "LOCAL / OFFLINE / PRODUCTION_PREPARATION_ONLY",
+  "status": "PACKAGE_READY",
+  "verdict": "PRINCIPAL500_PRODUCTION_IMPORT_PACKAGE_READY",
+  "generated_at": "2026-11-03T00:00:00.000Z",
+  "target": {
+    "project_ref": "uvggszuvxdrdbaaedqyr",
+    "environment": "PRODUCTION",
+    "contacted": false,
+    "changed": false,
+    "sql_executed": false
+  },
+  "qa": {
+    "project_ref": "lbabocnkvdxjuddbaaarn",
+    "contacted": false,
+    "changed": false,
+    "frozen_executor_reused": false,
+    "note": "The QA executor and QA evidence package are historical and were not modified. This package is a Production-specific successor."
+  },
+  "corpus": {
+    "adapter_sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "opin_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "plan_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+    "all_match": true,
+    "source_rows": 500,
+    "importable": 500,
+    "quarantine": 0,
+    "replies": 33,
+    "opin_rows": 0,
+    "regenerated": false,
+    "firebase_reextracted": false,
+    "timestamps_changed": false,
+    "content_changed": false,
+    "reply_graph_changed": false
+  },
+  "author_policy": {
+    "source": "authoritative_certified_production_identity_map_only",
+    "otherwise_author_id": null,
+    "production_users_created": false,
+    "production_profiles_modified": false,
+    "fabricated_uuids": 0,
+    "matched_by_email_name_photo": false
+  },
+  "local_tests": {
+    "runner": "PRODUCTION_EXECUTOR_TESTS.mjs",
+    "total": 64,
+    "passed": 64,
+    "failed": 0,
+    "network_calls": 0,
+    "production_contacted": false,
+    "output": "LOCAL_TEST_OUTPUT.json"
+  },
+  "dry_run": {
+    "output": "LOCAL_DRY_RUN_OUTPUT.json",
+    "rows": 500,
+    "replies": 33,
+    "authors_null": 500,
+    "network_calls": 0,
+    "transport_created": 0,
+    "production_contacted": false
+  },
+  "guards": {
+    "target_guard": "PASS",
+    "qa_target_rejected": "PASS",
+    "authorization_guard": "PASS",
+    "dependency_guard": "PASS",
+    "batch_id_guard": "PASS",
+    "collision_guard": "PASS",
+    "no_third_run": "PASS",
+    "write_boundary": "PASS"
+  },
+  "write_boundary": {
+    "allowed_tables": ["messages", "import_ledger"],
+    "allowed_rooms": ["principal"],
+    "allowed_legacy_source": "firebase",
+    "delete_method": false,
+    "ddl": false,
+    "rpc": false,
+    "profiles": false,
+    "auth": false,
+    "opin": false,
+    "photo": false,
+    "storage": false
+  },
+  "rollback": {
+    "executed": false,
+    "generic_mass_delete_prepared": false,
+    "matrix": "FAILURE_AND_ROLLBACK_MATRIX.md"
+  },
+  "artifacts": [
+    "README.md",
+    "PRODUCTION_DEPENDENCIES.md",
+    "PRODUCTION_TARGET_GUARD.md",
+    "PRODUCTION_BATCH_CONTRACT.md",
+    "COLLISION_AND_IDEMPOTENCY_CONTRACT.md",
+    "WRITE_BOUNDARY.md",
+    "FAILURE_AND_ROLLBACK_MATRIX.md",
+    "PRECHECK_AND_VERIFIER_CONTRACT.md",
+    "LOCAL_OFFLINE_TESTS.md",
+    "PRODUCTION_CONTRACT.mjs",
+    "PRODUCTION_VERIFIER_CHECKS.mjs",
+    "PRINCIPAL500_PRODUCTION_EXECUTOR_CANDIDATE.mjs",
+    "PRINCIPAL500_PRODUCTION_PRECHECK_READONLY.mjs",
+    "PRINCIPAL500_PRODUCTION_VERIFIER_READONLY.mjs",
+    "PRODUCTION_EXECUTOR_TESTS.mjs",
+    "DEPENDENCY_CERTIFICATE_TEMPLATE.json",
+    "OWNER_IMPORT_AUTHORIZATION_TEMPLATE.json",
+    "AUTHOR_MAP_TEMPLATE.json",
+    "LOCAL_TEST_OUTPUT.json",
+    "LOCAL_DRY_RUN_OUTPUT.json",
+    "CORPUS_HASH_VERIFICATION.json",
+    "STATUS.json",
+    "SHA256SUMS.txt"
+  ],
+  "blocked_by": [
+    "PRODUCTION_SCHEMA_CERTIFICATION",
+    "PRODUCTION_CATALOG_CAPTURE",
+    "PRODUCTION_AUTHORIZATION"
+  ],
+  "deploy": false,
+  "push": false,
+  "sql_executed": false,
+  "credentials_included": false
+}

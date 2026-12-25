@@ -1,0 +1,48 @@
+[Unit]
+Description=Chactivo photo derivative worker (production)
+Documentation=file:/opt/chactivo/runtime-package/RUNBOOK.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=chactivo-photo
+Group=chactivo-photo
+WorkingDirectory=/opt/chactivo/release/approved
+EnvironmentFile=/etc/chactivo/photo-worker.env
+
+# NEW (host prep R1): preflight local fail-closed antes de ejecutar el worker.
+# Sin red: un DNS transitorio no debe provocar un crash-loop. La comprobación de
+# red se hace manualmente antes de abrir la ventana (ver PRODUCTION_HANDOFF_CHECKLIST.md).
+ExecStartPre=/bin/bash /opt/chactivo/runtime-package/scripts/worker-startup-preflight.sh --no-network --env-file /etc/chactivo/photo-worker.env
+ExecStart=/usr/local/bin/bun tools/photo-worker/worker.ts --interval-ms 2000
+
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+# NEW (host prep R1): entorno determinista. HOME=/tmp es escribible gracias a
+# PrivateTmp; el home real del servicio es de sólo lectura bajo ProtectSystem=strict.
+Environment=TZ=UTC
+Environment=HOME=/tmp
+
+# Endurecimiento
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/chactivo
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=1G
+TasksMax=64
+UMask=0027
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=chactivo-photo-worker
+
+[Install]
+WantedBy=multi-user.target

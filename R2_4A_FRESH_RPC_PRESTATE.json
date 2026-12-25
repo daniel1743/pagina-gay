@@ -1,0 +1,80 @@
+{
+  "task": "CHACTIVO_V2_R2_4A_RPC_RUNTIME_REPAIR_AND_ISOLATED_CERTIFICATION",
+  "captured_at": "2026-10-23T14:50:05.876693+00:00",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "production_mutations": 0,
+  "rows_read": 0,
+  "catalog_sha256": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "functions": {
+    "is_conversation_member": {
+      "definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_conversation_id uuid, target_user_id uuid"
+    },
+    "respond_private_request": {
+      "definition_sha256": "d4c0a9579928dad2c429be63091121be211c42fe6396499f56b22d2589618a93",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_request_id uuid, accept_request boolean"
+    },
+    "send_private_message": {
+      "definition_sha256": "33f2f2e5ff5ff27940ba28204cb7cbbdbee1682b4a8596f1123ea397baafd356",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb"
+    },
+    "send_private_request": {
+      "definition_sha256": "383da8b2a12422584198ffe1c34ecda784d069fe2fabcfbb54a60a2080a2c73d",
+      "security": null,
+      "owner": "postgres",
+      "identity_arguments": "target_user_id uuid, request_message text"
+    }
+  },
+  "scope_tables": [
+    "private_requests",
+    "conversations",
+    "conversation_members",
+    "private_messages",
+    "private_message_receipts",
+    "notifications",
+    "profiles"
+  ],
+  "preserved_states": {
+    "R2_1": "intact",
+    "public_users_P0": "intact",
+    "R2_2": "intact",
+    "R2_3": "intact",
+    "B01": "intact"
+  },
+  "tls": {
+    "verify_full": true,
+    "conninfo": "You are connected to database \"postgres\" as user \"postgres.uvggszuvxdrdbaaedqyr\" on host \"aws-0-us-east-2.pooler.supabase.com\" (address \"13.59.95.192\") at port \"5432\".\r\nSSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, compression: off, ALPN: none)\r\n",
+    "receipt": {
+      "started_at_UTC": "2026-10-23T14:50:03.318854+00:00",
+      "ended_at_UTC": "2026-10-23T14:50:04.373868+00:00",
+      "exit_code": 0,
+      "input_file_sha256": "61ac6f24f53e2ee46d17872bab0a2547933e7c2c69de1c928c5013247b50f803",
+      "input_file_bytes": 10,
+      "read_only_process": true,
+      "connection": {
+        "project_ref": "uvggszuvxdrdbaaedqyr",
+        "host": "aws-0-us-east-2.pooler.supabase.com",
+        "port": 5432,
+        "database": "postgres",
+        "connection_mode": "pooler",
+        "sslmode": "verify-full",
+        "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+        "credentials_in_command_line": false
+      },
+      "stdout_sha256": "fd6a871ebe555188e9c5ecb48b6a4c9ce2d6db915124ac79ce60448e5b4e364a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "automatic_retry": false
+    },
+    "CA_PEM_SHA256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "concurrency": {
+    "locks": [],
+    "DDL": []
+  }
+}

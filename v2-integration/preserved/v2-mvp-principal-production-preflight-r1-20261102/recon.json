@@ -1,0 +1,705 @@
+{
+  "generatedAt": "2026-11-02T22:46:29.037Z",
+  "method": "PostgREST GET only; service_role for schema/counts, anon for RLS behavior; no SQL, no writes",
+  "production": {
+    "target": "production",
+    "url": "https://uvggszuvxdrdbaaedqyr.supabase.co",
+    "expectedRef": "uvggszuvxdrdbaaedqyr",
+    "checks": {},
+    "serviceKeyIdentity": {
+      "ref": "uvggszuvxdrdbaaedqyr",
+      "role": "service_role"
+    },
+    "anonKeyIdentity": {
+      "ref": "uvggszuvxdrdbaaedqyr",
+      "role": "anon"
+    },
+    "openapi": {
+      "status": 200,
+      "tables": [
+        "advisor_sessions",
+        "audit_events",
+        "auth_identity_links",
+        "blocks",
+        "conversation_members",
+        "conversations",
+        "media_objects",
+        "message_reactions",
+        "message_receipts",
+        "messages",
+        "moderation_actions",
+        "notifications",
+        "opin_actions",
+        "opin_comments",
+        "opin_follows",
+        "opin_likes",
+        "opin_posts",
+        "opin_reactions",
+        "opin_saves",
+        "private_message_receipts",
+        "private_messages",
+        "private_requests",
+        "profile_private_settings",
+        "profiles",
+        "reports",
+        "room_presence",
+        "rooms",
+        "tarot_cards",
+        "user_migration_map",
+        "user_preferences",
+        "users"
+      ],
+      "rpcs": [
+        "advisor_session_count",
+        "advisor_session_create",
+        "advisor_session_delete",
+        "advisor_session_read",
+        "advisor_session_sweep",
+        "advisor_session_write",
+        "get_or_create_direct_conversation",
+        "is_conversation_member",
+        "mark_private_conversation_read",
+        "mark_private_message_receipts",
+        "notification_emit",
+        "notification_preferences_get",
+        "notification_preferences_update",
+        "notifications_mark_all_read",
+        "notifications_mark_read",
+        "notifications_unread_count",
+        "r25_safe_presence_read",
+        "r25_safe_profile_list",
+        "r25_safe_profile_read",
+        "r25_safe_top_participants",
+        "record_opin_profile_click",
+        "record_opin_view",
+        "respond_private_request",
+        "send_private_message",
+        "send_private_request"
+      ]
+    },
+    "schemas": {
+      "rooms": {
+        "present": true,
+        "columns": [
+          "id",
+          "name",
+          "description",
+          "created_at",
+          "slug",
+          "category",
+          "rules",
+          "is_active",
+          "is_indexable",
+          "updated_at"
+        ],
+        "required": [
+          "id",
+          "name"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "messages": {
+        "present": true,
+        "columns": [
+          "id",
+          "room_id",
+          "user_id",
+          "username",
+          "content",
+          "type",
+          "timestamp",
+          "_unauthenticated",
+          "sender_uid",
+          "author_id",
+          "client_id",
+          "username_snapshot",
+          "avatar_url_snapshot",
+          "city_snapshot",
+          "message_type",
+          "media",
+          "reply_to_id",
+          "status",
+          "is_guest",
+          "created_at",
+          "updated_at",
+          "deleted_at",
+          "edited_at",
+          "media_path",
+          "media_bucket",
+          "media_mime",
+          "media_size"
+        ],
+        "required": [
+          "id",
+          "room_id",
+          "username",
+          "content"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "profiles": {
+        "present": true,
+        "columns": [
+          "id",
+          "username",
+          "display_name",
+          "avatar_url",
+          "pronouns",
+          "age_range",
+          "profile_role",
+          "city",
+          "comuna",
+          "intention",
+          "availability",
+          "bio",
+          "interests",
+          "is_guest",
+          "verified_state",
+          "is_active",
+          "last_seen_at",
+          "created_at",
+          "updated_at",
+          "is_premium",
+          "verified",
+          "role",
+          "profile_visible"
+        ],
+        "required": [
+          "id",
+          "username",
+          "interests",
+          "is_guest",
+          "verified_state",
+          "is_active",
+          "created_at",
+          "updated_at",
+          "is_premium",
+          "verified",
+          "role",
+          "profile_visible"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "product_rules": {
+        "present": false
+      },
+      "onboarding_policy_receipts": {
+        "present": false
+      },
+      "onboarding_completions": {
+        "present": false
+      },
+      "onboarding_norms_receipts": {
+        "present": false
+      },
+      "reports": {
+        "present": true,
+        "columns": [
+          "id",
+          "reporter_id",
+          "target_user_id",
+          "target_message_id",
+          "target_private_message_id",
+          "target_opin_post_id",
+          "target_opin_comment_id",
+          "category",
+          "details",
+          "status",
+          "moderator_notes",
+          "created_at",
+          "updated_at"
+        ],
+        "required": [
+          "id",
+          "reporter_id",
+          "category",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "pk": null,
+        "fks": null
+      }
+    },
+    "rooms": {
+      "status": 400,
+      "count": null,
+      "rows": {
+        "code": "42703",
+        "details": null,
+        "hint": null,
+        "message": "column rooms.is_public does not exist"
+      }
+    },
+    "principal": {
+      "status": 400,
+      "row": {
+        "code": "42703",
+        "details": null,
+        "hint": null,
+        "message": "column rooms.is_public does not exist"
+      }
+    },
+    "messages": {
+      "countStatus": 200,
+      "count": "*/0",
+      "sampleRowKeys": null,
+      "sampleStatus": 200,
+      "fkRooms": {
+        "status": 200,
+        "ok": true
+      },
+      "fkAuthorProfiles": {
+        "status": 200,
+        "ok": true
+      }
+    },
+    "productRules": {
+      "status": null,
+      "rows": null
+    },
+    "eligibilityRpcs": [],
+    "anonProbe": {
+      "rooms": {
+        "status": 400,
+        "rows": null
+      },
+      "messages": {
+        "status": 401,
+        "rows": null
+      }
+    }
+  },
+  "qa": {
+    "target": "qa",
+    "url": "https://lbabocnkvdxjuddbaarn.supabase.co",
+    "expectedRef": "lbabocnkvdxjuddbaarn",
+    "checks": {},
+    "serviceKeyIdentity": {
+      "ref": "lbabocnkvdxjuddbaarn",
+      "role": "service_role"
+    },
+    "anonKeyIdentity": {
+      "ref": "lbabocnkvdxjuddbaarn",
+      "role": "anon"
+    },
+    "openapi": {
+      "status": 200,
+      "tables": [
+        "baul_cards",
+        "blocks",
+        "conversation_members",
+        "conversations",
+        "import_ledger",
+        "messages",
+        "notifications",
+        "onboarding_completions",
+        "onboarding_policy_receipts",
+        "opin_comments",
+        "opin_posts",
+        "photo_reveal_events",
+        "photo_reveal_requests",
+        "platform_settings",
+        "presence_leases",
+        "private_message_receipts",
+        "private_messages",
+        "private_requests",
+        "product_rules",
+        "profile_photo_versions",
+        "profile_privacy",
+        "profiles",
+        "qa_r1_policy_backup",
+        "qa_r1_room_state",
+        "reports",
+        "rooms",
+        "user_preferences"
+      ],
+      "rpcs": [
+        "app_get_rules",
+        "current_age_rule_version",
+        "current_policy_version",
+        "get_or_create_direct_conversation",
+        "is_conversation_member",
+        "is_eligible",
+        "mark_private_message_receipts",
+        "notification_emit",
+        "notification_preferences_get",
+        "notification_preferences_update",
+        "notifications_mark_all_read",
+        "notifications_mark_read",
+        "notifications_unread_count",
+        "onboarding_accept_policy_age",
+        "onboarding_complete",
+        "onboarding_get_state",
+        "onboarding_requirement_state",
+        "person_card",
+        "photo_activate",
+        "photo_authorize_original",
+        "photo_begin_upload",
+        "photo_cancel",
+        "photo_cancel_reveal",
+        "photo_fail",
+        "photo_get_operation",
+        "photo_get_rules",
+        "photo_list_reveal_requests",
+        "photo_operation_vm",
+        "photo_request_reveal",
+        "photo_respond_reveal",
+        "photo_reveal_vm",
+        "photo_revoke_reveal",
+        "photo_rules",
+        "photo_set_derivative",
+        "presence_heartbeat",
+        "presence_join",
+        "presence_leave",
+        "private_chat_get_messages",
+        "private_chat_mark_delivered",
+        "private_chat_mark_read",
+        "private_chat_send",
+        "private_message_vm",
+        "requests_cancel",
+        "requests_list",
+        "requests_respond",
+        "requests_send",
+        "requests_vm",
+        "safety_block",
+        "safety_blocked_between",
+        "safety_list_blocked",
+        "safety_report",
+        "safety_report_status",
+        "safety_unblock"
+      ]
+    },
+    "schemas": {
+      "rooms": {
+        "present": true,
+        "columns": [
+          "id",
+          "name",
+          "is_active",
+          "is_public",
+          "created_at"
+        ],
+        "required": [
+          "id",
+          "name",
+          "is_active",
+          "is_public",
+          "created_at"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "messages": {
+        "present": true,
+        "columns": [
+          "id",
+          "room_id",
+          "author_id",
+          "content",
+          "message_type",
+          "media_path",
+          "media_bucket",
+          "media_mime",
+          "media_size",
+          "created_at",
+          "deleted_at",
+          "legacy_source",
+          "legacy_message_id",
+          "historical_author",
+          "reply_to_id",
+          "import_batch",
+          "imported_at"
+        ],
+        "required": [
+          "id",
+          "room_id",
+          "content",
+          "message_type",
+          "created_at"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "profiles": {
+        "present": true,
+        "columns": [
+          "id",
+          "username",
+          "email",
+          "display_name",
+          "age",
+          "is_guest",
+          "profile_visible",
+          "community_policy_accepted_at",
+          "community_policy_version",
+          "access_restricted",
+          "age_rule_version",
+          "created_at",
+          "updated_at",
+          "bio",
+          "city"
+        ],
+        "required": [
+          "id",
+          "username",
+          "is_guest",
+          "profile_visible",
+          "access_restricted",
+          "created_at",
+          "updated_at"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "product_rules": {
+        "present": true,
+        "columns": [
+          "revision",
+          "opin_body_min",
+          "opin_body_max",
+          "comment_body_min",
+          "comment_body_max",
+          "request_message_max",
+          "page_limit_max",
+          "reactions",
+          "report_categories",
+          "rates",
+          "is_active",
+          "created_at"
+        ],
+        "required": [
+          "revision",
+          "opin_body_min",
+          "opin_body_max",
+          "comment_body_min",
+          "comment_body_max",
+          "request_message_max",
+          "page_limit_max",
+          "reactions",
+          "report_categories",
+          "rates",
+          "is_active",
+          "created_at"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "onboarding_policy_receipts": {
+        "present": true,
+        "columns": [
+          "user_id",
+          "policy_version",
+          "age_rule_version",
+          "age_attestation",
+          "accepted_at",
+          "client_mutation_id"
+        ],
+        "required": [
+          "user_id",
+          "policy_version",
+          "age_rule_version",
+          "age_attestation",
+          "accepted_at",
+          "client_mutation_id"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "onboarding_completions": {
+        "present": true,
+        "columns": [
+          "user_id",
+          "policy_version",
+          "photo_version_id",
+          "photo_version_no",
+          "completed_at"
+        ],
+        "required": [
+          "user_id",
+          "policy_version",
+          "photo_version_id",
+          "photo_version_no",
+          "completed_at"
+        ],
+        "pk": null,
+        "fks": null
+      },
+      "onboarding_norms_receipts": {
+        "present": false
+      },
+      "reports": {
+        "present": true,
+        "columns": [
+          "id",
+          "reporter_id",
+          "target_type",
+          "target_id",
+          "target_user_id",
+          "category",
+          "details",
+          "status",
+          "client_mutation_id",
+          "created_at"
+        ],
+        "required": [
+          "id",
+          "reporter_id",
+          "target_type",
+          "target_id",
+          "category",
+          "details",
+          "status",
+          "created_at"
+        ],
+        "pk": null,
+        "fks": null
+      }
+    },
+    "rooms": {
+      "status": 200,
+      "count": "0-6/7",
+      "rows": [
+        {
+          "id": "principal",
+          "name": "Principal",
+          "is_active": true,
+          "is_public": true
+        },
+        {
+          "id": "qa-room-1-20261028222314",
+          "name": "QA Room 1",
+          "is_active": false,
+          "is_public": true
+        },
+        {
+          "id": "qa-room-1-20261028222649",
+          "name": "QA Room 1",
+          "is_active": false,
+          "is_public": true
+        },
+        {
+          "id": "qa-room-2-20261028222314",
+          "name": "QA Room 2",
+          "is_active": false,
+          "is_public": true
+        },
+        {
+          "id": "qa-room-2-20261028222649",
+          "name": "QA Room 2",
+          "is_active": false,
+          "is_public": true
+        },
+        {
+          "id": "qa-room-off-20261028222314",
+          "name": "QA Room Off",
+          "is_active": false,
+          "is_public": true
+        },
+        {
+          "id": "qa-room-off-20261028222649",
+          "name": "QA Room Off",
+          "is_active": false,
+          "is_public": true
+        }
+      ]
+    },
+    "principal": {
+      "status": 200,
+      "row": {
+        "id": "principal",
+        "name": "Principal",
+        "is_active": true,
+        "is_public": true
+      }
+    },
+    "messages": {
+      "countStatus": 206,
+      "count": "*/20",
+      "sampleRowKeys": [
+        "author_id",
+        "content",
+        "created_at",
+        "deleted_at",
+        "historical_author",
+        "id",
+        "import_batch",
+        "imported_at",
+        "legacy_message_id",
+        "legacy_source",
+        "media_bucket",
+        "media_mime",
+        "media_path",
+        "media_size",
+        "message_type",
+        "reply_to_id",
+        "room_id"
+      ],
+      "sampleStatus": 200,
+      "fkRooms": {
+        "status": 200,
+        "ok": true
+      },
+      "fkAuthorProfiles": {
+        "status": 200,
+        "ok": true
+      }
+    },
+    "productRules": {
+      "status": 200,
+      "rows": [
+        {
+          "revision": "2026-10-28",
+          "opin_body_min": 1,
+          "opin_body_max": 3000,
+          "comment_body_min": 1,
+          "comment_body_max": 1000,
+          "request_message_max": 500,
+          "page_limit_max": 20,
+          "reactions": [
+            "like",
+            "love",
+            "laugh",
+            "wow",
+            "sad"
+          ],
+          "report_categories": [
+            "harassment",
+            "hate",
+            "spam",
+            "sexual_content",
+            "impersonation",
+            "underage",
+            "other"
+          ],
+          "rates": {},
+          "is_active": true,
+          "created_at": "2026-10-28T21:43:23.312858+00:00"
+        }
+      ]
+    },
+    "eligibilityRpcs": [
+      "current_age_rule_version",
+      "current_policy_version",
+      "is_eligible",
+      "onboarding_accept_policy_age",
+      "onboarding_complete",
+      "onboarding_get_state",
+      "onboarding_requirement_state",
+      "person_card"
+    ],
+    "anonProbe": {
+      "rooms": {
+        "status": 401,
+        "rows": null
+      },
+      "messages": {
+        "status": 401,
+        "rows": null
+      }
+    }
+  }
+}

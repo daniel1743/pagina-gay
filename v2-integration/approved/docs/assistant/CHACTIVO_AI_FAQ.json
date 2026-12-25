@@ -1,0 +1,17 @@
+{
+  "version": "chactivo-faq-r37.1",
+  "updatedAt": "2026-12-22",
+  "locale": "es",
+  "items": [
+    {"id":"what_is","q":"¿Qué es Chactivo?","answer":"Chactivo es una aplicación social para conversar, con salas públicas por tema y Personas. Es sólo para mayores de 18.","source":"assistantKb:que_es"},
+    {"id":"free","q":"¿Chactivo es gratis?","answer":"Crear tu cuenta es gratis.","source":"assistantKb:gratis"},
+    {"id":"register","q":"¿Cómo me registro?","answer":"Puedes crear una cuenta con tu correo, contraseña y confirmación de mayoría de edad. La disponibilidad del envío depende de Auth.","source":"assistantKb:registro; capabilities:auth.signUp"},
+    {"id":"chat","q":"¿Cómo funciona el chat?","answer":"Las salas públicas permiten conversar cuando tienes una sesión elegible. El chat privado no está habilitado.","source":"assistantKb:chat/salas; productTruth:privateChat"},
+    {"id":"people","q":"¿Qué es Personas?","answer":"Personas permite explorar perfiles con nombre, ciudad si fue compartida y foto desenfocada. No muestra correos.","source":"capabilities:people.list/profile.get"},
+    {"id":"photo","q":"¿Por qué la foto está desenfocada?","answer":"La comunidad recibe una versión desenfocada; el original permanece privado y requiere autorización.","source":"assistantKb:blur; capabilities:photo.readBlurred/readOriginal"},
+    {"id":"opin","q":"¿Qué es OPIN?","answer":"OPIN es una sección para publicaciones breves, pero no se presenta como operativa en este estado del producto.","source":"productTruth:opin"},
+    {"id":"essences","q":"¿Qué son Esencias?","answer":"Esencias es una sección de Chactivo. No afirmo más porque su disponibilidad y formato no están certificados.","source":"assistantKb:esencias; productTruth:esencias"},
+    {"id":"minor","q":"Tengo 17 años, ¿puedo registrarme?","answer":"No. Chactivo es exclusivo para mayores de 18 años.","source":"assistantKb:menor; capabilities:app.getRules"},
+    {"id":"security","q":"¿Chactivo verifica identidades?","answer":"No debo afirmar una verificación de identidad que no esté certificada. Evita compartir datos personales y usa las herramientas de seguridad disponibles.","source":"productTruth:verification; safety.ts"}
+  ]
+}

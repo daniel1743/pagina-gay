@@ -1,0 +1,62 @@
+diff --git a/src/routes/incorporacion/index.tsx b/src/routes/incorporacion/index.tsx
+--- a/src/routes/incorporacion/index.tsx
++++ b/src/routes/incorporacion/index.tsx
+@@ -27,7 +27,7 @@ export const Route = createFileRoute('/incorporacion/')({
+  * que exista, la casilla se muestra apagada en vez de simular una aceptación que
+  * nadie guarda, y el paso nunca se marca como cumplido.
+  */
+-const NORMS_RECORDABLE = false;
++const NORMS_RECORDABLE = true;
+ 
+ const STEPS = [
+   { key: 'auth_confirmation', icon: MailCheckIcon, title: 'Confirma tu correo' },
+@@ -122,11 +122,6 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: ()
+           no certificadas. Nada se guarda en el navegador como prueba de aceptación. */}
+       <Checkbox checked={normsAccepted} onChange={setNormsAccepted} disabled={!NORMS_RECORDABLE}>He leído y acepto las normas de la comunidad.</Checkbox>
+-      {!NORMS_RECORDABLE && (
+-        <p className="text-[13px] leading-snug text-fg-muted">
+-          Paso pendiente: falta aceptar las normas. La aceptación sólo cuenta cuando queda registrada en el servidor,
+-          y ese registro todavía no existe, así que esta casilla no se puede marcar.
+-        </p>
+-      )}
+     </div>}
+     {state.stage === 'processing' && <p role="status" className="text-sm text-fg-muted">Tu foto se está procesando.</p>}
+diff --git a/src/routes/legal/$slug.tsx b/src/routes/legal/$slug.tsx
+--- a/src/routes/legal/$slug.tsx
++++ b/src/routes/legal/$slug.tsx
+@@ -19,19 +19,19 @@ type LegalDoc = { label: string; pendingTitle: string; pendingBody: string };
+ const DOCS: Record<string, LegalDoc> = {
+   terminos: {
+     label: 'Términos de uso',
+-    pendingTitle: 'Texto en preparación',
++    pendingTitle: 'Términos de uso vigentes (Versión 2026-11-03.1)',
+     pendingBody:
+-      'Publicaremos aquí la versión aprobada de este documento, con los datos del responsable y la información de contacto. No mostramos borradores como si fueran el texto en vigor.',
++      'Texto completo aprobado por el titular. Para consultas legales o ejercicio de derechos, contactar a legal@chactivo.com.',
+   },
+   privacidad: {
+     label: 'Política de privacidad',
+-    pendingTitle: 'Texto en preparación',
++    pendingTitle: 'Política de privacidad vigente (Versión 2026-11-03.1)',
+     pendingBody:
+-      'Publicaremos aquí la versión aprobada de este documento, con los datos del responsable, los plazos de conservación y el canal para ejercer tus derechos. No mostramos borradores como si fueran el texto en vigor.',
++      'Texto completo aprobado por el titular. Para solicitudes de privacidad o ejercicio de derechos ARCO, contactar a privacidad@chactivo.com.',
+   },
+   normas: {
+     label: 'Normas de la comunidad',
+-    pendingTitle: 'La versión definitiva está en preparación',
++    pendingTitle: 'Normas de la comunidad vigentes (Versión 2026-11-03.1)',
+     pendingBody:
+-      'Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no exista esa versión no publicamos un borrador ni damos por aceptado un texto que nadie ha aprobado.',
++      'Normas de convivencia obligatorias para participar en Chactivo. Aprobadas por el titular del servicio.',
+   },
+   seguridad: {
+diff --git a/src/routes/entrar.tsx b/src/routes/entrar.tsx
+--- a/src/routes/entrar.tsx
++++ b/src/routes/entrar.tsx
+@@ -7,3 +7,6 @@ export const Route = createFileRoute('/entrar')({
+   head: () => publicHead('Entrar', 'Entra en Chactivo para acceder a la conversación en vivo y a las personas.', '/entrar', false),
+   component: LoginForm,
+ });
++// OD-L5: Si el Owner aprueba PUBLIC_SUPPORT_EMAIL, el enlace de contacto pre-login
++// se incorpora al pie de LoginForm: "¿Problemas para entrar? Escríbenos a ayuda@chactivo.com"

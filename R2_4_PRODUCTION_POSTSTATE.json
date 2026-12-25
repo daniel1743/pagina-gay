@@ -1,0 +1,11 @@
+{
+  "status": "NOT_CAPTURED_APPLY_NOT_ATTEMPTED",
+  "reason": "Mandatory artifact and prestate guards failed before psql invocation",
+  "candidate_apply": {
+    "attempted": false,
+    "exit_code": null
+  },
+  "postcommit_recapture": false,
+  "production_mutations": 0,
+  "rollback_executed": false
+}

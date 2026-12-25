@@ -1,0 +1,122 @@
+{
+  "probe": "FILTER_VARIANT_PROBE",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "captured_at": "2026-11-03T17:08:39.159Z",
+  "sample_id": "969da90c-ec65-482c-8f89-36292e774fe4",
+  "results": [
+    {
+      "name": "insert-nofilter",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "insert-filter-room",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter room_id",
+      "accepted": false
+    },
+    {
+      "name": "insert-filter-id",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages",
+        "filter": "id=eq.969da90c-ec65-482c-8f89-36292e774fe4"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"id\", \"eq\", \"969da90c-ec65-482c-8f89-36292e774fe4\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter id",
+      "accepted": false
+    },
+    {
+      "name": "star-nofilter",
+      "cfg": {
+        "event": "*",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "update-nofilter",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "update-filter-room",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: UPDATE, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter room_id",
+      "accepted": false
+    },
+    {
+      "name": "update-filter-id",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "messages",
+        "filter": "id=eq.969da90c-ec65-482c-8f89-36292e774fe4"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: UPDATE, schema: public, table: messages, filters: [{\"id\", \"eq\", \"969da90c-ec65-482c-8f89-36292e774fe4\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter id",
+      "accepted": false
+    },
+    {
+      "name": "delete-nofilter",
+      "cfg": {
+        "event": "DELETE",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    }
+  ],
+  "raw": [
+    {
+      "name": "insert-filter-room",
+      "topic": "realtime:rt-filter-probe:insert-filter-room",
+      "message": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter room_id"
+    },
+    {
+      "name": "insert-filter-id",
+      "topic": "realtime:rt-filter-probe:insert-filter-id",
+      "message": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"id\", \"eq\", \"969da90c-ec65-482c-8f89-36292e774fe4\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter id"
+    },
+    {
+      "name": "update-filter-room",
+      "topic": "realtime:rt-filter-probe:update-filter-room",
+      "message": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: UPDATE, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter room_id"
+    },
+    {
+      "name": "update-filter-id",
+      "topic": "realtime:rt-filter-probe:update-filter-id",
+      "message": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: UPDATE, schema: public, table: messages, filters: [{\"id\", \"eq\", \"969da90c-ec65-482c-8f89-36292e774fe4\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter id"
+    }
+  ]
+}

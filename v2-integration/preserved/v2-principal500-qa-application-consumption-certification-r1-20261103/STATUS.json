@@ -1,0 +1,284 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_APPLICATION_CONSUMPTION_CERTIFICATION_R1",
+  "owner": "CIAN / AGENTE 1",
+  "mode": "READ_ONLY_QA + LOCAL_APPLICATION_CONTRACT_VALIDATION",
+  "date": "2026-11-03",
+  "status": "PARTIAL_NAMED_FAILURES",
+  "verdict": "PARTIAL / NAMED_PRINCIPAL500_CONSUMPTION_FAILURES",
+  "target": {
+    "project_ref": "lbabocnkvdxjuddbaarn",
+    "environment": "QA",
+    "gate_literal_ref": "lbabocnkvdxjuddbaaarn",
+    "gate_literal_note": "The gate literal has an extra 'a' (21 chars). The canonical ref from the credentials file, import receipts and 216 preserved artifacts is the 20-char ref used here; every other ref is rejected.",
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_contacted": false,
+    "production_changed": false,
+    "auth_mode": "SERVICE_ROLE_READ_ONLY_FOR_DATA_AUDIT",
+    "anon_read_probe": {
+      "status": 401,
+      "code": "42501",
+      "message": "permission denied for table messages"
+    }
+  },
+  "batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "corpus": {
+    "adapter_sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "opin_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "plan_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+    "all_match": true
+  },
+  "precheck": {
+    "expected": {
+      "principal500_rows": 500,
+      "duplicates": 0,
+      "replies": 33,
+      "replies_outside_batch": 0,
+      "profiles": 36,
+      "opin": 0
+    },
+    "actual": {
+      "principal500_rows": 500,
+      "batch_rows_visible": 500,
+      "principal_visible": 500,
+      "duplicates": 0,
+      "distinct_legacy_ids": 500,
+      "replies": 33,
+      "replies_outside_batch": 0,
+      "profiles": 36,
+      "opin_posts": 0,
+      "opin_comments": 0,
+      "import_ledger_batch": 500,
+      "principal_room_exists": true,
+      "principal_room_active": true
+    },
+    "pass": true
+  },
+  "application_read": {
+    "exact_query": "messages?select=*&room_id=eq.principal&deleted_at=is.null&order=created_at.desc&limit=100",
+    "status": 200,
+    "rows_returned": 100,
+    "effective_limit": 100,
+    "requested_caller_limit": "160 registered / 80 guest (ignored by the Supabase path)",
+    "rows_outside_window": 400,
+    "coverage_percent": 20.0,
+    "reverse_ascending": true,
+    "reactions_followup": {
+      "status": 404,
+      "code": "PGRST205",
+      "table_exists": false
+    },
+    "messages_delivered_to_subscriber": 0,
+    "failure_code_path": "hydrateMessageReactions throws; getRoomMessages catches and returns { messages: [], error }; subscribeToRoomMessages publishes []."
+  },
+  "traversal": {
+    "pages": 5,
+    "page_size": 100,
+    "rows_seen": 500,
+    "unique_rows": 500,
+    "duplicates": 0,
+    "missing": 0,
+    "monotonic_ascending": true,
+    "distinct_created_at": 500,
+    "duplicate_created_at": 0,
+    "min_created_at": "2026-10-15T13:14:42.548+00:00",
+    "max_created_at": "2026-11-02T18:01:19.22+00:00"
+  },
+  "authors": {
+    "null_author_rows": 500,
+    "non_null_author_rows": 0,
+    "placeholder_rows": 500,
+    "author_available_true": 0,
+    "avatar_non_null": 0,
+    "crash_rows": 0,
+    "safe_rpc_calls_for_null_authors": 0,
+    "null_author_safe": true,
+    "historical_snapshot_present_rows": 500,
+    "historical_snapshot_rendered": false,
+    "historical_snapshot_keys": [
+      "identity_status",
+      "legacy_avatar_blurred",
+      "legacy_avatar_variant",
+      "legacy_display_name",
+      "profile_available"
+    ]
+  },
+  "replies": {
+    "count": 33,
+    "resolved_targets": 33,
+    "unresolved_targets": 0,
+    "same_room_targets": 33,
+    "same_batch_targets": 33,
+    "targets_outside_batch": 0,
+    "chronological_targets": 33,
+    "self_replies": 0,
+    "raw_reply_to_column_present": false,
+    "raw_reply_to_id_column_present": true,
+    "vm_reply_to_non_null": 0,
+    "app_quote_rendered": 0,
+    "app_quote_lost": 33,
+    "render_crash": 0
+  },
+  "message_shape": {
+    "rows_evaluated": 500,
+    "vm_errors": 0,
+    "required_vm_keys": 26,
+    "exact_key_set_match": true,
+    "type_counts": {
+      "text": 500
+    },
+    "empty_content_rows": 0,
+    "media_rows": 0,
+    "client_id_rows": 0,
+    "edited_at_rows": 0
+  },
+  "new_vs_historical": {
+    "simulated_only": true,
+    "no_insert_performed": true,
+    "vm_key_set_equal": true,
+    "schema_has_reply_to_column": false,
+    "schema_has_reply_to_id_column": true,
+    "app_insert_payload_includes_reply_to": true,
+    "predicted_write_compatibility": "REPLY_TO_COLUMN_MISSING"
+  },
+  "legacy_metadata": {
+    "transported_over_rest": [
+      "legacy_source",
+      "legacy_message_id",
+      "import_batch",
+      "imported_at"
+    ],
+    "non_null_rows": 500,
+    "legacy_source_values": [
+      "firebase"
+    ],
+    "vm_leak_rows": 0,
+    "vm_ignores_legacy_metadata": true
+  },
+  "performance": {
+    "first_page_ms": 203,
+    "max_page_ms": 268,
+    "min_page_ms": 180,
+    "total_traversal_ms": 1095,
+    "pages": 5,
+    "rows_per_page": 100
+  },
+  "integrity": {
+    "fingerprint": "97242593039f38264a2e33fac967a39fbfaffc0520ae7668e5cbfd56059d9a4f",
+    "fingerprint_match": true,
+    "first_rows": 500,
+    "second_rows": 500,
+    "unique_ids_first": 500,
+    "unique_ids_second": 500,
+    "duplicates_first": 0,
+    "duplicates_second": 0,
+    "missing_first": 0,
+    "missing_second": 0,
+    "batch_unchanged": true,
+    "environment_unchanged_final_run": true
+  },
+  "environment_stability": {
+    "frozen_batch_changed": false,
+    "external_activity_observed": true,
+    "observed_room_counts": [500, 501, 502, 500],
+    "observed_profiles": [36, 40, 39, 36],
+    "audit_writes_performed": 0,
+    "note": "Counts outside the frozen batch moved during repeated read-only runs. This gate issued no write method. Certification is scoped to the batch and to the final snapshot."
+  },
+  "network": {
+    "get_calls": 14,
+    "head_calls": 16,
+    "total_calls": 30,
+    "writes_attempted": 0,
+    "writes_performed": 0
+  },
+  "local_tests": {
+    "runner": "LOCAL_CONTRACT_TESTS.mjs",
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "network_calls": 0,
+    "output": "LOCAL_TEST_OUTPUT.json"
+  },
+  "named_gaps": [
+    {
+      "id": "QA_MESSAGE_REACTIONS_TABLE_MISSING_BREAKS_PRINCIPAL_READ",
+      "severity": "CRITICAL",
+      "scope": "APPLICATION_ROOM_READ",
+      "evidence": "GET /rest/v1/message_reactions → 404 PGRST205; hydrateMessageReactions throws; getRoomMessages returns an empty list.",
+      "user_impact": "0 of 500 messages delivered to the principal room in QA.",
+      "fixed": false
+    },
+    {
+      "id": "PRINCIPAL_PUBLIC_HISTORY_WINDOW_LATEST_100_NO_CURSOR",
+      "severity": "HIGH",
+      "scope": "HISTORICAL_CONSUMPTION_COVERAGE",
+      "evidence": "getRoomMessages clamps to 100; no cursor; caller 80/160 ignored; 400/500 rows outside the window.",
+      "user_impact": "400 imported messages unreachable.",
+      "fixed": false
+    },
+    {
+      "id": "APP_WRITE_PATH_USES_NONEXISTENT_REPLY_TO_COLUMN",
+      "severity": "HIGH",
+      "scope": "NEW_MESSAGE_WRITE_COMPATIBILITY",
+      "evidence": "Schema has reply_to_id and no reply_to (42703); validateMessagePayload always inserts reply_to.",
+      "user_impact": "New message write predicted to fail; not exercised because writes are forbidden.",
+      "fixed": false
+    },
+    {
+      "id": "HISTORICAL_REPLY_TO_ID_NOT_MAPPED_TO_REPLY_TO_OBJECT",
+      "severity": "MEDIUM",
+      "scope": "HISTORICAL_REPLY_RENDERING",
+      "evidence": "33 reply rows carry reply_to_id; normalizeMessage reads only reply_to || replyTo; 33/33 quotes lost, 0 crashes.",
+      "user_impact": "Reply context missing for all 33 replies.",
+      "fixed": false
+    }
+  ],
+  "verification_limitations": [
+    {
+      "id": "QA_TARGET_REF_GATE_STRING_DISCREPANCY",
+      "severity": "INFO"
+    },
+    {
+      "id": "AUTHENTICATED_RLS_PATH_NOT_EXERCISED",
+      "severity": "INFO"
+    },
+    {
+      "id": "QA_ENVIRONMENT_NOT_FROZEN_DURING_REPEATED_RUNS",
+      "severity": "INFO"
+    }
+  ],
+  "flags": {
+    "qa_changed_by_this_gate": false,
+    "corpus_changed": false,
+    "frontend_changed": false,
+    "backend_changed": false,
+    "production_contacted": false,
+    "production_changed": false,
+    "sql_executed": false,
+    "deploy": false,
+    "push": false,
+    "credentials_included": false,
+    "pii_in_evidence": false
+  },
+  "artifacts": [
+    "README.md",
+    "PRECHECK.md",
+    "APPLICATION_READ_CONTRACT.md",
+    "PAGINATION_AUDIT.md",
+    "TIMESTAMP_ORDER_AUDIT.md",
+    "HISTORICAL_AUTHOR_AUDIT.md",
+    "REPLY_RENDER_CONTRACT_AUDIT.md",
+    "MESSAGE_SHAPE_AUDIT.md",
+    "LEGACY_METADATA_BOUNDARY.md",
+    "READ_PERFORMANCE.md",
+    "FINAL_DATA_INTEGRITY.md",
+    "NAMED_GAPS.md",
+    "QA_APPLICATION_CONSUMPTION_AUDIT.mjs",
+    "LOCAL_CONTRACT_TESTS.mjs",
+    "CONSUMPTION_AUDIT_OUTPUT.json",
+    "LOCAL_TEST_OUTPUT.json",
+    "STATUS.json",
+    "SHA256SUMS.txt"
+  ]
+}

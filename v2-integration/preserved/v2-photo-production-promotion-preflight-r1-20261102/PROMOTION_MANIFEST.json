@@ -1,0 +1,235 @@
+{
+  "gate": "V2_PHOTO_PRODUCTION_PROMOTION_PREFLIGHT_R1",
+  "date": "2026-11-02",
+  "verdict": "V2_PHOTO_PRODUCTION_PROMOTION_PREFLIGHT_BLOCKED",
+  "classification": {
+    "photoWorkerProductionDeploy": "P0",
+    "photoCorePromotion": "P0",
+    "readRevealSurface": "BLOCKED_BY_AUTH_ONBOARDING_SUBSTRATE"
+  },
+  "constraints": {
+    "productionChanged": "NO",
+    "deploy": "NO",
+    "sharedApprovedSrcChanged": "NO",
+    "sqlExecuted": "NO",
+    "workerDeployed": "NO",
+    "productionWrites": "NONE"
+  },
+  "production": {
+    "projectRef": "uvggszuvxdrdbaaedqyr",
+    "qaProjectRef": "lbabocnkvdxjuddbaarn",
+    "fingerprint": {
+      "sha256": "b47e720008d6acc82774278af48e744ff3761afae2dda15ee958cab77c7ec794",
+      "method": "sha256(JSON.stringify({paths: sorted openapi path keys, columns: {definition: sorted [{column,format,type,required}]}}))"
+    },
+    "openapi": {
+      "paths": 57,
+      "definitions": 31
+    },
+    "buckets": [
+      {
+        "id": "user-media",
+        "public": false,
+        "file_size_limit": null,
+        "allowed_mime_types": null
+      }
+    ],
+    "rowCounts": {
+      "profiles": 4,
+      "rooms": 10,
+      "auth_identity_links": 2,
+      "blocks": 0
+    }
+  },
+  "packageArtifacts": [
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/PHOTO_CORE_PRODUCTION_CANDIDATE.sql",
+      "sha256": "82b3c0369008c6c9a651fc19ab21aae34707032eb6cf58192667d179f27a9fc2",
+      "bytes": 30195
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/VERIFIER_READ_ONLY.sql",
+      "sha256": "96282eee214b066dec816d19567e44a73e08daa771d4ba53b4457f24545bcafd",
+      "bytes": 13783
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/ROLLBACK.sql",
+      "sha256": "019b24918feb0802f79bc58b5e9cd2dc8108a49d07d2b975180e469d56af215d",
+      "bytes": 5595
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/WORKER_PRODUCTION_PATCH.diff",
+      "sha256": "0b212eee1a4c5d15d61f0efde07ac8de6fbb1d4c27670ba07ff1145b67d58c4f",
+      "bytes": 2218
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/WORKER_DEPLOYMENT.md",
+      "sha256": "ea3dafd645186b4f7e1fe49e9a14333fcc5163e83648b2a90f96e5ea1a614a32",
+      "bytes": 9231
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/SMOKE_TEST.md",
+      "sha256": "0ec843c284fc324044eaf046a7dce86d64c3bb5492cb53c1b95cb236ea3c08cf",
+      "bytes": 6828
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/PRODUCTION_RECON.json",
+      "sha256": "667e8cfa97404316b0bc10e808dff1e44d6c29f893694d13a306a737cb08ea6f",
+      "bytes": 49886
+    },
+    {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/SURFACE_DIFF.json",
+      "sha256": "c1022673a3eef9fddbcb8d3a46034db8db0d4dbef489208263e9cd7c3202e37d",
+      "bytes": 9987
+    }
+  ],
+  "sourceArtifacts": [
+    {
+      "path": "approved/tools/photo-worker/worker.ts",
+      "sha256": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992",
+      "bytes": 8567
+    },
+    {
+      "path": "approved/src/shared/runtime-environment.ts",
+      "sha256": "f0b163766cc70154fbdb4f5fe985adcb9b869f64a411c4cc7846e940b7c4ce4d",
+      "bytes": 6835
+    },
+    {
+      "path": "approved/src/server/photo/handler.ts",
+      "sha256": "9f544811f24a0ca45889230862ff3eb05c35d6e9b6940b247d1934a7239773bf",
+      "bytes": 11757
+    },
+    {
+      "path": "approved/src/server/photo/derivative/supabase-io.ts",
+      "sha256": "08934eb6685a5623bd7d62ba4bf7b736b6996e9d11a1266fe03046985768674a",
+      "bytes": 13907
+    },
+    {
+      "path": "preserved/p0-photo-privacy-reveal-qa-r1-20261029/V2_P0_QA_ONLY_PHOTO_REVEAL_DOMAIN_R1.sql",
+      "sha256": "16ec0c3c6ea2fc4e1b20280761691a3353a973bb0b4b06cfa001da8c8cf18dcc",
+      "bytes": 40053
+    },
+    {
+      "path": "preserved/p0-canonical-backend-sql-r1/V2_P0_ART03_PHOTO_RULES_R1.sql",
+      "sha256": "1c01b85d9e0c11d11fc8fd96b91e7dc686fb0c3160a696d370ef15dedadfd1ca",
+      "bytes": 4445
+    },
+    {
+      "path": "preserved/agent1-auth-profile-photo-20261025/migrations/drafts/001_photo_versions_and_storage.sql",
+      "sha256": "27fe5c82b6d9d219116cfc976e603973f7f0e07f62cd3ab1b1f690cb2deb1b78",
+      "bytes": 10524
+    }
+  ],
+  "promotionOrder": [
+    "Aprobar este paquete sin tocar Producción.",
+    "Aplicar WORKER_PRODUCTION_PATCH.diff y ejecutar suite/typecheck (sin Producción).",
+    "Aplicar PHOTO_CORE_PRODUCTION_CANDIDATE.sql en la ventana autorizada.",
+    "Ejecutar VERIFIER_READ_ONLY.sql; V01..V08 deben ser PASS.",
+    "Desplegar worker con el entorno de §env; confirmar worker.ready target=production.",
+    "Ejecutar SMOKE_TEST.md con actor desechable y limpiar."
+  ],
+  "envContract": {
+    "worker": {
+      "VITE_SUPABASE_URL": "https://uvggszuvxdrdbaaedqyr.supabase.co (o SUPABASE_URL)",
+      "VITE_SUPABASE_ANON_KEY": "anon pública de Producción (o SUPABASE_ANON_KEY)",
+      "SUPABASE_SERVICE_ROLE_KEY": "SECRETO DE SERVIDOR, service_role de Producción",
+      "RUNTIME_TARGET": "producción: ausente o \"production\"; QA: \"qa\"",
+      "QA_ALLOWED_REF": "ausente en Producción"
+    },
+    "appServer": [
+      "VITE_SUPABASE_URL",
+      "VITE_SUPABASE_ANON_KEY",
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ]
+  },
+  "enabledByCorePackage": [
+    "photo_get_rules",
+    "photo_begin_upload",
+    "subida privada a profile-original (INSERT del dueño)",
+    "photo_activate",
+    "worker: processing → blurred derivative → photo_set_derivative → ready",
+    "photo_fail / photo_cancel / photo_get_operation",
+    "original propio vía /api/photo/original con auditoría read_original",
+    "retiro de la versión anterior al reemplazar",
+    "worker --sweep (manual, por perfil)"
+  ],
+  "stillBlocked": [
+    "/api/photo/blur responde 403 ONBOARDING_REQUIRED: falta public.is_eligible(uuid)",
+    "original ajeno: falta photo_authorize_original y person_card",
+    "RPC de reveal: photo_request_reveal / _respond_ / _cancel_ / _revoke_ / _list_",
+    "photo en tarjetas de persona"
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "severity": "P0",
+      "status": "OPEN",
+      "title": "Sustrato auth/onboarding ausente en Producción",
+      "missing": [
+        "public.is_eligible(uuid)",
+        "public.onboarding_policy_receipts",
+        "public.onboarding_completions",
+        "public.current_policy_version()"
+      ],
+      "impact": "El blur y todo el reveal quedan cerrados; la UX de foto no puede certificarse completa.",
+      "ownerGate": "V2_MVP_AUTH_RULES_ELIGIBILITY_QA_R1 (QA) → promoción a Producción pendiente"
+    },
+    {
+      "id": "B2",
+      "severity": "P0",
+      "status": "OPEN",
+      "title": "Worker con guard QA hardcodeado",
+      "evidence": "worker.ts:99 `if (payload.ref !== QA_ALLOWED_REF) throw`",
+      "resolution": "WORKER_PRODUCTION_PATCH.diff (preparado, NO aplicado)",
+      "impact": "Sin el parche el worker rechaza Producción y ninguna foto pasa de processing a ready."
+    },
+    {
+      "id": "B3",
+      "severity": "P0",
+      "status": "OPEN",
+      "title": "Substrato de perfil/privacidad ausente",
+      "missing": [
+        "public.product_rules",
+        "public.profile_privacy",
+        "public.presence_leases",
+        "public.person_card(uuid)"
+      ],
+      "impact": "Reveal y tarjetas de persona no pueden funcionar; photo_authorize_original no es instalable.",
+      "ownerGate": "V2_P0_ART06_PROFILE_PRIVACY_R1 / ART01 product_rules"
+    },
+    {
+      "id": "B4",
+      "severity": "ADJACENT_P0",
+      "status": "OPEN",
+      "title": "profiles.email no existe en Producción",
+      "evidence": "src/server/profile/handler.ts inserta email; PRODUCTION_RECON.json no lo lista",
+      "impact": "El alta de perfil del gate de auth fallaría en Producción. No bloquea el núcleo de foto, pero sí el lanzamiento conjunto.",
+      "ownerGate": "V2_MVP_AUTH_RULES_ELIGIBILITY_QA_R1"
+    }
+  ],
+  "verifier": {
+    "file": "VERIFIER_READ_ONLY.sql",
+    "expectedAfterApply": "V01..V08 PASS; V09 BLOCKED_EXPECTED; V10 INFO",
+    "expectedBeforeApply": "V01 PASS; V03..V08 FAIL"
+  },
+  "rollback": {
+    "operationalWithUsers": "Detener worker + revertir app + conservar datos; NO ejecutar ROLLBACK.sql",
+    "schemaTeardown": "ROLLBACK.sql sólo pre-lanzamiento, con tablas y buckets vacíos; aborta si hay filas u objetos"
+  },
+  "smoke": {
+    "file": "SMOKE_TEST.md",
+    "executed": "NO",
+    "prerequisiteAuthorization": "Mutación explícita en Producción + actor desechable",
+    "partialSurface": "blur 403 EXPECTED_BLOCKED hasta B1/B3"
+  },
+  "baselineHashes": {
+    "sharedApprovedSrcTree": {
+      "priorRecorded": "d1ecb6decd4e3a6758ba575dc6dff8d85e5b39bca23537b74d866185651a1535",
+      "recomputedNow": "e49bccbd769fae236756ee58662cad39f9637b917774826b61d318b0d963d9ac",
+      "method": "sha256( concat( sorted( sha256(file) + \"  \" + posixRelativePath + \"\\n\" ) ) )",
+      "files": 341,
+      "note": "El método del baseline previo no quedó registrado y no se reproduce; se recalcula con método explícito. Este gate no escribió ningún archivo bajo approved/src. Los hashes de los archivos críticos de foto (worker.ts, runtime-environment.ts, handler.ts, supabase-io.ts) coinciden con los registrados antes del gate."
+    },
+    "gitHead": "f2d9d7d1ff793d9f43a59a1d8a1fbc5219375ddc"
+  }
+}

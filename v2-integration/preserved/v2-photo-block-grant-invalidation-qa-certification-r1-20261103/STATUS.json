@@ -1,0 +1,129 @@
+{
+  "gate": "V2_PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFICATION_R1",
+  "agent": "AGENTE QA / CLAUDE CODE",
+  "date": "2026-11-03",
+  "mode": "QA EXECUTION (QA ONLY)",
+  "verdict": "PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFIED",
+  "target": {
+    "ref": "lbabocnkvdxjuddbaarn",
+    "productionRef": "uvggszuvxdrdbaaedqyr",
+    "productionTouched": "NO"
+  },
+  "run": {
+    "id": "20261103162900",
+    "startedAt": "2026-11-03T16:29:00.096Z",
+    "finishedAt": "2026-11-03T16:30:12.265Z",
+    "checks": 20,
+    "pass": 20,
+    "fail": 0
+  },
+  "actors": {
+    "PHOTO_OWNER_A": "a9683bed-0ec7-4620-b564-682022104469",
+    "PHOTO_VIEWER_B": "7bfc177a-b3e6-4fcc-81aa-c52f9c67fab7",
+    "UNRELATED_C": "f66a8715-75c9-4c80-83f0-9d617b84ba93",
+    "allSynthetic": "YES",
+    "allEligible": "YES"
+  },
+  "photo": {
+    "count": 1,
+    "versionId": "f3405324-1ed4-4c69-852a-6df8fd3e9ba8",
+    "mime": "image/jpeg",
+    "width": 960,
+    "height": 720,
+    "bytes": 458386,
+    "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6",
+    "pipeline": "pending_upload -> processing -> ready (real processPhotoJob)",
+    "uploadPathUsed": "service_role_after_client_rls_denied",
+    "clientUploadRls": "ABSENT_IN_QA"
+  },
+  "cases": {
+    "BASELINE_DENY": "PASS",
+    "GRANT_ALLOW": "PASS",
+    "OWNER_BLOCK_INVALIDATES": "PASS_WITH_NAMED_RESIDUAL_WINDOW",
+    "VIEWER_BLOCK_INVALIDATES": "PASS",
+    "UNBLOCK_DOES_NOT_RESURRECT_GRANT": "PASS",
+    "NEW_GRANT_AFTER_UNBLOCK": "PASS",
+    "UNRELATED_ACTOR_ISOLATED": "PASS"
+  },
+  "residualWindow": {
+    "signTtlSeconds": 30,
+    "signedMsBeforeBlock": 2051,
+    "immediateAfterBlock": { "atMs": 494, "status": 200, "bytes": 458386 },
+    "afterExpiry": { "atMs": 30207, "status": 400, "imageBytes": 0 },
+    "boundedBy": "signed URL TTL (stateless Storage capability)",
+    "named": "YES"
+  },
+  "namedGap": {
+    "code": "CLIENT_UPLOAD_RLS_ABSENT_IN_QA",
+    "evidence": "authenticated PUT -> 400 AccessDenied row-level security; service_role PUT -> 200",
+    "impact": "client upload path NOT certified; block/grant certification unaffected",
+    "sqlAppliedToFix": "NO"
+  },
+  "audit": {
+    "REAL_USER_DATA_CHANGED": "NO",
+    "UNRELATED_PROFILES_CHANGED": 0,
+    "UNRELATED_PHOTO_ROWS_CHANGED": 0,
+    "UNRELATED_STORAGE_OBJECTS_CHANGED": 0,
+    "UNRELATED_DATA_CHANGED": "NO",
+    "externalConcurrentTransientObserved": {
+      "inRerunsOnly": true,
+      "profileId": "ef99b2ca-52e7-403c-9dc1-d7c8644cc084",
+      "versionId": "989f1dad-45f5-4440-ac86-2872bd1e4845",
+      "attributableToThisGate": "NO"
+    }
+  },
+  "cleanup": {
+    "CLEANUP": "PASS",
+    "SYNTHETIC_DB_ROWS": 0,
+    "SYNTHETIC_STORAGE_OBJECTS": 0,
+    "SYNTHETIC_GRANTS": 0,
+    "SYNTHETIC_BLOCKS": 0,
+    "AUTH_USERS_REMAINING": 0,
+    "method": "id/path-scoped deletes; no TRUNCATE; no generic purge"
+  },
+  "constraints": {
+    "QA_CHANGED": "SYNTHETIC_ONLY_REVERTED",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "REVEAL_FRONTEND_TOUCHED": "NO",
+    "V21_DECISION_CHANGED": "NO",
+    "MORADO_OVERLAP": "NO",
+    "MIGRATIONS_APPLIED": "NO",
+    "SQL_DDL_EXECUTED": "NO",
+    "REAL_USERS_CREATED": "NO",
+    "REAL_PHOTOS_USED": "NO"
+  },
+  "limits": [
+    "QA only; Production not contacted",
+    "client upload path not certified (named gap)",
+    "no concurrency/load testing of block vs grant races",
+    "residual signed-URL window <= 30 s by contract; not changed here",
+    "Reveal frontend remains V2.1 / DEFERRED"
+  ],
+  "nextExactAction": "Separate QA gate: apply and verify profile_original_owner_insert, then re-run the upload leg with an authenticated client. Block/grant invalidation does not need re-certification.",
+  "outputBlock": {
+    "GATE": "V2_PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFICATION_R1",
+    "TARGET": "QA lbabocnkvdxjuddbaarn",
+    "SYNTHETIC_ACTORS": 3,
+    "SYNTHETIC_PHOTO": 1,
+    "BASELINE_DENY": "PASS",
+    "GRANT_ALLOW": "PASS",
+    "OWNER_BLOCK_INVALIDATES": "PASS_WITH_NAMED_RESIDUAL_WINDOW",
+    "VIEWER_BLOCK_INVALIDATES": "PASS",
+    "UNBLOCK_DOES_NOT_RESURRECT_GRANT": "PASS",
+    "NEW_GRANT_AFTER_UNBLOCK": "PASS",
+    "UNRELATED_ACTOR_ISOLATED": "PASS",
+    "CLEANUP": "PASS",
+    "SYNTHETIC_ROWS_REMAINING": 0,
+    "SYNTHETIC_STORAGE_REMAINING": 0,
+    "REAL_USER_DATA_CHANGED": "NO",
+    "UNRELATED_DATA_CHANGED": "NO",
+    "QA_CHANGED": "YES (synthetic only, reverted)",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "BLOCKED_BY": "NONE",
+    "FINAL_VERDICT": "PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFIED"
+  }
+}

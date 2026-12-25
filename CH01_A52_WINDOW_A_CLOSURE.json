@@ -1,0 +1,83 @@
+{
+  "verdict": "CH01_A52_WINDOW_A_PASS_WITH_VERIFICATION_INCIDENT",
+  "closed_at": "2026-10-20T16:55:00Z",
+  "owner_acceptance": {
+    "state_accepted": true,
+    "rollback_authorized": false,
+    "second_window_authorized": false,
+    "reapply_authorized": false
+  },
+  "step2": {
+    "applied": true,
+    "transactions": 1,
+    "single_file_psql": true,
+    "migration_sha256": "6A9B64390588BCBE6C67ECEBAD1FE2B7860EC5081F087232CC02CA984FAE48B6"
+  },
+  "closure_checks": {
+    "freeze_active": false,
+    "freeze_verify_exit": 6,
+    "marker_present": false,
+    "post_manifest_diff": 0,
+    "post_manifest_sections": {
+      "tables": 0, "columns": 0, "constraints": 0, "indexes": 0, "functions": 0,
+      "policies": 0, "rls": 0, "realtime": 0, "tableGrants": 0, "triggers": 0
+    },
+    "post_verify_exit": 0,
+    "post_verify_status": "VERIFIED_READ_ONLY",
+    "freeze_guard_trigger_present": false,
+    "freeze_guard_function_present": false,
+    "receipts_table_present": true,
+    "canonical_function_present": true,
+    "legacy_function_present": true,
+    "schema_usage_authenticated": true,
+    "messages_insert_authenticated": true,
+    "conversations_insert_authenticated": false,
+    "receipts_insert_authenticated": false,
+    "profile_system_guard_present": true,
+    "rollback_executed": false
+  },
+  "incidents": [
+    {
+      "id": "C1",
+      "summary": "post-diff executed while full-freeze ACLs were active",
+      "impact": "3 false tableGrants drifts (messages, conversations, conversation_members)",
+      "status": "DOCUMENTED_PENDING_RUNNER_FIX"
+    },
+    {
+      "id": "C2",
+      "summary": "aclIdentical compared full live schema (including Step-2 objects) against pre snapshot",
+      "impact": "false negative",
+      "status": "DOCUMENTED_PENDING_RUNNER_FIX"
+    },
+    {
+      "id": "C3",
+      "summary": "writesRestored probe used a random profile id violating profiles_id_fkey",
+      "impact": "false negative",
+      "status": "DOCUMENTED_PENDING_RUNNER_FIX"
+    },
+    {
+      "id": "C4",
+      "summary": "restore re-granted pre-Step2 ACL on conversations/conversation_members, undoing Stage-F revokes",
+      "impact": "2 real tableGrants drifts",
+      "status": "CORRECTED",
+      "correction": [
+        "revoke insert, update, delete on table public.conversations from authenticated",
+        "revoke insert, update, delete on table public.conversation_members from authenticated",
+        "revoke insert, update, delete on table public.private_message_receipts from authenticated"
+      ],
+      "final_post_manifest_diff": 0
+    }
+  ],
+  "boundary": {
+    "rollback": 0,
+    "db_push": 0,
+    "other_migrations": 0,
+    "deploy": 0,
+    "commit": 0,
+    "push": 0
+  },
+  "artifacts": {
+    "rollback_sha256_unchanged": "58935F160ACA5C0B2E9B7ED174A36A829E98E60AC7E7C919E252B76FA8641428",
+    "post_manifest_sha256": "CBFB8E48FB912CD596A25B6B6A7EE7074BE47C37EAA3BA20FA93E2C6047DBC0C"
+  }
+}

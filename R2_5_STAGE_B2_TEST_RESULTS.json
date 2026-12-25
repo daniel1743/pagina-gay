@@ -1,0 +1,7 @@
+{
+  "status":"PARTIAL",
+  "focused_tests":{"command":"node --test tests/r25-safe-read-adapter.test.js tests/r25-safe-list-adapter.test.js","passed":5,"failed":0},
+  "baseline_tests":{"command":"npm test","passed":70,"failed":0},
+  "isolated_sql_gateway":"PASS",
+  "caller_migration":"BLOCKED"
+}

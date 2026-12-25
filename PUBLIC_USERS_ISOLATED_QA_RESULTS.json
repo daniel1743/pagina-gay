@@ -1,0 +1,166 @@
+{
+  "deliverable": "PUBLIC_USERS_ISOLATED_QA_RESULTS",
+  "task": "CHACTIVO_V2_R2_PUBLIC_USERS_LEGACY_CONTAINMENT_PREFLIGHT",
+  "executed_at_utc": "2026-10-22T20:05Z",
+  "verdict": "PASS",
+  "verdict_scope": "The delivered candidate was applied to an isolated local replica, the target attacks were denied, the trusted paths and foreign keys were preserved, and the rollback restored the audited vulnerable prestate.",
+
+  "harness": {
+    "engine": "PostgreSQL 17.11 (initdb, msvc-19.44.35228, 64-bit)",
+    "location": "local throwaway cluster at 127.0.0.1:55432",
+    "data_directory": "C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\chactivo-r2-public-users\\\\pgdata",
+    "is_production": false,
+    "is_qa_supabase_project": false,
+    "production_connections_during_qa": 0,
+    "authentication": "local trust (initdb --auth=trust), loopback only",
+    "destroyed_after_evidence_capture": true,
+    "synthetic_identities_only": true,
+    "synthetic_data_note": "All emails use the reserved domain example.invalid and all UUIDs are hard-coded repeated-digit patterns. They are fixtures, not production values.",
+    "fidelity": {
+      "replicated_from_production_capture": [
+        "public.users: 9 columns with the exact types, nullability and defaults",
+        "users_pkey (id) and users_email_key (email), idx_users_email",
+        "RLS enabled, FORCE RLS off, owner postgres",
+        "the 3 exact policies: 'Anyone can create user' (FOR INSERT, WITH CHECK true), 'Users can read all profiles' (FOR SELECT, USING true), 'Users can update own profile' (FOR UPDATE, USING ((auth.uid())::text = (id)::text))",
+        "GRANT ALL on the table to anon, authenticated, service_role",
+        "inbound FKs messages.user_id ON DELETE SET NULL and notifications.user_id ON DELETE CASCADE",
+        "auth.uid() implemented as reading request.jwt.claim.sub",
+        "role attributes anon/authenticated (no BYPASSRLS) and service_role (BYPASSRLS true, as measured in production)",
+        "landmarks required by the candidate guards: profiles -> auth.users FK"
+      ],
+      "not_modelled": [
+        "RLS policies on messages and notifications (their contents are irrelevant to this change; only their FKs matter)",
+        "PostgREST request translation (the probes call the tables directly as the roles PostgREST would use)",
+        "Supabase-specific roles beyond anon/authenticated/service_role/postgres/authenticator",
+        "the full production function/extension surface"
+      ],
+      "known_simplifications_disclosed": [
+        "The trusted producers are local stand-ins (SECURITY DEFINER functions owned by postgres) that reproduce the privilege shape of the real bootstrap path. No such function exists in production writing public.users; the stand-ins exist only to prove that a SECURITY DEFINER path keeps working after the revoke.",
+        "messages had no RLS in the harness; production messages RLS is out of scope for this containment and was not changed."
+      ]
+    }
+  },
+
+  "correction_during_qa": {
+    "issue": "The first harness build created 'Anyone can create user' FOR ALL (polcmd '*'); production has it FOR INSERT (polcmd 'a'). The candidate's prestate guard refused with ABORT_PRESTATE. The harness was corrected to FOR INSERT and the before-matrix re-run with identical results.",
+    "second_issue": "The harness service_role initially lacked BYPASSRLS, so post-containment probes reported a false 'allowed'. Production role attributes were re-measured (service_role bypassrls = true) and the harness was aligned; the service_role row was then ALLOWED as expected.",
+    "interpretation": "Both were instrument defects caught by the guards, not candidate defects. No result was accepted across the correction without re-running the matrix."
+  },
+
+  "artifacts_under_test": {
+    "candidate": {
+      "file": "PUBLIC_USERS_P0_CONTAINMENT_PROPOSAL.sql",
+      "sha256": "a8f215190e2a851bf97557e109b3c572ee75f7e70a49257bd59361482629fc83",
+      "executed_in_production": false
+    },
+    "rollback": {
+      "file": "PUBLIC_USERS_P0_CONTAINMENT_ROLLBACK.sql",
+      "sha256": "5cb83fea87d4744278e59ac3fa7b3a4fc2073160ff34eab318927b25b5c77450",
+      "executed_in_production": false
+    }
+  },
+
+  "phases_executed": [
+    { "phase": "bootstrap", "script": "R2_PUBLIC_USERS_EVIDENCE/32_isolated_bootstrap.sql", "result": "cluster replica created" },
+    { "phase": "before", "script": "R2_PUBLIC_USERS_EVIDENCE/33_isolated_tests_before.sql", "log": "R2_PUBLIC_USERS_EVIDENCE/33_before.out.log", "result": "vulnerability reproduced" },
+    { "phase": "apply_candidate", "script": "PUBLIC_USERS_P0_CONTAINMENT_PROPOSAL.sql", "log": "R2_PUBLIC_USERS_EVIDENCE/34_candidate_apply.out.log", "result": "PRESTATE OK + POSTSTATE OK, committed" },
+    { "phase": "after", "script": "R2_PUBLIC_USERS_EVIDENCE/35_isolated_tests_after.sql", "log": "R2_PUBLIC_USERS_EVIDENCE/35_after.out.log", "result": "all client paths denied; trusted paths intact" },
+    { "phase": "rollback_apply", "script": "PUBLIC_USERS_P0_CONTAINMENT_ROLLBACK.sql", "log": "R2_PUBLIC_USERS_EVIDENCE/38_rollback_apply.out.log", "result": "ROLLBACK OK: audited prestate restored" },
+    { "phase": "rolled_back_semantic", "script": "R2_PUBLIC_USERS_EVIDENCE/37_rollback_semantic.sql", "log": "R2_PUBLIC_USERS_EVIDENCE/37_rollback_semantic.out.log", "result": "vulnerability reproduced again" },
+    { "phase": "delivered_artifact_reconfirmation", "script": "PUBLIC_USERS_P0_CONTAINMENT_PROPOSAL.sql (from project root, exact delivered bytes)", "log": "R2_PUBLIC_USERS_EVIDENCE/40_artifact_apply.out.log", "preceded_by": "PUBLIC_USERS_P0_CONTAINMENT_ROLLBACK.sql -> R2_PUBLIC_USERS_EVIDENCE/42_rollback_to_prestate.out.log", "result": "PRESTATE OK + POSTSTATE OK" },
+    { "phase": "after_reconfirmation", "script": "R2_PUBLIC_USERS_EVIDENCE/35_isolated_tests_after.sql", "log": "R2_PUBLIC_USERS_EVIDENCE/41_after_reconfirm.out.log", "result": "byte-identical result set to the first after matrix" }
+  ],
+
+  "before_matrix": [
+    { "actor": "anon", "case": "select_all", "result": "ALLOWED:rows=2,email_nonnull=2" },
+    { "actor": "anon", "case": "insert_arbitrary_id", "result": "ALLOWED" },
+    { "actor": "anon", "case": "insert_duplicate_email", "result": "DENIED:23505" },
+    { "actor": "anon", "case": "update_registered_row", "result": "ALLOWED:updated=0" },
+    { "actor": "anon", "case": "delete_registered_row", "result": "ALLOWED:deleted=0" },
+    { "actor": "anon", "case": "trusted_bootstrap", "result": "ALLOWED" },
+    { "actor": "anon", "case": "fk_dependent_message", "result": "ALLOWED" },
+    { "actor": "authenticated_A", "case": "select_all_incl_other_email", "result": "ALLOWED:rows=4,email_nonnull=4" },
+    { "actor": "authenticated_A", "case": "insert_self", "result": "DENIED:23505" },
+    { "actor": "authenticated_A", "case": "insert_forged_identity", "result": "ALLOWED" },
+    { "actor": "authenticated_A", "case": "update_own", "result": "ALLOWED:updated=1" },
+    { "actor": "authenticated_A", "case": "update_other", "result": "ALLOWED:updated=0" },
+    { "actor": "authenticated_A", "case": "delete_other", "result": "ALLOWED:deleted=0" },
+    { "actor": "authenticated_A", "case": "trusted_bootstrap", "result": "ALLOWED" },
+    { "actor": "authenticated_A", "case": "trusted_notify_producer", "result": "ALLOWED" },
+    { "actor": "service_role", "case": "select_all", "result": "ALLOWED:rows=6,email_nonnull=6" },
+    { "actor": "service_role", "case": "insert", "result": "ALLOWED" },
+    { "actor": "service_role", "case": "trusted_notify", "result": "ALLOWED" },
+    { "actor": "postgres", "case": "fk_on_delete", "result": "delete=ok" },
+    { "actor": "postgres", "case": "fk_on_delete_effect", "result": "notifications_after=0, messages_user_id_set_null=2, messages_author_id_kept=2" },
+    { "actor": "postgres", "case": "effective_privileges", "result": "anon_insert=true, anon_select=true, authenticated_insert=true, authenticated_select=true, authenticated_delete=true, service_role_insert=true" }
+  ],
+
+  "after_matrix": [
+    { "actor": "anon", "case": "select_all", "result": "DENIED:42501" },
+    { "actor": "anon", "case": "insert_arbitrary_id", "result": "DENIED:42501" },
+    { "actor": "anon", "case": "insert_duplicate_email", "result": "DENIED:42501" },
+    { "actor": "anon", "case": "update_registered_row", "result": "DENIED:42501" },
+    { "actor": "anon", "case": "delete_registered_row", "result": "DENIED:42501" },
+    { "actor": "anon", "case": "trusted_bootstrap", "result": "ALLOWED" },
+    { "actor": "anon", "case": "fk_dependent_message", "result": "ALLOWED" },
+    { "actor": "authenticated_A", "case": "select_all_incl_other_email", "result": "DENIED:42501" },
+    { "actor": "authenticated_A", "case": "insert_self", "result": "DENIED:42501" },
+    { "actor": "authenticated_A", "case": "insert_forged_identity", "result": "DENIED:42501" },
+    { "actor": "authenticated_A", "case": "update_own", "result": "DENIED:42501" },
+    { "actor": "authenticated_A", "case": "update_other", "result": "DENIED:42501" },
+    { "actor": "authenticated_A", "case": "delete_other", "result": "DENIED:42501" },
+    { "actor": "authenticated_A", "case": "trusted_bootstrap", "result": "ALLOWED" },
+    { "actor": "authenticated_A", "case": "trusted_notify_producer", "result": "ALLOWED" },
+    { "actor": "service_role", "case": "select_all", "result": "ALLOWED:rows=4,email_nonnull=4" },
+    { "actor": "service_role", "case": "insert", "result": "ALLOWED" },
+    { "actor": "service_role", "case": "trusted_notify", "result": "ALLOWED" },
+    { "actor": "postgres", "case": "fk_on_delete", "result": "delete=ok" },
+    { "actor": "postgres", "case": "fk_on_delete_effect", "result": "notifications_after=0, messages_user_id_set_null=2, messages_author_id_kept=2" },
+    { "actor": "service_role", "case": "fk_orphan_rejected", "result": "DENIED:23503" },
+    { "actor": "postgres", "case": "effective_privileges", "result": "rls=true, policies=0, columns=9, inbound_fks=2, anon_insert=false, anon_select=false, authenticated_insert=false, authenticated_select=false, authenticated_delete=false, service_role_insert=true" }
+  ],
+
+  "rolled_back_matrix": [
+    { "actor": "anon", "case": "insert_arbitrary_id", "result": "ALLOWED" },
+    { "actor": "anon", "case": "select_all", "result": "ALLOWED:rows=1,email_nonnull=1" },
+    { "actor": "authenticated_A", "case": "insert_forged_identity", "result": "ALLOWED" },
+    { "actor": "postgres", "case": "effective_privileges", "result": "columns=9, policies=3, inbound_fks=2, anon_insert=true, anon_select=true, authenticated_insert=true" }
+  ],
+
+  "assertions": [
+    { "id": "QA-01", "claim": "anon can read every email before containment", "evidence": "before anon select_all ALLOWED:rows=2,email_nonnull=2", "status": "CONFIRMED" },
+    { "id": "QA-02", "claim": "anon can manufacture an arbitrary identity before containment", "evidence": "before anon insert_arbitrary_id ALLOWED", "status": "CONFIRMED" },
+    { "id": "QA-03", "claim": "an authenticated user can insert an identity that is not their own", "evidence": "before authenticated insert_forged_identity ALLOWED (subject 1111..., inserted 5555...)", "status": "CONFIRMED" },
+    { "id": "QA-04", "claim": "unique constraints still block exact duplicates before containment", "evidence": "before insert_duplicate_email and insert_self -> DENIED:23505", "status": "CONFIRMED" },
+    { "id": "QA-05", "claim": "after containment every client table path is denied", "evidence": "after: 11 client cases -> DENIED:42501", "status": "CONFIRMED" },
+    { "id": "QA-06", "claim": "after containment SECURITY DEFINER producers keep working", "evidence": "after anon trusted_bootstrap ALLOWED; authenticated trusted_bootstrap and trusted_notify_producer ALLOWED", "status": "CONFIRMED" },
+    { "id": "QA-07", "claim": "after containment service_role keeps full access", "evidence": "after service_role select_all/insert/trusted_notify ALLOWED", "status": "CONFIRMED" },
+    { "id": "QA-08", "claim": "after containment ON DELETE CASCADE and SET NULL still apply", "evidence": "after fk_on_delete_effect: notifications 2->0, messages.user_id nulled 2, messages.author_id preserved 2", "status": "CONFIRMED" },
+    { "id": "QA-09", "claim": "after containment foreign-key enforcement rejects orphans", "evidence": "after service_role fk_orphan_rejected DENIED:23503", "status": "CONFIRMED" },
+    { "id": "QA-10", "claim": "after containment the structure is unchanged", "evidence": "after columns=9, inbound_fks=2, rls=true", "status": "CONFIRMED" },
+    { "id": "QA-11", "claim": "rollback restores the audited prestate semantically, not just structurally", "evidence": "rolled_back: anon insert and anon select and authenticated forged insert all ALLOWED again; 3 policies restored", "status": "CONFIRMED" },
+    { "id": "QA-12", "claim": "the exact delivered artifact (root file, sha256 a8f2151...) applies cleanly and behaves identically", "evidence": "40_artifact_apply.out.log PRESTATE OK + POSTSTATE OK; 41_after_reconfirm.out.log identical to 35_after.out.log", "status": "CONFIRMED" },
+    { "id": "QA-13", "claim": "the candidate refuses to run against a changed prestate", "evidence": "observed twice: policies=0 -> ABORT_PRESTATE; policy FOR ALL instead of FOR INSERT -> ABORT_PRESTATE", "status": "CONFIRMED" },
+    { "id": "QA-14", "claim": "the rollback refuses to restore permissive access over data", "evidence": "observed: ABORT_PRESTATE 'public.users is not empty; refusing to restore permissive access over data' until the synthetic rows were cleared", "status": "CONFIRMED" }
+  ],
+
+  "not_proven_by_this_harness": [
+    "postgres-version-specific behaviour beyond 17 (production is 17.6; the harness is 17.11)",
+    "behaviour of any consumer that does not exist in the codebase",
+    "Firestore security rules",
+    "Supabase Console/Studio behaviour after the change (Studio uses a privileged connection and is expected to keep working)"
+  ],
+
+  "states_emitted": [
+    "PUBLIC_USERS_P0_REVIEW_COMPLETE",
+    "PUBLIC_USERS_P0_CONTAINMENT_CANDIDATE_READY",
+    "READY_FOR_EXPLICIT_PUBLIC_USERS_APPLY_AUTHORIZATION"
+  ],
+  "states_not_emitted": [
+    "PUBLIC_USERS_P0_APPLIED",
+    "R2_2_COMPLETE",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "PRODUCTION_READY"
+  ]
+}

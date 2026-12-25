@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL_BLOCKED",
+  "focused_adapter_test": {
+    "command": "node --test tests/r25-safe-read-adapter.test.js",
+    "passed": 3,
+    "failed": 0
+  },
+  "npm_test_baseline": {
+    "passed": 70,
+    "failed": 0
+  },
+  "raw_negative_controls": "BLOCKED_BY_UNWIRED_CALLERS"
+}

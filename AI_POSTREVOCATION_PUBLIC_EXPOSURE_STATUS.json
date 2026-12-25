@@ -1,0 +1,108 @@
+{
+  "task": "CHACTIVO_V2_AI_CREDENTIAL_EMERGENCY_REVOCATION",
+  "artifact": "AI_POSTREVOCATION_PUBLIC_EXPOSURE_STATUS",
+  "checked_at_utc": "2026-10-22T22:00:43Z",
+  "checked_at_local": "2026-10-22T19:00:43-03:00",
+  "mode": "READ_ONLY_PUBLIC_VERIFICATION",
+  "reporting_rule": "No credential value is recorded. Credentials are identified by SHA-256, path, byte offset and length.",
+  "neutralization_basis": "Per the packet, an old public literal is neutralized only when its provider credential is revoked/inactivated, never because the bytes disappeared.",
+  "assets": [
+    {
+      "url": "https://chactivo.com/assets/index-bc764c90.js",
+      "http_status": 200,
+      "bytes": 1668196,
+      "asset_sha256": "4504e61582c49df87d7839b5bbda3ecd9cc3c2a0069990dc133e80450fab47be",
+      "unchanged_vs_pre_revocation_review": true,
+      "cache_control": "public, max-age=31536000, immutable",
+      "x_vercel_cache": "HIT",
+      "sk_literal_count": 2,
+      "findings": [
+        { "target": "openai_deployed", "value_sha256": "8615730898c04a90aa7dfb01ba345636a01c78bb14721fa8e1662c72d70a2392", "length": 164, "byte_offset": 1377813 },
+        { "target": "deepseek", "value_sha256": "4e6094ff85dc8f858358164c39354ce7c04d669d9083418b1e4dc5e3bd1ba841", "length": 35, "byte_offset": 1385389 }
+      ]
+    },
+    {
+      "url": "https://chactivo.com/assets/AdminPage-4fc558c7.js",
+      "http_status": 200,
+      "bytes": 686905,
+      "asset_sha256": "f5ca3350a3fc0d04a749dcd7ea6deca13aa08601cc5a1f0220374f8aa379fb4b",
+      "unchanged_vs_pre_revocation_review": true,
+      "cache_control": "public, max-age=31536000, immutable",
+      "sk_literal_count": 1,
+      "findings": [
+        { "target": "deepseek", "value_sha256": "4e6094ff85dc8f858358164c39354ce7c04d669d9083418b1e4dc5e3bd1ba841", "length": 35, "byte_offset": 590922 }
+      ]
+    }
+  ],
+  "credentials": [
+    {
+      "provider": "OpenAI",
+      "classification": "CURRENT_PUBLIC_DEPLOYMENT",
+      "target_sha256": "8615730898c04a90aa7dfb01ba345636a01c78bb14721fa8e1662c72d70a2392",
+      "publicly_downloadable_now": true,
+      "provider_revocation_verified": false,
+      "revocation_status": "BLOCKED_PROVIDER_ACCESS",
+      "neutralized": false
+    },
+    {
+      "provider": "DeepSeek",
+      "classification": "CURRENT_PUBLIC_DEPLOYMENT",
+      "target_sha256": "4e6094ff85dc8f858358164c39354ce7c04d669d9083418b1e4dc5e3bd1ba841",
+      "publicly_downloadable_now": true,
+      "public_occurrences": 2,
+      "provider_revocation_verified": false,
+      "revocation_status": "BLOCKED_PROVIDER_ACCESS",
+      "neutralized": false
+    },
+    {
+      "provider": "Qwen_DashScope",
+      "classification": "PUBLIC_GIT_HISTORY",
+      "target_sha256": "cc5e7b6dd588e68ea48634644da5bf82e4b4ceea847c7eafcc40f04f09f8605a",
+      "publicly_downloadable_now": true,
+      "public_location": "https://github.com/daniel1743/pagina-gay blob b3dd95383d12cba9c8450c7dbc915b3dd235f74b",
+      "repository_visibility": "public",
+      "github_blob_api_status": 200,
+      "blob_bytes": 12108,
+      "provider_revocation_verified": false,
+      "revocation_status": "BLOCKED_PROVIDER_ACCESS",
+      "neutralized": false
+    },
+    {
+      "provider": "OpenAI",
+      "classification": "LOCAL_DANGLING_GIT_OBJECT",
+      "target_sha256": "7fc743a265fe0c71f0f3edb49fac1c46892ade1c5b0b3b2fef751c25e3a9542b",
+      "publicly_downloadable_now": false,
+      "github_blob_api_status": 404,
+      "reachable_from_any_ref_or_reflog": false,
+      "provider_revocation_verified": false,
+      "revocation_status": "BLOCKED_IDENTITY_REVIEW",
+      "neutralized": false
+    }
+  ],
+  "repository_check": {
+    "url": "https://github.com/daniel1743/pagina-gay",
+    "visibility": "public",
+    "private": false,
+    "checked_at_utc": "2026-10-22T22:00:43Z"
+  },
+  "vercel_check": {
+    "ai_vite_variables_absent": true,
+    "checked_environments": ["production", "preview", "development"],
+    "effect_on_existing_bundles": "NONE - environment changes apply to future builds only"
+  },
+  "conclusion": {
+    "public_literals_remain": true,
+    "old_bundle_literal_may_remain": true,
+    "any_public_credential_neutralized": false,
+    "reason": "None of the three publicly exposed credentials has a verified provider-side revocation or inactivation.",
+    "old_assets_may_still_return_http_200": true,
+    "cache_removal_equals_credential_revocation": false
+  },
+  "states_emitted": [
+    "AI_PROVIDER_REVOCATION_BLOCKED_OWNER_ACTION_REQUIRED"
+  ],
+  "states_not_emitted": [
+    "AI_PUBLIC_CREDENTIALS_NEUTRALIZED",
+    "AI_CREDENTIAL_INCIDENT_CONTAINED"
+  ]
+}

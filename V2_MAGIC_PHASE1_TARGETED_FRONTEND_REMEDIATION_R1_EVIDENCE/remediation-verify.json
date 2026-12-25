@@ -1,0 +1,920 @@
+{
+ "notifications": {
+  "390x844": {
+   "base": {
+    "docW": 390,
+    "innerW": 390,
+    "docH": 962,
+    "h2": [
+     "Hoy",
+     "Antes"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:00",
+      "dt": "2026-10-30T17:00:52.816Z"
+     },
+     {
+      "text": "13:25",
+      "dt": "2026-10-30T16:25:52.818Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "unread": {
+    "docW": 390,
+    "innerW": 390,
+    "docH": 844,
+    "h2": [
+     "Hoy"
+    ],
+    "h3": [
+     "Solicitudes de chat"
+    ],
+    "rows": 1,
+    "stamps": [
+     {
+      "text": "14:00",
+      "dt": "2026-10-30T17:00:52.816Z"
+     }
+    ],
+    "rowsWithStamp": 1,
+    "detailLinks": 1,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "false",
+    "unread": "true",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "modal": {
+    "docW": 390,
+    "innerW": 390,
+    "docH": 962,
+    "h2": [
+     "Hoy",
+     "Antes",
+     "Nueva solicitud de chat"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:00",
+      "dt": "2026-10-30T17:00:52.816Z"
+     },
+     {
+      "text": "13:25",
+      "dt": "2026-10-30T16:25:52.818Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": {
+     "labelledby": "_r_0_",
+     "label": null,
+     "titleEl": "Nueva solicitud de chat"
+    },
+    "focusedInside": true,
+    "inertCount": 1,
+    "overflow": false
+   },
+   "ax": {
+    "found": true,
+    "role": "dialog",
+    "name": "Nueva solicitud de chat",
+    "description": "30 de octubre de 2026 a las 2:00 p. m.",
+    "focused": null,
+    "modal": true
+   },
+   "afterEsc": {
+    "open": false,
+    "focus": "Ver detalle",
+    "inert": 0
+   }
+  },
+  "430x932": {
+   "base": {
+    "docW": 430,
+    "innerW": 430,
+    "docH": 962,
+    "h2": [
+     "Hoy",
+     "Antes"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:09.744Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:09.744Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "unread": {
+    "docW": 430,
+    "innerW": 430,
+    "docH": 932,
+    "h2": [
+     "Hoy"
+    ],
+    "h3": [
+     "Solicitudes de chat"
+    ],
+    "rows": 1,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:09.744Z"
+     }
+    ],
+    "rowsWithStamp": 1,
+    "detailLinks": 1,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "false",
+    "unread": "true",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "modal": {
+    "docW": 430,
+    "innerW": 430,
+    "docH": 962,
+    "h2": [
+     "Hoy",
+     "Antes",
+     "Nueva solicitud de chat"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:09.744Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:09.744Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": {
+     "labelledby": "_r_0_",
+     "label": null,
+     "titleEl": "Nueva solicitud de chat"
+    },
+    "focusedInside": true,
+    "inertCount": 1,
+    "overflow": false
+   },
+   "ax": {
+    "found": true,
+    "role": "dialog",
+    "name": "Nueva solicitud de chat",
+    "description": "30 de octubre de 2026 a las 2:01 p. m.",
+    "focused": null,
+    "modal": true
+   },
+   "afterEsc": {
+    "open": false,
+    "focus": "Ver detalle",
+    "inert": 0
+   }
+  },
+  "768x1024": {
+   "base": {
+    "docW": 768,
+    "innerW": 768,
+    "docH": 1024,
+    "h2": [
+     "Hoy",
+     "Antes"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:24.292Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:24.292Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "unread": {
+    "docW": 768,
+    "innerW": 768,
+    "docH": 1024,
+    "h2": [
+     "Hoy"
+    ],
+    "h3": [
+     "Solicitudes de chat"
+    ],
+    "rows": 1,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:24.292Z"
+     }
+    ],
+    "rowsWithStamp": 1,
+    "detailLinks": 1,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "false",
+    "unread": "true",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "modal": {
+    "docW": 768,
+    "innerW": 768,
+    "docH": 1024,
+    "h2": [
+     "Hoy",
+     "Antes",
+     "Nueva solicitud de chat"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:24.292Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:24.292Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": {
+     "labelledby": "_r_0_",
+     "label": null,
+     "titleEl": "Nueva solicitud de chat"
+    },
+    "focusedInside": true,
+    "inertCount": 1,
+    "overflow": false
+   },
+   "ax": {
+    "found": true,
+    "role": "dialog",
+    "name": "Nueva solicitud de chat",
+    "description": "30 de octubre de 2026 a las 2:01 p. m.",
+    "focused": null,
+    "modal": true
+   },
+   "afterEsc": {
+    "open": false,
+    "focus": "Ver detalle",
+    "inert": 0
+   }
+  },
+  "1280x800": {
+   "base": {
+    "docW": 1280,
+    "innerW": 1280,
+    "docH": 828,
+    "h2": [
+     "Hoy",
+     "Antes"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:38.547Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:38.547Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "unread": {
+    "docW": 1280,
+    "innerW": 1280,
+    "docH": 800,
+    "h2": [
+     "Hoy"
+    ],
+    "h3": [
+     "Solicitudes de chat"
+    ],
+    "rows": 1,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:38.547Z"
+     }
+    ],
+    "rowsWithStamp": 1,
+    "detailLinks": 1,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "false",
+    "unread": "true",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "modal": {
+    "docW": 1280,
+    "innerW": 1280,
+    "docH": 828,
+    "h2": [
+     "Hoy",
+     "Antes",
+     "Nueva solicitud de chat"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:38.547Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:38.547Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": {
+     "labelledby": "_r_0_",
+     "label": null,
+     "titleEl": "Nueva solicitud de chat"
+    },
+    "focusedInside": true,
+    "inertCount": 1,
+    "overflow": false
+   },
+   "ax": {
+    "found": true,
+    "role": "dialog",
+    "name": "Nueva solicitud de chat",
+    "description": "30 de octubre de 2026 a las 2:01 p. m.",
+    "focused": null,
+    "modal": true
+   },
+   "afterEsc": {
+    "open": false,
+    "focus": "Ver detalle",
+    "inert": 0
+   }
+  },
+  "1440x900": {
+   "base": {
+    "docW": 1440,
+    "innerW": 1440,
+    "docH": 900,
+    "h2": [
+     "Hoy",
+     "Antes"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:54.136Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:54.136Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "unread": {
+    "docW": 1440,
+    "innerW": 1440,
+    "docH": 900,
+    "h2": [
+     "Hoy"
+    ],
+    "h3": [
+     "Solicitudes de chat"
+    ],
+    "rows": 1,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:54.136Z"
+     }
+    ],
+    "rowsWithStamp": 1,
+    "detailLinks": 1,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "false",
+    "unread": "true",
+    "dialog": null,
+    "focusedInside": null,
+    "inertCount": 0,
+    "overflow": false
+   },
+   "modal": {
+    "docW": 1440,
+    "innerW": 1440,
+    "docH": 900,
+    "h2": [
+     "Hoy",
+     "Antes",
+     "Nueva solicitud de chat"
+    ],
+    "h3": [
+     "Solicitudes de chat",
+     "OPIN",
+     "Foto y revelados"
+    ],
+    "rows": 3,
+    "stamps": [
+     {
+      "text": "14:01",
+      "dt": "2026-10-30T17:01:54.136Z"
+     },
+     {
+      "text": "13:26",
+      "dt": "2026-10-30T16:26:54.136Z"
+     },
+     {
+      "text": "20 oct",
+      "dt": "2026-10-20T13:30:00.000Z"
+     }
+    ],
+    "rowsWithStamp": 3,
+    "detailLinks": 3,
+    "unreadLabels": [
+     "1 notificación sin leer",
+     "1 notificación sin leer"
+    ],
+    "todos": "true",
+    "unread": "false",
+    "dialog": {
+     "labelledby": "_r_0_",
+     "label": null,
+     "titleEl": "Nueva solicitud de chat"
+    },
+    "focusedInside": true,
+    "inertCount": 1,
+    "overflow": false
+   },
+   "ax": {
+    "found": true,
+    "role": "dialog",
+    "name": "Nueva solicitud de chat",
+    "description": "30 de octubre de 2026 a las 2:01 p. m.",
+    "focused": null,
+    "modal": true
+   },
+   "afterEsc": {
+    "open": false,
+    "focus": "Ver detalle",
+    "inert": 0
+   }
+  }
+ },
+ "personas": {
+  "390x844": {
+   "grid": {
+    "docW": 390,
+    "innerW": 390,
+    "cards": 12,
+    "cols": 2,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "typed": true,
+   "searched": {
+    "docW": 390,
+    "innerW": 390,
+    "cards": 1,
+    "cols": 1,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "quickview": {
+    "docW": 390,
+    "innerW": 390,
+    "cards": 12,
+    "cols": 2,
+    "dialogOpen": true,
+    "focusedInside": true,
+    "active": "DIV:Vista rápidaFoto desenfo",
+    "inertCount": 1,
+    "overflow": false
+   },
+   "quickviewAx": {
+    "found": true,
+    "role": "dialog",
+    "name": "Vista rápida",
+    "description": null,
+    "focused": true,
+    "modal": true
+   },
+   "quickviewClosed": {
+    "open": false,
+    "active": "BUTTON:Vista rápida de Matías",
+    "inGrid": true,
+    "inert": 0
+   }
+  },
+  "430x932": {
+   "grid": {
+    "docW": 430,
+    "innerW": 430,
+    "cards": 12,
+    "cols": 2,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "typed": true,
+   "searched": {
+    "docW": 430,
+    "innerW": 430,
+    "cards": 1,
+    "cols": 1,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "quickview": {
+    "docW": 430,
+    "innerW": 430,
+    "cards": 12,
+    "cols": 2,
+    "dialogOpen": true,
+    "focusedInside": true,
+    "active": "DIV:Vista rápidaFoto desenfo",
+    "inertCount": 1,
+    "overflow": false
+   },
+   "quickviewAx": {
+    "found": true,
+    "role": "dialog",
+    "name": "Vista rápida",
+    "description": null,
+    "focused": true,
+    "modal": true
+   },
+   "quickviewClosed": {
+    "open": false,
+    "active": "BUTTON:Vista rápida de Matías",
+    "inGrid": true,
+    "inert": 0
+   }
+  },
+  "768x1024": {
+   "grid": {
+    "docW": 768,
+    "innerW": 768,
+    "cards": 12,
+    "cols": 2,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "typed": true,
+   "searched": {
+    "docW": 768,
+    "innerW": 768,
+    "cards": 1,
+    "cols": 1,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "quickview": {
+    "docW": 768,
+    "innerW": 768,
+    "cards": 12,
+    "cols": 2,
+    "dialogOpen": true,
+    "focusedInside": true,
+    "active": "DIV:Vista rápidaFoto desenfo",
+    "inertCount": 1,
+    "overflow": false
+   },
+   "quickviewAx": {
+    "found": true,
+    "role": "dialog",
+    "name": "Vista rápida",
+    "description": null,
+    "focused": true,
+    "modal": true
+   },
+   "quickviewClosed": {
+    "open": false,
+    "active": "BUTTON:Vista rápida de Matías",
+    "inGrid": true,
+    "inert": 0
+   }
+  },
+  "1280x800": {
+   "grid": {
+    "docW": 1280,
+    "innerW": 1280,
+    "cards": 12,
+    "cols": 4,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "typed": true,
+   "searched": {
+    "docW": 1280,
+    "innerW": 1280,
+    "cards": 1,
+    "cols": 1,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "quickview": {
+    "docW": 1280,
+    "innerW": 1280,
+    "cards": 12,
+    "cols": 4,
+    "dialogOpen": true,
+    "focusedInside": true,
+    "active": "DIV:Vista rápidaFoto desenfo",
+    "inertCount": 1,
+    "overflow": false
+   },
+   "quickviewAx": {
+    "found": true,
+    "role": "dialog",
+    "name": "Vista rápida",
+    "description": null,
+    "focused": true,
+    "modal": true
+   },
+   "quickviewClosed": {
+    "open": false,
+    "active": "BUTTON:Vista rápida de Matías",
+    "inGrid": true,
+    "inert": 0
+   }
+  },
+  "1440x900": {
+   "grid": {
+    "docW": 1440,
+    "innerW": 1440,
+    "cards": 12,
+    "cols": 4,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "typed": true,
+   "searched": {
+    "docW": 1440,
+    "innerW": 1440,
+    "cards": 1,
+    "cols": 1,
+    "dialogOpen": false,
+    "focusedInside": null,
+    "active": "BODY:Saltar al contenidoChact",
+    "inertCount": 0,
+    "overflow": false
+   },
+   "quickview": {
+    "docW": 1440,
+    "innerW": 1440,
+    "cards": 12,
+    "cols": 4,
+    "dialogOpen": true,
+    "focusedInside": true,
+    "active": "DIV:Vista rápidaFoto desenfo",
+    "inertCount": 1,
+    "overflow": false
+   },
+   "quickviewAx": {
+    "found": true,
+    "role": "dialog",
+    "name": "Vista rápida",
+    "description": null,
+    "focused": true,
+    "modal": true
+   },
+   "quickviewClosed": {
+    "open": false,
+    "active": "BUTTON:Vista rápida de Matías",
+    "inGrid": true,
+    "inert": 0
+   }
+  }
+ },
+ "meta": {
+  "base": "http://127.0.0.1:4390",
+  "capturedAt": "2026-10-30T17:05:41.851Z"
+ }
+}

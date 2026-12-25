@@ -1,0 +1,97 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+
+# Production
+build/
+dist/
+dist-ssr/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+.env.*.local
+
+# Entornos QA retirados. Se renombran para que Vite no los cargue por modo;
+# conservan secretos, así que deben seguir fuera de git aunque pierdan el
+# sufijo `.local` que los ignoraba.
+.env*LEGACY_QA_DO_NOT_USE
+
+# Vite
+.vite/
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+Thumbs.db
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Config files with sensitive data
+config.local.js
+secrets.json
+credentials.json
+
+# Documentation files with credentials (Supabase migration)
+*MIGRACION*.md
+*RESUMEN*.md
+CONFIGURAR-*.md
+VERIFICAR-*.md
+cors.json
+
+# Backup files
+*.backup
+*.bak
+*.tmp
+*.temp
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Vercel
+.vercel
+
+# Other
+src/nul
+nul
+
+qa-gay-page-firebase-adminsdk.json
+
+# Prototipo visual de referencia (Magic Patterns).
+# Es material de diseno, no codigo de la app: se mantiene local.
+# El original sigue versionado en el commit 6bedcb3d de main.
+nuevo estilo magic patterns/

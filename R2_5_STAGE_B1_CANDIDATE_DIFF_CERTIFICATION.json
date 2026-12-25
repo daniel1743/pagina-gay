@@ -1,0 +1,11 @@
+{
+  "status": "NOT_CERTIFIED",
+  "added_files": [
+    "src/services/r25SafeReadService.js",
+    "tests/r25-safe-read-adapter.test.js"
+  ],
+  "source_scope": "central adapter plus focused tests only",
+  "full_caller_migration": false,
+  "aggregate_sha256": null,
+  "blocker": "No safe list/search/pagination RPC; raw callers remain."
+}

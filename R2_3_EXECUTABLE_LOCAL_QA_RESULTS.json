@@ -1,0 +1,1332 @@
+{
+ "task": "CHACTIVO_V2_R2_3_EXECUTABLE_CONTAINMENT_DESIGN",
+ "project_ref": "uvggszuvxdrdbaaedqyr",
+ "production_mutations": 0,
+ "environment": {
+  "kind": "throwaway loopback PostgreSQL cluster",
+  "host": "127.0.0.1",
+  "port": 59902,
+  "database": "r23_exec_isolated",
+  "cluster": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-3-executable-20261023\\pgdata",
+  "bootstrap_user": "r23_exec_qa_bootstrap",
+  "local_version": "postgres (PostgreSQL) 17.11",
+  "source_production_version": "17.6 /170006",
+  "postgres_executable_sha256": "4125c1e963072d929f6468a449ad184b26d3be7d97cae3181c3d613dace49c8d",
+  "production_connections_from_local_processes": false,
+  "auth": "loopback trust only bootstrap; all other connections rejected",
+  "reproduced_from": "production catalog capture 2026-10-23T13:02:08Z (roles, schemas, grants, tables, columns, defaults, constraints, indexes, policies, triggers, functions, auth schema shims)",
+  "reproduction_fidelity": "all table/column/constraint/index/policy/trigger/function definitions match production; function definition hashes are identical (producers, R2_2 helpers, handle_new_user_profile)"
+ },
+ "artifacts_under_test": {
+  "production_candidate": {
+   "file": "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE.sql",
+   "bytes": 63570,
+   "sha256": "adf35ff5144b2fc9457506cff29b2a76ad9fd57b2c851e7dec7a85d91bf61286"
+  },
+  "production_rollback": {
+   "file": "R2_3_NOTIFICATION_CONTAINMENT_EXECUTABLE_ROLLBACK.sql",
+   "bytes": 53362,
+   "sha256": "abf11b83b3f8a45408000c1765b5090d721a797d0fa59cfea7d66233ad2d950d"
+  },
+  "local_candidate": {
+   "file": "local_candidate.sql",
+   "bytes": 63528,
+   "sha256": "8b24007a557fc5d128541e2ee92cc96eef6c8f4b36f95762ec401dafada57f5f",
+   "difference_from_production": "binding block (project/cluster identity) only; identical delta and identical assertions"
+  },
+  "local_rollback": {
+   "file": "local_rollback.sql",
+   "bytes": 53320,
+   "sha256": "d2d3163ada1683aaa53308877b4f15b21f697c8561d2a6d6fd3d33a1fc78a760"
+  }
+ },
+ "cycle_A_apply_and_rollback": {
+  "apply": {
+   "executed": true,
+   "committed": true,
+   "console_notice": "poststate_assertions_passed_precommit R2_3",
+   "raw_stdout_preserved_to_file": false,
+   "note": "Executed interactively with psql -v ON_ERROR_STOP=1 against the throwaway cluster. The durable receipt is the independent catalog read that follows, not a saved stdout stream.",
+   "independent_verification": {
+    "file": "local-applied-state.json",
+    "checked_at": "2026-10-23T13:19:54.352455+00:00",
+    "catalog_full_sha256": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+    "unrelated_invariant_sha256": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+    "invariant_equals_certified_invariant": true,
+    "fk": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+    "fk_target": "users",
+    "acl": [
+     "postgres=arwdDxtm/postgres",
+     "anon=rwdDxtm/postgres",
+     "authenticated=rwdDxtm/postgres",
+     "service_role=arwdDxtm/postgres"
+    ],
+    "column_acl": [],
+    "column_privileges": {
+     "body": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "read": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "type": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "is_read": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "message": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "user_id": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "actor_id": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     },
+     "notification_type": {
+      "anon": true,
+      "service_role": true,
+      "authenticated": true
+     }
+    },
+    "relation_privileges": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "ri_triggers": {
+     "notifications": 2,
+     "profiles": 0,
+     "users": 2
+    }
+   }
+  },
+  "rollback": {
+   "executed": true,
+   "committed": true,
+   "console_notice": "rollback_poststate_assertions_passed_precommit R2_3",
+   "raw_stdout_preserved_to_file": false,
+   "independent_verification": {
+    "file": "local-restored-state.json",
+    "checked_at": "2026-10-23T13:19:54.910038+00:00",
+    "catalog_full_sha256": "af7b661b93e11e865d72da3046e77cb941bb28abe8de6e9da2d4d48e4132cebd",
+    "unrelated_invariant_sha256": "18fcef287f81459612d181a109ee2efa0febae1ce0e74895019721362374650a",
+    "invariant_equals_certified_invariant": true,
+    "fk": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+    "acl": [
+     "postgres=arwdDxtm/postgres",
+     "anon=rwdDxtm/postgres",
+     "authenticated=rwdDxtm/postgres",
+     "service_role=arwdDxtm/postgres"
+    ],
+    "column_acl": [],
+    "ri_triggers": {
+     "notifications": 2,
+     "profiles": 0,
+     "users": 2
+    }
+   }
+  },
+  "restored_full_hash_equals_pristine_baseline": false,
+  "restored_full_hash_explanation": "False by design: DROP+ADD CONSTRAINT allocates new constraint and RI-trigger OIDs, so the byte-level catalog hash cannot return to its pre-delta value. Semantic equality is proven separately below."
+ },
+ "actor_matrix": {
+  "method": "Each matrix is one transaction that seeds fixtures, applies (AFTER only) the exact 4-statement production delta, executes every probe under SET LOCAL ROLE plus request.jwt.claims, and ends in ROLLBACK. No fixture or catalog change survives.",
+  "before": {
+   "fk": {
+    "confrelid": "users",
+    "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+   },
+   "counts": {
+    "profiles_rows": 1,
+    "auth_users_rows": 2,
+    "public_users_rows": 2,
+    "notifications_rows": 7,
+    "notifications_with_profile": 2
+   },
+   "probes": [
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mark_read",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_message",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_actor_id",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_user_id",
+     "result": {
+      "message": "new row violates row-level security policy for table \"notifications\"",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_type",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_legacy_read",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_legacy_body",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_legacy_notification_type",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec_into",
+     "role": "authenticated",
+     "probe": "recipient_mark_read_returning",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed",
+      "returned": {
+       "id": "aaaaaaaa-0000-0000-0000-000000000001",
+       "body": "tampered",
+       "read": true,
+       "type": "spoofed",
+       "title": "titulo",
+       "is_read": true,
+       "message": "tampered",
+       "user_id": "11111111-1111-1111-1111-111111111111",
+       "actor_id": "22222222-2222-2222-2222-222222222222",
+       "created_at": "2026-10-23T10:21:09.325054-03:00",
+       "resource_id": null,
+       "resource_type": null,
+       "notification_type": "spoofed"
+      }
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mark_read_postgrest_filter",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mixed_mark_read_and_message",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mixed_mark_read_and_user_id",
+     "result": {
+      "message": "new row violates row-level security policy for table \"notifications\"",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mark_read_own_rows_bulk",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "22222222-2222-2222-2222-222222222222",
+     "mode": "count",
+     "role": "authenticated",
+     "probe": "unrelated_read",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "22222222-2222-2222-2222-222222222222",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "unrelated_update",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "count",
+     "role": "anon",
+     "probe": "anon_read",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "anon",
+     "probe": "anon_update",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "anon",
+     "probe": "anon_insert",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "authenticated_insert",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "service_role",
+     "probe": "service_role_insert_valid_profile_recipient",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "definer_owner_insert_valid_profile_recipient",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "producer_statement_shape_insert",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "service_role",
+     "probe": "producer_statement_shape_insert_service_role",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "insert_recipient_missing_everywhere",
+     "result": {
+      "message": "insert or update on table \"notifications\" violates foreign key constraint \"notifications_user_id_fkey\"",
+      "outcome": "denied",
+      "sqlstate": "23503"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "chain",
+     "role": "authenticated",
+     "probe": "trusted_producer_chain",
+     "result": {
+      "steps": [
+       {
+        "step": "send_private_request",
+        "outcome": "allowed",
+        "request_id": "3ab3600b-b9d9-43a9-8b1f-8341c90e2eb1"
+       },
+       {
+        "step": "get_or_create_direct_conversation",
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "outcome": "denied",
+        "sqlstate": "42702"
+       },
+       {
+        "step": "respond_private_request",
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "outcome": "denied",
+        "sqlstate": "42702"
+       },
+       {
+        "step": "send_private_message",
+        "message": "column reference \"client_id\" is ambiguous",
+        "outcome": "denied",
+        "sqlstate": "42702"
+       }
+      ],
+      "outcome": "partial"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "fixture",
+     "role": "postgres",
+     "probe": "fixture_auth_user_without_profile",
+     "result": {
+      "outcome": "fixture_ready",
+      "profile_rows": 0,
+      "auth_user_rows": 1,
+      "profile_deleted": true,
+      "auth_user_present": true
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "insert_recipient_with_auth_user_but_no_profile",
+     "result": {
+      "message": "insert or update on table \"notifications\" violates foreign key constraint \"notifications_user_id_fkey\"",
+      "outcome": "denied",
+      "sqlstate": "23503"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "auth_user_delete_cascade",
+     "result": {
+      "outcome": "allowed",
+      "profiles_after": 0,
+      "notifications_after": 5,
+      "notifications_before": 5
+     }
+    }
+   ],
+   "table_update_privileges": {
+    "anon": true,
+    "service_role": true,
+    "authenticated": true
+   },
+   "column_update_privileges": {
+    "body": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "read": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "type": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "is_read": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "message": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "user_id": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "actor_id": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    },
+    "notification_type": {
+     "anon": true,
+     "service_role": true,
+     "authenticated": true
+    }
+   },
+   "kind": "before",
+   "script_sha256": "64a5c355150ab07f098d31ab67bd73f84adc105774472b983f1a514305e4024f",
+   "script_bytes": 16957,
+   "ran_at": "2026-10-23T13:21:09.405623+00:00"
+  },
+  "after": {
+   "fk": {
+    "confrelid": "profiles",
+    "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE"
+   },
+   "counts": {
+    "profiles_rows": 1,
+    "auth_users_rows": 2,
+    "public_users_rows": 0,
+    "notifications_rows": 2,
+    "notifications_with_profile": 2
+   },
+   "probes": [
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mark_read",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_message",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_actor_id",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_user_id",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_type",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_legacy_read",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_legacy_body",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_rewrite_legacy_notification_type",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec_into",
+     "role": "authenticated",
+     "probe": "recipient_mark_read_returning",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed",
+      "returned": {
+       "id": "aaaaaaaa-0000-0000-0000-000000000001",
+       "body": "",
+       "read": false,
+       "type": "system",
+       "title": "titulo",
+       "is_read": true,
+       "message": "mensaje original",
+       "user_id": "11111111-1111-1111-1111-111111111111",
+       "actor_id": "22222222-2222-2222-2222-222222222222",
+       "created_at": "2026-10-23T10:21:09.512892-03:00",
+       "resource_id": null,
+       "resource_type": null,
+       "notification_type": "system"
+      }
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mark_read_postgrest_filter",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mixed_mark_read_and_message",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mixed_mark_read_and_user_id",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "recipient_mark_read_own_rows_bulk",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "22222222-2222-2222-2222-222222222222",
+     "mode": "count",
+     "role": "authenticated",
+     "probe": "unrelated_read",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": "22222222-2222-2222-2222-222222222222",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "unrelated_update",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "count",
+     "role": "anon",
+     "probe": "anon_read",
+     "result": {
+      "rows": 0,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "anon",
+     "probe": "anon_update",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "anon",
+     "probe": "anon_insert",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "exec",
+     "role": "authenticated",
+     "probe": "authenticated_insert",
+     "result": {
+      "message": "permission denied for table notifications",
+      "outcome": "denied",
+      "sqlstate": "42501"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "service_role",
+     "probe": "service_role_insert_valid_profile_recipient",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "definer_owner_insert_valid_profile_recipient",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "producer_statement_shape_insert",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "service_role",
+     "probe": "producer_statement_shape_insert_service_role",
+     "result": {
+      "rows": 1,
+      "outcome": "allowed"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "insert_recipient_missing_everywhere",
+     "result": {
+      "message": "insert or update on table \"notifications\" violates foreign key constraint \"notifications_user_id_fkey\"",
+      "outcome": "denied",
+      "sqlstate": "23503"
+     }
+    },
+    {
+     "sub": "11111111-1111-1111-1111-111111111111",
+     "mode": "chain",
+     "role": "authenticated",
+     "probe": "trusted_producer_chain",
+     "result": {
+      "steps": [
+       {
+        "step": "send_private_request",
+        "outcome": "allowed",
+        "request_id": "9e009463-8158-4cfe-977c-57357ec0eb6a"
+       },
+       {
+        "step": "get_or_create_direct_conversation",
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "outcome": "denied",
+        "sqlstate": "42702"
+       },
+       {
+        "step": "respond_private_request",
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "outcome": "denied",
+        "sqlstate": "42702"
+       },
+       {
+        "step": "send_private_message",
+        "message": "column reference \"client_id\" is ambiguous",
+        "outcome": "denied",
+        "sqlstate": "42702"
+       }
+      ],
+      "outcome": "partial"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "fixture",
+     "role": "postgres",
+     "probe": "fixture_auth_user_without_profile",
+     "result": {
+      "outcome": "fixture_ready",
+      "profile_rows": 0,
+      "auth_user_rows": 1,
+      "profile_deleted": true,
+      "auth_user_present": true
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "insert_recipient_with_auth_user_but_no_profile",
+     "result": {
+      "message": "insert or update on table \"notifications\" violates foreign key constraint \"notifications_user_id_fkey\"",
+      "outcome": "denied",
+      "sqlstate": "23503"
+     }
+    },
+    {
+     "sub": null,
+     "mode": "exec",
+     "role": "postgres",
+     "probe": "auth_user_delete_cascade",
+     "result": {
+      "outcome": "allowed",
+      "profiles_after": 0,
+      "notifications_after": 0,
+      "notifications_before": 5
+     }
+    }
+   ],
+   "table_update_privileges": {
+    "anon": false,
+    "service_role": true,
+    "authenticated": false
+   },
+   "column_update_privileges": {
+    "body": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    },
+    "read": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    },
+    "type": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    },
+    "is_read": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": true
+    },
+    "message": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    },
+    "user_id": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    },
+    "actor_id": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    },
+    "notification_type": {
+     "anon": false,
+     "service_role": true,
+     "authenticated": false
+    }
+   },
+   "kind": "after",
+   "script_sha256": "8b7aa36facefa6f056e1e7349130c6f1fc75066a983712746b58ab11b4d4f9e0",
+   "script_bytes": 17162,
+   "ran_at": "2026-10-23T13:21:09.597331+00:00"
+  },
+  "expectation_table": [
+   {
+    "probe": "recipient_mark_read",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "recipient_mark_read_postgrest_filter",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "recipient_mark_read_own_rows_bulk",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "recipient_mark_read_returning",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_message",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_actor_id",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_user_id",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_type",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_legacy_read",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_legacy_body",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_rewrite_legacy_notification_type",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_mixed_mark_read_and_message",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "recipient_mixed_mark_read_and_user_id",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "unrelated_read",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 0,
+    "pass": true
+   },
+   {
+    "probe": "unrelated_update",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 0,
+    "pass": true
+   },
+   {
+    "probe": "anon_read",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 0,
+    "pass": true
+   },
+   {
+    "probe": "anon_update",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "anon_insert",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "authenticated_insert",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "42501",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "42501",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "service_role_insert_valid_profile_recipient",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "definer_owner_insert_valid_profile_recipient",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "producer_statement_shape_insert",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "producer_statement_shape_insert_service_role",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": 1,
+    "pass": true
+   },
+   {
+    "probe": "insert_recipient_missing_everywhere",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "23503",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "23503",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "insert_recipient_with_auth_user_but_no_profile",
+    "expected_outcome": "denied",
+    "expected_sqlstate": "23503",
+    "observed_outcome": "denied",
+    "observed_sqlstate": "23503",
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "trusted_producer_chain",
+    "expected_outcome": "partial",
+    "expected_sqlstate": null,
+    "observed_outcome": "partial",
+    "observed_sqlstate": null,
+    "observed_rows": null,
+    "pass": true
+   },
+   {
+    "probe": "auth_user_delete_cascade",
+    "expected_outcome": "allowed",
+    "expected_sqlstate": null,
+    "observed_outcome": "allowed",
+    "observed_sqlstate": null,
+    "observed_rows": null,
+    "pass": true
+   }
+  ],
+  "all_expectations_pass": true,
+  "differential": {
+   "recipient_could_rewrite_message_before": true,
+   "recipient_can_rewrite_message_after": "denied",
+   "recipient_could_rewrite_legacy_columns_before": true,
+   "recipient_can_rewrite_legacy_columns_after": true,
+   "mixed_patch_before": {
+    "rows": 1,
+    "outcome": "allowed"
+   },
+   "mixed_patch_after": {
+    "message": "permission denied for table notifications",
+    "outcome": "denied",
+    "sqlstate": "42501"
+   },
+   "anon_update_before": {
+    "rows": 0,
+    "outcome": "allowed"
+   },
+   "anon_update_after": {
+    "message": "permission denied for table notifications",
+    "outcome": "denied",
+    "sqlstate": "42501"
+   },
+   "returning_star_before": {
+    "id": "aaaaaaaa-0000-0000-0000-000000000001",
+    "body": "tampered",
+    "read": true,
+    "type": "spoofed",
+    "title": "titulo",
+    "is_read": true,
+    "message": "tampered",
+    "user_id": "11111111-1111-1111-1111-111111111111",
+    "actor_id": "22222222-2222-2222-2222-222222222222",
+    "created_at": "2026-10-23T10:21:09.325054-03:00",
+    "resource_id": null,
+    "resource_type": null,
+    "notification_type": "spoofed"
+   },
+   "returning_star_after": {
+    "id": "aaaaaaaa-0000-0000-0000-000000000001",
+    "body": "",
+    "read": false,
+    "type": "system",
+    "title": "titulo",
+    "is_read": true,
+    "message": "mensaje original",
+    "user_id": "11111111-1111-1111-1111-111111111111",
+    "actor_id": "22222222-2222-2222-2222-222222222222",
+    "created_at": "2026-10-23T10:21:09.512892-03:00",
+    "resource_id": null,
+    "resource_type": null,
+    "notification_type": "system"
+   },
+   "auth_delete_cascade_before": {
+    "outcome": "allowed",
+    "profiles_after": 0,
+    "notifications_after": 5,
+    "notifications_before": 5
+   },
+   "auth_delete_cascade_after": {
+    "outcome": "allowed",
+    "profiles_after": 0,
+    "notifications_after": 0,
+    "notifications_before": 5
+   },
+   "public_users_rows_before": 2,
+   "public_users_rows_after": 0
+  }
+ },
+ "contract_checks": {
+  "recipient_mark_read_allowed": true,
+  "postgrest_patch_returning_star_allowed": true,
+  "returning_row_is_unmodified_except_is_read": true,
+  "every_non_is_read_update_denied_42501": true,
+  "mixed_patch_with_forbidden_column_denied_atomically": true,
+  "unrelated_authenticated_cannot_read": true,
+  "unrelated_authenticated_cannot_update": true,
+  "anon_cannot_read": true,
+  "anon_update_denied": true,
+  "anon_insert_denied": true,
+  "authenticated_insert_denied": true,
+  "trusted_path_insert_allowed_with_public_users_empty": true,
+  "missing_profile_recipient_denied_by_fk": true,
+  "on_delete_cascade_preserved": true,
+  "no_public_users_dependency": true,
+  "r2_1_notification_policies_unchanged": true,
+  "r2_2_helpers_unchanged": true,
+  "b01_two_argument_helper_unchanged": true,
+  "profile_creation_bridge_unchanged": true,
+  "producer_definitions_unchanged": true,
+  "unrelated_catalog_unchanged": true,
+  "all_pass": true
+ },
+ "rollback_semantics": {
+  "normalization": "constraint OIDs and trigger OIDs dropped at their own paths; RI_ConstraintTrigger_[ac]_<n> numeric suffix normalized; list order ignored",
+  "canonical_sha256_before_cycle": "2a0e3095f93da9e6909434d5d9b301e7b0c09cb1ea67208886ee7234479315a0",
+  "canonical_sha256_after_rollback": "2a0e3095f93da9e6909434d5d9b301e7b0c09cb1ea67208886ee7234479315a0",
+  "residual_differences": 0,
+  "compared": "full snapshot of the reproduced production catalog (tables, columns, defaults, constraints, indexes, policies, triggers, functions, roles, grants) taken before the first apply and after the rollback",
+  "conclusion": "The rollback restores the pre-delta catalog exactly in every semantic field. Byte-level identity is impossible because PostgreSQL assigns new OIDs to the recreated constraint and its internal RI triggers."
+ },
+ "negative_controls": {
+  "file": "R2_3_EXECUTABLE_NEGATIVE_CONTROLS.json",
+  "all_pass": true,
+  "count": 9,
+  "production_mutations": 0,
+  "catalog_unchanged_in_every_control": true
+ },
+ "additional_observations": [
+  {
+   "observation": "single_use_prestate_binding",
+   "detail": "A second attempt to execute the certified local candidate after the earlier apply+rollback cycle was refused with 'R2_3 complete prestate drift' (exit 3). The full-catalog prestate guard admits only the exact captured prestate; the OID churn caused by the first DROP/ADD CONSTRAINT makes a byte-identical second prestate impossible. The refusal left the catalog unchanged (full hash af7b661b... and invariant 18fcef28... before and after).",
+   "implication": "Each certified candidate is single-use. A failed apply aborts its transaction completely and the prestate returns to the captured hash, so a retry is still possible after a failure; a successful apply cannot be repeated."
+  },
+  {
+   "observation": "preexisting_42702_debts_reproduced",
+   "detail": "get_or_create_direct_conversation and respond_private_request(accept=true) fail with 'column reference \"conversation_id\" is ambiguous'; send_private_message fails with 'column reference \"client_id\" is ambiguous'. Identical in the BEFORE and AFTER matrices. Not fixed by this packet.",
+   "implication": "The trusted producer chain is reported as partial. Producer INSERT compatibility is proven separately by exact statement-shape inserts and by the SHA-256 of each producer definition."
+  }
+ ],
+ "honest_limitations": [
+  "The local cluster runs PostgreSQL 17.11; production runs 17.6. Catalog semantics used here are identical, but the binary differs.",
+  "The local cluster cannot reproduce Supabase's PostgREST layer. The PostgREST PATCH shape is emulated with the exact SQL it generates (SET is_read, WHERE id AND user_id, RETURNING *). Column-privilege enforcement happens in the PostgreSQL executor, which is what the emulation exercises.",
+  "Byte-identical rollback is impossible: constraint and RI-trigger OIDs change on every re-creation.",
+  "The rollback's own prestate guards require the exact applied notifications shape and an empty notifications table; the local rollback ran while notifications was empty, as it is in production.",
+  "The production post-apply full-catalog SHA-256 cannot be known in advance. It must be captured and recorded after an authorized apply."
+ ],
+ "result": "PASS",
+ "checked_at": "2026-10-23T13:21:50.962958+00:00",
+ "gate": {
+  "all_expectations_pass": true,
+  "all_contract_checks_pass": true,
+  "rollback_semantically_identical": true,
+  "negative_controls_all_pass": true,
+  "zero_production_mutations": true
+ }
+}

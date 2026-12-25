@@ -1,0 +1,138 @@
+{
+  "gate": "V2_PHOTO_WORKER_HOST_PROVISIONING_AND_OPERATIONS_PREP_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "mode": "LOCAL / DOCUMENTATION + SCRIPTS CANDIDATE ONLY",
+  "verdict": "PHOTO_WORKER_HOST_OPERATIONS_PACKAGE_READY",
+  "ownership": "PHOTO WORKER HOST / PROCESS / OPERATIONS",
+  "previousContract": {
+    "gate": "V2_PHOTO_WORKER_PRODUCTION_HOST_READINESS_R1",
+    "package": "preserved/v2-photo-worker-production-host-readiness-r1-20261102/",
+    "compatible": "YES",
+    "secondIncompatibleContract": "NO"
+  },
+  "host": {
+    "HOST_ASSIGNED": "NO",
+    "HOST_CONTACTED": "NO",
+    "HOST_CHANGED": "NO",
+    "systemdAnalyzeVerify": "NOT_RUN (requires Linux)",
+    "os": "Linux with systemd + cgroup v2 (>=240; target Debian 12 / Ubuntu 22.04+)",
+    "arch": "x86_64 | aarch64 (checked by preflight)",
+    "bun": "1.3.x at /usr/local/bin/bun",
+    "ram": "unit cap 1G; host 2G recommended (measured peak 304MB @40MP)",
+    "disk": ">=1G free; ~93MB release measured",
+    "network": "outbound DNS + HTTPS 443 to uvggszuvxdrdbaaedqyr.supabase.co; no inbound",
+    "timezone": "UTC",
+    "serviceUser": "chactivo-photo",
+    "workdir": "/opt/chactivo/release/approved",
+    "logDir": "NONE (journald only)"
+  },
+  "artifacts": {
+    "chactivo-photo-worker.service": {
+      "sha256": "9117b5facb918286cbb3a28e5f50f03b570a1be862f86f0ecc976073c7330249",
+      "bytes": 1461,
+      "requiredDirectives": "30/30",
+      "literalSecrets": 0,
+      "qaRefPresent": "NO",
+      "extensions": [
+        "ExecStartPre preflight --no-network",
+        "Environment=TZ=UTC",
+        "Environment=HOME=/tmp"
+      ]
+    },
+    "WORKER_STARTUP_PREFLIGHT.sh": {
+      "sha256": "d633eb3b0b3820fe4c86ed1faa24ca2c7100b60a7d2d92fec191d75cc65728f7",
+      "bytes": 10498,
+      "syntaxCheck": "PASS (bash -n)",
+      "selfTest": "PASS",
+      "selfTestCovers": ["jwt_field", "url equality", "anon role/ref", "service role/ref", "QA key rejection", "unknown ref rejection", "RUNTIME_TARGET gate", "QA_ALLOWED_REF absence"],
+      "linuxChecksExecuted": "NO (no host)"
+    },
+    ".env.photo-worker.production.example": {
+      "activeLines": ["VITE_SUPABASE_URL", "VITE_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"],
+      "valuesIncluded": "NO",
+      "qaVariableActive": "NO",
+      "qaVariableForbidden": "YES"
+    }
+  },
+  "validation": {
+    "packageFiles": 12,
+    "unitStructure": "PASS",
+    "preflightSyntax": "PASS",
+    "preflightSelfTest": "PASS",
+    "envTemplateNamesOnly": "PASS",
+    "secretScan": "PASS",
+    "checksums": "VERIFIED (see SHA256SUMS.txt)"
+  },
+  "deviations": [
+    {
+      "item": "ExecStartPre requires patch APPLIED",
+      "prior": "precheck.sh requires patch NOT applied",
+      "reason": "different phases: pre-install vs post-promotion; a release without P1D retains the QA guard and cannot run in Production"
+    },
+    {
+      "item": "no /opt/chactivo/logs",
+      "prior": "journald-only already",
+      "reason": "ReadOnlyPaths + ProtectSystem=strict make a log dir non-writable; a second mechanism would be incompatible"
+    },
+    {
+      "item": "approved.previous release slot",
+      "prior": "not defined",
+      "reason": "operational rollback needs a previous working tree; first install has none and rolls back to stop+disable"
+    },
+    {
+      "item": "HOME=/tmp",
+      "prior": "unit did not set HOME",
+      "reason": "ProtectHome=true and read-only /opt/chactivo; PrivateTmp provides writable /tmp"
+    }
+  ],
+  "constraints": {
+    "REAL_SECRETS_INCLUDED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "HOST_CHANGED": "NO",
+    "SUPABASE_ACCESSED": "NO",
+    "SQL_EXECUTED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "MIGRATIONS_REORDERED": "NO",
+    "BACKEND_PROMOTION_DECISIONS": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "COMMIT": "NO",
+    "WORKER_STARTED": "NO"
+  },
+  "moradoOverlap": {
+    "productionSql": "NO",
+    "migrationReordering": "NO",
+    "schemaBucketRlsChanges": "NO",
+    "backendPromotion": "NO"
+  },
+  "blockedBy": ["HOST_NOT_ASSIGNED", "PRODUCTION_AUTHORIZATION"],
+  "namedLimitations": [
+    "candidate only: no execution on a Linux host",
+    "systemd-analyze verify not run",
+    "preflight Linux checks (stat/getent/sharp/bun) not run",
+    "RAM recommendation derived from one local 40MP sharp measurement, not Production load",
+    "full E2E smoke requires an authorized synthetic test artifact"
+  ],
+  "nextExactAction": "Owner assigns a Linux host and authorizes the Production window; then execute PRODUCTION_HANDOFF_CHECKLIST.md from PASO 1, stopping at the first failed gate.",
+  "outputBlock": {
+    "GATE": "V2_PHOTO_WORKER_HOST_PROVISIONING_AND_OPERATIONS_PREP_R1",
+    "HOST_ASSIGNED": "NO",
+    "HOST_CONTACTED": "NO",
+    "REAL_SECRETS_INCLUDED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "HOST_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "FILES_IN_PACKAGE": 12,
+    "PREFLIGHT_SYNTAX": "PASS",
+    "PREFLIGHT_SELFTEST": "PASS",
+    "UNIT_REQUIRED_DIRECTIVES": "30/30",
+    "ENV_TEMPLATE_NAMES_ONLY": "YES",
+    "QA_VARS_FORBIDDEN": "YES",
+    "FINAL_VERDICT": "PHOTO_WORKER_HOST_OPERATIONS_PACKAGE_READY",
+    "BLOCKED_BY": "HOST_NOT_ASSIGNED / PRODUCTION_AUTHORIZATION"
+  }
+}

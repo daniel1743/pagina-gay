@@ -1,0 +1,164 @@
+=== picker 1440 ===
+{
+ "picker": {
+  "w": 320,
+  "h": 336,
+  "l": 432,
+  "t": 505,
+  "r": 752,
+  "b": 840
+ },
+ "withinViewport": true,
+ "thread": {
+  "w": 760,
+  "h": 836,
+  "l": 380,
+  "t": 64,
+  "r": 1140,
+  "b": 900
+ },
+ "scroller": {
+  "w": 760,
+  "h": 683,
+  "l": 380,
+  "t": 156,
+  "r": 1140,
+  "b": 839
+ },
+ "form": {
+  "w": 760,
+  "h": 61,
+  "l": 380,
+  "t": 839,
+  "r": 1140,
+  "b": 900
+ },
+ "docW": 1440,
+ "docH": 900
+}
+antes: {"thread":{"w":760,"h":836,"l":380,"t":64,"r":1140,"b":900},"scroller":{"w":760,"h":683,"l":380,"t":156,"r":1140,"b":839},"form":{"w":760,"h":61,"l":380,"t":839,"r":1140,"b":900},"docH":900}
+
+=== fila de sala 390 ===
+{
+ "rowCount": 5,
+ "rowH": 78,
+ "cols": [
+  {
+   "tag": "span",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 20,
+    "t": 128,
+    "r": 64,
+    "b": 172
+   },
+   "text": ""
+  },
+  {
+   "tag": "span",
+   "box": {
+    "w": 252,
+    "h": 58,
+    "l": 76,
+    "t": 121,
+    "r": 328,
+    "b": 179
+   },
+   "text": "Chat PrincipalAndrés: ¿alguien para un c"
+  },
+  {
+   "tag": "span",
+   "box": {
+    "w": 30,
+    "h": 41,
+    "l": 340,
+    "t": 130,
+    "r": 370,
+    "b": 170
+   },
+   "text": "08:353"
+  }
+ ],
+ "dots": [
+  {
+   "box": {
+    "w": 8,
+    "h": 8,
+    "l": 76,
+    "t": 167,
+    "r": 84,
+    "b": 175
+   },
+   "bg": "rgb(22, 150, 74)",
+   "label": null
+  }
+ ],
+ "rows": [
+  {
+   "h": 78,
+   "text": "Chat PrincipalAndrés: ¿alguien para un café?"
+  },
+  {
+   "h": 64,
+   "text": "SantiagoFelipe: ¿Sigue abierto el panorama?1"
+  },
+  {
+   "h": 64,
+   "text": "Conocer genteMatías: Bienvenidos los nuevos."
+  },
+  {
+   "h": 64,
+   "text": "+30Recomendaciones para el finde.Ayer"
+  },
+  {
+   "h": 64,
+   "text": "MúsicaNos vemos en la plaza.Lun"
+  }
+ ]
+}
+
+=== sheet: safe area real 390 ===
+{
+ "dialog": {
+  "w": 390,
+  "h": 414,
+  "l": 0,
+  "t": 430,
+  "r": 390,
+  "b": 844
+ },
+ "panel": {
+  "w": 390,
+  "h": 414,
+  "l": 0,
+  "t": 430,
+  "r": 390,
+  "b": 844
+ },
+ "dialogPad": [
+  "0px",
+  "0px",
+  "0px",
+  "0px"
+ ],
+ "panelPad": [
+  "0px",
+  "0px",
+  "0px",
+  "0px"
+ ],
+ "lastRow": {
+  "label": "Más",
+  "box": {
+   "w": 350,
+   "h": 48,
+   "l": 20,
+   "t": 776,
+   "r": 370,
+   "b": 824
+  }
+ },
+ "lastGapToBottom": 20,
+ "envInset": ""
+}

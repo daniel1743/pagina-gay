@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "candidate_sha256": "0655fece18b0f050fdd16649040d83110633bb3d7cec64e1bf543056d3384112",
+  "rollback_sha256": "5041627737dca78fceb4a2722da588b03d66f054fc241ab7b265ee3e1fc2f445",
+  "candidate_bytes": 8674,
+  "rollback_bytes": 8008,
+  "checks": {
+    "request_create": true,
+    "duplicate_request_deterministic": true,
+    "accept_atomic": true,
+    "decline_uses_declined_state": true,
+    "duplicate_accept_rejected": true,
+    "declined_accept_rejected": true,
+    "exact_two_members": true,
+    "message_active_member": true,
+    "message_idempotency": true,
+    "author_equals_auth_uid": true,
+    "unrelated_rejected": true,
+    "left_member_rejected": true,
+    "conversation_forge_rejected": true,
+    "notifications_profiles_compatible": true,
+    "fixtures_rollback": true,
+    "production_mutations": 0
+  },
+  "raw_log": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-4a-rpc-repair-20261023\\R2_4A_LOCAL_QA_RAW.txt",
+  "local_apply_count": 2,
+  "local_rollback_count": 2,
+  "transport": "local PostgreSQL 17.11 SET ROLE; not HTTP/JWT"
+}

@@ -1,0 +1,13 @@
+{
+ "generatedAt": "2026-10-30T15:41:59.870Z",
+ "url": "http://127.0.0.1:4390/__review?embed=1&path=/notificaciones&theme=light&plan=free&res=normal&photo=blurred&notif=granted",
+ "viewport": "1280x800",
+ "theme": "light",
+ "zoom": "100%",
+ "deviceScale": 1,
+ "focusedBeforeOpen": "BUTTON Ver detalle",
+ "focusInsideModal": true,
+ "focusInsideElement": "BUTTON Cerrar",
+ "escapeClosedModal": true,
+ "focusAfterEscape": "BUTTON Ver detalle (within main) => focus restored to the opener"
+}

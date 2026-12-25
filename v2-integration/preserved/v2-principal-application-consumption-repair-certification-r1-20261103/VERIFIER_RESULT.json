@@ -1,0 +1,199 @@
+{
+  "gate": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_REPAIR_VERIFIER_PREP_R1",
+  "owner": "CIAN / AGENTE 1",
+  "mode": "READ_ONLY_LOCAL_VERIFIER_PREPARATION",
+  "generated_at": "2026-11-03T20:59:07.545Z",
+  "source_root_label": "gay chat",
+  "source_inventory": {
+    "chat_service": {
+      "rel": "src/services/supabaseChatService.js",
+      "sha256": "0453aa9f24b8985397e0a6d00256e03ff76579b9527560fa47709251f193b79b",
+      "bytes": 22576
+    },
+    "chat_facade": {
+      "rel": "src/services/chatService.js",
+      "sha256": "81aa0dbca256b118eff43c33fdec208997f05e1b430982f0a3685ef4b3a253c6",
+      "bytes": 50556
+    },
+    "chat_page": {
+      "rel": "src/pages/ChatPage.jsx",
+      "sha256": "d1fcca46382f036658da2e738e893693e5ac88244d70732e21dcacdc0cc5cd45",
+      "bytes": 334999
+    },
+    "chat_messages": {
+      "rel": "src/components/chat/ChatMessages.jsx",
+      "sha256": "21d00cc2861afe7f49700d23ee1194a4edd60c1847f2d96ea9df78a50eb8cace",
+      "bytes": 57531
+    },
+    "message_quote": {
+      "rel": "src/components/chat/MessageQuote.jsx",
+      "sha256": "e4aecccc6c556721fc64aa6ae27abb06935ba2fc241ba727f5ac5337f47fa8f2",
+      "bytes": 1438
+    },
+    "chat_input": {
+      "rel": "src/components/chat/ChatInput.jsx",
+      "sha256": "0371fbefd737d22462f0ad80b2041f81723e990383a64a5c4af0edd37e08e46e",
+      "bytes": 72342
+    }
+  },
+  "source_missing": [],
+  "checks": {
+    "REACTIONS_FAIL_SOFT": {
+      "gap": "GAP-01",
+      "status": "PASS",
+      "code": "BASE_MESSAGES_RENDER_WITHOUT_REACTIONS_TABLE",
+      "executed": true,
+      "evidence": {
+        "delivered_messages": 100,
+        "expected_page_size": 100,
+        "reactions_error_observed": false,
+        "error_code": null,
+        "all_reactions_default": true,
+        "base_messages_render": true,
+        "hydration_has_try_catch": true,
+        "hydration_has_unguarded_throw": false,
+        "read_catch_returns_empty": true,
+        "network_calls": 0,
+        "fake_client_only": true
+      }
+    },
+    "PAGINATION_AVAILABLE": {
+      "gap": "GAP-02",
+      "status": "PASS",
+      "code": "PAGINATION_REACHES_FULL_CORPUS",
+      "executed": true,
+      "evidence": {
+        "read_function": "getRoomMessages",
+        "parameter_names": [
+          "roomId",
+          "limit",
+          "cursor"
+        ],
+        "cursor_parameter_present": true,
+        "next_token_in_source": true,
+        "hard_cap_100": false,
+        "pages": 6,
+        "page_size_requested": 100,
+        "page_sizes": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          0
+        ],
+        "expected_rows": 500,
+        "reachable_rows": 500,
+        "unique_rows": 500,
+        "duplicates": 0,
+        "missing": 0,
+        "cursor_loop": false,
+        "cursor_derived_from_last_row": false,
+        "coverage_percent": 100,
+        "error_code": null,
+        "network_calls": 0,
+        "fake_client_only": true
+      }
+    },
+    "REPLY_WRITE_CONTRACT": {
+      "gap": "GAP-03",
+      "status": "PASS",
+      "code": "WRITE_CONTRACT_USES_REPLY_TO_ID",
+      "executed": true,
+      "evidence": {
+        "validate_function_present": true,
+        "send_function_present": true,
+        "validate_payload_keys": [
+          "content",
+          "media_bucket",
+          "media_mime",
+          "media_path",
+          "media_size",
+          "message_type",
+          "reply_to_id"
+        ],
+        "validate_reply_to_id": true,
+        "validate_reply_to": false,
+        "insert_payload_keys": [
+          "author_id",
+          "client_id",
+          "content",
+          "media_bucket",
+          "media_mime",
+          "media_path",
+          "media_size",
+          "message_type",
+          "reply_to_id",
+          "room_id"
+        ],
+        "insert_reply_to_id": true,
+        "insert_reply_to": false,
+        "reply_to_id_matches_target": true,
+        "validate_error": null,
+        "send_error": null,
+        "insert_captured": true,
+        "remote_write": false,
+        "fake_client_only": true,
+        "network_calls": 0
+      }
+    },
+    "REPLY_READ_CONTRACT": {
+      "gap": "GAP-04",
+      "status": "PASS",
+      "code": "HISTORICAL_REPLIES_RENDERABLE_33_33",
+      "executed": true,
+      "evidence": {
+        "corpus_rows": 40,
+        "reply_rows": 33,
+        "messages_read": 40,
+        "mapped_reply_objects": 33,
+        "resolved_targets": 33,
+        "unresolved_targets": 0,
+        "unresolved_content": 0,
+        "wrong_ids": 0,
+        "targets_missing": 0,
+        "reply_rows_not_read": 0,
+        "renderable": "33/33",
+        "ui_quote_renderer": true,
+        "mapper_reads_reply_to_id": true,
+        "error_code": null,
+        "network_calls": 0,
+        "fake_client_only": true,
+        "pii_in_evidence": false
+      }
+    }
+  },
+  "gaps_covered": "4/4",
+  "checks_passed": 4,
+  "checks_failed": 0,
+  "verifier_ready": true,
+  "final_verdict": "PRINCIPAL_CONSUMPTION_REPAIR_VERIFIER_READY",
+  "network_calls": 0,
+  "qa_readonly": {
+    "implemented": true,
+    "executed": false,
+    "network_calls": 0,
+    "target_ref": "lbabocnkvdxjuddbaarn",
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_rejected": true,
+    "methods_allowed": [
+      "GET",
+      "HEAD"
+    ],
+    "batch_id": "principal500-qa-retry-r1-20261103-1210"
+  },
+  "flags": {
+    "qa_changed": false,
+    "production_contacted": false,
+    "production_changed": false,
+    "source_changed": false,
+    "source_hashes_stable": true,
+    "sql_executed": false,
+    "deploy": false,
+    "push": false,
+    "network_calls_local": 0,
+    "remote_writes": 0,
+    "credentials_included": false,
+    "pii_in_evidence": false
+  }
+}

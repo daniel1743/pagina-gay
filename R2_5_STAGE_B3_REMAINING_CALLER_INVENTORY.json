@@ -1,0 +1,12 @@
+{
+  "status":"R2_5_STAGE_B3_FORENSICS_COMPLETE_WITH_PRODUCT_BLOCKERS",
+  "callers":[
+    {"file":"src/services/userService.js","symbol":"getPublicProfileById","classification":"MIGRATED_LOCAL","source_before":"profiles raw SELECT","source_after":"r25_safe_profile_read"},
+    {"file":"src/services/userService.js","symbol":"searchUsers/getPublicProfilesByIds","classification":"BLOCKING_SUPPORTED_CALLER","source":"profiles raw SELECT","replacement":"r25_safe_profile_list"},
+    {"file":"src/services/supabasePresenceService.js","symbol":"getRoomPresenceUser/subscribeToRoomUsers","classification":"BLOCKING_SUPPORTED_CALLER","source":"room_presence raw SELECT","replacement":"r25_safe_presence_read; realtime deferred"},
+    {"file":"src/services/supabasePrivateChatService.js","symbol":"fetchMembers/fetchMessages","classification":"BLOCKING_HISTORICAL_AUTHOR_CONTRACT","source":"profiles raw hydration","replacement":"safe live profile or approved historical adapter"},
+    {"file":"src/services/supabaseChatService.js","symbol":"selectMessage","classification":"BLOCKING_HISTORICAL_AUTHOR_CONTRACT","source":"author:profiles relation embedding","replacement":"stored author representation or safe live profile"},
+    {"file":"src/services/topParticipantsService.js","symbol":"fetchSupabaseTopParticipants","classification":"BLOCKING_PRODUCT_RANKING_CONTRACT","source":"room_presence is_online + exact last_seen_at threshold and raw profiles","replacement":"safe derived state plus approved ranking contract"}
+  ],
+  "production_mutations":0
+}

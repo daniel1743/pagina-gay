@@ -1,0 +1,35 @@
+{
+  "mode": "dry-run",
+  "version": "PRINCIPAL500_QA_IMPORT_EXECUTOR_CANDIDATE_R1",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "batch_id": "principal500-qa-r2-20261103-1428",
+  "source_dataset": "principal500",
+  "preflight": {
+    "target_ref_valid": "PASS",
+    "production_ref_rejected": "PASS",
+    "foundation_certified": "PASS",
+    "adapter_hash_match": "PASS",
+    "input_hash_match": "PASS",
+    "plan_hash_match": "PASS"
+  },
+  "guards": {
+    "row_count": 500,
+    "replies_resolved": 33,
+    "opinions_rows": 0,
+    "authors_null": 500,
+    "authors_mapped": 0
+  },
+  "batch": {
+    "rows": 500,
+    "inserts_planned": 500,
+    "replies": 33,
+    "authors_null": 500,
+    "authors_mapped": 0,
+    "rooms": [
+      "principal"
+    ]
+  },
+  "remote_execution": false,
+  "network_calls": 0,
+  "transport_created": 0
+}

@@ -1,0 +1,141 @@
+{
+  "$comment": "EXPECTED congelado por V2_CANONICAL_FRONTEND_GIT_VERSIONING_PLAN_R1. NO recalcular silenciosamente: si el árbol cambió, el verificador debe FALLAR y pedir un re-freeze explícito.",
+  "frozen_at": "2026-10-29T20:51:00Z",
+  "source_gate": "V2_CANONICAL_FRONTEND_GIT_VERSIONING_PLAN_R1",
+  "verified_by_gate": "V2_CANONICAL_FRONTEND_GIT_PRECOMMIT_INDEPENDENT_VERIFIER_R1",
+
+  "expected": {
+    "total": 360,
+    "approved_total": 352,
+    "loose_total": 8,
+    "approved_bytes": 2307849,
+    "approved_by_top": {
+      "src": 298,
+      "public": 10,
+      "scripts": 3,
+      "docs": 4,
+      "delivery": 16,
+      "<root>": 21
+    },
+    "tolerance": {
+      "policy": "ZERO",
+      "reason": "Cualquier desviación significa que el árbol cambió después de la medición del plan. Se requiere --refreeze y aprobación humana, no una tolerancia."
+    }
+  },
+
+  "authorized_pathspecs": [
+    "v2-integration/approved",
+    "v2-integration/capabilities.json",
+    "v2-integration/environment-manifest.json",
+    "v2-integration/package.json",
+    "v2-integration/package-lock.json",
+    "v2-integration/tsconfig.json",
+    "v2-integration/.env.example",
+    "v2-integration/.gitignore",
+    "v2-integration/README.md"
+  ],
+
+  "authorized_loose": [
+    "v2-integration/.env.example",
+    "v2-integration/.gitignore",
+    "v2-integration/README.md",
+    "v2-integration/capabilities.json",
+    "v2-integration/environment-manifest.json",
+    "v2-integration/package-lock.json",
+    "v2-integration/package.json",
+    "v2-integration/tsconfig.json"
+  ],
+
+  "required_paths": [
+    "v2-integration/approved/.gitignore",
+    "v2-integration/approved/package.json",
+    "v2-integration/approved/bun.lock",
+    "v2-integration/approved/bunfig.toml",
+    "v2-integration/approved/components.json",
+    "v2-integration/approved/eslint.config.js",
+    "v2-integration/approved/tsconfig.json",
+    "v2-integration/approved/vite.config.ts",
+    "v2-integration/approved/vitest.config.ts",
+    "v2-integration/approved/src/start.ts",
+    "v2-integration/approved/src/router.tsx",
+    "v2-integration/approved/src/server.ts",
+    "v2-integration/approved/src/routeTree.gen.ts",
+    "v2-integration/approved/src/styles.css",
+    "v2-integration/approved/src/routes/__root.tsx",
+    "v2-integration/approved/src/contracts/capabilities.json",
+    "v2-integration/approved/src/contracts/environment-manifest.json",
+    "v2-integration/approved/src/contracts/models.ts",
+    "v2-integration/approved/src/contracts/ports.ts",
+    "v2-integration/approved/src/contracts/runtime.ts",
+    "v2-integration/approved/src/server/assistant/route.ts",
+    "v2-integration/approved/src/test/runtime-environment.test.ts",
+    "v2-integration/approved/delivery/CONTRACTS.sha256",
+    "v2-integration/approved/delivery/FROZEN_FILES.sha256",
+    "v2-integration/approved/delivery/PENDING_CAPABILITIES.json",
+    "v2-integration/approved/scripts/prepare-public-sitemap.mjs",
+    "v2-integration/approved/scripts/verify-release-indexability.mjs",
+    "v2-integration/approved/public/manifest.webmanifest",
+    "v2-integration/approved/public/robots.txt",
+    "v2-integration/approved/public/sitemap.xml",
+    "v2-integration/approved/public/fonts/inter-latin-var.woff2",
+    "v2-integration/approved/public/fonts/inter-latin-ext-var.woff2",
+    "v2-integration/capabilities.json",
+    "v2-integration/environment-manifest.json",
+    "v2-integration/package.json",
+    "v2-integration/package-lock.json",
+    "v2-integration/tsconfig.json",
+    "v2-integration/.env.example",
+    "v2-integration/.gitignore",
+    "v2-integration/README.md"
+  ],
+
+  "preserved_jwt_guard": {
+    "$comment": "Los 21 JWT de sesión QA (caducados) viven en estos 9 archivos. Deben EXISTIR (nada borrado) y NO ser añadibles jamás.",
+    "files": [
+      "v2-integration/preserved/p0-c06-private-request-notifications-r1/C06_PREFERENCE_CATEGORIES.json",
+      "v2-integration/preserved/p0-c06-private-request-notifications-r1/C06_PREFERENCE_E2E.json",
+      "v2-integration/preserved/p0-c06-private-request-notifications-r1/C06_PREFERENCE_PROBE.json",
+      "v2-integration/preserved/p0-c06-private-request-notifications-r1/C06_RECERT_RUN.json",
+      "v2-integration/preserved/p0-photo-privacy-reveal-qa-r1-20261029/evidence-behavioral/fixtures_state.json",
+      "v2-integration/preserved/p0-qa-functional-r1/FUNCTIONAL_RUN.json",
+      "v2-integration/preserved/p0-qa-requests-recert-r1/CONCURRENCY_RUN.json",
+      "v2-integration/preserved/p0-qa-requests-recert-r1/REQUESTS_RECERT_RUN.json",
+      "v2-integration/preserved/p0-qa-requests-recert-r1/REQUESTS_RECERT_RUN_pass1_20261028225144.json"
+    ],
+    "expected_distinct_jwts": 21,
+    "expected_role": "authenticated",
+    "expected_iss_project": "lbabocnkvdxjuddbaarn",
+    "expected_expired_by": "2026-10-29T16:25:27Z"
+  },
+
+  "contract_pin": {
+    "$comment": "CONTRACTS.sha256 fija 5 hashes. Medido 2026-10-29: 4/5 coinciden; capabilities.json NO. Es deuda conocida del baseline, no motivo de bloqueo del commit.",
+    "pin_file": "v2-integration/approved/delivery/CONTRACTS.sha256",
+    "base_dir": "v2-integration/approved",
+    "expected": {
+      "src/contracts/capabilities.json": "677f2ee8d195e26ae1577018858bdbfadc1c2a5b2f9ea0946506d5d6ee364b95",
+      "src/contracts/environment-manifest.json": "207f73e87f7371fef80890a202d4596694b3c10ee25975996db0e516fcb4d270",
+      "src/contracts/models.ts": "807b010510699c9471a18f4a40269e2cbcaa16f842b4c333bc25ad87f2bc1cb7",
+      "src/contracts/ports.ts": "393e1e9a94352bde08afe254d8723c5c9f058d96ea7f0ae237930212f5da1701",
+      "src/contracts/runtime.ts": "9caa97d14c34fae5dbd419a3c01731bf34c1055a8321693b8db9f488feaf4d0e"
+    },
+    "known_debt": {
+      "file": "src/contracts/capabilities.json",
+      "pinned": "677f2ee8d195e26ae1577018858bdbfadc1c2a5b2f9ea0946506d5d6ee364b95",
+      "measured": "aead91a5e4ecb7a0ee6627a4e0810178dfc2ac991235166d6f841202199a71e5",
+      "note": "El pin parece referirse a la copia fuente v2-integration/capabilities.json (677f2ee8, 0 CERTIFIED_AVAILABLE) y no a la copia consumida approved/src/contracts/capabilities.json (aead91a5, 2 CERTIFIED_AVAILABLE). Mismos 102 features, mismo contractVersion 2.0.0-design.2."
+    }
+  },
+
+  "deploy_sources": {
+    "$comment": "Medido: el despliegue del repo compila la raíz (V1) a dist. approved no tiene configuración de despliegue.",
+    "root_vercel": "vercel.json",
+    "root_firebase": "firebase.json",
+    "approved_config_candidates": [
+      "v2-integration/approved/vercel.json",
+      "v2-integration/approved/wrangler.toml",
+      "v2-integration/approved/wrangler.jsonc",
+      "v2-integration/approved/nitro.config.ts"
+    ]
+  }
+}

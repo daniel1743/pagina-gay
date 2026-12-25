@@ -1,0 +1,97 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+  "agent": "MORADO / AGENTE 2",
+  "date": "2026-11-03",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "production_ref": "uvggszuvxdrdbaaedqyr",
+  "principal_room": "principal",
+  "certification_run_id": "rtqa-20261103-3592e8",
+  "output": {
+    "GATE": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+    "TARGET": "lbabocnkvdxjuddbaarn",
+    "MESSAGES_PUBLICATION_PRESENT": "NO",
+    "SUBSCRIPTION_READY": "NO (JOIN_REPLY_OK_THEN_SERVER_REJECTED)",
+    "EVENT1_SENT": "YES (201; synthetic; deleted)",
+    "EVENT1_RECEIVED": "NO",
+    "EVENT1_DUPLICATES": 0,
+    "RECONNECT": "NO (JOIN_REPLY_OK_THEN_SERVER_REJECTED)",
+    "EVENT2_SENT": "YES (201; synthetic; deleted)",
+    "EVENT2_RECEIVED": "NO",
+    "EVENT2_DUPLICATES": 0,
+    "ROOM_FILTER_NEGATIVE": "ROOM_FILTER_NEGATIVE_NOT_EXECUTED / NO_SAFE_SYNTHETIC_ROOM",
+    "PRINCIPAL500_ROWS_BEFORE": 500,
+    "PRINCIPAL500_ROWS_AFTER": 500,
+    "PRINCIPAL500_DUPLICATES": 0,
+    "PRINCIPAL500_REPLIES": 33,
+    "CLEANUP": "PASS",
+    "FIXTURE_MESSAGES_REMAINING": 0,
+    "FIXTURE_ACTORS_REMAINING": 0,
+    "FIXTURE_MESSAGES_CREATED_TOTAL": 6,
+    "FIXTURE_MESSAGES_CREATED_CERTIFICATION_RUN": 2,
+    "PROCESS_DEVIATION": "SYNTHETIC_MESSAGES_EXCEEDED_PER_RUN_LIMIT_ACROSS_ATTEMPTS (all synthetic, deleted by exact id, net zero)",
+    "UNRELATED_DATA_CHANGED": "NO",
+    "QA_CHANGED": "NO_NET_CHANGE (fixture-scoped writes created and removed)",
+    "PRODUCTION_CONTACTED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "BLOCKED_BY": "MESSAGES_NOT_MEMBER_OF_SUPABASE_REALTIME",
+    "FINAL_VERDICT": "PARTIAL / NAMED_REALTIME_QA_FAILURES"
+  },
+  "named_failures": [
+    {
+      "id": "MESSAGES_NOT_MEMBER_OF_SUPABASE_REALTIME",
+      "severity": "BLOCKING",
+      "evidence": "PUBLICATION_MATRIX.json: messages INSERT (filtered/unfiltered/*) rejected by system error; control table notifications accepted on the same socket. REALTIME_RUN_RESULT.json: system error for INSERT and UPDATE.",
+      "effect": "Realtime never delivers postgres_changes for public.messages."
+    },
+    {
+      "id": "REALTIME_INSERT_SUBSCRIPTION_REJECTED",
+      "severity": "BLOCKING",
+      "evidence": "system message: Unable to subscribe to changes with given parameters [event: INSERT, schema: public, table: messages].",
+      "effect": "Gate Test 1 fails in effective terms even though phx_join replies ok optimistically."
+    },
+    {
+      "id": "REALTIME_UPDATE_SUBSCRIPTION_REJECTED",
+      "severity": "BLOCKING_FOR_CURRENT_CLIENT_CONTRACT",
+      "evidence": "system message for event: UPDATE. supabaseChatService.js:319 subscribes UPDATE on the same channel as INSERT (line 298).",
+      "effect": "When the table is later published, the combined INSERT+UPDATE channel is the contract that must pass; today both events are rejected because the table is not a publication member."
+    },
+    {
+      "id": "REALTIME_DELIVERY_NOT_OBSERVED",
+      "severity": "BLOCKING",
+      "evidence": "Two synthetic messages inserted with 201; listener received 0 events; 0 duplicates.",
+      "effect": "MVP Principal live chat receive path is not functional in QA."
+    },
+    {
+      "id": "ROOM_FILTER_NEGATIVE_NOT_EXECUTED",
+      "severity": "NAMED_OMISSION",
+      "evidence": "Only active public room is principal; the other six rooms are inactive legacy QA rooms. Creating/activating a room would mutate the certified foundation.",
+      "effect": "Negative room-filter case could not be executed safely."
+    },
+    {
+      "id": "CATALOG_SQL_CHANNEL_UNAVAILABLE",
+      "severity": "EVIDENCE_LIMITATION",
+      "evidence": "No QA DB password and no Supabase PAT for the QA project; pg_publication_tables/pg_policies cannot be read directly. Functional Realtime probing was used instead.",
+      "effect": "Publication and RLS state are captured functionally and by applied-foundation source, not by direct catalog query."
+    }
+  ],
+  "historical_batch": {
+    "import_batch": "principal500-qa-retry-r1-20261103-1210",
+    "rows_before": 500,
+    "rows_after": 500,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "replies_before": 33,
+    "replies_after": 33,
+    "fixtures_used_legacy_fields": false
+  },
+  "production_candidate_relation": {
+    "candidate": "PRODUCTION_REALTIME_PUBLICATION_CANDIDATE.sql",
+    "executed": false,
+    "evidence_gained": false,
+    "requirement_status": "UNVERIFIED_IN_QA",
+    "note": "The candidate's functional requirement (messages delivered over Realtime) has no positive QA evidence. Do not execute it on this basis."
+  },
+  "next_exact_action": "Owner-authorized QA-only publication candidate gate to add public.messages to supabase_realtime in lbabocnkvdxjuddbaarn (INSERT+UPDATE), then rerun V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1. This gate must not add the table."
+}

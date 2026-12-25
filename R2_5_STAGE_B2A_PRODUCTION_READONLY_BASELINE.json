@@ -1,0 +1,271 @@
+{
+  "stage": "R2_5_STAGE_B2A",
+  "capture": "FRESH_PRODUCTION_READ_ONLY_RECAPTURE",
+  "status": "PRODUCTION_APPLIED_AND_POSTSTATE_VERIFIED",
+  "verdict": "PRODUCTION_APPLY_AND_POSTSTATE_VERIFIED",
+  "mode": "AUTHORIZED_LOCAL_ONLY_CORRECTION_AND_RECERTIFICATION",
+  "authorization_applied": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "expected_host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+  "capture_provenance": {
+    "channel": "SUPABASE_SQL_EDITOR_OWNER_MANUAL",
+    "captured_at": "2026-10-24T17:58:25.166885+00:00",
+    "database": "postgres",
+    "database_oid": "5",
+    "server_version": "17.6",
+    "server_version_num": "170006",
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "transaction_isolation": "repeatable read",
+    "transaction_read_only": "on",
+    "backend_pid": 3134000,
+    "business_rows_read": 0,
+    "production_mutations": 0,
+    "rpc_calls": 0,
+    "sql_executed_against_production_by_agent": false
+  },
+  "capture_sql": {
+    "file": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE.sql",
+    "bytes": 11217,
+    "sha256": "ca31506c1ac0968205579f58d9c55c38f884a09862d2eb12b2403b52dd00b8c4",
+    "matches_packet": true
+  },
+  "capture_output": {
+    "file": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE_OUTPUT.json",
+    "bytes": 648058,
+    "sha256": "7f73edd677f52b163e028ffb5d5bb7a06d9523228d1880f626d29289a79c6a76"
+  },
+  "ssl_evidence": {
+    "source": "pg_stat_ssl for the executing backend",
+    "pid": 3134000,
+    "matches_backend_pid": true,
+    "ssl": true,
+    "bits": 256,
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "version": "TLSv1.3",
+    "client_ca_pem": "waived by packet"
+  },
+  "capture_verification": {
+    "file": "R2_5_STAGE_B2A_CAPTURE_VERIFICATION.json",
+    "checks": 21,
+    "failed": 0,
+    "verdict": "CAPTURE_VERIFIED"
+  },
+  "catalog": {
+    "fingerprint": "c7f07e947108d659b5bf03dcc0a458d7cc4207cd4f92c40a4d64f9219283591c",
+    "fingerprint_method": "sha256(convert_to(raw_catalog::jsonb::text,'UTF8'),'hex') evaluated inside PostgreSQL over the raw JSON substring",
+    "reference_post_stage_a_fingerprint": "02cc0e28fd816054c1386e9baca4e65acb0ce917827ddd2af8c97eec0ef2b8a6",
+    "fingerprint_not_byte_comparable_across_shapes": true,
+    "shape_note": "The B2A capture emits 8 catalog sections; the 02:07 reference emits 20. Drift is therefore measured per object, not by catalog hash equality.",
+    "counts": {
+      "tables": 10,
+      "policies": 83,
+      "triggers": 7,
+      "functions": 6,
+      "default_acl": 24,
+      "role_memberships": 16,
+      "effective_column_privileges": 1596,
+      "effective_relation_privileges": 210
+    }
+  },
+  "drift_assessment": {
+    "file": "R2_5_STAGE_B2A_CAPTURE_INVARIANT_DIFF.json",
+    "reference_capture": "R2_4_FRESH_CATALOG.json (certified post-Stage-A, captured_at 2026-10-24T02:07:16.999085+00:00, stored catalog_sha256 02cc0e28…)",
+    "method": "object-by-object semantic comparison with the certified canonicalizer; JSON key order normalized, deparser formatting differences scoped to the known cosmetic cases",
+    "total_field_differences": 0,
+    "functions_identical": "6/6 (definition, LF-normalized prosrc, acl, config, effective_execute, owner, security_definer, volatility, language)",
+    "tables_identical": "10/10",
+    "policies_in_both_identical": 60,
+    "triggers_identical": "7/7",
+    "relation_privilege_differences": 0,
+    "column_privilege_differences": 0,
+    "default_acl_intersection_differences": 0,
+    "role_memberships_new_only": 0,
+    "scope_differences_not_drift": [
+      "23 new-only policies belong to tables outside the reference capture's fk-closure scope (opin_*, media_objects, message_reactions, message_receipts, tarot_cards, auth_identity_links)",
+      "258 reference-only triggers and 9 reference-only role memberships are capture-scope differences, not changes"
+    ]
+  },
+  "invariants": {
+    "profiles_public_read": {
+      "present": true,
+      "cmd": "SELECT",
+      "roles": ["anon", "authenticated"],
+      "qual": "(is_active = true)"
+    },
+    "room_presence_select_public": {
+      "present": true,
+      "cmd": "SELECT",
+      "roles": ["authenticated"],
+      "qual": "(auth.uid() IS NOT NULL)"
+    },
+    "room_presence_public_read": {
+      "present": true,
+      "cmd": "SELECT",
+      "roles": ["authenticated"],
+      "qual_note": "15-minute online window with is_active and show_online_status checks, unchanged"
+    },
+    "profiles_has_lower_username_index": true,
+    "profiles_f1_trigger": true,
+    "stage_a_functions_present": true,
+    "b01_two_uuid_definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+    "b01_two_uuid_prosrc_sha256": "5fef916d3975694a092bfd2335833fb3164562213c31c7142e487d55d938e5f6",
+    "privileges": {
+      "profiles_insert_anon": true,
+      "profiles_insert_authenticated": true,
+      "notifications_insert_anon": false,
+      "notifications_insert_authenticated": false,
+      "private_messages_update_authenticated": true,
+      "private_messages_delete_authenticated": true,
+      "private_requests_insert_authenticated": false,
+      "room_presence_select_authenticated": true,
+      "room_presence_select_anon": true
+    }
+  },
+  "functions": {
+    "r25_safe_profile_read(uuid,uuid)": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72",
+    "r25_safe_presence_read(uuid)": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6",
+    "respond_private_request(uuid,boolean)": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "send_private_message(uuid,text,text,text,text,text,text,integer,jsonb)": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "send_private_request(uuid,text)": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad",
+    "is_conversation_member(uuid,uuid)": "fd41e5f177d9ed8553084d2dd77603a362064f0a2779b504a8aa4f709d8155fa"
+  },
+  "b2a_surfaces": {
+    "present_in_production_capture": false,
+    "absence_evidence": {
+      "capture_block": "b2a_expected_absence: both counts 0",
+      "catalog_functions_scan": "no r25_safe_profile_list or r25_safe_top_participants in catalog.functions"
+    },
+    "prepared_only": ["r25_safe_profile_list", "r25_safe_top_participants"],
+    "applied_in_production": true,
+    "applied_at": "2026-10-24",
+    "poststate_fingerprints_match": true,
+    "certified_poststate_fingerprints_v2": {
+      "r25_safe_profile_list(uuid,text,text,text,uuid,integer)": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+      "r25_safe_top_participants(uuid,text,integer)": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96"
+    },
+    "superseded_v1": {
+      "executable_sha256": "bff924b40df897dcc05b18b7b19324837fbb3af6f9a3325967334362cdf003b7",
+      "rollback_sha256": "3a804953deff1d87fd72f1fb0a1f142e2a438118d6394e2fdae68964162a3a21",
+      "top_participants_fingerprint": "27ac4e419903023e2956c520f035e72ba06f71d3b190c5ffec398fca295803e7",
+      "freeze_aggregate_sha256": "e285dc26e3270bd3a07a78c572ddf2111ac6a73d7e15b47f9d573f840640e000",
+      "note": "V1 fails to exclude inactive profiles from the ranking and must not be applied."
+    }
+  },
+  "recertification": {
+    "environment": "fresh isolated PostgreSQL 17.11 (rebuild from initdb), database r25b2a, port 55432",
+    "prestate_reproduced": "7/7 certified pre-apply fingerprints",
+    "apply_rollback_reapply": "both cycles reproduced identical poststate fingerprints",
+    "qa": "36/36",
+    "differential": "6/6 SEMANTIC_DELTA_CONFINED",
+    "boundary_proof": "8/8 BOUNDARY_EXACT",
+    "negative_controls": "11/11",
+    "b4_parity_harness": "8/8 PARITY_PASS",
+    "caller_suites": "8 + 12 + 5, 0 failures",
+    "frozen_caller_candidate": "bead985f… reproduced, 25/25 files, 0 mismatches"
+  },
+  "evidence_gaps_declared": [
+    "The B2A capture omits language, proisstrict, proleakproof and proretset per function; they are derived from pg_get_functiondef and validated by reproducing every certified fingerprint.",
+    "effective_execute omits postgres; derived true from owner+superuser, validated by the same reproduction.",
+    "protect_profile_system_fields() and set_updated_at() bodies are not captured; PROFILES_F1 is asserted at trigger level and re-guarded at apply time.",
+    "public.users (PUBLIC_USERS_P0) and the R2_2 one-uuid helper is_conversation_member(uuid) are outside the fresh capture scope; their certified definition hashes from the post-Stage-A reference capture are asserted as fail-closed production guards.",
+    "Client CA PEM evidence is waived by the packet; pg_stat_ssl for the executing backend is present and matches header.backend_pid."
+  ],
+  "prepared_artifacts": {
+    "executable": {
+      "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+      "bytes": 17267,
+      "sha256": "4300051bb365d9a5815251f508416527a73b1842cce2949bb4322f5e3a8c6a5f"
+    },
+    "rollback": {
+      "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+      "bytes": 4503,
+      "sha256": "bcc14fcbaf708b813427642f131c980ec77bfc8a2f615a225cffc26459608f70"
+    },
+    "guard_manifest": {
+      "file": "R2_5_STAGE_B2A_BACKEND_GUARD_MANIFEST_V2.json",
+      "bytes": 8463,
+      "sha256": "5cd4a31780832435fba7fa5eff4c065762697a87d71aadd7848da34b0fe60c8a"
+    },
+    "fingerprints": "R2_5_STAGE_B2A_FINGERPRINTS_V2.json",
+    "rehearsal": "R2_5_STAGE_B2A_ISOLATED_REHEARSAL_V2.json",
+    "qa": "R2_5_STAGE_B2A_QA_RESULTS_V2.json",
+    "differential": "R2_5_STAGE_B2A_DIFFERENTIAL_V2.json",
+    "boundary_proof": "R2_5_STAGE_B2A_BOUNDARY_PROOF_V2.json",
+    "negative_controls": "R2_5_STAGE_B2A_NEGATIVE_CONTROLS_V2.json",
+    "compatibility": "R2_5_STAGE_B2A_COMPATIBILITY_V2.json",
+    "freeze": {
+      "file": "R2_5_STAGE_B2A_FREEZE_V2.json",
+      "bytes": 3447,
+      "sha256": "83f33a152b7032c59dc4435292c4deb296a7d7f590e515914bf4e0de930e18de"
+    },
+    "freeze_aggregate_sha256": "ec7acb003be0be7d007115df71254e378d3092472210a0642d89ae4ffc626df5",
+    "freeze_aggregate_method": "sha256 over \"path\\0sha256\\n\" records, list sorted bytewise by path, 14 files"
+  },
+  "authorizations_honoured": {
+    "production_mutation": false,
+    "production_ddl": false,
+    "production_dml": false,
+    "production_rpc_creation": false,
+    "production_apply": false,
+    "deploy": false,
+    "stage_c": false,
+    "commit": false,
+    "push": false,
+    "raw_read_retirement": false,
+    "stage_a_rollback": false,
+    "production_rollback": false,
+    "r3": false,
+    "r7": false,
+    "unrelated_refactor": false
+  },
+  "success_states_emitted": [
+    "R2_5_STAGE_B2A_INACTIVE_PROFILE_HARDENING_PASS",
+    "R2_5_STAGE_B2A_EXECUTABLE_CANDIDATE_RECERTIFIED",
+    "R2_5_STAGE_B2A_ROLLBACK_RECERTIFIED",
+    "R2_5_STAGE_B2A_GUARD_MANIFEST_RECERTIFIED",
+    "R2_5_STAGE_B2A_APPLIED",
+    "R2_5_STAGE_B2A_POSTSTATE_PASS"
+  ],
+  "production_apply": {
+    "executor": "OWNER_MANUAL",
+    "channel": "SUPABASE_SQL_EDITOR",
+    "agent_connected_to_production": false,
+    "applied_at": "2026-10-24",
+    "objects_created": [
+      "public.r25_safe_profile_list(uuid,text,text,text,uuid,integer)",
+      "public.r25_safe_top_participants(uuid,text,integer)"
+    ],
+    "objects_altered": 0,
+    "objects_dropped": 0,
+    "poststate_checks": 36,
+    "poststate_failures": 0,
+    "poststate_verdict": "POSTSTATE_VALIDATED",
+    "receipt": {
+      "file": "R2_5_STAGE_B2A_PRODUCTION_APPLY_RECEIPT_V2.json",
+      "sha256": "751c1de105041d5141033bc0780d08e152a836aa8f396926bda9a30fe1c2a3b6"
+    },
+    "validation": {
+      "file": "R2_5_STAGE_B2A_PRODUCTION_POSTSTATE_VALIDATION_V2.json",
+      "sha256": "73a7d7d35c38f974361d0c4b9d76c2c680081643edb8ccc45fbde0a5e98c65fe"
+    },
+    "owner_report": {
+      "file": "R2_5_STAGE_B2A_OWNER_POSTSTATE_REPORT_V2.json",
+      "sha256": "7274534e29bb5c38fdf7b9e5b8d538812ea8fae7d8516f030b49b952f359fdab"
+    },
+    "deploy": false,
+    "stage_c": false,
+    "rollback_executed": false
+  },
+  "next_required_authorization": "EXPLICIT_R2_5_STAGE_B_CALLER_MIGRATION_DEPLOY_AUTHORIZATION",
+  "not_emitted": [
+    "R2_5_STAGE_B2A_APPLIED",
+    "R2_5_STAGE_B_DEPLOYED",
+    "R2_5_STAGE_B_RUNTIME_PASS",
+    "READY_FOR_R2_5_STAGE_C_PREPARATION",
+    "R2_5_COMPLETE",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "PRODUCTION_READY"
+  ]
+}

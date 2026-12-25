@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "source": "R2_4_ISOLATED_QA_RESULTS.json and certified R2_4 preflight reproduction",
+  "production_mutations": 0,
+  "cases": [
+    {
+      "rpc": "respond_private_request",
+      "scenario": "decline_pending",
+      "sqlstate": "23514",
+      "constraint": "private_requests_status_check",
+      "statement": "update private_requests set status = rejected",
+      "effect": "transaction abort; no transition/notification"
+    },
+    {
+      "rpc": "respond_private_request",
+      "scenario": "accept_pending",
+      "sqlstate": "42702",
+      "object": "conversation_id",
+      "statement": "select * from get_or_create_direct_conversation(...) into conversation_row",
+      "effect": "transaction abort before request transition/conversation/notification"
+    },
+    {
+      "rpc": "send_private_message",
+      "scenario": "active_member_send",
+      "sqlstate": "42702",
+      "object": "client_id",
+      "statement": "on conflict (conversation_id, sender_id, client_id)",
+      "effect": "transaction abort before message/receipt/notification"
+    },
+    {
+      "rpc": "respond_private_request",
+      "scenario": "sender_or_unrelated_response",
+      "sqlstate": "REQUEST_NOT_FOUND",
+      "effect": "no partial rows"
+    },
+    {
+      "rpc": "send_private_message",
+      "scenario": "left_or_unrelated_member",
+      "sqlstate": "USER_NOT_CHAT_PARTICIPANT",
+      "effect": "no partial rows"
+    }
+  ],
+  "isolated_pre_repair_cases": 14,
+  "fixtures_committed": 0,
+  "raw_evidence": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-4a-rpc-repair-20261023\\R2_4_ISOLATED_QA_RESULTS.json"
+}

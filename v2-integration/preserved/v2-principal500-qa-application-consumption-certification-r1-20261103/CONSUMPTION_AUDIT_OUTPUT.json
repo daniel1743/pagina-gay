@@ -1,0 +1,344 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_APPLICATION_CONSUMPTION_CERTIFICATION_R1",
+  "owner": "CIAN / AGENTE 1",
+  "mode": "READ_ONLY_QA + LOCAL_APPLICATION_CONTRACT_VALIDATION",
+  "generated_at": "2026-11-03T16:26:05.887Z",
+  "target": {
+    "project_ref": "lbabocnkvdxjuddbaarn",
+    "environment": "QA",
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_contacted": false,
+    "auth_mode": "SERVICE_ROLE_READ_ONLY_FOR_DATA_AUDIT",
+    "anon_read_probe": {
+      "status": 401,
+      "code": "42501",
+      "message": "permission denied for table messages",
+      "note": "Unauthenticated anon is denied by RLS/grants; the real app reads with an authenticated user JWT. This audit reproduces the request shape with service role and does not exercise the authenticated RLS path."
+    }
+  },
+  "batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "network": {
+    "methods": {
+      "GET": 14,
+      "HEAD": 16
+    },
+    "total_calls": 30,
+    "writes_attempted": 0,
+    "writes_performed": 0
+  },
+  "corpus": {
+    "adapter_sha256": {
+      "expected": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+      "actual": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+      "match": true
+    },
+    "chat_sha256": {
+      "expected": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+      "actual": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+      "match": true
+    },
+    "opin_sha256": {
+      "expected": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "actual": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "match": true
+    },
+    "plan_sha256": {
+      "expected": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+      "actual": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+      "match": true
+    },
+    "all_match": true
+  },
+  "precheck": {
+    "messages_total": 500,
+    "principal_total": 500,
+    "principal_visible": 500,
+    "batch_total": 500,
+    "batch_visible": 500,
+    "profiles": 36,
+    "opin_posts": 0,
+    "opin_comments": 0,
+    "ledger_batch": 500,
+    "batch_replies": 33,
+    "profiles_expected_by_gate": 36,
+    "profiles_delta": 0,
+    "principal_room": {
+      "exists": true,
+      "row_count": 1,
+      "columns": [
+        "created_at",
+        "id",
+        "is_active",
+        "is_public",
+        "name"
+      ],
+      "active": true,
+      "active_source": "ROOM_ROW"
+    }
+  },
+  "app_read": {
+    "exact_query": "messages?select=*&room_id=eq.principal&deleted_at=is.null&order=created_at.desc&limit=100",
+    "status": 200,
+    "rows_returned": 100,
+    "app_limit_effective": 100,
+    "first_page_ms": 203,
+    "newest_created_at": "2026-11-02T18:01:19.22+00:00",
+    "oldest_in_window_created_at": "2026-10-24T22:11:05.199+00:00",
+    "reverse_ascending": true,
+    "window_is_latest_room_window": true,
+    "overlap_with_latest_100_batch_rows": 100,
+    "batch_rows_in_window": 100,
+    "external_rows_in_window": 0,
+    "batch_rows_outside_app_window": 400,
+    "batch_coverage_percent": 20,
+    "page_has_more_header": "0-99/*",
+    "reactions_followup": {
+      "status": 404,
+      "code": "PGRST205",
+      "rows": null,
+      "request_url_length": 4607,
+      "failure_would_empty_room": true,
+      "table_probe_status": 404,
+      "table_probe_code": "PGRST205",
+      "table_exists": false
+    },
+    "effective_outcome": {
+      "messages_delivered_to_subscriber": 0,
+      "messages_expected_by_window": 100,
+      "reason": "REACTIONS_FOLLOWUP_THROWS_GETROOMMESSAGES_CATCH_RETURNS_EMPTY",
+      "code_path": "hydrateMessageReactions throws on the error; getRoomMessages catches and returns { messages: [], error }; subscribeToRoomMessages publishes [] to the room."
+    }
+  },
+  "traversal": {
+    "pages": 5,
+    "page_size": 100,
+    "page_ms": [
+      268,
+      202,
+      180,
+      212,
+      233
+    ],
+    "total_ms": 1095,
+    "server_total": 500,
+    "rows_seen": 500,
+    "unique_rows": 500,
+    "duplicates": 0,
+    "missing": 0,
+    "batch_values": [
+      "principal500-qa-retry-r1-20261103-1210"
+    ],
+    "room_values": [
+      "principal"
+    ],
+    "legacy_ids_unique": true,
+    "deleted_non_null": 0,
+    "content_empty": 0
+  },
+  "timestamps": {
+    "distinct_created_at": 500,
+    "duplicate_created_at": 0,
+    "monotonic_ascending": true,
+    "invalid_timestamps": 0,
+    "min_created_at": "2026-10-15T13:14:42.548+00:00",
+    "max_created_at": "2026-11-02T18:01:19.22+00:00"
+  },
+  "replies": {
+    "count": 33,
+    "resolved_targets": 33,
+    "unresolved_targets": 0,
+    "same_room_targets": 33,
+    "same_batch_targets": 33,
+    "targets_outside_batch": 0,
+    "chronological_targets": 33,
+    "self_replies": 0,
+    "raw_column_reply_to_present": false,
+    "raw_column_reply_to_id_present": true,
+    "vm_reply_to_non_null": 0,
+    "app_quote_rendered": 0,
+    "app_quote_lost": 33,
+    "render_crash": 0,
+    "render_contract": "ChatMessages renders MessageQuote only when message.replyTo is non-null; absent quote is skipped without an error."
+  },
+  "authors": {
+    "null_author_rows": 500,
+    "non_null_author_rows": 0,
+    "placeholder_rows": 500,
+    "author_available_true": 0,
+    "avatar_non_null": 0,
+    "crash_rows": 0,
+    "safe_rpc_calls_for_null_authors": 0,
+    "snapshot_present_rows": 500,
+    "snapshot_keys": [
+      "identity_status",
+      "legacy_avatar_blurred",
+      "legacy_avatar_variant",
+      "legacy_display_name",
+      "profile_available"
+    ],
+    "snapshot_rendered": false,
+    "snapshot_contains_display_name_key": true,
+    "snapshot_transport_note": "select=* returns the historical author snapshot to the client. normalizeMessage never reads it, so the VM/UI shows the neutral placeholder. Values are not recorded in this evidence."
+  },
+  "shape": {
+    "rows": 500,
+    "vm_errors": [],
+    "empty_content_rows": 0,
+    "type_counts": {
+      "text": 500
+    },
+    "required_vm_keys": 26,
+    "media_rows": 0,
+    "client_id_rows": 0,
+    "edited_at_rows": 0
+  },
+  "legacy_metadata": {
+    "transported_over_rest": [
+      "legacy_source",
+      "legacy_message_id",
+      "import_batch",
+      "imported_at"
+    ],
+    "transported_value_counts": {
+      "legacy_source_non_null": 500,
+      "legacy_message_id_non_null": 500,
+      "import_batch_non_null": 500,
+      "imported_at_non_null": 500
+    },
+    "legacy_source_values": [
+      "firebase"
+    ],
+    "vm_leak_rows": 0,
+    "vm_ignores_legacy_metadata": true,
+    "boundary": "select=* transports legacy columns to the client; normalizeMessage returns an explicit VM that drops all of them."
+  },
+  "new_vs_historical": {
+    "simulated_only": true,
+    "no_insert_performed": true,
+    "vm_key_set_equal": true,
+    "historical_reply_to": null,
+    "new_reply_to": {
+      "messageId": "969da90c-ec65-482c-8f89-36292e774fe4",
+      "username": "Usuario",
+      "content": "x",
+      "type": "text"
+    },
+    "schema_has_reply_to_column": false,
+    "schema_has_reply_to_id_column": true,
+    "app_insert_payload_includes_reply_to": true,
+    "predicted_write_compatibility": "REPLY_TO_COLUMN_MISSING",
+    "note": "The browser sendMessage payload always includes a reply_to key (null or object). The audited schema exposes reply_to_id and no reply_to column, so a future write through that path is expected to fail with a PostgREST missing-column error. No write was attempted in this read-only gate."
+  },
+  "performance": {
+    "first_page_ms": 203,
+    "max_page_ms": 268,
+    "min_page_ms": 180,
+    "total_traversal_ms": 1095,
+    "pages": 5,
+    "rows_per_page": 100
+  },
+  "integrity": {
+    "first_rows": 500,
+    "second_rows": 500,
+    "first_fingerprint": "97242593039f38264a2e33fac967a39fbfaffc0520ae7668e5cbfd56059d9a4f",
+    "second_fingerprint": "97242593039f38264a2e33fac967a39fbfaffc0520ae7668e5cbfd56059d9a4f",
+    "fingerprint_match": true,
+    "unique_ids_first": 500,
+    "unique_ids_second": 500,
+    "duplicates_first": 0,
+    "duplicates_second": 0,
+    "missing_first": 0,
+    "missing_second": 0,
+    "after": {
+      "messages_total": 500,
+      "principal_visible": 500,
+      "batch_visible": 500,
+      "replies": 33,
+      "profiles": 36,
+      "opin_posts": 0,
+      "opin_comments": 0
+    },
+    "batch_unchanged": true,
+    "environment_unchanged": true,
+    "unchanged": true
+  },
+  "runtime_errors": [],
+  "named_gaps": [
+    {
+      "id": "QA_MESSAGE_REACTIONS_TABLE_MISSING_BREAKS_PRINCIPAL_READ",
+      "severity": "CRITICAL",
+      "scope": "APPLICATION_ROOM_READ",
+      "evidence": "GET /rest/v1/message_reactions returns 404 PGRST205 (table public.message_reactions missing from the QA schema cache). supabaseChatService.hydrateMessageReactions throws on that error and getRoomMessages catches it, returning an empty message list.",
+      "user_impact": "In QA, the principal room renders zero messages through the Supabase chat path, even though all 500 rows are present and readable at the data layer.",
+      "action": "NAMED_GAP_ONLY · not fixed in this gate; QA schema owner action required"
+    },
+    {
+      "id": "APP_WRITE_PATH_USES_NONEXISTENT_REPLY_TO_COLUMN",
+      "severity": "HIGH",
+      "scope": "NEW_MESSAGE_WRITE_COMPATIBILITY",
+      "evidence": "QA messages schema exposes reply_to_id; select=reply_to returns HTTP 400 / PostgreSQL 42703. supabaseChatService.validateMessagePayload always adds reply_to to the insert payload.",
+      "user_impact": "A new message sent through the Supabase chat path is predicted to fail until the app or schema is reconciled.",
+      "action": "NAMED_GAP_ONLY · not fixed in this gate"
+    },
+    {
+      "id": "HISTORICAL_REPLY_TO_ID_NOT_MAPPED_TO_REPLY_TO_OBJECT",
+      "severity": "MEDIUM",
+      "scope": "HISTORICAL_REPLY_RENDERING",
+      "evidence": "33/33 historical replies carry reply_to_id; normalizeMessage reads only reply_to || replyTo, which are absent.",
+      "user_impact": "The 33 imported replies render without their quoted target. The message body itself renders; no crash.",
+      "action": "NAMED_GAP_ONLY · not fixed in this gate"
+    },
+    {
+      "id": "PRINCIPAL_PUBLIC_HISTORY_WINDOW_LATEST_100_NO_CURSOR",
+      "severity": "HIGH",
+      "scope": "HISTORICAL_CONSUMPTION_COVERAGE",
+      "evidence": "getRoomMessages clamps limit to 100 and has no cursor; the app request returned 100/500 batch rows (plus 0 non-batch rows). ChatPage requests 80/160 but the Supabase path ignores that argument.",
+      "user_impact": "400 imported historical messages are outside the app window and are not reachable from the principal room UI.",
+      "action": "NAMED_GAP_ONLY · not fixed in this gate"
+    }
+  ],
+  "verification_limitations": [
+    {
+      "id": "QA_TARGET_REF_GATE_STRING_DISCREPANCY",
+      "severity": "INFO",
+      "evidence": "The gate literal names a 21-character ref ending ...baaarn. The QA environment file, the import receipts and 216 preserved artifacts use the canonical 20-character ref ending ...baarn, which is where the 500 rows live.",
+      "impact": "The audit targets the canonical ref from the credentials file and rejects every other ref. No request was sent to the literal gate spelling."
+    },
+    {
+      "id": "AUTHENTICATED_RLS_PATH_NOT_EXERCISED",
+      "severity": "INFO",
+      "evidence": "An unauthenticated anon GET on messages returns 401 / 42501. No QA end-user session is available to this gate.",
+      "impact": "The audit reproduces the exact app request shape with service role for the data plane. The authenticated RLS grant path is not independently exercised."
+    }
+  ],
+  "flags": {
+    "qa_changed": false,
+    "corpus_changed": false,
+    "frontend_changed": false,
+    "backend_changed": false,
+    "production_contacted": false,
+    "deploy": false,
+    "push": false
+  },
+  "environment_drift": {
+    "room_visible_at_precheck": 500,
+    "room_visible_at_end": 500,
+    "room_external_rows_at_precheck": 0,
+    "room_external_rows_at_end": 0,
+    "profiles_at_import_reference": 36,
+    "profiles_now": 36,
+    "profiles_delta": 0,
+    "concurrent_write_observed": false,
+    "audit_writes_performed": 0,
+    "note": "The frozen batch stayed at 500 rows with 33 replies. Non-batch rows and profile rows changed outside this read-only audit; the audit itself issued no write method."
+  },
+  "verdict_inputs": {
+    "precheck_pass": true,
+    "corpus_precheck_pass": true,
+    "environment_precheck_pass": true,
+    "runtime_errors": 0,
+    "named_gaps": 4,
+    "app_room_messages_delivered": 0,
+    "app_room_read_healthy": false
+  }
+}

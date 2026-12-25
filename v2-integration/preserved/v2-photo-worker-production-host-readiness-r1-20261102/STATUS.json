@@ -1,0 +1,216 @@
+{
+  "gate": "V2_PHOTO_WORKER_PRODUCTION_HOST_READINESS_R1",
+  "date": "2026-11-02",
+  "agent": "SCOTTX / AGENTE 3",
+  "mode": "READ_ONLY / PREPARATION",
+  "verdict": "PHOTO_WORKER_HOST_PACKAGE_READY",
+  "package_ready": "YES",
+  "deployable_now": "NO",
+  "deploy": "NO",
+  "source_integrity": {
+    "runtime_package": {
+      "path": "preserved/v2-photo-worker-production-runtime-package-r1-20261102/",
+      "sha256sum_check": "OK",
+      "files_checked": 18,
+      "manifest_sha256": "b151783b628d94b1d2b8fd72a4be5a5376d6e8d12da2b1c385fd60dd3a33094a"
+    },
+    "preflight_package": {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/",
+      "sha256sum_check": "OK",
+      "files_checked": 10
+    }
+  },
+  "host_requirements": {
+    "OS": "Linux con systemd",
+    "ARCH": "linux x64 o arm64 (documentado; no verificado por precheck)",
+    "NODE_RUNTIME": "Bun 1.3.x en /usr/local/bin/bun (no Node.js)",
+    "MEMORY_MINIMUM": "NOT_SPECIFIED (MemoryMax=1G es techo, no minimo)",
+    "DISK_MINIMUM": "NOT_SPECIFIED",
+    "NETWORK_REQUIREMENTS": "salida HTTPS/DNS; sin puerto entrante documentado; network-online.target",
+    "OUTBOUND_REQUIREMENTS": "443 a uvggszuvxdrdbaaedqyr.supabase.co; npm solo si falta sharp; dominio de app solo para smoke",
+    "PROCESS_MANAGER": "systemd",
+    "SERVICE_USER": "chactivo-photo (system, nologin)",
+    "WORKING_DIRECTORY": "/opt/chactivo/release/approved",
+    "PERSISTENCE_REQUIREMENT": "unidad habilitada en boot; release y env persistentes; journald persistente opcional",
+    "AUTO_RESTART": "Restart=always, RestartSec=5, StartLimitBurst=10/300s"
+  },
+  "vercel_limit": {
+    "statement": "VERCEL WEB APP != PHOTO WORKER HOST",
+    "reason": "proceso continuo cada 2s, ciclo de vida persistente, un unico proceso, sharp nativo, arbol de release y env file en disco, logs journald y secreto de servidor estable",
+    "consequence": "sin worker persistente, photo_activate deja la version en processing y la foto nunca llega a ready"
+  },
+  "env_matrix": {
+    "REQUIRED": [
+      "VITE_SUPABASE_URL",
+      "VITE_SUPABASE_ANON_KEY",
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ],
+    "OPTIONAL": [
+      "SUPABASE_URL",
+      "SUPABASE_ANON_KEY",
+      "RUNTIME_TARGET",
+      "APP_BASE_URL (solo smoke, fuera del env del worker)"
+    ],
+    "QA_ONLY_FORBIDDEN": [
+      "QA_ALLOWED_REF",
+      "RUNTIME_TARGET=qa"
+    ],
+    "PRODUCTION_REQUIRED": [
+      "URL exacta https://uvggszuvxdrdbaaedqyr.supabase.co",
+      "anon JWT role=anon ref=uvggszuvxdrdbaaedqyr",
+      "service JWT role=service_role ref=uvggszuvxdrdbaaedqyr",
+      "RUNTIME_TARGET ausente o production",
+      "QA_ALLOWED_REF ausente"
+    ],
+    "SECRET": [
+      "SUPABASE_SERVICE_ROLE_KEY"
+    ],
+    "NON_SECRET": [
+      "VITE_SUPABASE_URL",
+      "SUPABASE_URL",
+      "VITE_SUPABASE_ANON_KEY",
+      "SUPABASE_ANON_KEY",
+      "RUNTIME_TARGET",
+      "APP_BASE_URL"
+    ],
+    "values_printed": "NO",
+    "qa_guard_after_patch": "NINGUNO EN worker.ts; residual QA_ALLOWED_REF solo como data en runtime-environment.ts, cerrado por RUNTIME_TARGET=qa + QA_ALLOWED_REF"
+  },
+  "installation_sequence": {
+    "status": "READY",
+    "steps": 13,
+    "executed": "NO",
+    "source": "RUNBOOK.md SECUENCIA COPY/PASTE + scripts del paquete"
+  },
+  "systemd_validation": {
+    "status": "YES_DOCUMENTAL",
+    "runtime_validation": "NOT_EXECUTED_NO_HOST",
+    "unit": "systemd/chactivo-photo-worker.service",
+    "unit_sha256": "a45b70d6411687b15e28b3d8201cc7a2ebf66ff72aa64c1a742261b7a7407cb9",
+    "unit_installed": "NO",
+    "enabled": "NO",
+    "started": "NO"
+  },
+  "host_package_issues": [
+    {
+      "id": "HOST_PACKAGE_ISSUE-01",
+      "severity": "DOCUMENTATION_DRIFT_NON_BLOCKING",
+      "artifact_a": "systemd/chactivo-photo-worker.service:1-37",
+      "artifact_b": "preserved/v2-photo-production-promotion-preflight-r1-20261102/WORKER_DEPLOYMENT.md:90-119",
+      "detail": "El snippet documental omite StartLimit*, TimeoutStopSec, KillSignal, UMask y SyslogIdentifier, y declara RestrictAddressFamilies sin AF_UNIX. La unidad real incluye AF_UNIX, necesario para journald.",
+      "resolution": "NO se modifica fuente; la unidad autoritativa es systemd/chactivo-photo-worker.service",
+      "owner": "MORADO"
+    }
+  ],
+  "production_guards": {
+    "total": 10,
+    "certified": 0,
+    "unverified_until_window": 9,
+    "verified_in_package": [
+      "no secreto en el ejemplo de env (valores vacios; solo nombres)"
+    ],
+    "items": [
+      "correct Production Supabase ref",
+      "QA ref absent",
+      "service_role server-only",
+      "no secret in repository",
+      "worker not running twice",
+      "only one active worker instance",
+      "correct photo buckets",
+      "original bucket private",
+      "blurred bucket private",
+      "worker.ready observed"
+    ]
+  },
+  "observability": {
+    "status": "READY",
+    "signals": [
+      "systemctl is-active",
+      "pgrep worker.ts",
+      "worker.ready",
+      "worker.idle",
+      "worker.drain (received/activated/failed/retryable/skipped/rejected)",
+      "worker.refused",
+      "worker.fatal",
+      "ready-check.sh",
+      "health-check.sh",
+      "backlog-check.sh",
+      "journalctl"
+    ],
+    "new_monitoring_implemented": "NO",
+    "limitations": [
+      "sin log por job/versionId",
+      "worker.ready solo por arranque",
+      "sin metricas exportadas",
+      "journald persistente no configurado por defecto"
+    ]
+  },
+  "rollback": {
+    "status": "READY",
+    "script": "scripts/rollback-operativo.sh",
+    "executed": "NO",
+    "steps": [
+      "STOP_WORKER",
+      "DISABLE_SERVICE",
+      "ROLLBACK_PATCH (opcional REVERT_PATCH=YES)",
+      "PRESERVE_LOGS (manual)",
+      "DO_NOT_DELETE_USER_PHOTOS"
+    ],
+    "schema_rollback_prohibited_with_users": "ROLLBACK.sql es teardown pre-lanzamiento; aborta con filas/objetos"
+  },
+  "owner_actions": {
+    "total": 7,
+    "need_credential": 3,
+    "credentials_requested_now": "NO",
+    "items": [
+      "asignar host Linux persistente",
+      "instalar Bun 1.3.x en /usr/local/bin/bun",
+      "colocar release approved y runtime-package",
+      "rellenar env de Produccion (3 valores; 1 secreto)",
+      "autorizar ventana de Production",
+      "confirmar app/dominio para smoke",
+      "decidir correccion de la deriva documental systemd"
+    ]
+  },
+  "blockers": [
+    "HOST_NOT_ASSIGNED",
+    "PHOTO_CORE_NOT_APPLIED_IN_PRODUCTION",
+    "AUTHORIZED_WINDOW_NOT_OPEN",
+    "BUN_1.3.x_NOT_VERIFIED_ON_HOST",
+    "RELEASE_NOT_PRESENT_ON_HOST"
+  ],
+  "constraints": {
+    "PHOTO_SOURCE_CHANGED": "NO",
+    "WORKER_SOURCE_CHANGED": "NO",
+    "SQL_CHANGED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "SERVER_CREATED": "NO",
+    "SECRETS_ADDED": "NO",
+    "SECRETS_PRINTED": "NO",
+    "COMMIT": "NO",
+    "PUSH": "NO"
+  },
+  "output_block": {
+    "GATE": "V2_PHOTO_WORKER_PRODUCTION_HOST_READINESS_R1",
+    "HOST_REQUIREMENTS_READY": "YES",
+    "ENV_MATRIX_READY": "YES",
+    "INSTALL_SEQUENCE_READY": "YES",
+    "SYSTEMD_VALIDATED": "YES (DOCUMENTAL) / RUNTIME_NOT_EXECUTED_NO_HOST",
+    "PRODUCTION_GUARDS_READY": "YES",
+    "OBSERVABILITY_READY": "YES",
+    "ROLLBACK_READY": "YES",
+    "OWNER_ACTIONS_READY": "YES",
+    "HOST_ALREADY_AVAILABLE": "UNKNOWN",
+    "HOST_REQUIRED": "YES",
+    "PHOTO_SOURCE_CHANGED": "NO",
+    "SQL_CHANGED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "BLOCKERS": "HOST_NOT_ASSIGNED; PHOTO_CORE_NOT_APPLIED_IN_PRODUCTION; AUTHORIZED_WINDOW_NOT_OPEN; BUN_1.3.x_NOT_VERIFIED_ON_HOST; RELEASE_NOT_PRESENT_ON_HOST",
+    "OWNER_ACTIONS": "7 (host; Bun; release; env; ventana; app/dominio; decision documental)",
+    "FINAL_VERDICT": "PHOTO_WORKER_HOST_PACKAGE_READY"
+  }
+}

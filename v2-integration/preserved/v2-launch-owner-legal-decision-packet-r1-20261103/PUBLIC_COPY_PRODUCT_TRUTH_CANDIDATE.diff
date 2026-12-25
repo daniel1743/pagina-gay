@@ -1,0 +1,168 @@
+diff --git a/src/routes/index.tsx b/src/routes/index.tsx
+--- a/src/routes/index.tsx
++++ b/src/routes/index.tsx
+@@ -16,15 +16,15 @@ export const Route = createFileRoute('/')({
+ // Sólo funciones que existen: OPIN y Esencias quedan fuera hasta estar habilitadas.
+ const shortcuts = [
+   { icon: MessagesSquareIcon, label: 'Chat' },
+-  { icon: RadioIcon, label: 'Salas en vivo' },
++  { icon: RadioIcon, label: 'Sala principal' },
+   { icon: UsersIcon, label: 'Personas' },
+ ];
+ 
+ // Copy aprobado (CP-LAND-05/06/07): qué es ahora, qué pasa con la foto y qué se promete.
+ const promises = [
+   { title: 'Aquí se conversa con personas, no con perfiles inventados.', detail: 'Por eso cada cuenta tiene una foto.' },
+-  { title: 'Tu foto se ve desenfocada.', detail: 'Tú decides a quién mostrarla.' },
++  { title: 'Tu foto se ve desenfocada.', detail: 'Tu imagen original es privada.' },
+   { title: 'Una cuenta, una persona.', detail: 'Sin cuentas paralelas ni suplantaciones.' },
+ ];
+ 
+@@ -81,7 +81,7 @@ export function LandingShell({ conversation, children }: { conversation: boolean
+           <h1 className="text-[30px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl">
+             Conecta, conversa y <span className="text-accent">comparte.</span>
+           </h1>
+-          <p className="mt-2 text-[15px] font-semibold text-white sm:text-lg">Salas en vivo, chat privado y personas reales.</p>
++          <p className="mt-2 text-[15px] font-semibold text-white sm:text-lg">Conversación en vivo y personas reales.</p>
+           <ul className="mt-3 w-full space-y-1 text-[13px] leading-snug text-white/75 sm:text-sm" aria-label="Cómo funciona Chactivo">
+             {promises.map((p) => (
+               <li key={p.title}><span className="font-semibold text-white">{p.title}</span> {p.detail}</li>
+diff --git a/src/routes/entrar.tsx b/src/routes/entrar.tsx
+--- a/src/routes/entrar.tsx
++++ b/src/routes/entrar.tsx
+@@ -3,6 +3,6 @@ import { LoginForm } from '@/components/v2/AuthForms';
+ import { publicHead } from '@/v2/seo';
+ export const Route = createFileRoute('/entrar')({
+   // Superficie de acceso: canónica, pero nunca indexable (paridad con V1 /auth).
+-  head: () => publicHead('Entrar', 'Entra en Chactivo para acceder a las salas, al chat privado y a las personas.', '/entrar', false),
++  head: () => publicHead('Entrar', 'Entra en Chactivo para acceder a la conversación en vivo y a las personas.', '/entrar', false),
+   component: LoginForm,
+ });
+diff --git a/src/v2/public-routes.json b/src/v2/public-routes.json
+--- a/src/v2/public-routes.json
++++ b/src/v2/public-routes.json
+@@ -5,7 +5,7 @@
+     {
+       "path": "/",
+       "title": "Conecta, conversa y comparte",
+-      "description": "Chactivo: salas en vivo, chat privado y personas reales. Sólo para mayores de 18 años.",
++      "description": "Chactivo: conversación en vivo y personas reales. Sólo para mayores de 18 años.",
+       "indexable": true,
+       "hreflang": true,
+       "lang": "es-CL",
+diff --git a/src/v2/preserved-content.ts b/src/v2/preserved-content.ts
+--- a/src/v2/preserved-content.ts
++++ b/src/v2/preserved-content.ts
+@@ -38,7 +38,7 @@ const regionalSteps = {
+   items: [
+     {
+       title: 'Elige cómo entrar',
+-      text: 'Puedes ir al chat para conversar o revisar OPIN para leer publicaciones de la comunidad.',
++      text: 'Puedes ir al chat para conversar con personas reales de la comunidad.',
+     },
+     {
+       title: 'Comprueba la actividad real',
+@@ -73,7 +73,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+         },
+         {
+           title: 'Conversación primero',
+-          text: 'Chactivo concentra chat, publicaciones y continuidad privada sin obligarte a completar un perfil largo antes de entrar.',
++          text: 'Chactivo concentra conversación en vivo y personas reales sin obligarte a completar un perfil largo antes de entrar.',
+         },
+       ],
+     },
+@@ -82,7 +82,6 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+       items: [
+         { href: '/santiago', label: 'Santiago', description: 'Entrada local para la comunidad de Santiago.' },
+         { href: '/mas-30', label: 'Mayores de 30', description: 'Una entrada temática para conversación madura.' },
+-        { href: '/opin', label: 'OPIN', description: 'Lee publicaciones e intenciones de la comunidad.' },
+         { href: '/faq', label: 'Preguntas frecuentes', description: 'Privacidad, registro, moderación y seguridad.' },
+       ],
+     },
+@@ -126,7 +125,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+         },
+         {
+           title: 'Límites claros',
+-          text: 'Usa bloqueo y reporte cuando estén disponibles y decide con calma si pasas a privado.',
++          text: 'Usa bloqueo y reporte cuando estén disponibles y decide con calma qué información compartes.',
+         },
+       ],
+     },
+@@ -167,12 +166,12 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+         },
+         {
+           title: 'Tus tiempos',
+-          text: 'Si conectas con alguien, usa el privado y decide qué información compartir.',
++          text: 'Si conectas con alguien, decide con calma qué información compartir.',
+         },
+       ],
+     },
+     note:
+-      'Si la sala está tranquila: es un estado real, no un error que debamos ocultar. Puedes revisar OPIN, volver más tarde o iniciar una conversación con un mensaje que explique qué buscas.',
++      'Si la sala está tranquila: es un estado real, no un error que debamos ocultar. Puedes volver más tarde o iniciar una conversación con un mensaje que explique qué buscas.',
+     faqs: {
+       heading: 'Preguntas sobre Santiago',
+       items: [
+@@ -186,7 +185,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+         {
+           q: '¿Por qué no hay mensajes en la sala?',
+           a:
+-            'La sala puede estar vacía o tener poca actividad. Chactivo no simula usuarios para aparentar movimiento; puedes revisar OPIN, volver más tarde o publicar una intención cuando la función esté habilitada para tu cuenta.',
++            'La sala puede estar vacía o tener poca actividad. Chactivo no simula usuarios para aparentar movimiento; puedes volver más tarde o iniciar una conversación con un saludo.',
+         },
+       ],
+     },
+@@ -237,7 +236,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+     cards: {
+       heading: 'Qué ofrecemos para Chile',
+       items: [
+-        { title: 'Rutas visibles', text: 'Chat, OPIN y ayuda siempre a un enlace de distancia.' },
++        { title: 'Rutas visibles', text: 'Chat, personas y ayuda siempre a un enlace de distancia.' },
+         { title: 'Preservación de enlaces', text: 'Mantenemos las URLs históricas para que nadie quede aislado.' },
+         { title: 'Transparencia de actividad', text: 'Si el chat está tranquilo, lo ves tal como está.' },
+       ],
+@@ -264,7 +263,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+       items: [
+         { title: 'Revisa la sala', text: 'Entra al chat y lee los últimos mensajes.' },
+         { title: 'Preséntate con calma', text: 'Un mensaje claro ayuda a romper el hielo.' },
+-        { title: 'Continuidad', text: 'Puedes continuar hacia OPIN o la FAQ.' },
++        { title: 'Continuidad', text: 'Puedes consultar la sección de FAQ o el directorio de personas.' },
+       ],
+     },
+   },
+@@ -290,7 +289,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+     cards: {
+       heading: 'O que você encontra aqui',
+       items: [
+-        { title: 'Links claros', text: 'Chat, OPIN e ajuda em rotas visíveis.' },
++        { title: 'Links claros', text: 'Chat, pessoas e ajuda em rotas visíveis.' },
+         { title: 'Atividade real', text: 'Sem bots nem mensagens forjadas.' },
+         { title: 'Privacidade', text: 'Você decide o que compartilha.' },
+       ],
+@@ -298,7 +297,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+     steps: {
+       heading: 'Antes de entrar',
+       items: [
+-        { title: 'Escolha a rota', text: 'Você pode ir ao chat para conversar ou revisar o OPIN para ler publicações da comunidade.' },
++        { title: 'Escolha a rota', text: 'Você pode ir ao chat para conversar com pessoas reais da comunidade.' },
+         { title: 'Verifique a sala', text: 'Veja se há conversa acontecendo no momento.' },
+         { title: 'Participe com respeito', text: 'Leia as regras da comunidade antes de interagir.' },
+       ],
+@@ -410,7 +409,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+     cards: {
+       heading: 'Qué encuentras en España',
+       items: [
+-        { title: 'Rutas distintas', text: 'Chat y OPIN siguen siendo rutas diferentes.' },
++        { title: 'Rutas distintas', text: 'Chat y personas siguen siendo rutas diferentes.' },
+         { title: 'Actividad real', text: 'Sin bots ni usuarios ficticios.' },
+         { title: 'Privacidad', text: 'Tú controlas los datos que compartes.' },
+       ],
+@@ -477,7 +476,7 @@ export const preservedLandings: Record<string, PreservedLanding> = {
+         {
+           q: '¿Tengo que pagar para usar Chactivo?',
+           a:
+-            'El chat público está disponible sin pago y algunas salas pueden solicitar registro. Las funciones Premium, si están habilitadas, son opcionales y deben revisarse en la pantalla correspondiente.',
++            'El chat público está disponible sin costo. El registro y la participación en la sala principal son gratuitos.',
+         },
+         {
+           q: '¿Cómo protegen mi privacidad?',

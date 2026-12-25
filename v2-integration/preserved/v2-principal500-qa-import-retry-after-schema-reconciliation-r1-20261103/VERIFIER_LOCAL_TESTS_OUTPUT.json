@@ -1,0 +1,126 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_IMPORT_RETRY_AFTER_SCHEMA_RECONCILIATION_R1",
+  "mode": "LOCAL_FIXTURE_SIMULATION",
+  "verifier": "QA_POST_IMPORT_VERIFIER_R2_RECONCILED.sql",
+  "verifier_sha256": "c381dc19ef303f5ee06183f9585a56393dd587c7a209eb6d72488e0a324fc05b",
+  "local_postgres": "127.0.0.1:55432/cian_verifier_local",
+  "remote_connections": 0,
+  "qa_contacted": false,
+  "production_contacted": false,
+  "static_checks": {
+    "no_is_historical_reference": true,
+    "required_columns_referenced": true,
+    "read_only_statement": true,
+    "no_dml": true
+  },
+  "scenarios": [
+    {
+      "id": "S1_correct_500_33",
+      "expected": "PASS",
+      "final_verdict": "PASS",
+      "failing_checks": [],
+      "must_fail_checks": [],
+      "pass": true
+    },
+    {
+      "id": "S2_499_rows",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "BATCH_ROWS",
+        "PRINCIPAL_ROWS",
+        "LEGACY_IDS_UNIQUE",
+        "LEDGER_ROWS"
+      ],
+      "must_fail_checks": [
+        "BATCH_ROWS"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S3_501_rows",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "BATCH_ROWS",
+        "PRINCIPAL_ROWS",
+        "LEGACY_IDS_UNIQUE"
+      ],
+      "must_fail_checks": [
+        "BATCH_ROWS"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S4_broken_reply",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "REPLIES_OUTSIDE_BATCH"
+      ],
+      "must_fail_checks": [
+        "REPLIES_OUTSIDE_BATCH"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S5_duplicate_legacy_id",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "LEGACY_IDS_UNIQUE",
+        "DUPLICATES"
+      ],
+      "must_fail_checks": [
+        "DUPLICATES"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S6_foreign_room",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "PRINCIPAL_ROWS",
+        "ROOM_ALL_PRINCIPAL"
+      ],
+      "must_fail_checks": [
+        "ROOM_ALL_PRINCIPAL",
+        "PRINCIPAL_ROWS"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S7_foreign_batch",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "BATCH_ROWS",
+        "PRINCIPAL_ROWS",
+        "LEGACY_IDS_UNIQUE",
+        "UNRELATED_MESSAGES_CHANGED"
+      ],
+      "must_fail_checks": [
+        "BATCH_ROWS",
+        "UNRELATED_MESSAGES_CHANGED"
+      ],
+      "pass": true
+    },
+    {
+      "id": "S8_accidental_opin",
+      "expected": "FAIL",
+      "final_verdict": "FAIL",
+      "failing_checks": [
+        "OPIN_ROWS_IMPORTED",
+        "OPIN_TOTAL_CHANGED"
+      ],
+      "must_fail_checks": [
+        "OPIN_ROWS_IMPORTED"
+      ],
+      "pass": true
+    }
+  ],
+  "total": 8,
+  "passed": 8,
+  "final_verdict": "PASS"
+}

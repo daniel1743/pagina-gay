@@ -1,0 +1,25 @@
+{
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "network_calls": 0,
+  "baseline": {
+    "REACTIONS_FAIL_SOFT": {
+      "status": "PASS",
+      "code": "BASE_MESSAGES_RENDER_WITHOUT_REACTIONS_TABLE"
+    },
+    "PAGINATION_AVAILABLE": {
+      "status": "PASS",
+      "code": "PAGINATION_REACHES_FULL_CORPUS"
+    },
+    "REPLY_WRITE_CONTRACT": {
+      "status": "PASS",
+      "code": "WRITE_CONTRACT_USES_REPLY_TO_ID"
+    },
+    "REPLY_READ_CONTRACT": {
+      "status": "PASS",
+      "code": "HISTORICAL_REPLIES_RENDERABLE_33_33"
+    }
+  },
+  "failures": []
+}

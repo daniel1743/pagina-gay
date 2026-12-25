@@ -1,0 +1,34 @@
+{
+  "gate": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_AND_V2_1_NAV_REPAIR_R1",
+  "timestamp": "2026-11-03T17:25:00Z",
+  "verdict": "PRINCIPAL_APPLICATION_CONSUMPTION_AND_V2_1_NAV_REPAIRED",
+  "part_a": {
+    "private_chat_tab_visible": false,
+    "requests_tab_visible": false,
+    "private_request_badge_reads": "REMOVED",
+    "deep_links_fail_closed": true
+  },
+  "part_b": {
+    "reactions_missing_behavior": "FAIL_SOFT_PRESERVES_MESSAGES",
+    "base_messages_preserved_without_reactions": true,
+    "history_pagination": "AVAILABLE",
+    "local_rows_reachable": 500,
+    "local_rows_unique": 500,
+    "local_duplicates": 0,
+    "local_missing": 0,
+    "reply_write_column": "reply_to_id",
+    "reply_read_mapping": "NORMALIZED_FROM_REPLY_TO_ID",
+    "historical_replies_renderable": "33/33"
+  },
+  "verification": {
+    "cian_verifier": "PASS_4_OF_4",
+    "targeted_tests": "PASS_74_OF_74",
+    "chat_fidelity": "PASS",
+    "typecheck": "PASS_0_ERRORS",
+    "qa_changed": false,
+    "production_changed": false,
+    "deploy": false,
+    "push": false,
+    "final_g0_suite": "NOT_RUN"
+  }
+}

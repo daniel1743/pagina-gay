@@ -1,0 +1,42 @@
+-- ===========================================================================
+-- V2_PHOTO_CLIENT_UPLOAD_RLS_QA_RECONCILIATION_R1
+-- QA_PHOTO_CLIENT_UPLOAD_STORAGE_POLICY_CANDIDATE.sql
+--
+-- ESTE ARCHIVO NO CONTIENE DDL.
+--
+-- NO HACE FALTA UN CANDIDATO NUEVO.
+--
+-- La policy canónica ya existe, certificada por comportamiento en QA y
+-- repetida literalmente en cuatro artefactos del repositorio:
+--
+--   create policy profile_original_owner_insert on storage.objects
+--     for insert to authenticated
+--     with check (
+--       bucket_id = 'profile-original'
+--       and (storage.foldername(name))[1] = auth.uid()::text
+--     );
+--
+-- BLOCK_SHA256 = d1ce2d6bc893117649287f630c65469230e3c0d7b7ff80c97d75da524ee8ef68
+--
+-- Fuente canónica vigente:
+--   preserved/v2-photo-production-promotion-preflight-r1-20261102/
+--     PHOTO_CORE_PRODUCTION_CANDIDATE.sql:201-207
+--   file_sha256 = 82b3c0369008c6c9a651fc19ab21aae34707032eb6cf58192667d179f27a9fc2
+--
+-- Copias idénticas (mismo bloque, mismo SHA):
+--   preserved/agent2-stage2-qa-minimal-p0-sql-20261027/
+--     P0_MINIMAL_SCHEMA_DESIGN_ONLY.sql:525-531
+--   preserved/agent2-stage2-qa-minimal-p0-sql-R4-20261027/
+--     P0_MINIMAL_SCHEMA_R4_DESIGN_ONLY.sql:558-564
+--   preserved/agent1-auth-profile-photo-20261025/migrations/drafts/
+--     001_photo_versions_and_storage.sql:69-75
+--
+-- Por instrucción del gate: si existe una policy canónica exacta se referencia
+-- por ruta + SHA y NO se duplica. Duplicarla aquí crearía un segundo contrato
+-- que podría divergir del canónico.
+--
+-- Si en el futuro se necesita una migración real, MORADO debe tomar el bloque
+-- del archivo canónico citado, no de este marcador.
+--
+-- PROHIBIDO: aplicar esta referencia a Producción sin el gate de promoción.
+-- ===========================================================================

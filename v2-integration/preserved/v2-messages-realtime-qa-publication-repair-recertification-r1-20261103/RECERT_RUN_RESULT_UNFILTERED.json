@@ -1,0 +1,327 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_PUBLICATION_REPAIR_AND_RECERTIFICATION_R1",
+  "run_id": "rtrecert-20261103-5926a5",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "principal_room": "principal",
+  "filter_mode": "none",
+  "channel_suffix": "all",
+  "started_at": "2026-11-03T17:07:02.923Z",
+  "async_window_ms": 4000,
+  "delivery_timeout_ms": 12000,
+  "actors": {
+    "B": {
+      "user_id": "d5423bd4-2487-4f41-8167-9838ca2c72ab",
+      "email": "rtrecert-20261103-5926a5-b@chactivo-qa.invalid",
+      "created_status": 200,
+      "signin_status": 200
+    },
+    "A": {
+      "user_id": "6d00576e-8453-47f0-af2b-b5e50122aefb",
+      "email": "rtrecert-20261103-5926a5-a@chactivo-qa.invalid",
+      "created_status": 200,
+      "signin_status": 200,
+      "eligibility": {
+        "policy": "2026-10-28",
+        "age_rule": "18_PLUS_V1",
+        "is_eligible": true,
+        "profile_patch_status": 201,
+        "photo_id": "280daa85-827b-4af7-8b7b-b54ab2ed2923",
+        "onboarding_status": 201
+      }
+    }
+  },
+  "steps": [
+    {
+      "at": "2026-11-03T17:07:02.924Z",
+      "name": "guard",
+      "url_ref": "lbabocnkvdxjuddbaarn",
+      "production_ref_present": false,
+      "anon_role": "anon",
+      "service_role": "service_role"
+    },
+    {
+      "at": "2026-11-03T17:07:07.857Z",
+      "name": "PREFLIGHT_PUBLICATION_MEMBERSHIP",
+      "join_status": "JOIN_OK",
+      "accepted": true,
+      "async_system_errors": 0,
+      "system_errors": []
+    },
+    {
+      "at": "2026-11-03T17:07:15.771Z",
+      "name": "E1_INSERT_SUBSCRIPTION",
+      "join_status": "JOIN_OK",
+      "elapsed_ms": 579,
+      "async_system_errors": 0,
+      "accepted": true,
+      "system_errors": []
+    },
+    {
+      "at": "2026-11-03T17:07:16.245Z",
+      "name": "E1_SEND_MSG1",
+      "status": 201,
+      "id": "b9680a7d-2785-4911-bcdd-e46e36f056a8",
+      "error": null
+    },
+    {
+      "at": "2026-11-03T17:07:16.779Z",
+      "name": "E1_INSERT_EVENT",
+      "received": true,
+      "matches": 1,
+      "latency_ms": 533,
+      "type": "INSERT"
+    },
+    {
+      "at": "2026-11-03T17:07:21.266Z",
+      "name": "E2_UPDATE_SUBSCRIPTION",
+      "join_status": "JOIN_OK",
+      "elapsed_ms": 316,
+      "async_system_errors": 0,
+      "accepted": true,
+      "system_errors": []
+    },
+    {
+      "at": "2026-11-03T17:07:21.518Z",
+      "name": "E2_UPDATE_MSG1",
+      "status": 200,
+      "id": "b9680a7d-2785-4911-bcdd-e46e36f056a8",
+      "error": null
+    },
+    {
+      "at": "2026-11-03T17:07:21.883Z",
+      "name": "E2_UPDATE_EVENT",
+      "received": true,
+      "matches": 1,
+      "latency_ms": 348,
+      "type": "UPDATE"
+    },
+    {
+      "at": "2026-11-03T17:07:26.285Z",
+      "name": "E3_COMBINED_SUBSCRIPTION",
+      "join_status": "JOIN_OK",
+      "elapsed_ms": 256,
+      "async_system_errors": 0,
+      "accepted": true,
+      "subscribed_events": [
+        "INSERT",
+        "UPDATE"
+      ],
+      "system_errors": []
+    },
+    {
+      "at": "2026-11-03T17:07:26.752Z",
+      "name": "E3_COMBINED_WRITES",
+      "update_status": 200,
+      "insert_status": 201,
+      "msg2_id": "41a27e40-68db-4f4e-b3fe-1c8c9dce6df8"
+    },
+    {
+      "at": "2026-11-03T17:07:26.971Z",
+      "name": "E3_COMBINED_EVENTS",
+      "update_received": true,
+      "update_latency_ms": 214,
+      "insert_received": true,
+      "insert_latency_ms": -7
+    },
+    {
+      "at": "2026-11-03T17:07:27.036Z",
+      "name": "F_CLOSE",
+      "closed": true
+    },
+    {
+      "at": "2026-11-03T17:07:31.313Z",
+      "name": "F_RECONNECT",
+      "join_status": "JOIN_OK",
+      "elapsed_ms": 251,
+      "async_system_errors": 0,
+      "accepted": true
+    },
+    {
+      "at": "2026-11-03T17:07:32.188Z",
+      "name": "F_EVENT_AFTER_RECONNECT",
+      "update_status": 200,
+      "received": true,
+      "matches": 1,
+      "latency_ms": 352,
+      "type": "UPDATE"
+    },
+    {
+      "at": "2026-11-03T17:07:32.381Z",
+      "name": "ANON_WRITE",
+      "status": 401,
+      "denied": true
+    }
+  ],
+  "fixtures": {
+    "messages": [
+      "b9680a7d-2785-4911-bcdd-e46e36f056a8",
+      "41a27e40-68db-4f4e-b3fe-1c8c9dce6df8"
+    ],
+    "users": [
+      "d5423bd4-2487-4f41-8167-9838ca2c72ab",
+      "6d00576e-8453-47f0-af2b-b5e50122aefb"
+    ],
+    "profiles": [
+      "6d00576e-8453-47f0-af2b-b5e50122aefb"
+    ],
+    "photo_versions": [
+      "280daa85-827b-4af7-8b7b-b54ab2ed2923"
+    ],
+    "onboarding_completions": [
+      "6d00576e-8453-47f0-af2b-b5e50122aefb"
+    ],
+    "receipts": [
+      "6d00576e-8453-47f0-af2b-b5e50122aefb"
+    ]
+  },
+  "assertions": {
+    "PREFLIGHT_MESSAGES_PUBLICATION_PRESENT": {
+      "pass": true,
+      "accepted": true,
+      "async_system_errors": 0,
+      "filter_mode": "none"
+    },
+    "SENDER_ELIGIBLE": {
+      "pass": true,
+      "is_eligible": true
+    },
+    "INSERT_SUBSCRIPTION_ACCEPTED": {
+      "pass": true,
+      "join_status": "JOIN_OK",
+      "async_system_errors": 0
+    },
+    "INSERT_EVENT_RECEIVED": {
+      "pass": true,
+      "latency_ms": 533
+    },
+    "INSERT_EVENT_TYPE": {
+      "pass": true
+    },
+    "INSERT_EVENT_TABLE": {
+      "pass": true
+    },
+    "INSERT_EVENT_MATCHING_ID": {
+      "pass": true
+    },
+    "INSERT_EVENT_ROOM_MATCH": {
+      "pass": true
+    },
+    "INSERT_EVENT_AUTHOR_MATCH": {
+      "pass": true
+    },
+    "INSERT_EVENT_CONTENT_MATCH": {
+      "pass": true
+    },
+    "INSERT_DUPLICATES_0": {
+      "pass": true,
+      "matches": 1
+    },
+    "INSERT_ASYNC_SYSTEM_ERRORS_0": {
+      "pass": true,
+      "count": 0
+    },
+    "UPDATE_SUBSCRIPTION_ACCEPTED": {
+      "pass": true,
+      "join_status": "JOIN_OK",
+      "async_system_errors": 0
+    },
+    "UPDATE_WRITE_APPLIED": {
+      "pass": true,
+      "status": 200
+    },
+    "UPDATE_EVENT_RECEIVED": {
+      "pass": true,
+      "latency_ms": 348
+    },
+    "UPDATE_EVENT_TYPE": {
+      "pass": true
+    },
+    "UPDATE_EVENT_MATCHING_ID": {
+      "pass": true
+    },
+    "UPDATE_EVENT_CONTENT_MATCH": {
+      "pass": true
+    },
+    "UPDATE_DUPLICATES_0": {
+      "pass": true,
+      "matches": 1
+    },
+    "UPDATE_ASYNC_SYSTEM_ERRORS_0": {
+      "pass": true,
+      "count": 0
+    },
+    "COMBINED_JOIN_PASS": {
+      "pass": true
+    },
+    "COMBINED_NO_ASYNC_SYSTEM_REJECTION": {
+      "pass": true,
+      "async_system_errors": 0
+    },
+    "COMBINED_UPDATE_EVENT": {
+      "pass": true,
+      "latency_ms": 214
+    },
+    "COMBINED_INSERT_EVENT": {
+      "pass": true,
+      "latency_ms": -7
+    },
+    "COMBINED_UPDATE_CONTENT_MATCH": {
+      "pass": true
+    },
+    "COMBINED_INSERT_CONTENT_MATCH": {
+      "pass": true
+    },
+    "COMBINED_ASYNC_SYSTEM_ERRORS_0": {
+      "pass": true,
+      "count": 0
+    },
+    "RECONNECT": {
+      "pass": true,
+      "join_status": "JOIN_OK",
+      "async_system_errors": 0
+    },
+    "EVENT_AFTER_RECONNECT": {
+      "pass": true,
+      "latency_ms": 352,
+      "kind": "UPDATE_ON_MSG2"
+    },
+    "EVENT_AFTER_RECONNECT_CONTENT_MATCH": {
+      "pass": true
+    },
+    "RECONNECT_DUPLICATES_0": {
+      "pass": true,
+      "matches": 1
+    },
+    "DUPLICATE_SUBSCRIPTION_NO": {
+      "pass": true,
+      "joins_on_connection": 1
+    },
+    "RECONNECT_ASYNC_SYSTEM_ERRORS_0": {
+      "pass": true,
+      "count": 0
+    },
+    "FIXTURE_MESSAGES_MAX_2": {
+      "pass": true,
+      "count": 2
+    },
+    "ANON_WRITE_DENIED": {
+      "pass": true,
+      "status": 401
+    }
+  },
+  "cleanup": {
+    "messages_delete": {
+      "status": 200,
+      "deleted": 2
+    },
+    "user_d5423bd4-2487-4f41-8167-9838ca2c72ab": 200,
+    "user_6d00576e-8453-47f0-af2b-b5e50122aefb": 200,
+    "messages_remaining": 0,
+    "profiles_remaining": 0,
+    "onboarding_remaining": 0,
+    "completed_at": "2026-11-03T17:07:34.288Z"
+  },
+  "fatal": null,
+  "verdict_eligible": true,
+  "finished_at": "2026-11-03T17:07:34.289Z"
+}

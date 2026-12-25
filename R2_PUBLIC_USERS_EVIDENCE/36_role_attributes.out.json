@@ -1,0 +1,38 @@
+[
+    {
+        "role": "anon",
+        "canlogin": false,
+        "bypassrls": false,
+        "superuser": false
+    },
+    {
+        "role": "authenticated",
+        "canlogin": false,
+        "bypassrls": false,
+        "superuser": false
+    },
+    {
+        "role": "authenticator",
+        "canlogin": true,
+        "bypassrls": false,
+        "superuser": false
+    },
+    {
+        "role": "postgres",
+        "canlogin": true,
+        "bypassrls": true,
+        "superuser": false
+    },
+    {
+        "role": "service_role",
+        "canlogin": false,
+        "bypassrls": true,
+        "superuser": false
+    },
+    {
+        "role": "supabase_admin",
+        "canlogin": true,
+        "bypassrls": true,
+        "superuser": true
+    }
+]

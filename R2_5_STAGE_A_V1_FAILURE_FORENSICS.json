@@ -1,0 +1,21 @@
+{
+  "status": "R2_5_STAGE_A_V1_GUARD_FAILURE_FORENSICS",
+  "classification": "GUARD_REFERENCE_ERROR",
+  "v1": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V1.sql",
+    "bytes": 6632,
+    "sha256": "058216b1035e0cef9ab10e9b8d86cc67e24e1f95d499ef8149e319f534f440b9"
+  },
+  "v1_rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V1.sql",
+    "bytes": 1620,
+    "sha256": "06f9180100691702d93b349fdc3b670b3b4735c7f05e7820c660be1d446f3a98"
+  },
+  "invocation_count": 1,
+  "exit_code": 3,
+  "mutation": 0,
+  "failed_guard": "R2_5_STAGE_A_R24_RESPOND_DRIFT",
+  "expected_source_sha256": "d58fa2aab615c38e18c763478f1db7627e65db6133eb9487e50e85c697de75a7",
+  "observed_source_sha256": "3a29aa8fe3ed83ca053167e98ae31efa983adfbe7ec6f89b41d78508d7ca0b25",
+  "v1_preserved": true
+}

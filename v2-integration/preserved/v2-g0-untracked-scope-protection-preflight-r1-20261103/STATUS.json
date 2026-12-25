@@ -1,0 +1,154 @@
+{
+  "gate": "V2_G0_UNTRACKED_SCOPE_AND_PROTECTION_PREFLIGHT_R1",
+  "mode": "STRICT_READ_ONLY",
+  "packet": "v2-integration/preserved/v2-g0-untracked-scope-protection-preflight-r1-20261103",
+  "snapshot_utc": "2026-11-03T15:27:30Z",
+  "snapshot_local": "2026-11-03T12:27:30-03:00",
+  "repo": {
+    "root": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat",
+    "branch": "integrar-cambios",
+    "head": "f2d9d7d1ff793d9f43a59a1d8a1fbc5219375ddc",
+    "ahead_of_origin_main": 3,
+    "tracked_files": 886,
+    "tracked_modified": 26
+  },
+  "scope_counts": {
+    "REPO_WIDE_UNTRACKED": 7309,
+    "V2_INTEGRATION_UNTRACKED": 2203,
+    "APPROVED_ALL_FILES": 39089,
+    "APPROVED_GIT_INCLUDEABLE": 403,
+    "APPROVED_PRODUCT_FILES": 409,
+    "APPROVED_GENERATED_IGNORED": 250,
+    "APPROVED_EVIDENCE_FILES": 472,
+    "APPROVED_NODE_MODULES": 37958,
+    "APPROVED_BUILD_OUTPUT": 248,
+    "PRESERVED_FILES": 5041,
+    "APPROVED_TOOLS_INCLUDEABLE": 0,
+    "APPROVED_TOOLS_ALL_FILES": 131,
+    "APPROVED_TOOLS_NODE_MODULES": 125
+  },
+  "scope_reconciliation": {
+    "approved_closes": "37958 + 472 + 248 + 411 = 39089 (exact)",
+    "approved_product_split": "403 includeable + 6 accidentally ignored + 2 dev-server logs = 411",
+    "repo_wide_split": "5106 outside v2-integration + 1800 inside v2-integration but outside approved + 403 approved = 7309 (exact)"
+  },
+  "untracked_classification": {
+    "PRODUCT_CANONICAL": 490,
+    "PRESERVED": 0,
+    "EVIDENCE": 1644,
+    "NODE_MODULES": 0,
+    "BUILD_OUTPUT": 0,
+    "CACHE": 3396,
+    "TEMP": 33,
+    "CONFIG": 12,
+    "SECRETS_OR_SENSITIVE": 0,
+    "OTHER_PROJECT": 1734,
+    "OTHER": 0,
+    "TOTAL": 7309
+  },
+  "historical_counts_resolution": {
+    "7308_repo_wide_untracked": "same metric, +1 drift vs this snapshot, NOT a regression",
+    "402_approved_includeable": "same metric, +1 drift vs this snapshot, NOT a regression",
+    "0_approved_tools_includeable": "CORRECT and still 0; it is a real gap, not a counting error"
+  },
+  "canonical_product_risk": {
+    "ACCIDENTALLY_IGNORED_PRODUCT_FILES": 6,
+    "paths": [
+      "v2-integration/approved/tools/photo-worker/worker.ts",
+      "v2-integration/approved/tools/photo-worker/e2e.ts",
+      "v2-integration/approved/tools/photo-worker/secret-scan.ts",
+      "v2-integration/approved/tools/photo-worker/package.json",
+      "v2-integration/approved/tools/photo-worker/bun.lock",
+      "v2-integration/approved/tools/photo-worker/PRODUCTION_CANDIDATE.md"
+    ],
+    "root_cause": "v2-integration/.gitignore:7 approved/* has no !approved/tools/ re-include",
+    "severity": "HIGH",
+    "node_modules_files_excluded": 125,
+    "ACCIDENTALLY_IGNORED_NON_PRODUCT_VICTIMS": 23,
+    "non_product_victims_breakdown": {
+      "src_backup_files": 4,
+      "documentacion_md_ignored": 17,
+      "root_firestore_rules_snapshots": 2
+    }
+  },
+  "gitignore_audit": {
+    "root_gitignore_modified_in_working_tree": true,
+    "root_gitignore_diff": "+5 lines (.env*LEGACY_QA_DO_NOT_USE guard)",
+    "rules_added": 0,
+    "rules_removed": 0,
+    "rules_edited": 0,
+    "candidate_applied": false,
+    "core_ignorecase": true,
+    "untracked_ignored_non_node_modules": 6132,
+    "real_victim_rules": {
+      "*RESUMEN*.md": 12,
+      "*MIGRACION*.md": 3,
+      "CONFIGURAR-*.md": 0,
+      "VERIFICAR-*.md": 0,
+      "*.local": 2,
+      "*.bak": 1,
+      "*.tmp": 0,
+      "*.temp": 0,
+      "*.backup": 7,
+      "approved/* (v2-integration)": 6
+    },
+    "tracked_file_immune_example": "documentacion_md/07-firebase-supabase-db/INVESTIGACION_MIGRACION_FIREBASE_SUPABASE_HALLAZGOS.md",
+    "extra_ignore_layers_found": [
+      "C:/Users/Lenovo/.config/git/ignore (global, machine-bound)",
+      ".git/info/exclude (no active pattern)"
+    ]
+  },
+  "worktrees": {
+    "count": 2,
+    "prune_executed": false,
+    "remove_executed": false,
+    "entries": [
+      {
+        "path": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat",
+        "branch": "integrar-cambios",
+        "head": "f2d9d7d1ff793d9f43a59a1d8a1fbc5219375ddc",
+        "role": "primary"
+      },
+      {
+        "path": "C:/Users/Lenovo/Desktop/proyectos desplegados importante/chactivo-clean-build-4634076a",
+        "branch": "security/clean-build-4634076a",
+        "head": "4634076a547962c3584cf1a09f1ac8c967cacffd",
+        "role": "secondary",
+        "last_commit": "2026-09-27 23:40:53 -0300 ignore firebase admin credential",
+        "status": { "modified": 2, "untracked": 1 }
+      }
+    ]
+  },
+  "protection_scope": {
+    "tracked_modified_product_files": 26,
+    "untracked_canonical_product_files": 490,
+    "accidentally_ignored_critical_files": 6,
+    "FILES_REQUIRING_PROTECTION": 522,
+    "backup_executed": false
+  },
+  "drift": {
+    "writers_active": true,
+    "preserved_files_first_measurement": 5024,
+    "preserved_files_at_snapshot": 5041,
+    "preserved_files_at_gate_close": 5047,
+    "self_inflicted_files_in_this_packet": 8,
+    "external_drift_minimum": 15
+  },
+  "safety": {
+    "DESTRUCTIVE_ACTIONS": 0,
+    "GIT_ADD": "NO",
+    "COMMIT": "NO",
+    "PUSH": "NO",
+    "G0": "NO",
+    "BUILD": "NO",
+    "E2E": "NO",
+    "GITIGNORE_APPLIED": "NO",
+    "FILES_MOVED": 0,
+    "FILES_DELETED": 0,
+    "FREEZE_HASH_RECALCULATED": "NO",
+    "SECRET_VALUES_READ": "NO"
+  },
+  "final_verdict": "G0_PROTECTION_SCOPE_READY_WITH_NAMED_GAP",
+  "final_verdict_note": "Scope is fully resolved and closed arithmetically. One NAMED protection gap remains: 6 photo-worker product files are ignored by v2-integration/.gitignore:7 approved/*. The gap is documented, scoped, and fixable by a single !approved/tools/ re-include candidate that this read-only gate did not apply.",
+  "status": "COMPLETE"
+}

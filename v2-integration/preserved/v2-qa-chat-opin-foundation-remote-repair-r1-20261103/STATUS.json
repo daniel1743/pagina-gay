@@ -1,0 +1,95 @@
+{
+  "gate": "V2_QA_CHAT_OPIN_MIGRATION_FOUNDATION_REMOTE_REPAIR_R1",
+  "closed_at": "2026-11-03T14:18:35Z",
+  "agent": "MORADO_AGENTE_2",
+  "target": "lbabocnkvdxjuddbaarn",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "production_touched": false,
+  "artifact": {
+    "path": "preserved/qa-chat-opin-migration-foundation-r1-20261031/QA_CHAT_OPIN_MIGRATION_FOUNDATION_R1_REPAIR_ONEPASTE.sql",
+    "sha256": "e9f42067f4897679b959837e9f91c5630f639f63547a3e052893c18e9c11ac22",
+    "sha_match": true,
+    "bytes": 77886,
+    "lines": 1710
+  },
+  "execution": {
+    "executed": true,
+    "runs": 1,
+    "executor": "OWNER_MANUAL_SQL_EDITOR",
+    "role": "postgres",
+    "agent_executed": false,
+    "agent_sql_channel": "UNAVAILABLE",
+    "output_provenance": "OWNER_DELIVERED"
+  },
+  "precheck": {
+    "residual_expected": "20/10/2/32/0",
+    "residual_observed": "20/10/2/32/0",
+    "auth_identity_links_absent": true,
+    "onboarding_policy_receipts_exists": true,
+    "foundation_columns_present": true
+  },
+  "results": {
+    "REPAIR_RESULT": "COMMITTED",
+    "FIXTURES_RESULT": "COMMITTED",
+    "PROOFS_PASS_COUNT": 19,
+    "PROOFS_FAIL_COUNT": 0,
+    "VERIFIER_PASS_COUNT": 38,
+    "VERIFIER_FAIL_COUNT": 0,
+    "PRINCIPAL_ACTIVE": "YES",
+    "OTHER_ROOMS_INACTIVE": "YES",
+    "ANON_PARTICIPATION_BLOCKED": "YES",
+    "INELIGIBLE_PARTICIPATION_BLOCKED": "YES",
+    "HISTORICAL_AUTHOR_SUPPORTED": "YES",
+    "IMPORT_LEDGER_READY": "YES",
+    "FIXTURE_CLEANUP_RESULT": "PASS",
+    "FIXTURE_ROWS_REMAINING": 0,
+    "FIXTURE_RECEIPTS_REMAINING": 0,
+    "FOUNDATION_PRESERVED_AFTER_CLEANUP": "YES",
+    "FINAL_VERDICT": "V2_QA_CHAT_OPIN_MIGRATION_FOUNDATION_R1_REPAIRED_CLEAN"
+  },
+  "post_cleanup": {
+    "classification": "PASS",
+    "explicit_count_delivered": false,
+    "expected_contract_count": "24/0",
+    "basis": [
+      "FIXTURE_ROWS_REMAINING = 0",
+      "FIXTURE_RECEIPTS_REMAINING = 0",
+      "FOUNDATION_PRESERVED_AFTER_CLEANUP = YES",
+      "Independent read-only corroboration: fixtures 0, fixture receipts none, principal only active room"
+    ]
+  },
+  "independent_readonly_corroboration": {
+    "performed_at": "2026-11-03",
+    "channel": "PostgREST service_role",
+    "fixtures_messages": 0,
+    "fixtures_opin_posts": 0,
+    "fixtures_opin_comments": 0,
+    "fixtures_import_ledger": 0,
+    "fixture_receipts": 0,
+    "principal_active": true,
+    "non_principal_rooms_active": 0,
+    "foundation_columns_present": true
+  },
+  "rerun_safety": {
+    "remote_rerun_executed": false,
+    "classification": "SAFE_ABORT",
+    "new_unexpected_mutations": 0,
+    "basis": [
+      "Stage 0 guard requires residual 20/10/2/32/0 and aborts before writes",
+      "Local certification evidence/30: second run -> REPAIR_ABORT, exit 3, 0 mutations"
+    ]
+  },
+  "scope": {
+    "principal500_imported": false,
+    "opin_imported": false,
+    "norms_changed": false,
+    "deploy": false,
+    "push": false,
+    "qa_changed": true,
+    "production_changed": false
+  },
+  "remote_qa_foundation": "CERTIFIED_CLEAN",
+  "blocked_by": null,
+  "next_exact_action": "UNBLOCK_CIAN_PRINCIPAL500_QA_IMPORT_GATE",
+  "final_verdict": "REMOTE_QA_FOUNDATION_CERTIFIED_CLEAN"
+}

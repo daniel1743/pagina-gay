@@ -1,0 +1,41 @@
+{
+  "gate": "V2_OWNER_LEGAL_PACKET_FACTUAL_CORRECTION_R1",
+  "timestamp": "2026-11-03T11:15:00-03:00",
+  "verdict": "OWNER_LEGAL_DECISION_PACKET_FACTUALLY_RECONCILED",
+  "mode": "READ_ONLY / DECISION_PREPARATION_ONLY",
+  "factual_reconciliation": {
+    "product_truth_fixes": "APPROVED_FOR_LATER_APPLY",
+    "false_technical_facts_removed": true,
+    "unverified_retention_claims_isolated": true,
+    "unverified_deletion_claims_isolated": true,
+    "owner_policy_commitments_isolated": true,
+    "counsel_review_items_isolated": true,
+    "bucket_names_correct": true,
+    "database_object_names_verified": true,
+    "photo_uniqueness_claim_removed": true,
+    "account_deletion_behavior_verified": true
+  },
+  "governance": {
+    "od_l1_ready": true,
+    "od_l2_ready": true,
+    "od_l3_ready": true,
+    "od_l4_ready": true,
+    "od_l5_ready": true,
+    "owner_decision_form_ready": true,
+    "factual_claims_matrix_ready": true,
+    "nonlegal_copy_fixes_separated": true,
+    "product_truth_diff_ready": true,
+    "legal_pending_diff_ready": true
+  },
+  "invariants": {
+    "source_changed": false,
+    "qa_changed": false,
+    "production_changed": false,
+    "norms_approved": false,
+    "legal_document_published": false,
+    "deploy": false,
+    "push": false
+  },
+  "blocked_by": "OWNER_DECISIONS_OD_L1_TO_OD_L5",
+  "next_exact_action": "OWNER_REVIEWS_5_DECISIONS"
+}

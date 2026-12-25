@@ -1,0 +1,610 @@
+{
+ "gate": "V2_MAGIC_CIAN_AHORA_R2_CERTIFICATION_STATUS_RECOVERY_R1",
+ "capturedAt": "2026-10-31T00:57:46.675Z",
+ "urls": {
+  "magic": "http://127.0.0.1:4410/ahora",
+  "v2": "http://127.0.0.1:4390/__review?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&notif=granted&stage=complete&audit=full"
+ },
+ "shots": {
+  "magicMobile": "R2CERT_magic-ahora-390x844.png",
+  "magicDesktop": "R2CERT_magic-ahora-1440x900.png",
+  "v2Mobile": "R2CERT_v2-ahora-390x844.png",
+  "v2Desktop": "R2CERT_v2-ahora-1440x900.png"
+ },
+ "probes": {
+  "magicMobile": {
+   "path": "/ahora",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 4 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "head": "Continuar donde ibas",
+     "w": 484,
+     "h": 374,
+     "left": 16,
+     "right": 500,
+     "top": 241
+    },
+    {
+     "head": "Disponibles ahora",
+     "w": 484,
+     "h": 169,
+     "left": 16,
+     "right": 500,
+     "top": 635
+    },
+    {
+     "head": "Esencias",
+     "w": 358,
+     "h": 197,
+     "left": 16,
+     "right": 374,
+     "top": 844
+    },
+    {
+     "head": "OPIN para ti",
+     "w": 358,
+     "h": 1698,
+     "left": 16,
+     "right": 374,
+     "top": 1081
+    },
+    {
+     "head": "Salas con conversación",
+     "w": 440,
+     "h": 222,
+     "left": 16,
+     "right": 456,
+     "top": 2819
+    },
+    {
+     "head": "Novedades",
+     "w": 440,
+     "h": 290,
+     "left": 16,
+     "right": 456,
+     "top": 3072
+    }
+   ],
+   "contentW": 358,
+   "widestSection": 484,
+   "container": {
+    "w": 390,
+    "maxW": "none",
+    "padL": "16px",
+    "padR": "16px"
+   },
+   "docH": 3462,
+   "docSW": 390,
+   "bodySW": 500,
+   "innerW": 390,
+   "imgs": 27,
+   "svgImgs": 0,
+   "avatars": 0,
+   "avatarsLoaded": 0,
+   "opin": {
+    "cols": 1,
+    "gtc": "358px",
+    "lefts": [
+     16
+    ],
+    "cards": 5,
+    "first": {
+     "w": 358,
+     "h": 425,
+     "left": 16,
+     "right": 374,
+     "top": 1119,
+     "imgs": 2,
+     "h3": "¿Alguien para un café este sábado?",
+     "badge": ""
+    }
+   },
+   "essences": {
+    "cards": 0,
+    "widths": [],
+    "dashed": 0,
+    "railScroll": {
+     "clientW": 390,
+     "scrollW": 1028
+    }
+   },
+   "available": {
+    "display": null,
+    "linkDir": null,
+    "count": 0,
+    "items": []
+   },
+   "roomsNews": {
+    "sideBySide": false,
+    "rooms": null,
+    "news": {
+     "w": 440,
+     "h": 290,
+     "left": 16,
+     "right": 456,
+     "top": 3072
+    }
+   }
+  },
+  "magicDesktop": {
+   "path": "/ahora",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 4 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "head": "Continuar donde ibas",
+     "w": 836,
+     "h": 252,
+     "left": 112,
+     "right": 948,
+     "top": 195
+    },
+    {
+     "head": "Disponibles ahora",
+     "w": 360,
+     "h": 252,
+     "left": 968,
+     "right": 1328,
+     "top": 195
+    },
+    {
+     "head": "Esencias",
+     "w": 1216,
+     "h": 197,
+     "left": 112,
+     "right": 1328,
+     "top": 486
+    },
+    {
+     "head": "OPIN para ti",
+     "w": 1216,
+     "h": 727,
+     "left": 112,
+     "right": 1328,
+     "top": 723
+    },
+    {
+     "head": "Salas con conversación",
+     "w": 592,
+     "h": 290,
+     "left": 112,
+     "right": 704,
+     "top": 1490
+    },
+    {
+     "head": "Novedades",
+     "w": 592,
+     "h": 290,
+     "left": 736,
+     "right": 1328,
+     "top": 1490
+    }
+   ],
+   "contentW": -32,
+   "widestSection": 1216,
+   "container": {
+    "w": 0,
+    "maxW": "none",
+    "padL": "16px",
+    "padR": "16px"
+   },
+   "docH": 1812,
+   "docSW": 1440,
+   "bodySW": 1440,
+   "innerW": 1440,
+   "imgs": 27,
+   "svgImgs": 0,
+   "avatars": 0,
+   "avatarsLoaded": 0,
+   "opin": {
+    "cols": 3,
+    "gtc": "394.656px 394.672px 394.656px",
+    "lefts": [
+     112,
+     523,
+     933
+    ],
+    "cards": 5,
+    "first": {
+     "w": 395,
+     "h": 425,
+     "left": 112,
+     "right": 507,
+     "top": 761,
+     "imgs": 2,
+     "h3": "¿Alguien para un café este sábado?",
+     "badge": ""
+    }
+   },
+   "essences": {
+    "cards": 0,
+    "widths": [],
+    "dashed": 0,
+    "railScroll": {
+     "clientW": 1216,
+     "scrollW": 1216
+    }
+   },
+   "available": {
+    "display": null,
+    "linkDir": null,
+    "count": 0,
+    "items": []
+   },
+   "roomsNews": {
+    "sideBySide": false,
+    "rooms": null,
+    "news": {
+     "w": 592,
+     "h": 290,
+     "left": 736,
+     "right": 1328,
+     "top": 1490
+    }
+   }
+  },
+  "v2Mobile": {
+   "path": "/__review",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 3 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "head": "Continuar donde ibas",
+     "w": 358,
+     "h": 393,
+     "left": 16,
+     "right": 374,
+     "top": 174
+    },
+    {
+     "head": "Disponibles ahora",
+     "w": 358,
+     "h": 216,
+     "left": 16,
+     "right": 374,
+     "top": 583
+    },
+    {
+     "head": "Esencias",
+     "w": 358,
+     "h": 240,
+     "left": 16,
+     "right": 374,
+     "top": 830
+    },
+    {
+     "head": "OPIN para ti",
+     "w": 358,
+     "h": 2155,
+     "left": 16,
+     "right": 374,
+     "top": 1094
+    },
+    {
+     "head": "Salas con conversación",
+     "w": 358,
+     "h": 240,
+     "left": 16,
+     "right": 374,
+     "top": 3272
+    },
+    {
+     "head": "Novedades",
+     "w": 358,
+     "h": 252,
+     "left": 16,
+     "right": 374,
+     "top": 3536
+    }
+   ],
+   "contentW": 358,
+   "widestSection": 358,
+   "container": {
+    "w": 390,
+    "maxW": "1280px",
+    "padL": "16px",
+    "padR": "16px"
+   },
+   "docH": 3887,
+   "docSW": 390,
+   "bodySW": 390,
+   "innerW": 390,
+   "imgs": 26,
+   "svgImgs": 25,
+   "avatars": 20,
+   "avatarsLoaded": 20,
+   "opin": {
+    "cols": 1,
+    "gtc": "358px",
+    "lefts": [
+     16
+    ],
+    "cards": 5,
+    "first": {
+     "w": 358,
+     "h": 425,
+     "left": 16,
+     "right": 374,
+     "top": 1131,
+     "imgs": 2,
+     "h3": "Un café y una buena charla",
+     "badge": "Panorama"
+    }
+   },
+   "essences": {
+    "cards": 6,
+    "widths": [
+     150,
+     220,
+     220,
+     220,
+     220,
+     220
+    ],
+    "dashed": 1,
+    "railScroll": {
+     "clientW": 324,
+     "scrollW": 1310
+    }
+   },
+   "available": {
+    "display": "flex",
+    "linkDir": "column",
+    "count": 3,
+    "items": [
+     {
+      "w": 144,
+      "h": 136,
+      "left": 33,
+      "right": 177,
+      "top": 641,
+      "text": "En líneaMatíasLibre este sábado"
+     },
+     {
+      "w": 144,
+      "h": 136,
+      "left": 189,
+      "right": 333,
+      "top": 641,
+      "text": "En líneaCamilaFines de semana"
+     },
+     {
+      "w": 144,
+      "h": 136,
+      "left": 345,
+      "right": 489,
+      "top": 641,
+      "text": "En líneaDiegoMañanas"
+     }
+    ]
+   },
+   "roomsNews": {
+    "sideBySide": false,
+    "rooms": {
+     "w": 358,
+     "h": 240,
+     "left": 16,
+     "right": 374,
+     "top": 3272
+    },
+    "news": {
+     "w": 358,
+     "h": 252,
+     "left": 16,
+     "right": 374,
+     "top": 3536
+    }
+   }
+  },
+  "v2Desktop": {
+   "path": "/__review",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 3 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "head": "Continuar donde ibas",
+     "w": 860,
+     "h": 342,
+     "left": 112,
+     "right": 972,
+     "top": 195
+    },
+    {
+     "head": "Disponibles ahora",
+     "w": 340,
+     "h": 342,
+     "left": 988,
+     "right": 1328,
+     "top": 195
+    },
+    {
+     "head": "Esencias",
+     "w": 1216,
+     "h": 348,
+     "left": 112,
+     "right": 1328,
+     "top": 568
+    },
+    {
+     "head": "OPIN para ti",
+     "w": 1216,
+     "h": 892,
+     "left": 112,
+     "right": 1328,
+     "top": 940
+    },
+    {
+     "head": "Salas con conversación",
+     "w": 596,
+     "h": 260,
+     "left": 112,
+     "right": 708,
+     "top": 1856
+    },
+    {
+     "head": "Novedades",
+     "w": 596,
+     "h": 260,
+     "left": 732,
+     "right": 1328,
+     "top": 1856
+    }
+   ],
+   "contentW": 1216,
+   "widestSection": 1216,
+   "container": {
+    "w": 1280,
+    "maxW": "1280px",
+    "padL": "32px",
+    "padR": "32px"
+   },
+   "docH": 2147,
+   "docSW": 1440,
+   "bodySW": 1440,
+   "innerW": 1440,
+   "imgs": 26,
+   "svgImgs": 25,
+   "avatars": 20,
+   "avatarsLoaded": 20,
+   "opin": {
+    "cols": 3,
+    "gtc": "394.656px 394.672px 394.656px",
+    "lefts": [
+     112,
+     523,
+     933
+    ],
+    "cards": 5,
+    "first": {
+     "w": 395,
+     "h": 419,
+     "left": 112,
+     "right": 507,
+     "top": 977,
+     "imgs": 2,
+     "h3": "Un café y una buena charla",
+     "badge": "Panorama"
+    }
+   },
+   "essences": {
+    "cards": 6,
+    "widths": [
+     383,
+     383,
+     383,
+     383,
+     383,
+     383
+    ],
+    "dashed": 1,
+    "railScroll": {
+     "clientW": 1174,
+     "scrollW": 1174
+    }
+   },
+   "available": {
+    "display": "block",
+    "linkDir": "row",
+    "count": 3,
+    "items": [
+     {
+      "w": 298,
+      "h": 82,
+      "left": 1009,
+      "right": 1307,
+      "top": 257,
+      "text": "En líneaMatíasLibre este sábado"
+     },
+     {
+      "w": 298,
+      "h": 82,
+      "left": 1009,
+      "right": 1307,
+      "top": 343,
+      "text": "En líneaCamilaFines de semana"
+     },
+     {
+      "w": 298,
+      "h": 82,
+      "left": 1009,
+      "right": 1307,
+      "top": 429,
+      "text": "En líneaDiegoMañanas"
+     }
+    ]
+   },
+   "roomsNews": {
+    "sideBySide": true,
+    "rooms": {
+     "w": 596,
+     "h": 260,
+     "left": 112,
+     "right": 708,
+     "top": 1856
+    },
+    "news": {
+     "w": 596,
+     "h": 260,
+     "left": 732,
+     "right": 1328,
+     "top": 1856
+    }
+   }
+  }
+ },
+ "settle": {
+  "magicMobile": {
+   "w": 390,
+   "sw": 500
+  },
+  "magicDesktop": {
+   "w": 1440,
+   "sw": 1440
+  },
+  "v2Mobile": {
+   "w": 390,
+   "sw": 390
+  },
+  "v2Desktop": {
+   "w": 1440,
+   "sw": 1440
+  }
+ },
+ "login": {
+  "ok": true,
+  "clicked": true
+ }
+}

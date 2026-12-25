@@ -1,0 +1,8 @@
+# robots.txt de Chactivo · build sin indexación (VITE_PUBLIC_INDEXABLE != 'true')
+# Fail-closed: un preview/QA desplegado por error no debe indexarse.
+# Generado por scripts/prepare-public-sitemap.mjs. No editar a mano.
+
+User-agent: *
+Disallow: /
+
+Sitemap: https://chactivo.com/sitemap.xml

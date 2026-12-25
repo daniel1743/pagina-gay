@@ -1,0 +1,65 @@
+{
+  "gate": "V2_MVP_PROFILE_PEOPLE_SAFETY_QA_FINAL_REPAIR_R1",
+  "classification": "PRODUCTION_CANDIDATE",
+  "status": "CERTIFIED",
+  "manifestPath": "approved/src/contracts/capabilities.json",
+  "manifestRevisionBefore": "r10-profile-people-safety-20261102.2",
+  "manifestRevisionAfter": "r10-profile-people-safety-20261102.3",
+  "manifestSha256Before": "d1cee87ad1f46a2502963d562dc05ab8e46e7c7bfe536e1b79367a7f5b7fde6b",
+  "manifestSha256Current": "a78bc1873a413de99f4ac060b606c562e7e81323b6583ecacf4239b1e396cbba",
+  "manifestChanged": true,
+  "capabilitiesAvailableBefore": 18,
+  "capabilitiesAvailableAfter": 23,
+  "capabilitiesPromotedByThisTurn": [
+    {
+      "operation": "profile.getOwn",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PROFILE_PEOPLE_SAFETY_QA_EVIDENCE_POST_REPAIR.json: PROFILE_GET_OWN_*, PROFILE_AUTHENTICATED_PRIVATE_READ_DENIED, PROFILE_AUTHENTICATED_INTERNAL_READ_DENIED."
+    },
+    {
+      "operation": "profile.get",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PROFILE_PEOPLE_SAFETY_QA_EVIDENCE_POST_REPAIR.json: PROFILE_PUBLIC_*, PROFILE_RLS_READ_PUBLIC_ALLOWED."
+    },
+    {
+      "operation": "profile.updateOwn",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PROFILE_PEOPLE_SAFETY_QA_EVIDENCE_POST_REPAIR.json: PROFILE_UPDATE_OWN, PROFILE_RLS_UPDATE_OWN_ALLOW/ONE_ROW, PROFILE_UPDATE_FOREIGN_DENIED, PROFILE_PROTECTED_FIELDS_DENIED."
+    },
+    {
+      "operation": "people.list",
+      "from": "NOT_IMPLEMENTED_YET",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PROFILE_PEOPLE_SAFETY_QA_EVIDENCE_POST_REPAIR.json: PEOPLE_LIST_ELIGIBLE, PEOPLE_PRIVATE_DATA_NOT_EXPOSED, PEOPLE_HIDDEN_FILTER, PEOPLE_BLOCK_FILTER_QA, PEOPLE_INELIGIBLE_DENIED, PEOPLE_SIGNED_OUT_DENIED. product.people reconciliado a CERTIFIED."
+    },
+    {
+      "operation": "safety.report",
+      "from": "AVAILABLE_AFTER_BOUNDED_FIX",
+      "to": "CERTIFIED_AVAILABLE",
+      "evidence": "AI_PROFILE_PEOPLE_SAFETY_QA_EVIDENCE_POST_REPAIR.json: REPORT_VALID_TARGET, REPORT_NONEXISTENT_TARGET_DENIED, REPORT_SELF_DENIED, REPORT_FORGED_REPORTER_DENIED, REPORT_RETRY_IDEMPOTENT, REPORT_TARGET_CANNOT_PATCH/DELETE."
+    }
+  ],
+  "alreadyCertified": [
+    "safety.block",
+    "safety.unblock"
+  ],
+  "notPromoted": [
+    "safety.listBlocked",
+    "safety.listOwnReports"
+  ],
+  "productTruthReconciled": {
+    "product.people": "NOT_IMPLEMENTED -> CERTIFIED",
+    "product.profile": "NOT_CERTIFIED -> CERTIFIED",
+    "personasTopic": "CLOSED — cita product.requests, no certificado; no se abrió chat privado ni solicitudes",
+    "ciudadTopic": "SERVED — su única capacidad es product.people, ya certificada"
+  },
+  "productionCandidates": [
+    "PRODUCTION_CANDIDATE_PROFILE_PRIVILEGES.sql",
+    "PRODUCTION_CANDIDATE_SAFETY_REPORT_TARGET.sql"
+  ],
+  "productionCandidateApplied": false,
+  "liveQaRerunRequired": false
+}

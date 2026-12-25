@@ -1,0 +1,357 @@
+{
+  "id": "CHACTIVO-CH01-B01-FINAL-END_TO_END-CERTIFICATION",
+  "version": "1.0",
+  "project": "CHACTIVO",
+  "front": "CH-01",
+  "phase": "B01-FINAL",
+  "mode": "AUDIT_CERTIFY_POST_STEP2",
+  "executedAt": "2026-10-20T17:45:00Z",
+  "projectRef": "uvggszuvxdrdbaaedqyr",
+  "repo": { "branch": "integrar-cambios", "head": "4634076a" },
+  "mutationBoundary": {
+    "productWrites": 0,
+    "remoteUsersCreated": 0,
+    "conversationsInserted": 0,
+    "membershipsInserted": 0,
+    "messagesInserted": 0,
+    "receiptsCreated": 0,
+    "storageUploads": 0,
+    "policiesChanged": 0,
+    "grantsChanged": 0,
+    "functionsChanged": 0,
+    "bucketsChanged": 0,
+    "migrationsRun": 0,
+    "rollback": 0,
+    "step2Reapplied": 0,
+    "secondWindowA": 0,
+    "deployCommitPush": [0, 0, 0],
+    "a52ArtifactsRegenerated": 0,
+    "versionJson": "restored (F6F8A1B80958C3A6AF13B5A77A5EF1BDA6E9401DFD905DC1F4C2625D6D3297C4)"
+  },
+  "inheritedState": {
+    "a52Verdict": "CH01_A52_WINDOW_A_PASS_WITH_VERIFICATION_INCIDENT",
+    "step2Applied": true,
+    "acceptedByOwner": true,
+    "rollbackAuthorized": false,
+    "rollbackExecuted": false,
+    "secondWindowAuthorized": false,
+    "reapplyAuthorized": false,
+    "freezeActive": false,
+    "freezeVerifyExit": 6,
+    "markerPresent": false,
+    "postManifestDiff": 0,
+    "postManifestSections": "10/10",
+    "postVerify": "PASS",
+    "freezeGuardPresent": false,
+    "c1c3": "documented runner debt · out of scope",
+    "c4": "corrected and closed"
+  },
+  "preflight": {
+    "projectRefMatch": true,
+    "openapi": { "status": 200, "auth": "service_role only (anon=401 por diseño)", "tables": 30, "rpcPaths": 9 },
+    "postVerify": { "script": "scripts/ch01-a52-post-verify.mjs", "exit": 0, "status": "VERIFIED_READ_ONLY", "checks": 45, "failed": [] },
+    "manifestDiff": { "expected": "CH01_A52_POST_STEP2_MANIFEST.json", "actual": "_post_close2.json", "total": 0, "sections": { "tables": 0, "columns": 0, "constraints": 0, "indexes": 0, "functions": 0, "policies": 0, "rls": 0, "realtime": 0, "tableGrants": 0, "triggers": 0 } },
+    "step2ObjectsPresent": { "private_message_receipts": true, "canonicalFunction": true, "legacyFunction": true, "sendPrivateMessage9Args": true, "sendPrivateMessage8Args": false },
+    "remoteData": { "profiles": 4, "conversations": 0, "conversationMembers": 0, "privateMessages": 0, "messages": 0, "receipts": 0, "authUsers": 1, "storageObjects": 0 },
+    "limitations": [
+      "sin canal SQL/PAT: pg_policies, pg_proc, pg_publication_tables no se pueden leer en vivo",
+      "freeze_active no re-medible (requiere conexión SQL); se acepta cierre 17:11Z",
+      "historial de migraciones no expuesto por PostgREST"
+    ],
+    "driftDetected": false
+  },
+  "authentication": {
+    "configuredProvider": "firebase",
+    "authProviderDeclared": false,
+    "reason": "VITE_AUTH_PROVIDER ausente en .env y .env.local ⇒ default contractual 'firebase'",
+    "supabaseAuthMounted": false,
+    "supabaseClientInitialized": true,
+    "flags": {
+      "VITE_ENABLE_SUPABASE": "true",
+      "VITE_SUPABASE_AUTH_BRIDGE_ENABLED": "true (.env) / false (.env.local)",
+      "VITE_CHACTIVO_IDENTITY_SOURCE": "firebase (.env.local) · no usado en src/",
+      "VITE_USE_SUPABASE_AUTH": "true (legacy, no es el selector)"
+    },
+    "evidence": ["src/config/authProvider.js", "src/config/supabase.js:29,121", "src/contexts/AuthContext.jsx:1487-1495", "src/services/socialService.js:40"],
+    "anonProbes": [
+      { "target": "private_messages", "status": 200, "rows": 0, "contentRange": "*/0" },
+      { "target": "conversations", "status": 200, "rows": 0, "contentRange": "*/0" },
+      { "target": "conversation_members", "status": 200, "rows": 0, "contentRange": "*/0" },
+      { "target": "private_message_receipts", "status": 200, "rows": 0, "contentRange": "*/0" },
+      { "target": "profiles", "status": 206, "rows": 3, "contentRange": "0-2/4" }
+    ],
+    "identityControls": {
+      "profileIdEqualsAuthUid": true,
+      "assertActorClient": true,
+      "senderIdFromAuthUid": true,
+      "serviceRoleInClient": false,
+      "historicalFirebaseMapping": "MIGRATION_PENDING (sin uso en src/)"
+    },
+    "status": "FAIL_CONFIGURATION"
+  },
+  "rls": {
+    "source": "captura remota certificada post_step2 (17:11Z) + OpenAPI 17:26Z",
+    "tables": [
+      { "table": "conversations", "enabled": true, "policies": ["conversations_member_select:SELECT:authenticated", "conversations_create_self:INSERT:authenticated", "conversations_owner_update:UPDATE:authenticated"], "dynamicRisk": "RECURSION_P0" },
+      { "table": "conversation_members", "enabled": true, "policies": ["conversation_members_member_select:SELECT:authenticated", "conversation_members_self_insert:INSERT:authenticated", "conversation_members_self_update:UPDATE:authenticated"], "dynamicRisk": "RECURSION_P0" },
+      { "table": "private_messages", "enabled": true, "policies": ["private_messages_member_select:SELECT:authenticated", "private_messages_member_insert:INSERT:authenticated", "private_messages_sender_update:UPDATE:authenticated", "private_messages_sender_delete:DELETE:authenticated"], "dynamicRisk": "RECURSION_P0" },
+      { "table": "private_message_receipts", "enabled": true, "policies": ["private_message_receipts_member_select:SELECT:authenticated"], "dynamicRisk": "RECURSION_P0" },
+      { "table": "messages", "enabled": true, "policies": ["messages_select_public:SELECT:anon+authenticated", "messages_insert_self:INSERT:authenticated", "messages_update_self:UPDATE:authenticated", "messages_delete_self:DELETE:authenticated"], "dynamicRisk": "NONE" },
+      { "table": "profiles", "enabled": "NOT_CAPTURED", "policies": "NOT_CAPTURED", "dynamicRisk": "UNKNOWN" }
+    ],
+    "recursionFinding": {
+      "severity": "P0",
+      "function": "public.is_conversation_member(uuid,uuid)",
+      "securityMode": "INVOKER",
+      "effect": "un SELECT como authenticated expande la policy, la función consulta conversation_members y vuelve a expandir la policy ⇒ recursión infinita",
+      "status": "CONFIRMED",
+      "localProof": {
+        "engine": "PostgreSQL 17.11 (clúster descartable local)",
+        "method": "réplica exacta de la función + policies + auth.uid() + rol authenticated + grants",
+        "error": "ERROR: stack depth limit exceeded (límite de profundidad de stack alcanzado)",
+        "context": "función SQL «is_conversation_member» en la sentencia 1 (repetida)",
+        "probes": [
+          { "id": "PROBE 1", "action": "SELECT conversation_members como miembro", "result": "ERROR stack depth limit exceeded" },
+          { "id": "PROBE 2", "action": "SELECT is_conversation_member(W1,A) como miembro (RPC)", "result": "ERROR stack depth limit exceeded" },
+          { "id": "PROBE 3", "action": "SELECT conversation_members como no-miembro", "result": "ERROR stack depth limit exceeded" },
+          { "id": "PROBE 4", "action": "SELECT conversations como miembro", "result": "ERROR stack depth limit exceeded" },
+          { "id": "PROBE 5", "action": "SELECT private_messages como miembro", "result": "ERROR stack depth limit exceeded" },
+          { "id": "CONTROL", "action": "SELECT como postgres (bypass RLS)", "result": "2 filas (datos y DDL correctos)" }
+        ]
+      },
+      "productImpact": "chat privado inoperable para usuarios autenticados: fetchMembers, fetchMessages, getPrivateChatConversation, inbox y el propio RPC de membresía fallan",
+      "requiredFix": "SECURITY DEFINER + search_path fijo (DDL, requiere autorización propia)"
+    },
+    "grants": {
+      "conversations": { "anon": ["DELETE", "INSERT", "SELECT", "UPDATE"], "authenticated": ["SELECT"], "service_role": ["DELETE", "INSERT", "SELECT", "UPDATE"] },
+      "conversation_members": { "anon": ["DELETE", "INSERT", "SELECT", "UPDATE"], "authenticated": ["SELECT"], "service_role": ["DELETE", "INSERT", "SELECT", "UPDATE"] },
+      "messages": { "anon": ["DELETE", "INSERT", "SELECT", "UPDATE"], "authenticated": ["DELETE", "INSERT", "SELECT", "UPDATE"], "service_role": ["DELETE", "INSERT", "SELECT", "UPDATE"] },
+      "private_message_receipts": { "anon": ["DELETE", "INSERT", "SELECT", "UPDATE"], "authenticated": ["SELECT"], "service_role": ["DELETE", "INSERT", "SELECT", "UPDATE"] }
+    },
+    "negativeCases": [
+      { "case": "anon reads private data", "status": "NOT_VERIFIED", "note": "200 */0 no es prueba" },
+      { "case": "auth non-member reads conversation", "status": "BLOCKED" },
+      { "case": "auth non-member reads private message", "status": "BLOCKED" },
+      { "case": "auth non-member inserts receipt", "status": "BLOCKED", "note": "grant lo impide antes de RLS" },
+      { "case": "auth direct INSERT conversations", "status": "PASS_STRUCTURAL", "note": "grant authenticated=SELECT" },
+      { "case": "auth direct INSERT conversation_members", "status": "PASS_STRUCTURAL", "note": "grant authenticated=SELECT" },
+      { "case": "auth updates other user's protected profile fields", "status": "PASS_STRUCTURAL_PENDING_RUNTIME", "note": "trigger profiles_protect_system_fields" }
+    ],
+    "positiveCases": [
+      { "case": "member reads conversation/messages", "status": "BLOCKED" },
+      { "case": "authorized profile access", "status": "PARTIAL", "note": "anon 206 con 4 filas" }
+    ]
+  },
+  "rpc": {
+    "exposedCount": 9,
+    "functions": [
+      { "name": "is_conversation_member", "args": "uuid, uuid", "mode": "invoker", "searchPath": "public", "execute": ["PUBLIC", "anon", "authenticated"], "status": "P0_RISK" },
+      { "name": "is_conversation_member", "args": "p_conversation_id uuid (legacy 1 arg)", "mode": "NOT_OBSERVABLE", "execute": ["anon", "authenticated"], "status": "NOT_VERIFIED", "probe": "200 false as anon" },
+      { "name": "get_or_create_direct_conversation", "args": "uuid", "mode": "definer", "searchPath": "public,auth,pg_temp", "execute": ["PUBLIC", "anon", "authenticated"], "status": "PASS_STRUCTURAL" },
+      { "name": "send_private_message", "args": "uuid,text,text,text,text,text,text,int,jsonb", "mode": "definer", "searchPath": "public,auth,pg_temp", "execute": ["PUBLIC", "anon", "authenticated"], "status": "PASS_STRUCTURAL" },
+      { "name": "send_private_message", "args": "uuid,text,text,text,text,text,text,int (8 args)", "mode": null, "status": "ABSENT_BY_DESIGN" },
+      { "name": "mark_private_message_receipts", "args": "uuid,uuid[],boolean", "mode": "definer", "searchPath": "public,auth,pg_temp", "execute": ["PUBLIC", "anon", "authenticated"], "status": "PASS_STRUCTURAL" },
+      { "name": "mark_private_conversation_read", "args": "uuid", "mode": "definer", "searchPath": "public,auth,pg_temp", "execute": ["PUBLIC", "anon", "authenticated"], "status": "PASS_STRUCTURAL" },
+      { "name": "send_private_request", "args": "uuid,text", "mode": "definer", "searchPath": "public,auth,pg_temp", "execute": ["PUBLIC", "anon", "authenticated"], "status": "PASS_STRUCTURAL" },
+      { "name": "respond_private_request", "args": "uuid,boolean", "mode": "definer", "searchPath": "public,auth,pg_temp", "execute": ["PUBLIC", "anon", "authenticated"], "status": "PASS_STRUCTURAL" }
+    ],
+    "missingRpcReferencedByClient": [
+      "get_private_contact_state",
+      "request_private_contact_share",
+      "respond_private_contact_share",
+      "revoke_private_contact_share",
+      "get_private_chat_shared_contacts"
+    ],
+    "notes": [
+      "EXECUTE a PUBLIC/anon en definer RPCs: sin bypass (NOT_AUTHENTICATED) pero sobra superficie",
+      "la firma legacy no es auditable sin catálogo: si fuera definer sin validar auth.uid() permitiría inferir membresía"
+    ],
+    "status": "PARTIAL"
+  },
+  "conversations": {
+    "directBrowserInsertDenied": "PASS_STRUCTURAL (grant authenticated=SELECT)",
+    "directUpdateDeleteDenied": "PASS_STRUCTURAL",
+    "membershipNotFabricable": "PASS_STRUCTURAL",
+    "canonicalCreationPath": "rpc get_or_create_direct_conversation (único; no hay INSERT directo en src/)",
+    "acceptedRequestPrerequisite": "NOT_ENFORCED → B03 abierto",
+    "status": "PARTIAL"
+  },
+  "messages": {
+    "authenticatedInsertGrant": true,
+    "authenticatedUpdateGrant": true,
+    "authorSpoofing": "IMPOSSIBLE_BY_POLICY (sender_id = auth.uid(); RPC no acepta userId)",
+    "conversationMembershipEnforced": "SI (policy) · runtime BLOCKED",
+    "clientIdIdempotency": "UNIQUE parcial (conversation_id, sender_id, client_id) + on conflict + relectura",
+    "status": "PARTIAL"
+  },
+  "receipts": {
+    "table": "private_message_receipts",
+    "authenticatedDirectInsert": false,
+    "authorizedPath": ["rpc mark_private_message_receipts", "rpc mark_private_conversation_read"],
+    "actorFromSession": true,
+    "timersPersistState": false,
+    "distinguishes": ["sent", "delivered", "read"],
+    "status": "PARTIAL"
+  },
+  "storage": {
+    "bucketsPresent": [{ "id": "user-media", "public": false, "usedByClient": false }],
+    "bucketsRequiredByClient": [
+      { "id": "avatars", "publicExpected": true, "status": "MISSING" },
+      { "id": "chat-private", "publicExpected": false, "status": "MISSING" },
+      { "id": "chat-public", "publicExpected": false, "status": "MISSING" },
+      { "id": "card-media", "publicExpected": false, "status": "MISSING" }
+    ],
+    "objects": 0,
+    "policiesObservable": false,
+    "migration004Applied": false,
+    "impact": "upload/sign de imágenes de chat y avatar fallan con NoSuchBucket; no hay policy de ownership/path que certificar",
+    "status": "FAIL"
+  },
+  "realtime": {
+    "publication": ["messages", "message_reactions", "notifications", "private_messages", "private_message_receipts", "room_presence"],
+    "filters": { "private": "conversation_id=eq.<chatId>", "notifications": "user_id=eq.<uid>", "public": "room_id=eq.<room>" },
+    "singleChannelPerUser": true,
+    "cleanupOnUnmount": true,
+    "logoutInvalidatesScope": true,
+    "crossUserLeakProven": false,
+    "status": "BLOCKED"
+  },
+  "legacy": {
+    "newFirebaseDependency": false,
+    "chat2ImportsFirebase": 0,
+    "silentFallbackOnSupabaseError": false,
+    "classification": {
+      "REQUIRED_TEMPORARY_LEGACY": ["AuthContext FirebaseAuthProvider", "PrivateChatWindowV2 Firestore branches", "socialService Firestore private paths"],
+      "MIGRATION_PENDING": ["messageDeliveryService", "chatService", "presenceService", "userService", "tarjetaService", "opinService", "identity mapping tables (no client usage)"],
+      "DEAD_PATH": ["photoUploadService.BACKUP.js", "photoUploadService.OPTIMIZADO.js", "presenceService.js.backup", "botCoordinator.js.backup"],
+      "UNEXPECTED_NEW_DEPENDENCY": []
+    },
+    "status": "PASS"
+  },
+  "callSites": {
+    "total": 15,
+    "unknownCallers": 0,
+    "brokenAgainstRemote": [
+      "PrivateChatWindowV2 → private_typing (tabla ausente)",
+      "PrivateChatWindowV2 → get_private_contact_state (RPC ausente)",
+      "socialService → request/respond/revoke contact share (RPC ausentes)",
+      "PrivateChatWindowV2 → storage chat-private (bucket ausente)"
+    ],
+    "canonical": [
+      "getOrCreatePrivateChat → rpc get_or_create_direct_conversation",
+      "sendRichPrivateChatMessage → rpc send_private_message",
+      "markIncomingMessagesStatus → rpc mark_private_message_receipts",
+      "markPrivateInboxConversationRead → rpc mark_private_conversation_read",
+      "subscribeToPrivateChatMessages → postgres_changes private_messages + receipts",
+      "uploadPrivateChatPhotoToSupabase → storage chat-private"
+    ]
+  },
+  "tests": {
+    "total": 395,
+    "pass": 395,
+    "fail": 0,
+    "skipped": 0,
+    "suites": [
+      { "suite": "private-chat-supabase-contract", "tests": 4, "result": "PASS", "runner": "vitest" },
+      { "suite": "supabase-schema-contract", "tests": 5, "result": "PASS", "runner": "vitest" },
+      { "suite": "supabase-migration-contract", "tests": 17, "result": "PASS", "runner": "vitest" },
+      { "suite": "realtime-notification-registry", "tests": 10, "result": "PASS", "runner": "vitest" },
+      { "suite": "protected-route-contract", "tests": 10, "result": "PASS", "runner": "vitest" },
+      { "suite": "backend-configuration-contract", "tests": 9, "result": "PASS", "runner": "vitest" },
+      { "suite": "ch01-a52-reconciliation-migration", "tests": 14, "result": "PASS", "runner": "vitest" },
+      { "suite": "ch01-a52-transactional-truth", "tests": 6, "result": "PASS", "runner": "vitest" },
+      { "suite": "ch01-a52-remote-compat", "tests": 6, "result": "PASS", "runner": "vitest" },
+      { "suite": "ch01-a52-rollback-delta-safety", "tests": 20, "result": "PASS", "runner": "vitest" },
+      { "suite": "ch01-a52-profile-privilege (PostgreSQL 17 real)", "tests": 15, "result": "PASS", "runner": "vitest", "durationMs": 28298 },
+      { "suite": "tests/chat2/**", "tests": 279, "result": "PASS", "runner": "node --test" }
+    ],
+    "realRemoteUsed": false,
+    "notes": "tests/chat2 usa node:test; ejecutarlo con vitest devuelve 'No test suite found' (error de invocación)"
+  },
+  "remoteRuntimeEvidence": [
+    { "id": "R1", "probe": "GET /rest/v1/ (service)", "result": "200 · 30 tablas · 9 /rpc/" },
+    { "id": "R2", "probe": "scripts/ch01-a52-post-verify.mjs", "result": "exit 0 · VERIFIED_READ_ONLY · 45 checks · failed []" },
+    { "id": "R3", "probe": "compare-manifest certificado vs _post_close2", "result": "total 0 (10 secciones)" },
+    { "id": "R4", "probe": "GET private_messages (anon)", "result": "200 · */0" },
+    { "id": "R5", "probe": "GET conversations (anon)", "result": "200 · */0" },
+    { "id": "R6", "probe": "GET conversation_members (anon)", "result": "200 · */0" },
+    { "id": "R7", "probe": "GET private_message_receipts (anon)", "result": "200 · */0" },
+    { "id": "R8", "probe": "GET profiles (anon)", "result": "206 · 0-2/4" },
+    { "id": "R9", "probe": "POST rpc/is_conversation_member (2 args, anon)", "result": "200 false" },
+    { "id": "R10", "probe": "POST rpc/is_conversation_member (p_conversation_id, anon)", "result": "200 false ⇒ legacy existe" },
+    { "id": "R11", "probe": "POST rpc/is_conversation_member (conversation_id, anon)", "result": "404 PGRST202" },
+    { "id": "R12", "probe": "GET /storage/v1/bucket (service)", "result": "200 · solo user-media" },
+    { "id": "R13", "probe": "GET bucket avatars|card-media|chat-public|chat-private", "result": "404 NoSuchBucket (4/4)" },
+    { "id": "R14", "probe": "POST /object/list/user-media", "result": "200 []" },
+    { "id": "R15", "probe": "POST /object/sign (anon)", "result": "400 NoSuchKey" },
+    { "id": "R16", "probe": "GET /auth/v1/admin/users", "result": "200 · 1 usuario" },
+    { "id": "R17", "probe": "GET message_receipts (anon)", "result": "200 [] ⇒ grant presente" },
+    { "id": "R18", "probe": "GET users (anon)", "result": "200 [] ⇒ grant anon SELECT" },
+    { "id": "R19", "probe": "GET user_migration_map (anon)", "result": "200 [] ⇒ grant anon SELECT" },
+    { "id": "R20", "probe": "GET auth_identity_links (anon)", "result": "401 42501 (sin grant)" },
+    { "id": "R21", "probe": "GET private_typing (anon)", "result": "404 PGRST205 ⇒ tabla inexistente" },
+    { "id": "R22", "probe": "GET private_messages (service, count=exact)", "result": "200 · */0" },
+    { "id": "R23", "probe": "GET messages (service)", "result": "200 []" },
+    { "id": "R24", "probe": "GET conversations (service)", "result": "0 filas" }
+  ],
+  "missingProbes": [
+    { "id": "G1", "probe": "A(miembro) lee; B(no-miembro) y anon denegados", "blocker": "sin JWT de usuarios", "requires": "2 sesiones autenticadas" },
+    { "id": "G2", "probe": "semántica de is_conversation_member(uuid) legacy", "blocker": "sin catálogo", "requires": "pg_proc" },
+    { "id": "G3", "probe": "SELECT de miembro no debe devolver 42P17 (recursión)", "blocker": "sin JWT", "requires": "JWT + conversación" },
+    { "id": "G4", "probe": "INSERT directo denegado (conversations, conversation_members)", "blocker": "sin JWT", "requires": "JWT" },
+    { "id": "G5", "probe": "no-miembro no escribe mensajes/receipts", "blocker": "sin JWT", "requires": "JWT B" },
+    { "id": "G6", "probe": "sender_id no falsificable", "blocker": "sin JWT", "requires": "JWT A" },
+    { "id": "G7", "probe": "receipts sent→delivered→read server-authoritative", "blocker": "sin JWT", "requires": "JWT A/B + 1 mensaje" },
+    { "id": "G8", "probe": "Storage ownership/path/signed URL", "blocker": "buckets ausentes", "requires": "buckets + policies + JWT" },
+    { "id": "G9", "probe": "Realtime sin fuga cross-user", "blocker": "sin 2 sesiones", "requires": "2 WS" },
+    { "id": "G10", "probe": "campos protegidos de profiles", "blocker": "sin JWT", "requires": "JWT" },
+    { "id": "G11", "probe": "policy de message_receipts (chat público)", "blocker": "RLS fuera del delta", "requires": "catálogo + JWT" },
+    { "id": "G12", "probe": "private_typing / contact-share: desplegar o retirar", "blocker": "objeto ausente", "requires": "decisión B02" }
+  ],
+  "gates": [
+    { "gate": "AUTH_CANONICAL", "required": "PASS", "status": "FAIL", "reason": "VITE_AUTH_PROVIDER ausente ⇒ firebase; SupabaseAuthProvider no montado" },
+    { "gate": "IDENTITY_UNSPOOFABLE", "required": "PASS", "status": "PARTIAL", "reason": "auth.uid()+assertActor+RPC sin userId; runtime no ejecutado" },
+    { "gate": "RLS_PRIVATE_CONVERSATIONS", "required": "PASS", "status": "FAIL", "reason": "P0 confirmado: SELECT autenticado ⇒ stack depth limit exceeded (§4.1)" },
+    { "gate": "RLS_PRIVATE_MESSAGES", "required": "PASS", "status": "FAIL", "reason": "P0 confirmado; el RPC de membresía también falla como usuario" },
+    { "gate": "CANONICAL_MEMBERSHIP_RPC", "required": "PASS", "status": "FAIL", "reason": "existe y responde 200 false a anon, pero falla para authenticated (recursión); legacy no auditable" },
+    { "gate": "RECEIPTS_AUTHORIZATION", "required": "PASS", "status": "PARTIAL", "reason": "sin INSERT directo + RPC server-authoritative; runtime sin probar" },
+    { "gate": "STORAGE_AUTHORIZATION", "required": "PASS", "status": "FAIL", "reason": "4 buckets requeridos inexistentes" },
+    { "gate": "REALTIME_PRIVATE_SCOPE", "required": "PASS", "status": "BLOCKED", "reason": "publicación OK; filtrado RLS por suscriptor no probado" },
+    { "gate": "NO_NEW_FIREBASE_DEPENDENCY", "required": "PASS", "status": "PASS", "reason": "0 imports Firebase en capas CHAT2" },
+    { "gate": "POST_STEP2_STATE_STABLE", "required": "PASS", "status": "PASS", "reason": "post-verify 45/45; diff 0/10; objetos Step 2 presentes" }
+  ],
+  "findings": [
+    { "id": "F1", "severity": "P0", "summary": "Identidad canónica no seleccionada (VITE_AUTH_PROVIDER ausente)", "evidence": "src/config/authProvider.js · AuthContext.jsx:1487" },
+    { "id": "F2", "severity": "P0", "summary": "Recursión de RLS por helper SECURITY INVOKER en policies de membresía", "evidence": "is_conversation_member(uuid,uuid) + policies 040" },
+    { "id": "F3", "severity": "P0", "summary": "Buckets avatars/chat-private/chat-public/card-media ausentes", "evidence": "storage API 404 ×4" },
+    { "id": "F4", "severity": "P1", "summary": "private_typing y 5 RPC de contact-share inexistentes con llamadores activos", "evidence": "OpenAPI/PGRST205" },
+    { "id": "F5", "severity": "P1", "summary": "message_receipts escribible por cliente; policy no capturada", "evidence": "messageDeliveryService.markAsDelivered" },
+    { "id": "F6", "severity": "P1", "summary": "anon con SELECT en users y user_migration_map", "evidence": "R18/R19" },
+    { "id": "F7", "severity": "P1", "summary": "anon conserva DML en 3 tablas privadas (RLS sin policy ⇒ denegado)", "evidence": "grants" },
+    { "id": "F8", "severity": "P2", "summary": "EXECUTE a PUBLIC/anon en RPC SECURITY DEFINER", "evidence": "manifest functions" },
+    { "id": "F9", "severity": "P2", "summary": "Mapeo Firebase-UID → UUID sin ruta de aplicación", "evidence": "0 referencias en src/" },
+    { "id": "F10", "severity": "P2", "summary": "profiles: cliente envía age/email; remoto expone age_range sin email", "evidence": "supabaseProfileService vs OpenAPI" },
+    { "id": "F11", "severity": "INFO", "summary": "Remoto sin datos de chat (0 conversaciones/mensajes)", "evidence": "R22–R24" }
+  ],
+  "verdict": {
+    "primary": "CH01_B01_FAIL_RLS",
+    "additional": ["CH01_B01_PARTIAL", "CH01_B01_FAIL_STORAGE", "CH01_B01_FAIL_AUTH"],
+    "controlledProbe": "B01_READY_FOR_CONTROLLED_REMOTE_RUNTIME_AUTHORIZATION",
+    "notEmitted": ["CH01_B01_PASS", "SUPABASE_STEP2_REMOTE_CONTRACTS_CERTIFIED", "READY_FOR_CH01_B02_OPIN_SUPABASE_CUTOVER"],
+    "stateDriftVerdict": false,
+    "blockingDefect": "is_conversation_member(uuid,uuid) SECURITY INVOKER + policies de membresía ⇒ recursión confirmada en PostgreSQL 17.11"
+  },
+  "nextPhase": {
+    "step1Blocking": "hotfix DDL de RLS (SECURITY DEFINER + search_path fijo) con autorización propia",
+    "step2": "ventana controlada de runtime (CH01_B01_CONTROLLED_RUNTIME_AUTHORIZATION_REQUEST.md)",
+    "step3Prerequisites": [
+      "crear 4 buckets + policies de 004",
+      "declarar VITE_AUTH_PROVIDER=supabase + bridge de identidad histórica",
+      "resolver private_typing y RPC de contact-share",
+      "revocar DML de anon en tablas privadas y SELECT de anon en users/user_migration_map",
+      "alinear profiles.age/email con el remoto"
+    ],
+    "openIndependent": ["B03 accepted-request workflow"],
+    "targetAfterRemediation": "READY_FOR_CH01_B02_OPIN_SUPABASE_CUTOVER"
+  }
+}

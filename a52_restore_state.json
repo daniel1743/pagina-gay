@@ -1,0 +1,12 @@
+{
+  "restoredAt": "2026-10-20T15:59:48.966Z",
+  "aclIdentical": false,
+  "guardGone": {
+    "trigger": true,
+    "function": true,
+    "schema_usage": true,
+    "messages_insert": true,
+    "profiles_insert": true
+  },
+  "writesRestored": false
+}

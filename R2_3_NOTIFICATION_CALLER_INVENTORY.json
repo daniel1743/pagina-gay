@@ -1,0 +1,365 @@
+{
+  "packet": "CHACTIVO_V2_R2_3_NOTIFICATION_IDENTITY_PREFLIGHT",
+  "artifact": "R2_3_NOTIFICATION_CALLER_INVENTORY",
+  "produced_at": "2026-10-22T23:55:00Z",
+  "evidence_basis": {
+    "database": "read-only capture 2026-10-22T23:45:36.410031+00:00 (sql_sha256 569a4138…) + supplement 2026-10-22T23:48:44.061989+00:00 (sql_sha256 4140ef4b…)",
+    "repository": "source-level grep over src/, supabase/, functions/, v2-integration/approved/src/ at HEAD of fix/p0-global-navbar-magic-editor",
+    "excluded": "minified bundles under v2-integration/approved/dist were not treated as callers; v2-integration/approved/src has no Supabase notifications adapter"
+  },
+  "classification_taxonomy": [
+    "CLIENT_READ",
+    "CLIENT_UPDATE",
+    "SERVER_PRODUCER",
+    "SECURITY_DEFINER_RPC",
+    "DEAD_LEGACY",
+    "UNKNOWN"
+  ],
+  "producer_classifications": [
+    "EXISTS_LIVE",
+    "CALLED_BUT_MISSING",
+    "TRUSTED_SECURITY_DEFINER",
+    "CLIENT_CALLER",
+    "LEGACY_ONLY"
+  ],
+
+  "database_surface": [
+    {
+      "name": "public.send_private_request",
+      "kind": "SECURITY_DEFINER_RPC",
+      "classification": ["EXISTS_LIVE", "TRUSTED_SECURITY_DEFINER", "SERVER_PRODUCER"],
+      "recipient": "target_user_id",
+      "writes_columns": ["user_id", "actor_id", "type", "title", "message", "resource_type", "resource_id", "is_read"],
+      "client_execute": {"anon": true, "authenticated": true},
+      "client_caller": "src/services/supabasePrivateChatService.js:289 rpc('send_private_request', …)",
+      "fk_blocked": true
+    },
+    {
+      "name": "public.respond_private_request",
+      "kind": "SECURITY_DEFINER_RPC",
+      "classification": ["EXISTS_LIVE", "TRUSTED_SECURITY_DEFINER", "SERVER_PRODUCER"],
+      "recipient": "request_row.from_user_id",
+      "writes_columns": ["user_id", "actor_id", "type", "title", "message", "resource_type", "resource_id", "is_read"],
+      "client_execute": {"anon": true, "authenticated": true},
+      "client_caller": "invoked through socialService / private request accept flow (repository caller; RPC name present in supabase surface)",
+      "fk_blocked": true
+    },
+    {
+      "name": "public.send_private_message",
+      "kind": "SECURITY_DEFINER_RPC",
+      "classification": ["EXISTS_LIVE", "TRUSTED_SECURITY_DEFINER", "SERVER_PRODUCER"],
+      "recipient": "conversation_members.user_id (left_at is null, user_id <> actor)",
+      "writes_columns": ["user_id", "actor_id", "type", "title", "message", "resource_type", "resource_id", "is_read"],
+      "client_execute": {"anon": true, "authenticated": true},
+      "client_caller": "src/services/supabasePrivateChatService.js send path",
+      "fk_blocked": true
+    },
+    {
+      "name": "public.create_system_notification",
+      "kind": "MISSING_RPC",
+      "classification": ["CALLED_BUT_MISSING", "CLIENT_CALLER"],
+      "exists_live": false,
+      "expected_by_client": "src/services/systemNotificationsService.js:78-80",
+      "call_sites": [
+        "src/services/systemNotificationsService.js:78",
+        "src/contexts/AuthContext.jsx:924 (createWelcomeNotification)",
+        "src/services/reportService.js:43",
+        "src/services/ticketService.js:885",
+        "src/components/admin/AdminChatWindow.jsx:130",
+        "src/components/admin/ReportStatusDropdown.jsx:59",
+        "src/pages/AdminPage.jsx:2597 (sendWelcomeToAllExistingUsers)"
+      ],
+      "failure_mode": "supabase.rpc resolves with an error object; callers either throw into a caught warning or surface a toast. No notification is written."
+    },
+    {
+      "name": "public.admin_broadcast_system_notification",
+      "kind": "MISSING_RPC",
+      "classification": ["CALLED_BUT_MISSING", "CLIENT_CALLER"],
+      "exists_live": false,
+      "expected_by_client": "src/services/systemNotificationsService.js:173-175",
+      "call_sites": [
+        "src/pages/AdminPage.jsx:2861 (createBroadcastNotification)"
+      ],
+      "failure_mode": "Admin broadcast cannot succeed; the UI reports an error count."
+    },
+    {
+      "name": "public.is_admin_user",
+      "kind": "MISSING_HELPER",
+      "classification": ["CALLED_BUT_MISSING"],
+      "exists_live": false,
+      "note": "Referenced only by the never-applied migration that would define the two missing RPCs."
+    },
+    {
+      "name": "public.handle_new_user_profile",
+      "kind": "TRIGGER_FUNCTION",
+      "classification": ["EXISTS_LIVE", "TRUSTED_SECURITY_DEFINER"],
+      "writes": "public.profiles",
+      "writes_notifications": false
+    }
+  ],
+
+  "application_callers": [
+    {
+      "file": "src/components/layout/Header.jsx",
+      "line": 127,
+      "call": "getUnreadNotificationsCount(user.id)",
+      "service": "systemNotificationsService",
+      "classification": "CLIENT_READ",
+      "reads_fields": ["is_read", "user_id"],
+      "notes": "Counts is_read = false for the session user."
+    },
+    {
+      "file": "src/components/notifications/NotificationBell.jsx",
+      "line": 96,
+      "call": "subscribeToNotifications(user.id, cb)",
+      "service": "socialService → supabasePrivateChatService when Supabase auth enabled",
+      "classification": "CLIENT_READ",
+      "reads_fields": ["*"],
+      "notes": "Realtime subscription filtered on user_id; reads is_read and message via mapNotification."
+    },
+    {
+      "file": "src/components/notifications/NotificationsPanel.jsx",
+      "line": 118,
+      "call": "markNotificationAsRead(currentUserId, notificationId)",
+      "service": "socialService",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/components/notifications/NotificationsPanel.jsx",
+      "line": 155,
+      "call": "deleteNotification(currentUserId, notification.id)",
+      "service": "socialService",
+      "classification": "CLIENT_UPDATE",
+      "operation": "DELETE"
+    },
+    {
+      "file": "src/components/notifications/NotificationsPanel.jsx",
+      "line": 182,
+      "call": "deleteNotifications(...)",
+      "service": "socialService",
+      "classification": "CLIENT_UPDATE",
+      "operation": "DELETE"
+    },
+    {
+      "file": "src/components/notifications/SystemNotificationsPanel.jsx",
+      "line": 74,
+      "call": "markNotificationAsRead(notificationId)",
+      "service": "systemNotificationsService",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/components/notifications/SystemNotificationsPanel.jsx",
+      "line": 83,
+      "call": "markAllNotificationsAsRead(user.id)",
+      "service": "systemNotificationsService",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/pages/ChatPage.jsx",
+      "line": 5171,
+      "call": "subscribeToNotifications(user.id, cb)",
+      "service": "socialService",
+      "classification": "CLIENT_READ"
+    },
+    {
+      "file": "src/pages/ChatPage.jsx",
+      "lines": [5290, 5321, 5342, 5375, 5414, 5495, 5512, 5590],
+      "call": "markNotificationAsRead(user.id, id).catch(…)",
+      "service": "socialService",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/services/socialService.js",
+      "lines": [2338, 2527, 2569, 2584],
+      "call": "subscribeToNotifications / markNotificationAsRead / deleteNotification / deleteNotifications",
+      "classification": "UNKNOWN",
+      "note": "Router only: dispatches to supabasePrivateChatService when useSupabasePrivateChat() is true, otherwise Firebase. useSupabasePrivateChat = () => isSupabaseAuthEnabled(), so the Supabase branch is the live one under Supabase auth."
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 384,
+      "call": "from('notifications').select('*').eq('user_id', userId)",
+      "classification": "CLIENT_READ",
+      "reads_fields": ["message", "is_read", "type", "notification_type", "resource_type", "resource_id", "created_at"]
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 446,
+      "call": "subscribeToNotifications",
+      "classification": "CLIENT_READ",
+      "detail": "select('*') + realtime channel filtered on user_id"
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 529,
+      "call": "from('notifications').update({ is_read: true }).eq('id', id).eq('user_id', actor.id)",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 534,
+      "call": "from('notifications').delete().eq('id', id).eq('user_id', actor.id)",
+      "classification": "CLIENT_UPDATE",
+      "operation": "DELETE"
+    },
+    {
+      "file": "src/services/systemNotificationsService.js",
+      "line": 253,
+      "call": "from('notifications').select('*').eq('user_id', userId)",
+      "classification": "CLIENT_READ",
+      "reads_fields": ["message", "is_read", "type", "notification_type", "resource_type", "resource_id"]
+    },
+    {
+      "file": "src/services/systemNotificationsService.js",
+      "line": 290,
+      "call": "subscribeToSystemNotifications",
+      "classification": "CLIENT_READ"
+    },
+    {
+      "file": "src/services/systemNotificationsService.js",
+      "lines": [402, 406],
+      "call": "markNotificationAsRead(notificationId) → update({ is_read: true }).eq('id', id).eq('user_id', authData.user.id)",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/services/systemNotificationsService.js",
+      "line": 429,
+      "call": "markAllNotificationsAsRead → update({ is_read: true }).eq('user_id', userId).eq('is_read', false)",
+      "classification": "CLIENT_UPDATE",
+      "writes_fields": ["is_read"]
+    },
+    {
+      "file": "src/services/systemNotificationsService.js",
+      "line": 468,
+      "call": "getUnreadNotificationsCount → count where user_id and is_read = false",
+      "classification": "CLIENT_READ"
+    },
+    {
+      "file": "src/services/systemNotificationsService.js",
+      "lines": [78, 135, 173, 200, 220],
+      "call": "createSystemNotification / createWelcomeNotification / createBroadcastNotification",
+      "classification": "CLIENT_CALLER",
+      "target": "missing RPCs create_system_notification and admin_broadcast_system_notification"
+    },
+    {
+      "file": "src/contexts/AuthContext.jsx",
+      "line": 924,
+      "call": "createWelcomeNotification(userCredential.user.uid, username)",
+      "classification": "CLIENT_CALLER",
+      "notes": "Firebase uid shape; under Supabase auth this path is not the live signup path (profile provisioning is the auth trigger)."
+    },
+    {
+      "file": "src/services/reportService.js",
+      "line": 43,
+      "call": "createSystemNotification(authData.user.id, …)",
+      "classification": "CLIENT_CALLER",
+      "notes": "Failure is caught and reduced to a warning; report creation still succeeds."
+    },
+    {
+      "file": "src/services/ticketService.js",
+      "line": 885,
+      "call": "createSystemNotification(userUid, { … icon, link, priority … })",
+      "classification": "CLIENT_CALLER",
+      "notes": "Sends fields the live table does not have (icon, link, priority, createdBy)."
+    },
+    {
+      "file": "src/components/admin/AdminChatWindow.jsx",
+      "line": 130,
+      "call": "createSystemNotification(targetUserId, …)",
+      "classification": "CLIENT_CALLER"
+    },
+    {
+      "file": "src/components/admin/ReportStatusDropdown.jsx",
+      "line": 59,
+      "call": "createSystemNotification(report.reporterId, …)",
+      "classification": "CLIENT_CALLER"
+    },
+    {
+      "file": "src/pages/AdminPage.jsx",
+      "line": 2597,
+      "call": "sendWelcomeToAllExistingUsers(user?.id || 'system')",
+      "classification": "CLIENT_CALLER",
+      "notes": "Iterates users and calls the missing RPC per user."
+    },
+    {
+      "file": "src/pages/AdminPage.jsx",
+      "line": 2861,
+      "call": "createBroadcastNotification(notificationForm, user.id)",
+      "classification": "CLIENT_CALLER",
+      "notes": "Missing RPC; admin broadcast surface is non-functional."
+    },
+    {
+      "file": "src/services/userNotificationDispatchService.js",
+      "lines": [3, 16],
+      "call": "returns { skipped: true, reason: 'supabase_notifications_are_server_side' }",
+      "classification": "DEAD_LEGACY",
+      "notes": "Explicitly disabled under Supabase; relies on server-side producers that are FK-blocked."
+    },
+    {
+      "file": "functions/index.js",
+      "call": "dispatchUserNotification → Firestore users/{uid}/notifications",
+      "classification": "DEAD_LEGACY",
+      "notes": "Firebase-only callable; zero Supabase references."
+    },
+    {
+      "file": "src/services/pushNotificationService.js",
+      "call": "getPushInterestPreferences / updatePushInterestPreferences via updateSupabasePreferences",
+      "classification": "DEAD_LEGACY",
+      "notes": "Supabase mode writes user_preferences.preferences, a column that does not exist live."
+    },
+    {
+      "file": "src/services/supabaseProfileService.js",
+      "lines": [243, 246, 257],
+      "call": "select/upsert user_preferences.preferences",
+      "classification": "DEAD_LEGACY",
+      "notes": "Column absent from live user_preferences; the preference path cannot round-trip."
+    },
+    {
+      "file": "supabase/migrations/202608270011_system_notifications.sql",
+      "call": "defines create_system_notification / admin_broadcast_system_notification / is_admin_user",
+      "classification": "DEAD_LEGACY",
+      "notes": "Never applied. Assumes content/icon/link/priority/created_by/expires_at and audit_events(event_type, entity_type) which do not exist live."
+    },
+    {
+      "file": "v2-integration/approved/src/contracts/ports.ts",
+      "lines": [62, 63, 64, 68, 69],
+      "call": "notifications.list / markRead / markAllRead / notificationPreferences.read / update",
+      "classification": "UNKNOWN",
+      "notes": "Contract + review fixtures only. No Supabase adapter in v2-integration/approved/src reads or writes notifications."
+    },
+    {
+      "file": "public.profile_private_settings",
+      "call": "none",
+      "classification": "DEAD_LEGACY",
+      "notes": "Table exists with email_notifications/push_notifications/location_enabled, but zero repository readers/writers. No notification preference is enforced."
+    }
+  ],
+
+  "summary": {
+    "client_read_callers": 6,
+    "client_update_callers": 9,
+    "client_insert_callers_via_missing_rpc": 9,
+    "server_producers_live": 3,
+    "server_producers_fk_blocked": 3,
+    "missing_rpcs_called": 2,
+    "dead_legacy_surfaces": 7,
+    "canonical_v2_adapters": 0,
+    "runtime_debts_preserved_not_fixed": [
+      "respond_private_request_42702_ambiguous_conversation_id",
+      "send_private_message_42702_ambiguous_client_id"
+    ]
+  },
+
+  "limitations": [
+    "Callers are classified from source at HEAD; bundle-level dead-code elimination and feature flags were not evaluated.",
+    "Admin surfaces may be behind role gates not exercised in this lane.",
+    "No caller was executed; the FK-block conclusion comes from the constraint plus function bodies.",
+    "Membership helpers and private-chat policies are excluded per collision rule and are not represented here."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "LOCAL_SAFE_READ_HARNESS_BLOCKED_BY_CALLER_MIGRATION",
+  "production_mutations": 0,
+  "isolated_environment": "THROWAWAY_POSTGRES_NOT_COMMITTED",
+  "safe_surfaces": "DESIGN_ONLY_NOT_EXECUTED",
+  "caller_adapters": "INVENTORIED_NOT_MODIFIED",
+  "results": {
+    "raw_presence_not_acceptable": "PASS structural",
+    "profile_allowlist": "DESIGN",
+    "mutual_block_filter": "DESIGN",
+    "historical_chat_preservation": "PENDING harness",
+    "R2_regression": "PRESERVED by production catalog"
+  },
+  "blocking_dependency": "Supported workspace callers still request raw profiles/room_presence payloads; no adapter migration was authorized for production and no complete local adapter harness exists",
+  "next": "Implement safe view/RPC and local adapter contract, then execute full isolated matrix"
+}

@@ -1,0 +1,1220 @@
+{
+  "artifact": "R2_5_STAGE_B_V2_RELEASE_BASELINE_MANIFEST",
+  "task": "R2_5_STAGE_B_CLEAN_RELEASE_BASELINE_PREPARATION",
+  "owner": "Daniel",
+  "mode": "LOCAL_RELEASE_BASELINE_PREPARATION_ONLY",
+  "generated_at": "2026-10-25T01:06:32.333Z",
+  "source_state": {
+    "branch": "integrar-cambios",
+    "head": "4634076a547962c3584cf1a09f1ac8c967cacffd",
+    "head_date": "2026-09-27T23:40:53-03:00",
+    "ahead_of_origin_main": 1,
+    "behind_origin_main": 0,
+    "origin_main": "c6cbad65",
+    "working_tree_delta_paths": 911
+  },
+  "verdict": "RELEASE_BASELINE_DEFINED_PENDING_OWNER_AUTHORIZATION",
+  "production_target": {
+    "platform": "Vercel",
+    "project": "pagina-gay.",
+    "project_id": "prj_oKQg9eRLMkkySlPU4HGLr0Gg23bk",
+    "team": "daniels-projects-29fb139e",
+    "domain": "chactivo.com",
+    "live_deployment_id": "dpl_Bco8wHbMJrLudAuQTf6UVUm8w95Z",
+    "live_deployment_created": "2026-08-27",
+    "live_content": "Firebase-only build, no Supabase client and no r25_safe_* call site",
+    "build_config": {
+      "framework": "vite",
+      "install_command": "npm install",
+      "build_command": "npm run build",
+      "output_directory": "dist",
+      "node_runtime": "22.x"
+    }
+  },
+  "production_gap": {
+    "architectural_change": "Firebase (Firestore + Firebase Auth) -> dual stack: Supabase Auth/PostgREST/Realtime for the migrated surfaces, Firebase kept for OPIN and for every un-migrated path.",
+    "selected_by": "VITE_AUTH_PROVIDER, read once in src/config/supabase.js",
+    "default_when_unset": "firebase",
+    "current_production_value": "unset (variable does not exist in the Vercel project)",
+    "consequence": "Deploying this tree does not switch identity: isSupabaseAuthEnabled() stays false, so the migrated callers keep their Firebase paths and the two new RPCs remain unused until the owner changes the variable.",
+    "must_ship_together": [
+      "the whole reachable module graph from src/main.jsx (273 modules)",
+      "src/config/supabase.js + src/config/authProvider.js (the switch itself)",
+      "src/services/r25SafeReadService.js (the only permitted cross-user read path)",
+      "the Supabase Edge Function ai-moderate (called at /functions/v1/ai-moderate)",
+      "public/ assets referenced by index.html and manifest.json"
+    ],
+    "stage_b_files_standalone": false,
+    "stage_b_standalone_reason": "A 25-file overlay cannot run on the legacy build: the legacy bundle has no Supabase client, no room_presence access and no r25_safe_* call site. The callers also import config, contexts and UI modules that only exist in this tree.",
+    "firebase_still_required": [
+      "isSupabaseOpinEnabled() is hard-coded to false: OPIN stays on Firestore on purpose",
+      "VITE_AUTH_PROVIDER defaults to firebase for every un-migrated surface",
+      "public/firebase-messaging-sw.js is still the push service worker",
+      "firebase-vendor remains a 691 kB chunk of the build"
+    ],
+    "environment_required": {
+      "present_in_vercel_production": [
+        "VITE_ENABLE_SUPABASE",
+        "VITE_SUPABASE_URL",
+        "VITE_SUPABASE_ANON_KEY",
+        "VITE_FIREBASE_API_KEY",
+        "VITE_FIREBASE_AUTH_DOMAIN",
+        "VITE_FIREBASE_PROJECT_ID",
+        "VITE_FIREBASE_STORAGE_BUCKET",
+        "VITE_FIREBASE_MESSAGING_SENDER_ID",
+        "VITE_FIREBASE_APP_ID",
+        "VITE_FIREBASE_MEASUREMENT_ID"
+      ],
+      "required_but_absent": [
+        {
+          "name": "VITE_AUTH_PROVIDER",
+          "effect": "identity selector; absent means firebase",
+          "needed_for_release": false,
+          "needed_for_supabase_cutover": true
+        },
+        {
+          "name": "VITE_FIREBASE_VAPID_KEY",
+          "effect": "push notifications (firebase-messaging-sw.js)",
+          "needed_for_release": false,
+          "note": "optional; absence degrades push only"
+        },
+        {
+          "name": "VITE_FIRESTORE_FORCE_LONG_POLLING",
+          "effect": "Firestore transport tuning",
+          "needed_for_release": false,
+          "note": "optional"
+        }
+      ],
+      "optional": [
+        "VITE_USE_FIREBASE_EMULATOR"
+      ],
+      "values_not_read_by_agent": true
+    }
+  },
+  "release_set": {
+    "definition": "Every path a clean commit must contain for the Vite build to produce the deployable application and for the release gates to run.",
+    "delta_count": 180,
+    "delta_aggregate_sha256": "ff15f1577813ef79b3b9414803507120518e5148e3e912c2caa64a2e666257f4",
+    "delta_method": "sha256 over \"path\\0sha256\\n\" records sorted bytewise by path",
+    "delta_new_files": 48,
+    "delta_modified_files": 132,
+    "tree_count": 430,
+    "tree_aggregate_sha256": "fada105ee0fb68b9fb595d7cebf37cd9a50f2c731ea097e01d4f9a8c80a7c831",
+    "tree_scope": "src/** + public/** (minus public/nul) + plugins/** + index.html + package.json + package-lock.json + vite.config.js + vite-plugin-generate-version.js + tailwind.config.js + postcss.config.js + jsconfig.json + vercel.json",
+    "tree_top_level_counts": {
+      "src": 368,
+      "public": 48,
+      "plugins": 5,
+      "root": 9
+    },
+    "built_output": {
+      "files": 133,
+      "bytes": 14185054,
+      "aggregate_sha256": "88bcb2fccb82a6c386039f705738394eb6d47f0f568e062f3a233f0ce47ab0d5",
+      "entry_assets": [
+        "dist/assets/index-279462d6.js"
+      ]
+    },
+    "build_command": "npm run build",
+    "build_chain": [
+      "node scripts/verify-no-secrets.mjs",
+      "vite build",
+      "postbuild: node scripts/generate-static-seo-pages.mjs && node scripts/verify-no-secrets.mjs"
+    ],
+    "expected_output": "dist/ with 12 statically generated SEO routes, one entry chunk graph and vendor chunks (react, firebase, ui, animation, utils)",
+    "files": [
+      {
+        "path": ".env.example",
+        "sha256": "c85da468bfe92369dfa5eddc642dd3bba1c32b5c4767c10af28c9d0f08396aef",
+        "state": "modified"
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "f7b218a2e302310e69f3138c161f7396efaa0bda10452790afd901dca01c27b9",
+        "state": "modified"
+      },
+      {
+        "path": "index.html",
+        "sha256": "32707a9afc249efaf133c927048114f8746f11ae687cbe2cd8db0d45fefb106e",
+        "state": "modified"
+      },
+      {
+        "path": "package.json",
+        "sha256": "035af078c9e0fb5a5f5f65d65e32ef78dc24f3e66540b4df6b3cc21ac3c55f2d",
+        "state": "modified"
+      },
+      {
+        "path": "public/apple-touch-icon.png",
+        "sha256": "999d6ccb18111dc9b539043d53ef4fb6180d71be7203f7689642f641ad034670",
+        "state": "new_file"
+      },
+      {
+        "path": "public/avatar-anonymous.svg",
+        "sha256": "a9bc531f2b487ce6fe5f67732f2576b03673ec8e4fa8350c1cd0997c20766b77",
+        "state": "new_file"
+      },
+      {
+        "path": "public/avatar-default.svg",
+        "sha256": "8c14c089673ddaa27f1147607d7c381b630814dd58838dceb9fed9afbc6f65e0",
+        "state": "new_file"
+      },
+      {
+        "path": "public/avatar-deleted.svg",
+        "sha256": "ce2e6b2462203d281eb0d1aab9d2bdd27f3e62530d4cc312c2c58669b5193ffe",
+        "state": "new_file"
+      },
+      {
+        "path": "public/avatar-system.svg",
+        "sha256": "7658be00dde1152d344f74567ae93bfd10a8083a86d39c9b673fc3475445335e",
+        "state": "new_file"
+      },
+      {
+        "path": "public/chactivo-logo-inverse.svg",
+        "sha256": "b3d787d27a86255a254010b18ebdac5a98b41db0036fda7f161f3dd4c39094f7",
+        "state": "new_file"
+      },
+      {
+        "path": "public/chactivo-logo-primary.svg",
+        "sha256": "d847a4be35fc7b9aa1b4ce1c0af822a749614fb2f7bed4b895bc244acbc281db",
+        "state": "new_file"
+      },
+      {
+        "path": "public/favicon_chativo.svg",
+        "sha256": "d69a1342f49f234b5f0c74a585cb23e896ca15b76ab76b941c9f6065a86f148e",
+        "state": "modified"
+      },
+      {
+        "path": "public/favicon-16x16.png",
+        "sha256": "9bbd3b453bf7c820cf0edbf708bd2123522497bc75422e8c10cc2b649319ffde",
+        "state": "modified"
+      },
+      {
+        "path": "public/favicon-32x32.png",
+        "sha256": "cd2f282724603a5dae479ff770b949df3dbc0f2ac4071418a43a49ecb9c30244",
+        "state": "modified"
+      },
+      {
+        "path": "public/favicon-chactivo.svg",
+        "sha256": "d69a1342f49f234b5f0c74a585cb23e896ca15b76ab76b941c9f6065a86f148e",
+        "state": "new_file"
+      },
+      {
+        "path": "public/icon-144.png",
+        "sha256": "fddfb9539a5d2b47727615c5b79e8a6c21e2a0b79c332a5b6fa64ffddf088637",
+        "state": "modified"
+      },
+      {
+        "path": "public/icon-192.png",
+        "sha256": "33b543b4eca86b9d92a8bf66a5594d869ce9c3c078b855426d1e6ea41045abce",
+        "state": "modified"
+      },
+      {
+        "path": "public/icon-384.png",
+        "sha256": "5d69f7c248d48bb75a87df34c39cdcc0c7f93575088d8116050ecf2adf9d98e7",
+        "state": "modified"
+      },
+      {
+        "path": "public/icon-48.png",
+        "sha256": "afe91a23fa8ae9bdf0cb2730962290ea3fb7aedf547ebb96893e70cec6363a64",
+        "state": "modified"
+      },
+      {
+        "path": "public/icon-512.png",
+        "sha256": "fd2a4ecb6758a5beb5669a6162f4f8ec10864643fe46a67e288fd17dc214b791",
+        "state": "modified"
+      },
+      {
+        "path": "public/icon-72.png",
+        "sha256": "123ef662da89279b262214898cdc72b9fe283bf4592f30521e7b53dafc5b3d48",
+        "state": "modified"
+      },
+      {
+        "path": "public/icon-96.png",
+        "sha256": "508cc1f9e6f536c934a19ec27e0d62fce98765c718a277925f362fa249609eed",
+        "state": "modified"
+      },
+      {
+        "path": "public/manifest.json",
+        "sha256": "40792ba38ceddabc05b085b0ebf9818173eeb2591fab4d5beb6804f3d60ba622",
+        "state": "modified"
+      },
+      {
+        "path": "public/pwa-maskable-192.png",
+        "sha256": "3b9132cb9322caf62cfb027901185f255bee5f146aec131a2def73d7b7a09e4c",
+        "state": "new_file"
+      },
+      {
+        "path": "public/pwa-maskable-512.png",
+        "sha256": "016f245a853f9ea77a7c678221837d3251edb23b0adb2edef0dfb4c530e69103",
+        "state": "new_file"
+      },
+      {
+        "path": "scripts/verify-no-secrets.mjs",
+        "sha256": "93ef12969e518a9c2c4a05277cf3ba366af7ce76b8354130bd22d02498a5eebb",
+        "state": "new_file"
+      },
+      {
+        "path": "src/App.jsx",
+        "sha256": "4e03c7ad2462d216bd09abaf6cfa7ea8e0cac32e7d6bfeaec0dcb08ed12af0ac",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/ActiveUsersCounter.jsx",
+        "sha256": "4a3a627518dd9fef3028547d1bd1fc9afc85a1034318a826d45936a4bda61974",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/AdminEventosPanel.jsx",
+        "sha256": "30a45dfef058466a79fd428d70c42c4e9a991b2b5864df8675ec10161dd3e3bc",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/AdminOpinRepliesPanel.jsx",
+        "sha256": "cba2bb9579a3f8d4f0fc8ddf7afcdad0ff227f66c4be2e21cd0063b04338182b",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/AdminTopParticipantsPanel.jsx",
+        "sha256": "51a242dd323e80378da32310a1e4c3b0b7e0e6cee5fad87caa5152805d9cadab",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/ConversionFunnelPanel.jsx",
+        "sha256": "0350fbfd655e9c14ed8f50f8556752b67666603169c13167be45e81986280b49",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/ModerationAlerts.jsx",
+        "sha256": "970cb5a8bc37a58d6929c26669fb96e5f5fdb6d29e942733c34a5dd94d265b68",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/admin/RestoreIdentityButton.jsx",
+        "sha256": "e3db15da762638a3ebfabe1d1b4632bded236a962544f39f4c158a832e8e2b66",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/auth/AuthModal.jsx",
+        "sha256": "109dfa05ae4f54260d73a089b68083121c8c5e0fb2a5170a20c86910da9a3789",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/auth/GuestUsernameModal.jsx",
+        "sha256": "268753b65122cd5d2b11e85578625dad996d7beab226e2d24dd45fdfc96dc37b",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/auth/QuickSignupModal.jsx",
+        "sha256": "77d64cfb2c32d2555edaec202b56a8e4c964e04b250e4c327444ead30acc752a",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/auth/RegistrationRequiredModal.jsx",
+        "sha256": "9b78e82eb435469efa737deda7d658ffeb3e1c23db1826c4c25280448009bce4",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/ActividadFeed.jsx",
+        "sha256": "cf7cf1eada56ff1963b14c9b573b64139eb3cdb3b849bb19f71d14aaabd3c193",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/BaulSection.jsx",
+        "sha256": "1237bc0e73391585ea5a5638a6b4bddf119d0e5c3501a07f48e6a596bc05283e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/MatchesList.jsx",
+        "sha256": "7eb81fb63b87a8dd8b3986d0f86953ffc46a2e42815ca5f4a6c307c7decf9830",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/MatchModal.jsx",
+        "sha256": "c37fb4f53b6fbe6df481f6559692e87881f27ec2be8791edab56c543bb65a563",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/MensajeTarjetaModal.jsx",
+        "sha256": "3880463ac3a30bb5fba7e858c22bf339f8c51ba75c1dfb92e3261577ea5c0308",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/MetricasTarjetaPanel.jsx",
+        "sha256": "95fe984f9f66fa46992ee59eb48cc728047c7bac6950c55a6a07ab358735426a",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/baul/TarjetaEditor.jsx",
+        "sha256": "784e73a0a803a6c65961644294982dd86377ad6ff7feb4b4b8e83ce57c26afa3",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/brand/BrandLoader.jsx",
+        "sha256": "a4ab18bba8f78d89253df499a0b7e1dfcb74709084f2fc65e595b7658dcc3833",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/BubbleMark.jsx",
+        "sha256": "a9ac946d8731acab183a24bb1a90af43190d8403b8e66de40a62a76c7d6359a4",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/ChactivoLogo.jsx",
+        "sha256": "d82025d7e29b50310d29c045ff028e62784433a6a5b8377274de8129a19d0c9e",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/ChactivoSymbol.jsx",
+        "sha256": "64118b5188d29e19d8d2b8ae4338f5917eaa0bbf0f7e5905c60339a113dcfba4",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/ConnectionState.jsx",
+        "sha256": "0847f41f5032a772d171c79d53568cedf60a2eddea6bfe9015aa70d89a5b7dda",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/DotsLoader.jsx",
+        "sha256": "2bec307a5eb0c3a9c18409a96971b9ae9834fed379572927975473e148673fc7",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/SuccessMark.jsx",
+        "sha256": "e27daff546ba9e69ac16a9a7d67333fa0d6d821d1070dbd3ed2e12e40e551300",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/brand/WaitingReply.jsx",
+        "sha256": "9e1db40d24d221588af7c91fae71acbe5b16d63a45dba44f01fed56eaad18261",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/chat/AgeVerificationModal.jsx",
+        "sha256": "4e0dc0c4c1fff554a5263dd063b143ec9024c04bbbac7639c67308bee5ff7197",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatBottomNav.jsx",
+        "sha256": "c194344149219b9f9d05d87803a34d9c3c3a9d99081668b9cc668c6440848259",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatHeader.jsx",
+        "sha256": "b5f751b8967aaedd2582e6c70e64b440c42c9913b9a7793271b6bf2fed34aaed",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatInput.jsx",
+        "sha256": "0371fbefd737d22462f0ad80b2041f81723e990383a64a5c4af0edd37e08e46e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatLandingPage.jsx",
+        "sha256": "c4faa731ad521a463f85f04dc7551c5c333e9438c3cbae70c6387f499d610eb0",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatMessages.css",
+        "sha256": "7840286e441d7b9ce48977de513d6ade39d96ae59ba47dff5b26c5bb2be439fa",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatMessages.jsx",
+        "sha256": "21d00cc2861afe7f49700d23ee1194a4edd60c1847f2d96ea9df78a50eb8cace",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatRulesModal.jsx",
+        "sha256": "8e248912479ff609e381abd27ba9b85739e57f6295e814a5057f2d1d8fa0c465",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ChatSidebar.jsx",
+        "sha256": "5bfce71d32a99581650b1e32d3136155ca44342a91e3fbd25a40940be5b09efa",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/LoadingMessagesPrompt.jsx",
+        "sha256": "46bcd1ce50cab06a33ab456739b9614d0de31a3de60a110ef081ee01b83cc520",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/NewMessagesDivider.jsx",
+        "sha256": "c6e8bc223963c62d98c6196a88e527a388b6d726d91b010be1a538ab5c32aaf7",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/PremiumWelcomeModal.jsx",
+        "sha256": "05a80b46bf1337266e3b82cdb712e0c0eb208da0746353cbf958c80cfeb96e1e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/PrivateChatDirectMessageToast.jsx",
+        "sha256": "861addbc33cba9bba82671535af0d0b106419635753fadb54e638fef8ab872d5",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/PrivateChatInviteToast.jsx",
+        "sha256": "2175d1b6f16049a40a6af839fababa64efee6f19f8a155a08933c8f33d36f7cc",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/PrivateChatRequestModal.jsx",
+        "sha256": "8d07a69c029c1bacea8c524d0299cd23285cb208e89ef0f87fded5ae2de8f7f2",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/PrivateChatWindowV2.jsx",
+        "sha256": "4afa9d6cb2c8a397c57886d19838a2c017491c505b09e1f8483d18a6bb520dca",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ReportModal.jsx",
+        "sha256": "e6692cd5e71a4eb9ba26294ad862eec0a65ce5c5bcbc27581dda66f87563be35",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/RulesBanner.jsx",
+        "sha256": "da40b00d3e198300e6de9e2d79ea5063eba6553a7e1a5fcbe15c49193401d90d",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/ScreenSaver.jsx",
+        "sha256": "ed59986a2535c9d574fa3c64d9f03e997e522c6777f6a38d926573255469efdf",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/TypingIndicator.jsx",
+        "sha256": "bb8a70c1571b9bf4d8c0d28c568a31debd4046e6337ec6d67ba48607e3630d0c",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/UserActionsModal.jsx",
+        "sha256": "37ef52d626c8671cb20fd81337b809cc37e3f8479ad4f8cf5c1a3ee47b4e1558",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/UserProfileModal.jsx",
+        "sha256": "c57e73c8fa25900cf2b8ef08b8ec2cb506797ad22ee43ea75fd2150d00500596",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/chat/VerificationModal.jsx",
+        "sha256": "bb84343dab533d4a2c801b27de7eb7797bba23b32b468550ca203c34471a5360",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/dashboard/ActivityDashboardModal.jsx",
+        "sha256": "e4f03458e1d16b9d88fda5b3c645db6f9436b2e3b31e668e996dc0a88b311db5",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/events/EventsCalendar.jsx",
+        "sha256": "cfb13648f42d20f2d8215b1ea67c1f009f2aacde7876004f623c8f3b5c3a0c27",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/featured/FeaturedChannelCard.jsx",
+        "sha256": "3e174fa5c26fdf28003d5715eb1bd2e531fb335c73c29b33617f45383f90f3af",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/landing/ChatDemo.jsx",
+        "sha256": "bb96a452a7b1db0017f8e683cca996679145b1e8fa35a3a165927c32fea64d6c",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/layout/Header.jsx",
+        "sha256": "6423db993a345f77e22dbe2f2ae47f3bd7cbe7c03cd925dc87f136811314deac",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/lobby/AdCarousel.jsx",
+        "sha256": "51167883e54b611b7941e3857b77f82b21f07e597afe804b8091490432cb0e0e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/lobby/AjustesModal.jsx",
+        "sha256": "def1fee18bd387102a2ddac57b1ee992f9c5466f0e7ddcee2740acb4e5f48065",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/lobby/DenunciaModal.jsx",
+        "sha256": "5dac43d94e1c7aaec828af592006dd2a7686d7d12b8ba39f89bc91e9244f69d6",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/lobby/SaludMentalModal.jsx",
+        "sha256": "93843db10de4d38a7d26c629de9049bfc9a243ff9d642b3e3fe3145208a4d55e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/notifications/NotificationBell.jsx",
+        "sha256": "6160f02df3fb5f1ea71c39e21a0236e852157d84b827cc904d45775b22b7a994",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/notifications/NotificationsPanel.jsx",
+        "sha256": "e29fb3fde06d074cb384ff5b808f82f099c055238db58271c32aab83c2be74dd",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/notifications/SystemNotificationsPanel.jsx",
+        "sha256": "38fd20ba81e19b4168a7c309bd83459e84f542382feda088b2ed95ece514c65c",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/opin/OpinCard.jsx",
+        "sha256": "f9fd6a9e69f22caa3bd8134e4521363d483b52cedee5f9fa733ca4e40d353ced",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/opin/OpinCardSkeleton.jsx",
+        "sha256": "5e08e98512820cf7a4c21cca21ee55ce2150230fcb3eaab3e770d482f5d26391",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/opin/OpinCommentsModal.jsx",
+        "sha256": "2406ec1b7fa6e7e9b90c5891a12049996ce5a289f27008ed7f2fee90dd2bbc31",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/opin/OpinNavbarControls.jsx",
+        "sha256": "6aa06a267ce5b0b3502077ea559b0bb0c424fd5122f44c87c58b19030993b6d1",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/PerformanceSummaryButton.jsx",
+        "sha256": "ab0c9b9bad63821a8c63486fbcbc28c51848ab78bc34a60a03b4993c93a01e21",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/policy/CommunityPolicyCompactNotice.jsx",
+        "sha256": "38336db74903e69103fe5d73ef114a6bc1715da20d75412fa24a05c74d0fb4a8",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/profile/AvatarSelector.jsx",
+        "sha256": "3e22f06af3946be430c8325c836ff440b244c3bfa3110e4aa88a4fab6997fa05",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/profile/PhotoUploadModal.jsx",
+        "sha256": "5270b41e74d04ba3e5c8c4b271aaf092acad16a548ca7660f6c7cb9db4cd6439",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/profile/ProfileComments.jsx",
+        "sha256": "1ca38e82532d9439893c3f71143080b8a83cd1b4d9094fc3fb46c40f926b55aa",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/profile/PublicProfileView.jsx",
+        "sha256": "bbf541db56449eb1d040a3fd64e4a3018a40c72ef32ed20af8eaa21bef36cce7",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/pwa/PWASplashScreen.jsx",
+        "sha256": "13fd88152c45d3d38145604f686fb7bcec6adf90136e73ef18c185da7fedd331",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/rewards/ProCongratsModal.jsx",
+        "sha256": "4589b2f7ac3a2bd7a3484801c26fe2581d71928ae99871e500f9ad100d8b613e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/rewards/RewardReceivedModal.jsx",
+        "sha256": "8bc59d3874d2411ac666d6bc9b2c8969a79891734c02c44354e0bfb4b327c76e",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/ComingSoonModal.jsx",
+        "sha256": "797c53ab2ef9f3830c28818cbc3e3b81942402a4e8c38ef860d80ce7e50de35f",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/dialog.jsx",
+        "sha256": "ff8938309fc0227c8b22f2f95d1c72c6a5c1c884b01f6ef86e2ca450fc0d0f87",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/LoadingOverlay.jsx",
+        "sha256": "8240a921466840dcfeefa6f7ebb23b85d8f925dd3017125e2403dcc0b04cd3fd",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/OfflineNotice.jsx",
+        "sha256": "8ca93ec96be8eb787dc280ece9e676bea55292d2ecb35c5ac0d2a772d90304d0",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/ui/PageLoader.jsx",
+        "sha256": "a37c6d00d4408257e2fba051500cb16563af665c495d2a74fcd4bdbdf650c4c3",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/PWAInstallBanner.jsx",
+        "sha256": "b87577927dedb4f0249d55bc94f2fe3914ea3f63abb52ef763d3f3767dae6397",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/Skeleton.jsx",
+        "sha256": "5ed51e1e96e27495efab6bd4fb195bcfc4a7216bce1a506ecb3512e9b69766c9",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/ui/TelegramBanner.jsx",
+        "sha256": "e4ec10ad98e4faafb32efe2ab55892a17afe2d6e502b5944500fd789e6adacd4",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/toast.jsx",
+        "sha256": "b362529d936ce4d0b572d7b67d63fc574d1da4e32482b9ea5ed6072d7665d88f",
+        "state": "modified"
+      },
+      {
+        "path": "src/components/ui/toaster.jsx",
+        "sha256": "e96f2e2c4560bb05a73859355f634e16a49e2eaf4b64cbd05089f251d57089cf",
+        "state": "modified"
+      },
+      {
+        "path": "src/config/authProvider.js",
+        "sha256": "d67b91a74927b4dae9b4c7beee01da1dfe41db14fc61aac9188d97b9e55ab2a0",
+        "state": "new_file"
+      },
+      {
+        "path": "src/config/supabase.js",
+        "sha256": "103508f3c1cbb2a35166762fcb7b2629a108ca09a5889f5743ac5e9cb7a61cdd",
+        "state": "modified"
+      },
+      {
+        "path": "src/contexts/OpinFiltersContext.jsx",
+        "sha256": "4739e1172cdaf7c53c6e16e99c975d45f7a0b89582db35995e3becc28fe1e652",
+        "state": "new_file"
+      },
+      {
+        "path": "src/contexts/ThemeContext.jsx",
+        "sha256": "e2c75050dcc2878dffb8b50469e67c3633b3518f4ea2d803fed3f16be29d4e7e",
+        "state": "modified"
+      },
+      {
+        "path": "src/index.css",
+        "sha256": "ea2e9b5b437a499a53d8a6924421f64dd584a0f20b2db56fb4ca035f8fc76e1d",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/AdminPage.jsx",
+        "sha256": "2ff837828017707a9d10298eed24012d60b6913ffeaedd825f49f73c0a7219a2",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/AdminTicketsPage.jsx",
+        "sha256": "58a7c72761e0f93a068322f67097924c19eb4402ff9501355a7ef923683d6041",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/AnonymousChatPage.jsx",
+        "sha256": "fb3ffc172ee3b03b6ab72ce5e5579d47840e6425155ea588f2632b7278808a43",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/AuthPage.jsx",
+        "sha256": "a073731b4650c0c90105b72c47b77c84017d7342621c05ecf10b5284bef0e56c",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/ChatPage.jsx",
+        "sha256": "d1fcca46382f036658da2e738e893693e5ac88244d70732e21dcacdc0cc5cd45",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/FAQPage.jsx",
+        "sha256": "add1dec89de47a8782ae0e9a6ab8e72649047fa05bcdbe820960501cf836e5ed",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/HeteroLandingPage.jsx",
+        "sha256": "33165dc60479cecdb0cf86911ec3bf0d25342f63c34a3d85026749172c0f83e1",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/LobbyPage.jsx",
+        "sha256": "4f9f25c3c0f8a0ed379298700ca52e9b4b0b2bf1728958fa214d2a8872bf3245",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/Mas30LandingPage.jsx",
+        "sha256": "ca565107780f99db67412b177a650b30bf243d1c1a94f32f1c35f2f0a3dcba28",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/OpinComposerPage.jsx",
+        "sha256": "866e47fbbc7e0ab7a51b2be90f9f91f4a49940f1aa2930fe8fee4f65da8199ea",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/OpinFeedPage.jsx",
+        "sha256": "0f2a9c4b953011369ee50a44f662b4d34511366949a8590292937e7b339ee271",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/PremiumPage.jsx",
+        "sha256": "2b97dde2f3d7a60d3173e557707a7cac28121538e3595c929c0eff319824ae07",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/ProfilePage.jsx",
+        "sha256": "da86c44e2586179482d044ee009f81f4c6aacef88dd30517b45c351188e18dec",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/SantiagoLandingPage.jsx",
+        "sha256": "178cb4001508eabea4a17b254288e63f5fc5bb7c3d4df71aa706b59a7123b514",
+        "state": "modified"
+      },
+      {
+        "path": "src/pages/TestModalPage.jsx",
+        "sha256": "de999e330737ac36b11df0a104d3e0cd9eb41aa2a25ccdb3c5f5f1fe944ade29",
+        "state": "modified"
+      },
+      {
+        "path": "src/routing/authGuard.js",
+        "sha256": "f2f530ea6ae82a3edf119dddccd1f4e48143550c67e452cf428eb5a31460b7a1",
+        "state": "new_file"
+      },
+      {
+        "path": "src/services/analyticsService.js",
+        "sha256": "8e2f1e979d79284fadda4bf9f1211c8cb3d2fd4f7ca6f2fe084aff50f441da2a",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/badgeService.js",
+        "sha256": "5883e0d48b2afa1721c23d95112e572f333a090772a3ea7ae064bd271aa0f3ff",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/eventosService.js",
+        "sha256": "0e810d3502a8c1c1772ed84de9e8813e18144bc5af300a56b570aacc505a474e",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/moderationAIService.js",
+        "sha256": "d4459397d816e12b5d35fa01b0d9d0afc1cc1b06d14c980de3863df2467fd5b2",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/opinService.js",
+        "sha256": "aa8bdf362cd472e2332ab513ccaa051992b2274689351c53f59ff6eb38dbee9f",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/r25SafeReadService.js",
+        "sha256": "83e91a4472b7756644e6de3a7b4c6a8149939dc115833abae345f10f89a2cf58",
+        "state": "new_file"
+      },
+      {
+        "path": "src/services/reportService.js",
+        "sha256": "6f601958d9b29d7d073afeb13f8d4aa4ecd37fab85ebde3b794f71dd643dd452",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/socialService.js",
+        "sha256": "46d8b259dad28d11b6270a0099e76da093fe486627f1df6af130140cf9f00491",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabaseBaulService.js",
+        "sha256": "4284dee6636a3eeb6bdfcb1d8c7bc973376125a973c249b62b6c3fdf103eccb1",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabaseChatService.js",
+        "sha256": "aba0935e1471731364df90ed077b0cf99a6a68cb4e2e986ca9cf56df33f592e0",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabaseMediaService.js",
+        "sha256": "d6a1939b10e9a09423eb3cf7e7842971e219a1aea09e5df47992638aa6c57ffa",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabaseOpinService.js",
+        "sha256": "59af77f925bb1d2147170868fc40762bea4756812eb25b30c7f1070a3f406704",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabasePresenceService.js",
+        "sha256": "fc64b1522ea8953bcc51d696c928d06ac3c09a38329dca569e16abb01a9ea286",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabasePrivateChatService.js",
+        "sha256": "33ba3e354085d9854ee3417bbfa45ec40273e8ad6570f19ea97a59a992589060",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/supabaseProfileService.js",
+        "sha256": "850b967175cf58497cf7ce5d5a55dc3cd6361637291d9a1945f24cb8602f0eff",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/systemNotificationsService.js",
+        "sha256": "6855b6a9fcf9feecf3f98ec453315eab3277a214040aebf6da074e63902edb64",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/topParticipantsService.js",
+        "sha256": "16e0334037352a909cf0b3521ddae565b2f6d7788a0e50ca390b5b6d35fff181",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/userNotificationDispatchService.js",
+        "sha256": "a0f7a2d46f2ec7fe76698410fae6f4deb3cd9f5098a44189aa9e785f8147deb1",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/userService.js",
+        "sha256": "e5e5e7a929fb71bb4e48c8f6bcb5df2c00b7b514005889de5519c39f96fcd2f8",
+        "state": "modified"
+      },
+      {
+        "path": "src/utils/brandSvg.js",
+        "sha256": "376993263c7ad5446d3951bd078c861744a907a74d41a45596218963928dcb33",
+        "state": "new_file"
+      },
+      {
+        "path": "src/utils/performanceMonitor.js",
+        "sha256": "a7335b7c0ac9daddec5004ba91493afebd5984f0d36117b809a01e6dd1d8752e",
+        "state": "modified"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/core.ts",
+        "sha256": "9ecce9b717b4f6eeec4e919e79506dc24791e6bcd7ac667160a3921c6b4f8775",
+        "state": "new_file"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/index.ts",
+        "sha256": "e4d41c86f5d0de18e49bbf7e09c362afb4ab8ffd018669bf2f934828d9fdffc7",
+        "state": "new_file"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/rate_limit.sql",
+        "sha256": "7965d9cf223bdeadb6c235db6c05dfb3be5cc9ae3f99ac96de4194582265fdc0",
+        "state": "new_file"
+      },
+      {
+        "path": "supabase/functions/ai-moderate/README.md",
+        "sha256": "5db6b43b00e81a8d7b25e35ec48ca4e86f8e5b9ec0b52f3ccf3b4b8b043f9da1",
+        "state": "new_file"
+      },
+      {
+        "path": "tailwind.config.js",
+        "sha256": "9f12b9183ba9397985869076b33c785df4482cd5e0c50d9f31d937c40e63c6c7",
+        "state": "modified"
+      },
+      {
+        "path": "tests/ai-server-adapter.local.test.js",
+        "sha256": "ef5ad3a236912c68338e30c873e3867b6d62e014b4624b80dbb2e16fec7ab0a7",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/avatar-and-media-contract.test.js",
+        "sha256": "d01e282d5d6abcd3c666cb9f454a7460a40a1433e9b0005373167036cfbb38cb",
+        "state": "modified"
+      },
+      {
+        "path": "tests/backend-configuration-contract.test.js",
+        "sha256": "2d66342a821d1c79a746bdf330bba2312ce694e386e4e94c5d7ac9916e8cb71c",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/private-chat-supabase-contract.test.js",
+        "sha256": "18f7dafbb7cd1e64bf996b397eb2bef3440ab06b03e208a89d5344c0397002db",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/protected-route-contract.test.js",
+        "sha256": "b2de4c578bb81b7b246d68a2daaeeb127abb16288468cb02ab97d5501b0541a9",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/public-chat-realtime-receive-contract.test.js",
+        "sha256": "2ef85a09682f988f36c47163f98a2a1e17f3194774f51d2704d1f37d8e1020bc",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/public-chat-send-contract.test.js",
+        "sha256": "8d09548aacbe348310ba6d8328bf9d40536edbf58205d154974db4ba3f69dfea",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/public-surface-contract.test.js",
+        "sha256": "280417f5237af5d1a8db91027343d2be58473983b0af6c47ccfa1fdda43366a9",
+        "state": "modified"
+      },
+      {
+        "path": "R2_5_STAGE_B4_SAFE_TOP_PARTICIPANTS_LOCAL.sql",
+        "sha256": "d44ad275be8beffdbe5b18af0987f8ad9c681c154fe1efb8407136517f563a1a",
+        "state": "new_file"
+      },
+      {
+        "path": "scripts/r25-b4-negative-controls.mjs",
+        "sha256": "ece06340d2738964edf6ba55e7c4d5dce94afb243015cec3aa3d760bcb5ee019",
+        "state": "new_file"
+      },
+      {
+        "path": "scripts/r25-b4-parity-harness.mjs",
+        "sha256": "6f7665a7e204081877047c943b24c8b1c3333e3787624a3041415197fe2c80f5",
+        "state": "new_file"
+      },
+      {
+        "path": "scripts/r25-b4-raw-dependency-scan.mjs",
+        "sha256": "7260ce7d965876ce684ba27a1fa4118a4767878b7eb71058b8c3d8b5cbcc275a",
+        "state": "new_file"
+      },
+      {
+        "path": "src/components/baul/BaulPromoCard.jsx",
+        "sha256": "6e2ddfaa0cadac8ba1ddd4731722ad65501ad1c255c8db34bcde8c18d45485c3",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/chatStatesService.js",
+        "sha256": "c4e8ab7aace728ed0f63ad06b6ee2f128ee22261d99a893fe6586ef17ffd6b11",
+        "state": "modified"
+      },
+      {
+        "path": "src/services/esenciasService.js",
+        "sha256": "095c3686ef9d0967ea07d39268dddf7f018b9823ed45c67bf35358ada6ca102e",
+        "state": "modified"
+      },
+      {
+        "path": "tests/r25-safe-list-adapter.test.js",
+        "sha256": "6fec55e595f4deb33a65e7e8a36671d8e5f4feef7d61145c86676653fc939759",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/r25-safe-polling-registry.test.js",
+        "sha256": "0f60186958935ceae2bd56f1700dbf9c4f018b72186673aa5e905432e86e57ba",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/r25-safe-read-adapter.test.js",
+        "sha256": "899bd86f0d9c15e63ff9c264df4ac36f3463b5c64060929e228d9b88ec172e91",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/r25-stage-b4-caller-migration-contract.test.js",
+        "sha256": "fb34960db8d5998e52f942788c8e8eadb306ccdcb3e5d602c2b82b4c2bab09d2",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/r25-stage-b4-contract.test.js",
+        "sha256": "eb0f180acd69867617484575cc5d9e1b4445ac628d524ad21a86721997b0cb85",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/r25-stage-b4-local-e2e.test.js",
+        "sha256": "c7c670e6b5ca7803084ec782a2a33f2ad9c2f9bf041dd807c6b3d842bcaab777",
+        "state": "new_file"
+      },
+      {
+        "path": "tests/supabase-migration-contract.test.js",
+        "sha256": "63a1f69a778b8053179d5c244054a212827f2ae84ffec093c4ff729a98f357b6",
+        "state": "modified"
+      }
+    ]
+  },
+  "classification": {
+    "artifact": "R2_5_STAGE_B_V2_RELEASE_DELTA_CLASSIFICATION.json",
+    "counts": {
+      "REQUIRED_FOR_V2_RELEASE": 166,
+      "GENERATED_OR_LOCAL_ONLY": 168,
+      "LEGACY_FIREBASE_ONLY": 22,
+      "REQUIRED_DEPENDENCY_OF_STAGE_B": 14,
+      "UNFINISHED_OR_UNCERTIFIED": 45,
+      "SAFE_TO_EXCLUDE_FROM_RELEASE": 469,
+      "UNRELATED_WORK": 27
+    },
+    "committed_release_paths": 180
+  },
+  "module_graph": {
+    "entry": "src/main.jsx",
+    "reachable_modules": 273,
+    "unreachable_src_modules": 90,
+    "unresolved_imports": 0,
+    "external_packages": 30,
+    "stage_b_certified_files_reachable": 13,
+    "stage_b_certified_files_unreachable": [
+      "src/services/chatStatesService.js",
+      "src/services/esenciasService.js",
+      "src/components/baul/BaulPromoCard.jsx"
+    ]
+  },
+  "test_gates": {
+    "green": [
+      {
+        "name": "package test gate",
+        "runner": "vitest",
+        "files": 7,
+        "tests": 70,
+        "failed": 0
+      },
+      {
+        "name": "Stage B node contract",
+        "runner": "node --test",
+        "files": 1,
+        "tests": 3,
+        "failed": 0
+      },
+      {
+        "name": "Stage B safe adapters + polling",
+        "runner": "node --test",
+        "files": 3,
+        "tests": 10,
+        "failed": 0
+      },
+      {
+        "name": "Stage B caller migration + local E2E",
+        "runner": "vitest",
+        "files": 2,
+        "tests": 12,
+        "failed": 0
+      },
+      {
+        "name": "shipped-module contract tests",
+        "runner": "vitest",
+        "files": 5,
+        "tests": 37,
+        "failed": 0
+      }
+    ],
+    "total_passing": 132,
+    "red": [
+      {
+        "file": "tests/realtime-notification-registry.test.js",
+        "runner": "vitest",
+        "tests": 10,
+        "failed": 1,
+        "detail": "C3 expects fromUsername \"A5 Otro\" from the retired raw profile join; the migrated caller returns the documented historical-author placeholder instead"
+      },
+      {
+        "file": "tests/supabase-schema-contract.test.js",
+        "runner": "vitest",
+        "failed": 1,
+        "detail": "asserts `author:profiles(id, username, avatar…)` inside supabaseChatService; Stage B removed that cross-user raw join"
+      }
+    ],
+    "red_conclusion": "Both red tests encode the pre-Stage-B raw-read contract. They are untracked, are not referenced by package.json and are classified UNFINISHED_OR_UNCERTIFIED. They must be rewritten against the safe contract before they can gate a release.",
+    "build_result": {
+      "exit_code": 0,
+      "duration": "1m37s",
+      "secret_guard": "PASS",
+      "seo_routes": 12
+    }
+  },
+  "migration_prerequisites": {
+    "already_satisfied": [
+      "R2_5_STAGE_B2A_APPLIED — r25_safe_profile_list and r25_safe_top_participants exist in production",
+      "R2_5_STAGE_B2A_POSTSTATE_PASS — 36/36 poststate checks",
+      "Stage A safe surfaces and R2_4 trusted RPCs unchanged in production"
+    ],
+    "not_satisfied_and_out_of_scope": [
+      "VITE_AUTH_PROVIDER=supabase is not set in Vercel",
+      "the Supabase identity cutover was never authorised",
+      "the ai-moderate Edge Function deployment state is unknown (no Supabase credential)",
+      "the untracked supabase/migrations/*.sql files are not part of this release and are not applied by it"
+    ]
+  },
+  "safety_proofs": {
+    "no_user_data_migration_bundled": true,
+    "no_destructive_firebase_cleanup_bundled": true,
+    "no_stage_c_work_bundled": true,
+    "no_raw_read_retirement_bundled": true,
+    "no_unrelated_project_files_bundled": true,
+    "evidence": {
+      "no_user_data_migration_bundled": "No script in the release set writes to Firestore or Postgres. The migration-like scripts (scripts/ch01-a52-*) are classed UNFINISHED_OR_UNCERTIFIED and excluded.",
+      "no_destructive_firebase_cleanup_bundled": "Root utility scripts (LIMPIAR-BANS.js, DESBLOQUEAR-TODOS.js, HOTFIX-EMERGENCY-FIREBASE-LOOPS.js, src/utils/cleanupSpamMessages.js) are either not in the delta or not reachable from src/main.jsx; none is imported by the build.",
+      "no_stage_c_work_bundled": "No DROP POLICY, no REVOKE on raw surfaces and no raw-table retirement appears in the release set. The three raw policies and the RLS configuration remain exactly as certified.",
+      "no_raw_read_retirement_bundled": "The raw policies are untouched; only caller code changed, which is Stage B.",
+      "no_unrelated_project_files_bundled": "v2-integration/ (38 395 files, its own node_modules), the 468 audit artefacts and the CHAT2 layer (27 files) are outside the release set."
+    }
+  },
+  "commit_plan": {
+    "executed": false,
+    "steps": [
+      "1. Create the release branch from HEAD 4634076a (no merge, no rebase).",
+      "2. Stage exactly the 180 paths in release_set.files (git add <path> per entry; no `git add -A`, no `git add .`).",
+      "3. Verify the staged set matches release_set.delta_aggregate_sha256 before committing.",
+      "4. Commit with the frozen message; do not amend, do not sign, do not push without a separate authorization.",
+      "5. Re-run the five green gates and the build from a clean checkout to confirm the committed tree reproduces dist aggregate."
+    ],
+    "excluded_from_commit": {
+      "GENERATED_OR_LOCAL_ONLY": 168,
+      "SAFE_TO_EXCLUDE_FROM_RELEASE": 469,
+      "UNRELATED_WORK": 27,
+      "UNFINISHED_OR_UNCERTIFIED": 45,
+      "LEGACY_FIREBASE_ONLY": 22
+    },
+    "note_on_legacy": "The 22 LEGACY_FIREBASE_ONLY paths are modified files the entry point no longer loads. Keeping them out of the commit leaves them modified in the working tree; including them is harmless but ships edits to dead code. Owner decides."
+  },
+  "deploy_plan": {
+    "executed": false,
+    "prerequisite": "EXPLICIT_CHACTIVO_V2_CLEAN_COMMIT_AND_DEPLOY_AUTHORIZATION",
+    "steps": [
+      "1. Build from the committed tree, not from the dirty working tree.",
+      "2. Confirm dist aggregate equals the value recorded here.",
+      "3. Deploy to Vercel Production with VITE_AUTH_PROVIDER absent (Firebase identity preserved).",
+      "4. Smoke: page loads, chat reads and writes through the Firebase paths, no new console errors.",
+      "5. Only after that, and only with a separate authorization, change VITE_AUTH_PROVIDER to supabase and certify the Supabase runtime."
+    ]
+  },
+  "rollback_plan": {
+    "strategy": "Promote the previous production deployment (Vercel instant rollback to dpl_Bco8wHbMJrLudAuQTf6UVUm8w95Z). No database change is involved, so no schema rollback is needed.",
+    "prerequisites": [
+      "the deployment id recorded above",
+      "owner authorization (rollback is an outward-facing action)"
+    ],
+    "database_rollback_needed": false,
+    "reason": "This release changes no schema, no policy and no data."
+  },
+  "open_risks": [
+    "The live build content predates the Supabase wiring that has been in the repository since 2026-01-06 (the live bundle contains zero `supabase` literals). The deployment timestamp (2026-08-27) does not reflect a 2026-08 content revision.",
+    "Deploying the tree is a full product release: new visual system, new OPIN controls, new brand components. It is not a bounded caller migration.",
+    "Two untracked tests assert the retired raw-read contract and will fail if someone wires them into a gate.",
+    "ai-moderate Edge Function deployment state is unknown; if it is absent, the ambiguous-band moderation path degrades.",
+    "VITE_FIREBASE_VAPID_KEY is absent in Vercel; push notifications stay degraded as they are today."
+  ],
+  "authorizations_honoured": {
+    "commit": false,
+    "push": false,
+    "vercel_deploy": false,
+    "production_database_mutation": false,
+    "supabase_schema_change": false,
+    "stage_c": false,
+    "raw_read_retirement": false,
+    "candidate_modified": false,
+    "working_tree_files_deleted_or_discarded": false,
+    "git_reset_hard": false,
+    "git_clean": false,
+    "force_checkout": false,
+    "automatic_merge": false,
+    "unrelated_refactoring": false
+  },
+  "stage_b_candidate_reverification": {
+    "stored_order_aggregate": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+    "certified_aggregate": "bead985ff1f040c29cf36c37e21063862242224ce90e14d68d074a366e66ddc2",
+    "matches": true,
+    "mismatched_files": []
+  },
+  "emitted_states": [
+    "READY_FOR_EXPLICIT_CHactivo_V2_CLEAN_COMMIT_AND_DEPLOY_AUTHORIZATION"
+  ],
+  "not_emitted": [
+    "R2_5_STAGE_B_CALLER_MIGRATION_DEPLOYED",
+    "R2_5_STAGE_B_RUNTIME_PASS",
+    "READY_FOR_R2_5_STAGE_C_PREPARATION",
+    "R2_5_COMPLETE",
+    "PRODUCTION_READY"
+  ]
+}

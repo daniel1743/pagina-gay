@@ -1,0 +1,11 @@
+PASS  NO_DUPLICATES  — 372 entradas, 372 únicas
+PASS  SCOPE_ONLY_V2_INTEGRATION
+PASS  LOOSE_PROJECT_PRESENT  — 11 ficheros
+PASS  LOOSE_PKG_TEST_SCRIPT  — tsc -p tsconfig.json && node --test tests/*.test.mjs
+PASS  LOOSE_TSCONFIG_INCLUDE_COVERED  — include=["src/**/*.ts","tests/**/*.ts"]
+PASS  LOOSE_IMPORTS_RESOLVE  — sin imports relativos rotos
+PASS  APP_BASELINE_PRESENT  — 9 ficheros
+PASS  APP_TESTS_PRESENT
+PASS  NO_GENERATED_PATHS  — ninguno
+
+SELF_CONTAINED = YES

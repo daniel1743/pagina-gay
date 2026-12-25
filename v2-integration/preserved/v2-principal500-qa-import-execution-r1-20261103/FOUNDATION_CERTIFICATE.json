@@ -1,0 +1,39 @@
+{
+  "status": "REMOTE_QA_FOUNDATION_CERTIFIED_CLEAN",
+  "project_ref": "lbabocnkvdxjuddbaarn",
+  "verifier_result": "PASS",
+  "fixtures_remaining": 0,
+  "ledger_receipts_remaining": 0,
+  "certified_at": "2026-11-03T14:18:35Z",
+  "certification_gate": "V2_QA_CHAT_OPIN_MIGRATION_FOUNDATION_REMOTE_REPAIR_R1",
+  "certification_agent": "MORADO_AGENTE_2",
+  "certification_closed_at": "2026-11-03T14:18:35Z",
+  "source_evidence": {
+    "path": "preserved/v2-qa-chat-opin-foundation-remote-repair-r1-20261103/STATUS.json",
+    "sha256": "7bf737c9a8b0be9271822e6c29e43c4bb7bc1671604ce982499e7ec42b234637",
+    "checksums_verified": true
+  },
+  "source_fields": {
+    "final_verdict": "REMOTE_QA_FOUNDATION_CERTIFIED_CLEAN",
+    "target": "lbabocnkvdxjuddbaarn",
+    "production": "uvggszuvxdrdbaaedqyr",
+    "production_touched": false,
+    "VERIFIER_PASS_COUNT": 38,
+    "VERIFIER_FAIL_COUNT": 0,
+    "FIXTURE_ROWS_REMAINING": 0,
+    "FIXTURE_RECEIPTS_REMAINING": 0,
+    "FOUNDATION_PRESERVED_AFTER_CLEANUP": "YES",
+    "remote_qa_foundation": "CERTIFIED_CLEAN",
+    "closed_at": "2026-11-03T14:18:35Z"
+  },
+  "derivation": {
+    "mode": "EXPLICIT_FIELD_MAPPING_NO_INFERENCE",
+    "status": "final_verdict",
+    "project_ref": "target",
+    "verifier_result": "VERIFIER_FAIL_COUNT=0 AND VERIFIER_PASS_COUNT=38",
+    "fixtures_remaining": "FIXTURE_ROWS_REMAINING",
+    "ledger_receipts_remaining": "FIXTURE_RECEIPTS_REMAINING",
+    "certified_at": "closed_at"
+  },
+  "production_touched": false
+}

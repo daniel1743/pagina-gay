@@ -1,0 +1,34 @@
+{
+  "gate": "V2_LAUNCH_PUBLIC_COPY_FACTUAL_CANONICAL_APPLY_R1",
+  "timestamp": "2026-11-03T13:42:00-03:00",
+  "verdict": "PUBLIC_COPY_FACTUAL_CANONICAL_RECONCILED",
+  "surfaces_audited": 12,
+  "claims_corrected": 15,
+  "false_launch_claims_remaining": 0,
+  "claims_status": {
+    "private_chat_claim": "ELIMINATED_FAIL_CLOSED",
+    "reveal_claim": "ELIMINATED_FAIL_CLOSED",
+    "opin_claim": "ELIMINATED_FAIL_CLOSED",
+    "premium_claim": "ELIMINATED_FREE_CANONICAL",
+    "photo_retention_claim": "FACTUAL_ORIGINAL_PRIVATE_DERIVATIVE_BLURRED",
+    "message_retention_claim": "FACTUAL_OPERATIONAL_NO_FABRICATED_TIMEFRAME"
+  },
+  "legal_boundary": {
+    "legal_finalized": false,
+    "norms_approved": false,
+    "placeholders_honest_pending": true
+  },
+  "verification": {
+    "typecheck": "PASS_0_ERRORS",
+    "targeted_tests_passed": 63,
+    "targeted_tests_total": 63,
+    "full_suite_baseline": "1023/1023 PASS"
+  },
+  "safety_guards": {
+    "source_changed": true,
+    "qa_changed": false,
+    "production_changed": false,
+    "deploy": false,
+    "push": false
+  }
+}

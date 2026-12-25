@@ -1,0 +1,257 @@
+{
+  "artifact": "R2_5_STAGE_B2A_BACKEND_GUARD_MANIFEST_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "executable": {
+    "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+    "bytes": 17267,
+    "sha256": "4300051bb365d9a5815251f508416527a73b1842cce2949bb4322f5e3a8c6a5f"
+  },
+  "rollback": {
+    "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+    "bytes": 4503,
+    "sha256": "bcc14fcbaf708b813427642f131c980ec77bfc8a2f615a225cffc26459608f70"
+  },
+  "changed_since_v1": {
+    "executable": "top_participants body: + AND p.is_active = true (one line); header comment. Nothing else.",
+    "rollback": "expected top_participants poststate fingerprint 27ac4e41… → e3174af1…",
+    "guards": "no guard logic changed; guard identifiers and expected values are identical to V1"
+  },
+  "production_binding": {
+    "database": "postgres",
+    "server_version_num": "170006",
+    "relation_oids": {
+      "public.profiles": 17608,
+      "public.room_presence": 18284,
+      "public.blocks": 18316,
+      "public.messages": 17508
+    },
+    "source": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE_OUTPUT.json (catalog.tables[].oid)"
+  },
+  "guards": [
+    {
+      "n": 1,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_WRONG_DATABASE_OR_VERSION",
+      "assertion": "current_database() = 'postgres' AND current_setting('server_version_num') = '170006'"
+    },
+    {
+      "n": 2,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_RELATION_IDENTITY_DRIFT",
+      "assertion": "OID(profiles)=17608, OID(room_presence)=18284, OID(blocks)=18316, OID(messages)=17508"
+    },
+    {
+      "n": 3,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_SURFACE_COLLISION",
+      "assertion": "neither new signature already exists"
+    },
+    {
+      "n": 4,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_STAGE_A_SURFACE_MISSING",
+      "assertion": "r25_safe_profile_read(uuid,uuid) and r25_safe_presence_read(uuid) exist"
+    },
+    {
+      "n": 5,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_STAGE_A_PROFILE_FINGERPRINT_DRIFT",
+      "expected": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72"
+    },
+    {
+      "n": 6,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_STAGE_A_PRESENCE_FINGERPRINT_DRIFT",
+      "expected": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6"
+    },
+    {
+      "n": 7,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R24_RESPOND_FINGERPRINT_DRIFT",
+      "expected": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6"
+    },
+    {
+      "n": 8,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R24_MESSAGE_FINGERPRINT_DRIFT",
+      "expected": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02"
+    },
+    {
+      "n": 9,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R24_SEND_REQUEST_FINGERPRINT_DRIFT",
+      "expected": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+    },
+    {
+      "n": 10,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_B01_DEFINITION_DRIFT",
+      "assertion": "sha256(pg_get_functiondef(is_conversation_member(uuid,uuid))) = 10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"
+    },
+    {
+      "n": 11,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R22_HELPER_DEFINITION_DRIFT",
+      "assertion": "sha256(pg_get_functiondef(is_conversation_member(uuid))) = ada4886b2058be12e5cadf6a33377874a9380eeef050d7d38c043beaf7fb3422"
+    },
+    {
+      "n": 12,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_PROFILES_RAW_POLICY_MISSING",
+      "assertion": "pg_policy profiles_public_read on public.profiles"
+    },
+    {
+      "n": 13,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_RAW_PRESENCE_POLICY_MISSING",
+      "assertion": "pg_policy room_presence_select_public on public.room_presence"
+    },
+    {
+      "n": 14,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_PROFILES_F1_TRIGGER_MISSING",
+      "assertion": "trigger profiles_protect_system_fields on public.profiles, not internal"
+    },
+    {
+      "n": 15,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_RLS_DISABLED",
+      "assertion": "relrowsecurity on profiles, room_presence, blocks, messages"
+    },
+    {
+      "n": 16,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R24_PRIVILEGE_DRIFT",
+      "assertion": "authenticated has UPDATE and DELETE on private_messages"
+    },
+    {
+      "n": 17,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R24_DML_REOPENED",
+      "assertion": "authenticated lacks INSERT on private_requests and private_messages"
+    },
+    {
+      "n": 18,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_R21_NOTIFICATIONS_DML_REOPENED",
+      "assertion": "anon and authenticated lack INSERT on notifications"
+    },
+    {
+      "n": 19,
+      "phase": "pre",
+      "id": "R2_5_STAGE_B2A_PUBLIC_USERS_P0_DRIFT",
+      "assertion": "anon and authenticated lack SELECT/INSERT/UPDATE/DELETE on public.users"
+    },
+    {
+      "n": 20,
+      "phase": "pre",
+      "id": "(lock)",
+      "assertion": "advisory xact lock 20251025, then SHARE ROW EXCLUSIVE on profiles, room_presence, blocks, messages"
+    },
+    {
+      "n": 21,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_SURFACE_MISSING",
+      "assertion": "both new signatures resolve"
+    },
+    {
+      "n": 22,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_PROFILE_LIST_CONTRACT",
+      "expected": "TABLE(id uuid, username text, display_name text, avatar_url text, pronouns text, age_range text, city text, bio text, interests text[])"
+    },
+    {
+      "n": 23,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_TOP_PARTICIPANTS_CONTRACT",
+      "expected": "TABLE(id uuid, username text, avatar_url text, city text, messages_count integer, activity_score integer, presence_state text)"
+    },
+    {
+      "n": 24,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_ANON_EXPOSURE",
+      "assertion": "anon lacks EXECUTE on both new functions"
+    },
+    {
+      "n": 25,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_AUTH_EXECUTE_MISSING",
+      "assertion": "authenticated has EXECUTE on both"
+    },
+    {
+      "n": 26,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_SERVICE_ROLE_EXECUTE_MISSING",
+      "assertion": "service_role has EXECUTE on both"
+    },
+    {
+      "n": 27,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_NOT_SECURITY_DEFINER",
+      "assertion": "prosecdef true on both"
+    },
+    {
+      "n": 28,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_WRONG_OWNER",
+      "assertion": "proowner = postgres on both"
+    },
+    {
+      "n": 29,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_SEARCH_PATH_NOT_PINNED",
+      "assertion": "proconfig = {search_path=public, pg_temp} on both"
+    },
+    {
+      "n": 30,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_VOLATILITY_DRIFT",
+      "assertion": "provolatile = s (STABLE) on both"
+    },
+    {
+      "n": 31,
+      "phase": "post",
+      "id": "R2_5_STAGE_B2A_RAW_READ_CHANGED",
+      "assertion": "both raw read policies still present"
+    },
+    {
+      "n": 32,
+      "phase": "rollback-pre",
+      "id": "R2_5_STAGE_B2A_ROLLBACK_*",
+      "assertion": "database/version, both surfaces present, both V2 poststate fingerprints match, Stage A present, raw policies intact"
+    },
+    {
+      "n": 33,
+      "phase": "rollback-post",
+      "id": "R2_5_STAGE_B2A_ROLLBACK_*",
+      "assertion": "both surfaces absent, Stage A intact, profiles raw policy intact"
+    }
+  ],
+  "semantic_contract": {
+    "authorized_delta": "r25_safe_top_participants requires profiles.is_active = true",
+    "preserved": [
+      "viewer_id = auth.uid()",
+      "bilateral block exclusion",
+      "profile_visible filtering",
+      "is_guest semantics",
+      "120-second presence boundary",
+      "30-minute message window",
+      "deleted-message exclusion",
+      "messages_count DESC ordering",
+      "lower(username) tie-break",
+      "id final tie-break",
+      "room scoping",
+      "result_limit default 6",
+      "result_limit clamp 1..20",
+      "no raw last_seen_at output",
+      "no raw is_online output",
+      "SECURITY DEFINER",
+      "search_path public, pg_temp",
+      "anon has no EXECUTE",
+      "authenticated and service_role EXECUTE only"
+    ]
+  },
+  "fail_closed": "Every guard aborts the transaction with a named exception; no guard has an ELSE path that continues."
+}

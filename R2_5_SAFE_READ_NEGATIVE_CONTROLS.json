@@ -1,0 +1,18 @@
+{
+  "status": "STRUCTURAL_NEGATIVE_CONTROLS_PASS",
+  "production_mutations": 0,
+  "controls": [
+    "R2_1 drift guard preserved",
+    "PUBLIC_USERS_P0 preserved",
+    "R2_2 preserved",
+    "R2_3 preserved",
+    "R2_4 preserved",
+    "B01 preserved",
+    "F1 preserved",
+    "safe profile filter is mandatory in design",
+    "safe presence raw fields forbidden in design",
+    "mutual block predicate mandatory",
+    "caller inventory contradiction blocks raw revoke"
+  ],
+  "runtime_controls": "pending isolated safe-surface harness"
+}

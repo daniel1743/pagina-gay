@@ -1,0 +1,28 @@
+{
+  "version": "chactivo-capabilities-ai-r37.1",
+  "updatedAt": "2026-12-22",
+  "audience": "public",
+  "sourceOfTruth": [
+    "src/contracts/capabilities.json",
+    "src/server/assistant/productTruth.ts",
+    "src/proposals/assistantKb.ts"
+  ],
+  "capabilities": [
+    {"id":"auth.signUp","status":"ACTIVE_CERTIFIED","publicClaim":"Registro disponible según configuración vigente de Auth.","source":"capabilities.json:auth.signUp"},
+    {"id":"auth.signIn","status":"ACTIVE_CERTIFIED","publicClaim":"Inicio de sesión disponible.","source":"capabilities.json:auth.signIn"},
+    {"id":"auth.signOut","status":"ACTIVE_CERTIFIED","publicClaim":"Cierre de sesión disponible.","source":"capabilities.json:auth.signOut"},
+    {"id":"onboarding.getState","status":"ACTIVE_CERTIFIED","publicClaim":"El onboarding consulta el estado y la elegibilidad del servidor.","source":"capabilities.json:onboarding.getState"},
+    {"id":"profile.get","status":"ACTIVE_CERTIFIED","publicClaim":"Perfiles públicos con información autorizada.","source":"capabilities.json:profile.get"},
+    {"id":"people.list","status":"ACTIVE_CERTIFIED","publicClaim":"Directorio Personas con datos públicos autorizados.","source":"capabilities.json:people.list"},
+    {"id":"photo.readBlurred","status":"ACTIVE_CERTIFIED","publicClaim":"La comunidad recibe la versión desenfocada.","source":"capabilities.json:photo.readBlurred"},
+    {"id":"photo.readOriginal","status":"ACTIVE_CERTIFIED","publicClaim":"El original requiere autorización y permanece protegido.","source":"capabilities.json:photo.readOriginal"},
+    {"id":"rooms.public","status":"ACTIVE_UNVERIFIED","publicClaim":"Salas públicas para conversar cuando la sesión es elegible.","source":"capabilities.json:rooms/messages; assistantKb:sala"},
+    {"id":"presence","status":"NOT_AVAILABLE","publicClaim":null,"source":"capabilities.json:presence.*"},
+    {"id":"opin","status":"NOT_AVAILABLE","publicClaim":"OPIN se reconoce como sección, pero no se presenta como operativa.","source":"productTruth.ts:opin"},
+    {"id":"privateChat","status":"NOT_AVAILABLE","publicClaim":"El chat privado no está habilitado.","source":"productTruth.ts:privateChat"},
+    {"id":"identityVerification","status":"PLANNED","publicClaim":null,"source":"capabilities.json:paidVerification/selfieDocument"},
+    {"id":"supportInApp","status":"NOT_AVAILABLE","publicClaim":null,"source":"productTruth.ts:support"},
+    {"id":"accountDeletion","status":"NOT_AVAILABLE","publicClaim":null,"source":"capabilities.json:accountDeletion"}
+  ],
+  "statuses": ["ACTIVE_CERTIFIED","ACTIVE_UNVERIFIED","LEGACY","IN_DEVELOPMENT","PLANNED","NOT_AVAILABLE"]
+}

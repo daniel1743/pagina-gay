@@ -1,0 +1,78 @@
+{
+  "artifact": "R2_5_STAGE_B2A_FREEZE",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "frozen_at": "2026-10-24T18:29:52.735Z",
+  "scope": "technical candidate set: executable, rollback, guard manifest, fingerprints, capture, invariant diff, rehearsal, QA, negative controls, compatibility",
+  "excluded_from_freeze": "narrative report and baseline JSON; they cite this freeze instead",
+  "hash_method": "sha256 over \"path\\0sha256\\n\" records, list sorted bytewise by path",
+  "aggregate_sha256": "e285dc26e3270bd3a07a78c572ddf2111ac6a73d7e15b47f9d573f840640e000",
+  "files": [
+    {
+      "path": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_EXECUTABLE_V1.sql",
+      "bytes": 16964,
+      "sha256": "bff924b40df897dcc05b18b7b19324837fbb3af6f9a3325967334362cdf003b7"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_ROLLBACK_V1.sql",
+      "bytes": 4440,
+      "sha256": "3a804953deff1d87fd72f1fb0a1f142e2a438118d6394e2fdae68964162a3a21"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_BACKEND_GUARD_MANIFEST_V1.json",
+      "bytes": 7289,
+      "sha256": "bfbb3a43c906134a80f21e23f342c39b834414668cc0a1a720a1bcff70591012"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_FINGERPRINTS.json",
+      "bytes": 4575,
+      "sha256": "a477bfae9185302af01c6fa235f6050fcd91213c282e107e804c665c49eec321"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_CAPTURE_VERIFICATION.json",
+      "bytes": 5619,
+      "sha256": "8c6589b7d1bbf66536bcb0234ecc020ee125805a62844fede49c4a3136a9fa6f"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_CAPTURE_INVARIANT_DIFF.json",
+      "bytes": 26549,
+      "sha256": "293b5fb77be575699f2aa859b17852dc591369b11bdb1b3838f02ea480514ef6"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_QA_RESULTS.json",
+      "bytes": 5215,
+      "sha256": "fe8f8807b7505bcfa751b1f552a8cd617b6645236b9fda40227edaed2cf51053"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_NEGATIVE_CONTROLS.json",
+      "bytes": 2575,
+      "sha256": "6f876a0f45b7e723e5e67266599d88dc1c72bc95f7a05d2c323c2d0e7c327ebd"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_ISOLATED_REHEARSAL.json",
+      "bytes": 3059,
+      "sha256": "50a02c830acbdd6fd616d5dc135d35b39c1f988e2d4b377aa11ad33c4047b52b"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_COMPATIBILITY.json",
+      "bytes": 2518,
+      "sha256": "5834a00a1535aa977ae36856c2c63d60c0e2e9963a4db3c63da8396cc10d1196"
+    },
+    {
+      "path": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE.sql",
+      "bytes": 11217,
+      "sha256": "ca31506c1ac0968205579f58d9c55c38f884a09862d2eb12b2403b52dd00b8c4"
+    },
+    {
+      "path": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE_OUTPUT.json",
+      "bytes": 648058,
+      "sha256": "7f73edd677f52b163e028ffb5d5bb7a06d9523228d1880f626d29289a79c6a76"
+    }
+  ],
+  "backend_state": {
+    "production_applied": false,
+    "deploy": false,
+    "raw_reads_retired": false,
+    "stage_c": false
+  },
+  "verdict": "CANDIDATE_FROZEN"
+}

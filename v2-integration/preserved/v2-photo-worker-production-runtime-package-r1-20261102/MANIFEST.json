@@ -1,0 +1,147 @@
+{
+  "gate": "V2_PHOTO_WORKER_PRODUCTION_RUNTIME_PACKAGE_R1",
+  "generated_at": "2026-11-02T20:35:57.154Z",
+  "domain_state": "FROZEN_100",
+  "verdict": {
+    "WORKER_RUNTIME_PACKAGE_READY": "YES",
+    "WORKER_PATCH_APPLY_CHECK": "PASS",
+    "PRODUCTION_CHANGED": "NO",
+    "SOURCE_CHANGED": "NO",
+    "DEPLOY": "NO"
+  },
+  "patch": {
+    "target": "approved/tools/photo-worker/worker.ts",
+    "source_worker_sha256": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992",
+    "patch_sha256": "0b212eee1a4c5d15d61f0efde07ac8de6fbb1d4c27670ba07ff1145b67d58c4f",
+    "apply_check": "PASS",
+    "applied": false
+  },
+  "local_checks": {
+    "bash_n": "PASS",
+    "bun_build_smoke": "PASS",
+    "confirmation_gates": "FAIL_CLOSED",
+    "offline_env_jwt_checks": "PASS",
+    "ready_health_simulation": "PASS"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/WORKER_PRODUCTION_PATCH.diff",
+      "bytes": 2218,
+      "sha256": "0b212eee1a4c5d15d61f0efde07ac8de6fbb1d4c27670ba07ff1145b67d58c4f",
+      "status": "CERTIFIED_PENDING_APPLY",
+      "executed": false
+    },
+    {
+      "path": "env/photo-worker.env.example",
+      "bytes": 402,
+      "sha256": "31c46b264c04004cf4b8de601495b6974794fe18604e97782b1bca374581b420",
+      "status": "READY_NO_SECRETS",
+      "executed": false
+    },
+    {
+      "path": "systemd/chactivo-photo-worker.service",
+      "bytes": 856,
+      "sha256": "a45b70d6411687b15e28b3d8201cc7a2ebf66ff72aa64c1a742261b7a7407cb9",
+      "status": "READY_NOT_INSTALLED",
+      "executed": false
+    },
+    {
+      "path": "scripts/lib-env.sh",
+      "bytes": 2386,
+      "sha256": "0bad48076b2e48e0989592dc0261976ca423fb260aca8cf8fd9269f653336914",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/precheck.sh",
+      "bytes": 1924,
+      "sha256": "1ec3535e028677f9fc2750ca9dc535bf6d05024be66ff8c7942a71ab422eeb95",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/env-verify.sh",
+      "bytes": 1696,
+      "sha256": "3d57cc66a078e23eb26b69c8b7fc08de1fdb7499f3a8d0f333f7a685dc0c1ca2",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/install.sh",
+      "bytes": 2540,
+      "sha256": "ee6c834854db80077a1834e45948ecd1150b90bcebbdc2d11f03e470d1ca866b",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/apply-patch.sh",
+      "bytes": 1555,
+      "sha256": "b01d8a0cab1992b4017313a87606126511362c99e28953d2905179efdeb9b3a4",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/ready-check.sh",
+      "bytes": 912,
+      "sha256": "0db6c2aaddca595d1f006b590d398291f1b2271fefed6f61464f7719a132c57c",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/health-check.sh",
+      "bytes": 904,
+      "sha256": "9fd703d9133aaa1cadc09808f97a5c28825ea87a868b216c1a45b2736bf3698d",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/backlog-check.sh",
+      "bytes": 1776,
+      "sha256": "adc73ac4b0f6bf5592633fff9eddc78e77a9baf77c6c06ec911df31971c0b0ed",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/stop-worker.sh",
+      "bytes": 518,
+      "sha256": "c92fe58a2e88c3b6a57fd97921eccc32a0213325b37d05ffa24a472a26e7222a",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/rollback-operativo.sh",
+      "bytes": 1548,
+      "sha256": "fff90f07c5b5eb65f786d6d4f91c1ac9d2ea07d98a7ce1f99d26404c103e5119",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/smoke.sh",
+      "bytes": 901,
+      "sha256": "0d69442a668e27518f212f79b0168deaff0d17ca3e4080d8375564df532befbe",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "scripts/smoke-production.ts",
+      "bytes": 16760,
+      "sha256": "a16c539035b2163202fc9d1263fd6a7f6513918ba379a308805a75079fed2708",
+      "status": "READY_NOT_EXECUTED",
+      "executed": false
+    },
+    {
+      "path": "RUNBOOK.md",
+      "bytes": 9813,
+      "sha256": "936706a31d3f9b3199bdc4a11c6df3533479f5f9fb1f83d8c2f53120f29bccd7",
+      "status": "READY",
+      "executed": false
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 2387,
+      "sha256": "ec531d0bb1b7287fe810bd95c12b60ec2fd6bb8e5f86da83b778ba30000d9a3b",
+      "status": "READY",
+      "executed": false
+    }
+  ]
+}

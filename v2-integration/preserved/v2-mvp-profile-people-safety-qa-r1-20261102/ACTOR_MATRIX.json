@@ -1,0 +1,66 @@
+{
+  "gate": "V2_MVP_PROFILE_PEOPLE_SAFETY_QA_CLOSURE_R1",
+  "classification": "QA_ONLY",
+  "projectRef": "lbabocnkvdxjuddbaarn",
+  "createdAt": "2026-11-02T19:44:53.363Z",
+  "cleanupCompletedAt": "2026-11-02T19:46:23.899Z",
+  "actors": [
+    {
+      "id": "A",
+      "userId": "6908de2d-bb82-4786-bbbb-41fb1c82f927",
+      "role": "eligible owner",
+      "onboarding": "complete with real disposable photo",
+      "actions": [
+        "profile.getOwn",
+        "profile.updateOwn (displayName/bio/city)",
+        "direct RLS UPDATE own display_name (200, 1 row)",
+        "profile.get B",
+        "people.list with hidden/block filters",
+        "safety.block/unblock B",
+        "safety.report B (valid target)",
+        "safety.report with nonexistent profile UUID (FAIL: orphan row created, then deleted)",
+        "attempted direct PATCH B (200, 0 rows; B unchanged)",
+        "attempted direct protected PATCH (403; unchanged)"
+      ],
+      "deleted": true
+    },
+    {
+      "id": "B",
+      "userId": "df909bbc-7ecf-4dd3-9313-a4f5cd88d719",
+      "role": "eligible other",
+      "onboarding": "complete with real disposable photo",
+      "actions": [
+        "public profile target",
+        "hidden_from_discovery exercise",
+        "blocked by A; bilateral effect",
+        "requests_send to A -> BLOCKED",
+        "report target; could not mutate or delete the report"
+      ],
+      "deleted": true
+    },
+    {
+      "id": "C",
+      "userId": "d2310526-523f-4787-b34a-cad623bdd31d",
+      "role": "restricted / ineligible",
+      "onboarding": "complete, then access_restricted=true",
+      "actions": [
+        "people.list -> ONBOARDING_REQUIRED",
+        "excluded from A/B discovery"
+      ],
+      "deleted": true
+    }
+  ],
+  "residual": {
+    "users": 0,
+    "profiles": 0,
+    "blocks": 0,
+    "reports": 0,
+    "storageObjects": 0
+  },
+  "notes": [
+    "Los tres actores son desechables y fueron eliminados por la Admin API del mismo QA.",
+    "No se usaron UUID ni usuarios del gate Chat/OPIN.",
+    "No se usaron usuarios reales, fixtures ajenos ni fotos ajenas.",
+    "La denuncia huérfana del target inexistente se eliminó en la limpieza; reports restantes = 0."
+  ]
+}

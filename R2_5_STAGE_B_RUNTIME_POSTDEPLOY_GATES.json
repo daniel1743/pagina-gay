@@ -1,0 +1,17 @@
+{
+  "status": "NOT_EXECUTED",
+  "required": [
+    "app loads",
+    "Personas",
+    "Ahora",
+    "profile detail",
+    "own profile",
+    "city search",
+    "safe presence",
+    "private history",
+    "blocked pair denied",
+    "no raw fields"
+  ],
+  "http_auth_jwt": "PENDING_EXPLICIT_RUNTIME_GATE",
+  "realtime": "DEFERRED"
+}

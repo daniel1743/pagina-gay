@@ -1,0 +1,108 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_APPLICATION_CONSUMPTION_CERTIFICATION_R1",
+  "runner": "LOCAL_CONTRACT_TESTS.mjs",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "network_calls": 0,
+  "production_contacted": false,
+  "qa_contacted": false,
+  "results": [
+    {
+      "test": "QA_REF_ACCEPTED",
+      "status": "PASS"
+    },
+    {
+      "test": "PRODUCTION_REF_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "UNKNOWN_REF_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "MALFORMED_URL_REJECTED",
+      "status": "PASS"
+    },
+    {
+      "test": "POST_METHOD_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "PATCH_METHOD_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "DELETE_METHOD_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "NON_REST_PATH_REJECTED_BEFORE_FETCH",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_VM_HAS_EXACT_KEY_SET",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_NULL_AUTHOR_PLACEHOLDER",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_TIMESTAMP_VALID",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_REPLY_TO_ID_IS_IGNORED",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_LEGACY_METADATA_DROPPED",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_REACTIONS_DEFAULT",
+      "status": "PASS"
+    },
+    {
+      "test": "HISTORICAL_CONTENT_EMPTY_SAFE",
+      "status": "PASS"
+    },
+    {
+      "test": "AVAILABLE_AUTHOR_RENDERED",
+      "status": "PASS"
+    },
+    {
+      "test": "UNAVAILABLE_AUTHOR_RENDERED_AS_PLACEHOLDER",
+      "status": "PASS"
+    },
+    {
+      "test": "REPLY_JSON_MAPS_TO_VM",
+      "status": "PASS"
+    },
+    {
+      "test": "INVALID_REPLY_BECOMES_NULL",
+      "status": "PASS"
+    },
+    {
+      "test": "REPLY_OBJECT_IS_CLAMPED",
+      "status": "PASS"
+    },
+    {
+      "test": "REACTION_COUNTS_AGGREGATE",
+      "status": "PASS"
+    },
+    {
+      "test": "NEW_AND_HISTORICAL_VM_KEY_SETS_EQUAL",
+      "status": "PASS"
+    },
+    {
+      "test": "NEW_ROW_HAS_NO_LEGACY_FIELDS",
+      "status": "PASS"
+    },
+    {
+      "test": "SYNTHETIC_CORPUS_INTEGRITY",
+      "status": "PASS"
+    }
+  ]
+}

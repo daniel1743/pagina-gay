@@ -1,0 +1,138 @@
+{
+  "artifact": "R2_5_STAGE_B2A_CAPTURE_VERIFICATION",
+  "generated_from": {
+    "sql": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE.sql",
+    "json": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE_OUTPUT.json"
+  },
+  "captures_at": "2026-10-24T17:58:25.166885+00:00",
+  "sql": {
+    "bytes": 11217,
+    "sha256": "ca31506c1ac0968205579f58d9c55c38f884a09862d2eb12b2403b52dd00b8c4",
+    "expected": "ca31506c1ac0968205579f58d9c55c38f884a09862d2eb12b2403b52dd00b8c4"
+  },
+  "json": {
+    "bytes": 648058,
+    "sha256": "7f73edd677f52b163e028ffb5d5bb7a06d9523228d1880f626d29289a79c6a76"
+  },
+  "catalog_sha256": {
+    "method": "sha256(convert_to(raw_catalog::jsonb::text,UTF8)) evaluated by PostgreSQL",
+    "value": "c7f07e947108d659b5bf03dcc0a458d7cc4207cd4f92c40a4d64f9219283591c",
+    "expected": "c7f07e947108d659b5bf03dcc0a458d7cc4207cd4f92c40a4d64f9219283591c"
+  },
+  "counts": {
+    "tables": 10,
+    "policies": 83,
+    "triggers": 7,
+    "functions": 6,
+    "default_acl": 24,
+    "role_memberships": 16,
+    "effective_column_privileges": 1596,
+    "effective_relation_privileges": 210
+  },
+  "checks": [
+    {
+      "name": "sql_sha256_matches_packet",
+      "ok": true,
+      "detail": "ca31506c1ac0968205579f58d9c55c38f884a09862d2eb12b2403b52dd00b8c4"
+    },
+    {
+      "name": "project_ref",
+      "ok": true,
+      "detail": "uvggszuvxdrdbaaedqyr"
+    },
+    {
+      "name": "database",
+      "ok": true,
+      "detail": "postgres"
+    },
+    {
+      "name": "database_oid",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "server_version_num",
+      "ok": true,
+      "detail": "170006"
+    },
+    {
+      "name": "transaction_isolation_repeatable_read",
+      "ok": true,
+      "detail": "repeatable read"
+    },
+    {
+      "name": "transaction_read_only_on",
+      "ok": true,
+      "detail": "on"
+    },
+    {
+      "name": "capture_channel_owner_manual",
+      "ok": true,
+      "detail": "SUPABASE_SQL_EDITOR_OWNER_MANUAL"
+    },
+    {
+      "name": "ssl_evidence_present_for_executing_backend",
+      "ok": true,
+      "detail": "{\"pid\":3134000,\"ssl\":true,\"bits\":256,\"cipher\":\"TLS_AES_256_GCM_SHA384\",\"version\":\"TLSv1.3\",\"client_dn\":null,\"issuer_dn\":null,\"client_serial\":null}"
+    },
+    {
+      "name": "ssl_active",
+      "ok": true,
+      "detail": "TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256"
+    },
+    {
+      "name": "b2a_functions_absent_in_expected_absence",
+      "ok": true,
+      "detail": "{\"r25_safe_profile_list_count\":0,\"r25_safe_top_participants_count\":0}"
+    },
+    {
+      "name": "b2a_functions_absent_from_catalog",
+      "ok": true,
+      "detail": "is_conversation_member(target_conversation_id uuid, target_user_id uuid); r25_safe_presence_read(viewer_id uuid); r25_safe_profile_read(viewer_id uuid, target_id uuid); respond_private_request(target_request_id uuid, accept_request boolean); send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb); send_private_request(target_user_id uuid, request_message text)"
+    },
+    {
+      "name": "stage_a_surfaces_present",
+      "ok": true,
+      "detail": "is_conversation_member(target_conversation_id uuid, target_user_id uuid); r25_safe_presence_read(viewer_id uuid); r25_safe_profile_read(viewer_id uuid, target_id uuid); respond_private_request(target_request_id uuid, accept_request boolean); send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb); send_private_request(target_user_id uuid, request_message text)"
+    },
+    {
+      "name": "r2_4_surfaces_present",
+      "ok": true
+    },
+    {
+      "name": "b01_two_uuid_helper_present",
+      "ok": true
+    },
+    {
+      "name": "profiles_public_read_policy_present",
+      "ok": true,
+      "detail": "[{\"cmd\":\"SELECT\",\"qual\":\"(is_active = true)\",\"roles\":[\"anon\",\"authenticated\"],\"tablename\":\"profiles\",\"permissive\":\"PERMISSIVE\",\"policyname\":\"profiles_public_read\",\"schemaname\":\"public\",\"with_check\":null}]"
+    },
+    {
+      "name": "room_presence_select_public_policy_present",
+      "ok": true,
+      "detail": "[{\"cmd\":\"SELECT\",\"qual\":\"(auth.uid() IS NOT NULL)\",\"roles\":[\"authenticated\"],\"tablename\":\"room_presence\",\"permissive\":\"PERMISSIVE\",\"policyname\":\"room_presence_select_public\",\"schemaname\":\"public\",\"with_check\":null}]"
+    },
+    {
+      "name": "profiles_f1_trigger_present",
+      "ok": true,
+      "detail": "[{\"oid\":\"25764\",\"name\":\"profiles_protect_system_fields\",\"table\":\"profiles\",\"schema\":\"public\",\"enabled\":\"O\",\"internal\":false,\"definition\":\"CREATE TRIGGER profiles_protect_system_fields BEFORE INSERT OR UPDATE ON profiles FOR EACH ROW EXECUTE FUNCTION protect_profile_system_fields()\",\"function_oid\":\"25763\"}]"
+    },
+    {
+      "name": "rls_enabled_on_read_surfaces",
+      "ok": true
+    },
+    {
+      "name": "catalog_fingerprint_reproduced",
+      "ok": true,
+      "detail": "c7f07e947108d659b5bf03dcc0a458d7cc4207cd4f92c40a4d64f9219283591c"
+    },
+    {
+      "name": "catalog_sections_complete",
+      "ok": true,
+      "detail": "tables, policies, triggers, functions, default_acl, role_memberships, effective_column_privileges, effective_relation_privileges"
+    }
+  ],
+  "failed": [],
+  "verdict": "CAPTURE_VERIFIED"
+}

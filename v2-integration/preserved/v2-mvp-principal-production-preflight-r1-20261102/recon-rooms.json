@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-11-02T22:48:16.176Z",
+  "method": "GET only",
+  "production": {
+    "rooms": {
+      "status": 200,
+      "body": [
+        {
+          "id": "amistad",
+          "name": "Amistad",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "amistad",
+          "category": "intencion"
+        },
+        {
+          "id": "gaming",
+          "name": "Gaming",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "gaming",
+          "category": "intereses"
+        },
+        {
+          "id": "hablar-primero",
+          "name": "Hablar Primero",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "hablar-primero",
+          "category": "intencion"
+        },
+        {
+          "id": "mas-30",
+          "name": "+30",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "mayores-de-30",
+          "category": "edad"
+        },
+        {
+          "id": "morbosear",
+          "name": "Morbosear",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "morbosear",
+          "category": "adultos"
+        },
+        {
+          "id": "osos-activos",
+          "name": "Osos Activos",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "osos-activos",
+          "category": "intereses"
+        },
+        {
+          "id": "pasivos-buscando",
+          "name": "Pasivos Buscando",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "pasivos-buscando",
+          "category": "intencion"
+        },
+        {
+          "id": "principal",
+          "name": "Chat Principal",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "chat-principal",
+          "category": "general"
+        },
+        {
+          "id": "quedar-ya",
+          "name": "Quedar Ya",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "quedar-ya",
+          "category": "intencion"
+        },
+        {
+          "id": "versatiles",
+          "name": "Versátiles",
+          "is_active": true,
+          "created_at": "2026-08-27T01:08:32.419049+00:00",
+          "slug": "versatiles",
+          "category": "intencion"
+        }
+      ],
+      "cr": "0-9/10"
+    },
+    "roomsActive": {
+      "status": 206,
+      "body": [],
+      "cr": "*/10"
+    },
+    "roomsPrincipal": {
+      "status": 200,
+      "body": [
+        {
+          "id": "principal",
+          "name": "Chat Principal",
+          "is_active": true
+        }
+      ],
+      "cr": "0-0/*"
+    },
+    "roomsAnon": {
+      "status": 401,
+      "body": {
+        "code": "42501",
+        "details": null,
+        "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.rooms TO anon;",
+        "message": "permission denied for table rooms"
+      },
+      "cr": null
+    },
+    "roomsAnonCount": {
+      "status": 401,
+      "body": {
+        "code": "42501",
+        "details": null,
+        "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.rooms TO anon;",
+        "message": "permission denied for table rooms"
+      },
+      "cr": null
+    },
+    "messagesCount": {
+      "status": 200,
+      "body": [],
+      "cr": "*/0"
+    },
+    "messagesAnon": {
+      "status": 401,
+      "body": {
+        "code": "42501",
+        "details": null,
+        "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.messages TO anon;",
+        "message": "permission denied for table messages"
+      },
+      "cr": null
+    },
+    "messagesPrincipalRoomCount": {
+      "status": 200,
+      "body": [],
+      "cr": "*/0"
+    },
+    "embeds": {
+      "status": 200,
+      "body": []
+    },
+    "profilesCount": {
+      "status": 206,
+      "cr": "*/4"
+    }
+  },
+  "qa": {
+    "rooms": {
+      "status": 400,
+      "body": {
+        "code": "42703",
+        "details": null,
+        "hint": null,
+        "message": "column rooms.slug does not exist"
+      },
+      "cr": null
+    },
+    "roomsActive": {
+      "status": 206,
+      "body": [],
+      "cr": "*/1"
+    },
+    "roomsPrincipal": {
+      "status": 200,
+      "body": [
+        {
+          "id": "principal",
+          "name": "Principal",
+          "is_active": true
+        }
+      ],
+      "cr": "0-0/*"
+    },
+    "roomsAnon": {
+      "status": 401,
+      "body": {
+        "code": "42501",
+        "details": null,
+        "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.rooms TO anon;",
+        "message": "permission denied for table rooms"
+      },
+      "cr": null
+    },
+    "roomsAnonCount": {
+      "status": 401,
+      "body": {
+        "code": "42501",
+        "details": null,
+        "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.rooms TO anon;",
+        "message": "permission denied for table rooms"
+      },
+      "cr": null
+    },
+    "messagesCount": {
+      "status": 206,
+      "body": [],
+      "cr": "*/20"
+    },
+    "messagesAnon": {
+      "status": 401,
+      "body": {
+        "code": "42501",
+        "details": null,
+        "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.messages TO anon;",
+        "message": "permission denied for table messages"
+      },
+      "cr": null
+    },
+    "messagesPrincipalRoomCount": {
+      "status": 206,
+      "body": [],
+      "cr": "*/20"
+    },
+    "embeds": {
+      "status": 200,
+      "body": []
+    },
+    "profilesCount": {
+      "status": 206,
+      "cr": "*/38"
+    }
+  }
+}

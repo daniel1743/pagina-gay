@@ -1,0 +1,132 @@
+{
+  "gate": "V2_PHOTO_WORKER_TYPE_SAFETY_CLOSURE_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "target": "uvggszuvxdrdbaaedqyr",
+  "class": "LOCAL / CANDIDATE_DIFF_ONLY / NOT_APPLIED",
+  "verdict": "PHOTO_WORKER_TYPE_SAFETY_CANDIDATE_READY",
+  "previousGate": {
+    "gate": "V2_PHOTO_P1_CANONICAL_PRODUCTION_PACKAGE_R1",
+    "verdict": "PHOTO_P1_CANONICAL_PACKAGE_READY",
+    "namedLimitationClosed": "Two pre-existing type errors in tools/photo-worker/worker.ts",
+    "qaGate": "V2_PHOTO_UPLOAD_PROCESSING_PRIVACY_QA_CLOSURE_R1",
+    "qaGateStatus": "CERTIFIED / FROZEN_100 / NOT_REOPENED"
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "tsCode": "TS2322",
+      "line": "tools/photo-worker/worker.ts:117",
+      "symbol": "SharpLike.resize",
+      "expected": "SharpFactory = (bytes: Uint8Array) => SharpLike",
+      "received": "Sharp (sharp 0.35.5)",
+      "rootCause": "options.fit declared as string; sharp ResizeOptions.fit is keyof FitEnum",
+      "classification": "INCORRECT_LOCAL_INTERFACE",
+      "fix": "SharpFit literal union mirroring keyof FitEnum"
+    },
+    {
+      "id": "E2",
+      "tsCode": "TS2345",
+      "line": "tools/photo-worker/worker.ts:180",
+      "symbol": "JobStore.fail",
+      "expected": "FailureCode",
+      "received": "'upload_expired' | 'processing_timeout'",
+      "rootCause": "port signature narrower than photo_fail(p_reason text), which is shared by processing failures and maintenance closures",
+      "classification": "PORT_CONTRACT_TOO_NARROW",
+      "fix": "FailReason = FailureCode | MaintenanceCloseReason; FailureCode unchanged"
+    }
+  ],
+  "candidate": {
+    "file": "PHOTO_WORKER_TYPE_SAFETY_CANDIDATE.diff",
+    "sha256": "14664c0f6b7047bba6f97823480c418db57ae44f19185dffe79e1267d2723348",
+    "filesChanged": 2,
+    "hunks": 3,
+    "insertions": 32,
+    "deletions": 2,
+    "typeOnly": "YES",
+    "runtimeStatementsAdded": 0,
+    "anyUsed": 0,
+    "tsIgnoreUsed": 0,
+    "tsExpectErrorUsed": 0,
+    "workerTsChanged": "NO",
+    "gitApplyCheck": "PASS",
+    "appliedToApproved": "NO"
+  },
+  "comparison": {
+    "BASELINE_TS_ERRORS": 2,
+    "CANDIDATE_TS_ERRORS": 0,
+    "NEW_TS_ERRORS": 0,
+    "APP_TSCONFIG_BASELINE_ERRORS": 0,
+    "APP_TSCONFIG_CANDIDATE_ERRORS": 0,
+    "RUNTIME_BEHAVIOR_CHANGED": "NO",
+    "WORKER_PATCH_STILL_APPLIES": "YES",
+    "PATCH_REGRESSION": "NO",
+    "WORKER_TYPECHECK_CLEAN": "YES"
+  },
+  "validation": {
+    "environment": "temporary copy %TEMP%/pwts-r1; node_modules junctioned; no network",
+    "typescript": "5.9.3",
+    "sharpTypes": "0.35.5",
+    "baselineWorker": "2 errors",
+    "candidateWorker": "0 errors",
+    "candidatePlusProductionPatch": "0 errors",
+    "productionPatchApplyInTemp": "PASS",
+    "productionPatchPostChecks": "5/5 PASS",
+    "tempArtifactsRemoved": "YES",
+    "productionEvidence": "NOT_RUN"
+  },
+  "tests": {
+    "command": "vitest run (7 photo test files)",
+    "baseline": { "files": "7/7", "tests": "85/85 PASS" },
+    "candidate": { "files": "7/7", "tests": "85/85 PASS" },
+    "networkUsed": "NO",
+    "qaUsed": "NO",
+    "productionUsed": "NO"
+  },
+  "protectedArtifacts": {
+    "PHOTO_P1_CANONICAL_CANDIDATE.sql": "6542b7aae12ffdc835fdd0479cae0a10848a65179497d57dbfa01c82701b3972",
+    "PHOTO_P1_VERIFIER_READONLY.sql": "cd0f04568ab40c398b15b9e1531b3f676c73e434b174a10325b3d2237034d021",
+    "PHOTO_P1_ROLLBACK.sql": "2fbab03bce8ac8d1ada16ee3fd39d2282cdb08d8ca2879b9998489ba0a2bf008",
+    "tools/photo-worker/worker.ts": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992",
+    "src/server/photo/derivative/engine.ts.base": "381af4824ded7125c9c60cf77c3886f49f49fd583bd62ecaac0a205b9704db14",
+    "src/server/photo/derivative/processor.ts.base": "ea9a27c5f193a1d80db26e7f7e37de1ca818843a35f77df130043409f95f66a7"
+  },
+  "constraints": {
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "APPROVED_MODIFIED": "NO",
+    "SQL_REMOTE_EXECUTED": "NO",
+    "WORKER_STARTED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "SECRETS_PRINTED": "NO"
+  },
+  "namedLimitations": [
+    "sharp/libvips not executed; tests use injected engines",
+    "sweep --apply path (worker.ts) has no unit test; plan logic is covered",
+    "SQL transition original -> processing not re-executed in this gate",
+    "worker not started: HOST_STATUS = NOT_ASSIGNED",
+    "candidate not applied to approved/"
+  ],
+  "nextExactAction": "Owner approves the two-file type diff; apply it to the release tree before building the worker (P1D), in either order relative to PHOTO_WORKER_PRODUCTION_PATCH_CANDIDATE.diff (disjoint files).",
+  "outputBlock": {
+    "GATE": "V2_PHOTO_WORKER_TYPE_SAFETY_CLOSURE_R1",
+    "MODE": "LOCAL / CANDIDATE_DIFF_ONLY",
+    "BASELINE_TS_ERRORS": 2,
+    "CANDIDATE_TS_ERRORS": 0,
+    "NEW_TS_ERRORS": 0,
+    "RUNTIME_BEHAVIOR_CHANGED": "NO",
+    "WORKER_PATCH_STILL_APPLIES": "YES",
+    "PATCH_REGRESSION": "NO",
+    "WORKER_TYPECHECK_CLEAN": "YES",
+    "CANDIDATE_APPLIED": "NO",
+    "TESTS": "85/85 PASS (local, no network)",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "FINAL_VERDICT": "PHOTO_WORKER_TYPE_SAFETY_CANDIDATE_READY"
+  }
+}

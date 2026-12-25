@@ -1,0 +1,34 @@
+{
+  "gate": "V2_P0_AUTH_PROFILE_TRIGGER_QA_EVIDENCE_RECONCILIATION_R1",
+  "mode": "STRICT_READ_ONLY",
+  "snapshot_time_utc": "2026-11-03T16:45:00Z",
+  "trigger": "on_auth_user_created_profile",
+  "function": "public.handle_new_user_profile()",
+  "canonical_source": "supabase/migrations/202608270001_identity_profiles.sql:98-141,168-171",
+  "auth_gate_state": "ACCEPTED_PARTIAL / CODE_AND_RUNTIME_CLOSED / EMAIL_CONFIG_PENDING",
+  "profile_gate_state": "CERTIFIED / FROZEN_100",
+  "qa_trigger_evidence": "PARTIAL / BOOTSTRAP_ONLY / TRIGGER_NOT_EXECUTED",
+  "evidence_source": {
+    "qa_evidence": "v2-integration/preserved/v2-mvp-auth-rules-eligibility-qa-r1-20261102/QA_EVIDENCE.json",
+    "qa_evidence_sha256": "caf8aa506b8e048e2c71f8a70f378e5964ecbc59b1b13d4d8f0e666c59bd4d3b",
+    "qa_report": "v2-integration/preserved/v2-mvp-auth-rules-eligibility-qa-r1-20261102/REPORT.md",
+    "qa_report_sha256": "374704becaca823244035f593ad7e35474de71ac730e325018204dc751109f24",
+    "candidate": "v2-integration/preserved/v2-mvp-auth-rules-eligibility-qa-r1-20261102/PRODUCTION_CANDIDATE_PROFILE_TRIGGER.sql",
+    "candidate_sha256": "c279612ae45e82537c7ecd3ad942a7f735909897c830a5fb5dcf02048a4753aa"
+  },
+  "evidence_complete": false,
+  "missing_evidence": [
+    "trigger execution in QA",
+    "trigger-created profile before application bootstrap",
+    "unrelated profile rows unchanged under trigger test",
+    "trigger-specific duplicate and cleanup proof"
+  ],
+  "p0_auth_profile_trigger_qa_evidence_missing": "REAL",
+  "production_dependency": "AUTH-03 / P03G / PRODUCTION_PROMOTION_BLOCKED_BY_TRIGGER_EVIDENCE",
+  "source_changed": false,
+  "git_changed": false,
+  "qa_changed": false,
+  "production_contacted": false,
+  "production_changed": false,
+  "final_verdict": "PARTIAL / EXACT_TRIGGER_EVIDENCE_GAP"
+}

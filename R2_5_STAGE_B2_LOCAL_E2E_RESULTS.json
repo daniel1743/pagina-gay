@@ -1,0 +1,11 @@
+{
+  "status":"PARTIAL_LOCAL_QA",
+  "safe_list_gateway":"PASS",
+  "profile_visible_and_blocks":"PASS_IN_ISOLATED_FIXTURES",
+  "city_nullable_and_search":"PASS_IN_ISOLATED_FIXTURES",
+  "pagination_order":"PASS_STATIC_CONTRACT; END_TO_END_CALLER_NOT_WIRED",
+  "people_discovery":"BLOCKED_REMAINING_RAW_CALLER",
+  "top_participants":"BLOCKED_PRODUCT_RANKING_CONTRACT",
+  "historical_chat":"BLOCKED_HISTORICAL_AUTHOR_CONTRACT",
+  "production_data_used":false
+}

@@ -1,0 +1,36 @@
+{
+  "status": "LOCAL_CERTIFIED; no production deployment",
+  "changes": [
+    {
+      "file": "temp evidence/safe-adapter.mjs",
+      "symbol": "mapSafeProfile/mapPresenceState/mapHistoricalAuthor/paginate",
+      "old_source": "raw/unspecified adapter",
+      "new_safe_source": "r25_safe_profile_read + r25_safe_presence_read + historical snapshot mapper",
+      "old_payload": [
+        "raw profile",
+        "raw presence"
+      ],
+      "new_payload": [
+        "9 profile allowlist fields including optional city",
+        "presence_state",
+        "historical author fields"
+      ],
+      "behavior_change_if_any": "blocked/hidden profiles absent; live presence suppressed in historical chat"
+    },
+    {
+      "file": "v2-integration/approved/src/contracts/models.ts",
+      "symbol": "PersonVM.city/presence",
+      "old_source": "existing view-model fields",
+      "new_safe_source": "city remains nullable pending product decision; presence derives from enum",
+      "old_payload": [
+        "city",
+        "raw timestamp possible upstream"
+      ],
+      "new_payload": [
+        "nullable city from safe profile",
+        "online/recent/offline derived state"
+      ],
+      "behavior_change_if_any": "city search/display preserved; exact location and raw presence remain unavailable"
+    }
+  ]
+}

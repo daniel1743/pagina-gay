@@ -1,0 +1,46 @@
+{
+  "status": "R2_5_STAGE_A_FRESH_PRODUCTION_RECAPTURE_PASS",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "host": "db.uvggszuvxdrdbaaedqyr.supabase.co",
+  "captured_at": "2026-10-23T18:10:32.56491+00:00",
+  "capture_mode": "REPEATABLE_READ_READ_ONLY",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "previous_catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da",
+  "catalog_file": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-4b-dml-design-20261023\\R2_4_FRESH_CATALOG.json",
+  "tls": {
+    "verify_full": true,
+    "ca_pem_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+  },
+  "rows_read": 0,
+  "production_mutations": 0,
+  "rpc_calls": 0,
+  "concurrency_observation": {
+    "active_ddl": [],
+    "target_locks": [],
+    "scope": "point-in-time observation; not universal exclusion"
+  },
+  "raw_reads_preserved": {
+    "profiles_public_read": true,
+    "room_presence_select_public": true
+  },
+  "preserved_gates": {
+    "R2_1": true,
+    "PUBLIC_USERS_P0": true,
+    "R2_2": true,
+    "R2_3": true,
+    "R2_4": true,
+    "B01": true,
+    "PROFILES_F1": true
+  },
+  "specific_checks": {
+    "private_requests_dml_containment_unchanged": true,
+    "private_messages_insert_containment_unchanged": true,
+    "private_messages_update_delete_preserved": true,
+    "notifications_surface_unchanged_in_catalog": true,
+    "left_at_privacy_unchanged": true
+  },
+  "notes": [
+    "No business rows, emails, message content, fixtures or Auth identities were read.",
+    "No Stage A object exists in production at this capture."
+  ]
+}

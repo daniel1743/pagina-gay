@@ -1,0 +1,16 @@
+{
+  "gate": "V2_PRINCIPAL_CANONICAL_RUNTIME_QA_CONSUMPTION_CERTIFICATION_R1",
+  "phase": "ELIGIBLE_VIEWER_DISCOVERY",
+  "profiles_status": 200,
+  "profiles_sampled": 36,
+  "eligibility_checks": 2,
+  "eligible_found": true,
+  "eligible_index": 1,
+  "chosen_hash": "ca3ed7ced1c5efd4",
+  "calls": 3,
+  "auth_writes": 0,
+  "user_creations": 0,
+  "profile_creations": 0,
+  "remote_writes": 0,
+  "production_contacted": false
+}

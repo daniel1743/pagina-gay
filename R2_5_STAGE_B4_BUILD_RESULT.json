@@ -1,0 +1,16 @@
+{
+  "stage": "R2_5_STAGE_B4",
+  "mode": "LOCAL_BUILD",
+  "command": "NODE_OPTIONS=--max-old-space-size=8192 npm run build",
+  "result": "PASS",
+  "exitCode": 0,
+  "viteVersion": "4.5.14",
+  "modulesTransformed": 9473,
+  "buildTime": "1m 22s",
+  "preBuildSecretGuard": "PASS",
+  "postBuildSecretGuard": "PASS",
+  "staticSeoRoutes": 12,
+  "versionStamp": "1792852855121-4634076a",
+  "deployed": false,
+  "productionTouched": false
+}

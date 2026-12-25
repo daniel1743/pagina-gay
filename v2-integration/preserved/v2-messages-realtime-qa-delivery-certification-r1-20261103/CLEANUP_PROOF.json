@@ -1,0 +1,53 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+  "captured_at": "2026-11-03T16:35:39.934Z",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "fixture_user_ids": 10,
+  "fixture_message_ids": 6,
+  "messages_by_fixture_id": {
+    "status": 200,
+    "body": []
+  },
+  "messages_fixture_content": {
+    "status": 200,
+    "body": []
+  },
+  "profiles_by_fixture_id": {
+    "status": 200,
+    "body": []
+  },
+  "onboarding_by_fixture_id": {
+    "status": 200,
+    "body": []
+  },
+  "receipts_by_fixture_id": {
+    "status": 200,
+    "body": []
+  },
+  "photo_versions_by_fixture_id": {
+    "status": 200,
+    "body": []
+  },
+  "auth_users": {
+    "def383a4-7abb-41c0-836b-5e35395ca6d4": 404,
+    "ec1690cb-01ed-4abd-a996-827fb80a18bd": 404,
+    "65e389ab-22d5-4aab-bbc5-1f95b462258d": 404,
+    "92c606f6-568c-48d2-9384-6f32e553d5d7": 404,
+    "70a393fb-684a-4395-a760-2ec58aaefbc1": 404,
+    "9298ae46-8535-436d-a7f5-2f457277276d": 404,
+    "b514c9f8-e34c-41f0-9b13-60645af7325f": 404,
+    "8bc47871-688f-4bca-b2e8-406f02e7e1ec": 404,
+    "ef99b2ca-52e7-403c-9dc1-d7c8644cc084": 404,
+    "e4ba11e2-62db-433f-bedb-77e1317ada4e": 404
+  },
+  "remaining": {
+    "messages": 0,
+    "messages_by_content": 0,
+    "profiles": 0,
+    "onboarding": 0,
+    "receipts": 0,
+    "photo_versions": 0,
+    "auth_users_present": 0
+  },
+  "pass": true
+}

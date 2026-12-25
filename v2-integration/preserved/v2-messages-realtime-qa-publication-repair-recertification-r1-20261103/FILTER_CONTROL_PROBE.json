@@ -1,0 +1,108 @@
+{
+  "probe": "FILTER_CONTROL_PROBE",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "captured_at": "2026-11-03T17:10:56.460Z",
+  "attempt_reason": "settled",
+  "opened": true,
+  "notifications_sample": {
+    "id": "c7f1df7d-31b0-4174-b2a5-c0d561acfbd9",
+    "user_id": "fa3fdd79-d472-4e71-b151-a53de994c950"
+  },
+  "results": [
+    {
+      "name": "messages-insert-nofilter",
+      "table": "messages",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages"
+      },
+      "topic": "realtime:rt-filter-control:messages-insert-nofilter",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "messages-insert-filter-room",
+      "table": "messages",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "topic": "realtime:rt-filter-control:messages-insert-filter-room",
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter room_id",
+      "accepted": false
+    },
+    {
+      "name": "notifications-insert-nofilter",
+      "table": "notifications",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications"
+      },
+      "topic": "realtime:rt-filter-control:notifications-insert-nofilter",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "notifications-insert-filter-id",
+      "table": "notifications",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications",
+        "filter": "id=eq.c7f1df7d-31b0-4174-b2a5-c0d561acfbd9"
+      },
+      "topic": "realtime:rt-filter-control:notifications-insert-filter-id",
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: notifications, filters: [{\"id\", \"eq\", \"c7f1df7d-31b0-4174-b2a5-c0d561acfbd9\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter id",
+      "accepted": false
+    },
+    {
+      "name": "notifications-insert-filter-user",
+      "table": "notifications",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications",
+        "filter": "user_id=eq.fa3fdd79-d472-4e71-b151-a53de994c950"
+      },
+      "topic": "realtime:rt-filter-control:notifications-insert-filter-user",
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: INSERT, schema: public, table: notifications, filters: [{\"user_id\", \"eq\", \"fa3fdd79-d472-4e71-b151-a53de994c950\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter user_id",
+      "accepted": false
+    },
+    {
+      "name": "notifications-update-nofilter",
+      "table": "notifications",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "notifications"
+      },
+      "topic": "realtime:rt-filter-control:notifications-update-nofilter",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "notifications-update-filter-user",
+      "table": "notifications",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "notifications",
+        "filter": "user_id=eq.fa3fdd79-d472-4e71-b151-a53de994c950"
+      },
+      "topic": "realtime:rt-filter-control:notifications-update-filter-user",
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. An exception happened so please check your connect parameters: [event: UPDATE, schema: public, table: notifications, filters: [{\"user_id\", \"eq\", \"fa3fdd79-d472-4e71-b151-a53de994c950\", false}], select: nil]. Exception: ERROR P0001 (raise_exception) invalid column for filter user_id",
+      "accepted": false
+    }
+  ]
+}

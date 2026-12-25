@@ -1,0 +1,2265 @@
+{
+ "capturedAt": "2026-10-30T19:44:44.956Z",
+ "rows": [
+  {
+   "viewport": "390x844",
+   "name": "/soporte",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 56,
+     "w": 390,
+     "h": 788,
+     "right": 390
+    },
+    "pad": "0px 0px 76px",
+    "maxW": "none",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 41,
+     "y": 201,
+     "w": 308,
+     "h": 56,
+     "right": 349
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": null,
+   "card": {
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 358,
+     "h": 402,
+     "right": 374
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 167,
+     "y": 129,
+     "w": 56,
+     "h": 56,
+     "right": 223
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": null,
+   "nav": null,
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 102,
+      "y": 337,
+      "w": 186,
+      "h": 44,
+      "right": 288
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 102,
+      "y": 389,
+      "w": 187,
+      "h": 44,
+      "right": 288
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 844,
+   "innerH": 844
+  },
+  {
+   "viewport": "390x844",
+   "name": "/legal/normas",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 390,
+     "h": 614,
+     "right": 390
+    },
+    "pad": "40px 16px",
+    "maxW": "768px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 64,
+     "right": 390
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 16,
+     "y": 188,
+     "w": 358,
+     "h": 96,
+     "right": 374
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": {
+    "text": "En preparación",
+    "box": {
+     "x": 16,
+     "y": 162,
+     "w": 358,
+     "h": 18,
+     "right": 374
+    },
+    "font": {
+     "size": 12,
+     "weight": "700",
+     "lh": 18,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "card": {
+    "box": {
+     "x": 16,
+     "y": 308,
+     "w": 358,
+     "h": 330,
+     "right": 374
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 167,
+     "y": 357,
+     "w": 56,
+     "h": 56,
+     "right": 223
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "box": {
+     "x": 41,
+     "y": 429,
+     "w": 308,
+     "h": 56,
+     "right": 349
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "nav": {
+    "box": {
+     "x": 16,
+     "y": 104,
+     "w": 358,
+     "h": 34,
+     "right": 374
+    },
+    "scrollW": 706,
+    "clientW": 358,
+    "overflowX": "auto",
+    "pills": [
+     {
+      "text": "Términos de uso",
+      "box": {
+       "x": 16,
+       "y": 104,
+       "w": 142,
+       "h": 34,
+       "right": 158
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Política de privacidad",
+      "box": {
+       "x": 166,
+       "y": 104,
+       "w": 175,
+       "h": 34,
+       "right": 341
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Normas de la comunidad",
+      "box": {
+       "x": 349,
+       "y": 104,
+       "w": 196,
+       "h": 34,
+       "right": 545
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(255, 255, 255)"
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "border": "0px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Centro de seguridad",
+      "box": {
+       "x": 553,
+       "y": 104,
+       "w": 168,
+       "h": 34,
+       "right": 722
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "text": "Términos de uso",
+     "tag": "A",
+     "box": {
+      "x": 16,
+      "y": 104,
+      "w": 142,
+      "h": 34,
+      "right": 158
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Política de privacidad",
+     "tag": "A",
+     "box": {
+      "x": 166,
+      "y": 104,
+      "w": 175,
+      "h": 34,
+      "right": 341
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Normas de la comunidad",
+     "tag": "A",
+     "box": {
+      "x": 349,
+      "y": 104,
+      "w": 196,
+      "h": 34,
+      "right": 545
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Centro de seguridad",
+     "tag": "A",
+     "box": {
+      "x": 553,
+      "y": 104,
+      "w": 168,
+      "h": 34,
+      "right": 722
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 844,
+   "innerH": 844
+  },
+  {
+   "viewport": "430x932",
+   "name": "/soporte",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 56,
+     "w": 430,
+     "h": 876,
+     "right": 430
+    },
+    "pad": "0px 0px 76px",
+    "maxW": "none",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "right": 0
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 41,
+     "y": 201,
+     "w": 348,
+     "h": 56,
+     "right": 389
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": null,
+   "card": {
+    "box": {
+     "x": 16,
+     "y": 80,
+     "w": 398,
+     "h": 402,
+     "right": 414
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 187,
+     "y": 129,
+     "w": 56,
+     "h": 56,
+     "right": 243
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": null,
+   "nav": null,
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 122,
+      "y": 337,
+      "w": 186,
+      "h": 44,
+      "right": 308
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 122,
+      "y": 389,
+      "w": 187,
+      "h": 44,
+      "right": 308
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 932,
+   "innerH": 932
+  },
+  {
+   "viewport": "430x932",
+   "name": "/legal/normas",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 430,
+     "h": 518,
+     "right": 430
+    },
+    "pad": "40px 16px",
+    "maxW": "768px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 430,
+     "h": 64,
+     "right": 430
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 16,
+     "y": 188,
+     "w": 398,
+     "h": 48,
+     "right": 414
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": {
+    "text": "En preparación",
+    "box": {
+     "x": 16,
+     "y": 162,
+     "w": 398,
+     "h": 18,
+     "right": 414
+    },
+    "font": {
+     "size": 12,
+     "weight": "700",
+     "lh": 18,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "card": {
+    "box": {
+     "x": 16,
+     "y": 260,
+     "w": 398,
+     "h": 282,
+     "right": 414
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 187,
+     "y": 309,
+     "w": 56,
+     "h": 56,
+     "right": 243
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "box": {
+     "x": 41,
+     "y": 381,
+     "w": 348,
+     "h": 28,
+     "right": 389
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "nav": {
+    "box": {
+     "x": 16,
+     "y": 104,
+     "w": 398,
+     "h": 34,
+     "right": 414
+    },
+    "scrollW": 706,
+    "clientW": 398,
+    "overflowX": "auto",
+    "pills": [
+     {
+      "text": "Términos de uso",
+      "box": {
+       "x": 16,
+       "y": 104,
+       "w": 142,
+       "h": 34,
+       "right": 158
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Política de privacidad",
+      "box": {
+       "x": 166,
+       "y": 104,
+       "w": 175,
+       "h": 34,
+       "right": 341
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Normas de la comunidad",
+      "box": {
+       "x": 349,
+       "y": 104,
+       "w": 196,
+       "h": 34,
+       "right": 545
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(255, 255, 255)"
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "border": "0px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Centro de seguridad",
+      "box": {
+       "x": 553,
+       "y": 104,
+       "w": 168,
+       "h": 34,
+       "right": 722
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "text": "Términos de uso",
+     "tag": "A",
+     "box": {
+      "x": 16,
+      "y": 104,
+      "w": 142,
+      "h": 34,
+      "right": 158
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Política de privacidad",
+     "tag": "A",
+     "box": {
+      "x": 166,
+      "y": 104,
+      "w": 175,
+      "h": 34,
+      "right": 341
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Normas de la comunidad",
+     "tag": "A",
+     "box": {
+      "x": 349,
+      "y": 104,
+      "w": 196,
+      "h": 34,
+      "right": 545
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Centro de seguridad",
+     "tag": "A",
+     "box": {
+      "x": 553,
+      "y": 104,
+      "w": 168,
+      "h": 34,
+      "right": 722
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 932,
+   "innerH": 932
+  },
+  {
+   "viewport": "768x1024",
+   "name": "/soporte",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 768,
+     "h": 960,
+     "right": 768
+    },
+    "pad": "0px",
+    "maxW": "none",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 64,
+     "right": 768
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 192,
+     "y": 209,
+     "w": 384,
+     "h": 56,
+     "right": 576
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": null,
+   "card": {
+    "box": {
+     "x": 96,
+     "y": 88,
+     "w": 576,
+     "h": 330,
+     "right": 672
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 356,
+     "y": 137,
+     "w": 56,
+     "h": 56,
+     "right": 412
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": null,
+   "nav": null,
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 194,
+      "y": 325,
+      "w": 186,
+      "h": 44,
+      "right": 380
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 388,
+      "y": 325,
+      "w": 187,
+      "h": 44,
+      "right": 574
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 1024,
+   "innerH": 1024
+  },
+  {
+   "viewport": "768x1024",
+   "name": "/legal/normas",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 768,
+     "h": 518,
+     "right": 768
+    },
+    "pad": "40px 24px",
+    "maxW": "768px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 64,
+     "right": 768
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 24,
+     "y": 188,
+     "w": 720,
+     "h": 48,
+     "right": 744
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": {
+    "text": "En preparación",
+    "box": {
+     "x": 24,
+     "y": 162,
+     "w": 720,
+     "h": 18,
+     "right": 744
+    },
+    "font": {
+     "size": 12,
+     "weight": "700",
+     "lh": 18,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "card": {
+    "box": {
+     "x": 96,
+     "y": 260,
+     "w": 576,
+     "h": 282,
+     "right": 672
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 356,
+     "y": 309,
+     "w": 56,
+     "h": 56,
+     "right": 412
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "box": {
+     "x": 192,
+     "y": 381,
+     "w": 384,
+     "h": 28,
+     "right": 576
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "nav": {
+    "box": {
+     "x": 24,
+     "y": 104,
+     "w": 720,
+     "h": 34,
+     "right": 744
+    },
+    "scrollW": 720,
+    "clientW": 720,
+    "overflowX": "auto",
+    "pills": [
+     {
+      "text": "Términos de uso",
+      "box": {
+       "x": 24,
+       "y": 104,
+       "w": 142,
+       "h": 34,
+       "right": 166
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Política de privacidad",
+      "box": {
+       "x": 174,
+       "y": 104,
+       "w": 175,
+       "h": 34,
+       "right": 349
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Normas de la comunidad",
+      "box": {
+       "x": 357,
+       "y": 104,
+       "w": 196,
+       "h": 34,
+       "right": 553
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(255, 255, 255)"
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "border": "0px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Centro de seguridad",
+      "box": {
+       "x": 561,
+       "y": 104,
+       "w": 168,
+       "h": 34,
+       "right": 730
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "text": "Términos de uso",
+     "tag": "A",
+     "box": {
+      "x": 24,
+      "y": 104,
+      "w": 142,
+      "h": 34,
+      "right": 166
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Política de privacidad",
+     "tag": "A",
+     "box": {
+      "x": 174,
+      "y": 104,
+      "w": 175,
+      "h": 34,
+      "right": 349
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Normas de la comunidad",
+     "tag": "A",
+     "box": {
+      "x": 357,
+      "y": 104,
+      "w": 196,
+      "h": 34,
+      "right": 553
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Centro de seguridad",
+     "tag": "A",
+     "box": {
+      "x": 561,
+      "y": 104,
+      "w": 168,
+      "h": 34,
+      "right": 730
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 1024,
+   "innerH": 1024
+  },
+  {
+   "viewport": "1280x800",
+   "name": "/soporte",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 1280,
+     "h": 736,
+     "right": 1280
+    },
+    "pad": "0px",
+    "maxW": "none",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 64,
+     "right": 1280
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 448,
+     "y": 217,
+     "w": 384,
+     "h": 56,
+     "right": 832
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": null,
+   "card": {
+    "box": {
+     "x": 352,
+     "y": 96,
+     "w": 576,
+     "h": 330,
+     "right": 928
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 612,
+     "y": 145,
+     "w": 56,
+     "h": 56,
+     "right": 668
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": null,
+   "nav": null,
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 450,
+      "y": 333,
+      "w": 186,
+      "h": 44,
+      "right": 636
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 644,
+      "y": 333,
+      "w": 187,
+      "h": 44,
+      "right": 830
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 800,
+   "innerH": 800
+  },
+  {
+   "viewport": "1280x800",
+   "name": "/legal/normas",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 256,
+     "y": 64,
+     "w": 768,
+     "h": 518,
+     "right": 1024
+    },
+    "pad": "40px 24px",
+    "maxW": "768px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 64,
+     "right": 1280
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 280,
+     "y": 188,
+     "w": 720,
+     "h": 48,
+     "right": 1000
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": {
+    "text": "En preparación",
+    "box": {
+     "x": 280,
+     "y": 162,
+     "w": 720,
+     "h": 18,
+     "right": 1000
+    },
+    "font": {
+     "size": 12,
+     "weight": "700",
+     "lh": 18,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "card": {
+    "box": {
+     "x": 352,
+     "y": 260,
+     "w": 576,
+     "h": 282,
+     "right": 928
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 612,
+     "y": 309,
+     "w": 56,
+     "h": 56,
+     "right": 668
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "box": {
+     "x": 448,
+     "y": 381,
+     "w": 384,
+     "h": 28,
+     "right": 832
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "nav": {
+    "box": {
+     "x": 280,
+     "y": 104,
+     "w": 720,
+     "h": 34,
+     "right": 1000
+    },
+    "scrollW": 720,
+    "clientW": 720,
+    "overflowX": "auto",
+    "pills": [
+     {
+      "text": "Términos de uso",
+      "box": {
+       "x": 280,
+       "y": 104,
+       "w": 142,
+       "h": 34,
+       "right": 422
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Política de privacidad",
+      "box": {
+       "x": 430,
+       "y": 104,
+       "w": 175,
+       "h": 34,
+       "right": 605
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Normas de la comunidad",
+      "box": {
+       "x": 613,
+       "y": 104,
+       "w": 196,
+       "h": 34,
+       "right": 809
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(255, 255, 255)"
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "border": "0px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Centro de seguridad",
+      "box": {
+       "x": 817,
+       "y": 104,
+       "w": 168,
+       "h": 34,
+       "right": 986
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "text": "Términos de uso",
+     "tag": "A",
+     "box": {
+      "x": 280,
+      "y": 104,
+      "w": 142,
+      "h": 34,
+      "right": 422
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Política de privacidad",
+     "tag": "A",
+     "box": {
+      "x": 430,
+      "y": 104,
+      "w": 175,
+      "h": 34,
+      "right": 605
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Normas de la comunidad",
+     "tag": "A",
+     "box": {
+      "x": 613,
+      "y": 104,
+      "w": 196,
+      "h": 34,
+      "right": 809
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Centro de seguridad",
+     "tag": "A",
+     "box": {
+      "x": 817,
+      "y": 104,
+      "w": 168,
+      "h": 34,
+      "right": 986
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 800,
+   "innerH": 800
+  },
+  {
+   "viewport": "1440x900",
+   "name": "/soporte",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 0,
+     "y": 64,
+     "w": 1440,
+     "h": 836,
+     "right": 1440
+    },
+    "pad": "0px",
+    "maxW": "none",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 64,
+     "right": 1440
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "El envío de mensajes de soporte todavía no está habilitado.",
+    "box": {
+     "x": 528,
+     "y": 217,
+     "w": 384,
+     "h": 56,
+     "right": 912
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": null,
+   "card": {
+    "box": {
+     "x": 432,
+     "y": 96,
+     "w": 576,
+     "h": 330,
+     "right": 1008
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 692,
+     "y": 145,
+     "w": 56,
+     "h": 56,
+     "right": 748
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": null,
+   "nav": null,
+   "actions": [
+    {
+     "text": "Preguntas frecuentes",
+     "tag": "A",
+     "box": {
+      "x": 530,
+      "y": 333,
+      "w": 186,
+      "h": 44,
+      "right": 716
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Estado de las normas",
+     "tag": "A",
+     "box": {
+      "x": 724,
+      "y": 333,
+      "w": 187,
+      "h": 44,
+      "right": 910
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(17, 22, 35)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 12,
+      "shadow": "none",
+      "pad": "0px 20px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 900,
+   "innerH": 900
+  },
+  {
+   "viewport": "1440x900",
+   "name": "/legal/normas",
+   "path": "/__review",
+   "bodyBg": "rgb(246, 247, 251)",
+   "main": {
+    "box": {
+     "x": 336,
+     "y": 64,
+     "w": 768,
+     "h": 518,
+     "right": 1104
+    },
+    "pad": "40px 24px",
+    "maxW": "768px",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   "shellHeader": {
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 64,
+     "right": 1440
+    },
+    "bg": "rgb(11, 16, 32)"
+   },
+   "h1": {
+    "text": "Normas de la comunidad",
+    "box": {
+     "x": 360,
+     "y": 188,
+     "w": 720,
+     "h": 48,
+     "right": 1080
+    },
+    "font": {
+     "size": 32,
+     "weight": "800",
+     "lh": 48,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "label": {
+    "text": "En preparación",
+    "box": {
+     "x": 360,
+     "y": 162,
+     "w": 720,
+     "h": 18,
+     "right": 1080
+    },
+    "font": {
+     "size": 12,
+     "weight": "700",
+     "lh": 18,
+     "color": "rgb(80, 89, 108)"
+    }
+   },
+   "card": {
+    "box": {
+     "x": 432,
+     "y": 260,
+     "w": 576,
+     "h": 282,
+     "right": 1008
+    },
+    "surf": {
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px rgb(226, 229, 237)",
+     "radius": 16,
+     "shadow": "e1",
+     "pad": "0px",
+     "maxW": "576px"
+    },
+    "cls": "mx-auto mt-6 max-w-xl rounded-2xl border border-line bg-surface shadow-e1"
+   },
+   "icon": {
+    "box": {
+     "x": 692,
+     "y": 309,
+     "w": 56,
+     "h": 56,
+     "right": 748
+    },
+    "bg": "rgb(224, 239, 253)",
+    "color": "rgb(14, 116, 214)",
+    "radius": 16
+   },
+   "innerTitle": {
+    "tag": "H3",
+    "text": "La versión definitiva está en preparación",
+    "box": {
+     "x": 528,
+     "y": 381,
+     "w": 384,
+     "h": 28,
+     "right": 912
+    },
+    "font": {
+     "size": 18,
+     "weight": "700",
+     "lh": 28,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "nav": {
+    "box": {
+     "x": 360,
+     "y": 104,
+     "w": 720,
+     "h": 34,
+     "right": 1080
+    },
+    "scrollW": 720,
+    "clientW": 720,
+    "overflowX": "auto",
+    "pills": [
+     {
+      "text": "Términos de uso",
+      "box": {
+       "x": 360,
+       "y": 104,
+       "w": 142,
+       "h": 34,
+       "right": 502
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Política de privacidad",
+      "box": {
+       "x": 510,
+       "y": 104,
+       "w": 175,
+       "h": 34,
+       "right": 685
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Normas de la comunidad",
+      "box": {
+       "x": 693,
+       "y": 104,
+       "w": 196,
+       "h": 34,
+       "right": 889
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(255, 255, 255)"
+      },
+      "surf": {
+       "bg": "rgb(23, 98, 240)",
+       "border": "0px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     },
+     {
+      "text": "Centro de seguridad",
+      "box": {
+       "x": 897,
+       "y": 104,
+       "w": 168,
+       "h": 34,
+       "right": 1066
+      },
+      "font": {
+       "size": 14,
+       "weight": "600",
+       "lh": 20,
+       "color": "rgb(80, 89, 108)"
+      },
+      "surf": {
+       "bg": "rgb(255, 255, 255)",
+       "border": "1px rgb(226, 229, 237)",
+       "radius": 33554400,
+       "shadow": "none",
+       "pad": "6px 14px",
+       "maxW": "none"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "text": "Términos de uso",
+     "tag": "A",
+     "box": {
+      "x": 360,
+      "y": 104,
+      "w": 142,
+      "h": 34,
+      "right": 502
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Política de privacidad",
+     "tag": "A",
+     "box": {
+      "x": 510,
+      "y": 104,
+      "w": 175,
+      "h": 34,
+      "right": 685
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Normas de la comunidad",
+     "tag": "A",
+     "box": {
+      "x": 693,
+      "y": 104,
+      "w": 196,
+      "h": 34,
+      "right": 889
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(255, 255, 255)"
+     },
+     "surf": {
+      "bg": "rgb(23, 98, 240)",
+      "border": "0px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    },
+    {
+     "text": "Centro de seguridad",
+     "tag": "A",
+     "box": {
+      "x": 897,
+      "y": 104,
+      "w": 168,
+      "h": 34,
+      "right": 1066
+     },
+     "font": {
+      "size": 14,
+      "weight": "600",
+      "lh": 20,
+      "color": "rgb(80, 89, 108)"
+     },
+     "surf": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 33554400,
+      "shadow": "none",
+      "pad": "6px 14px",
+      "maxW": "none"
+     }
+    }
+   ],
+   "docH": 900,
+   "innerH": 900
+  }
+ ]
+}

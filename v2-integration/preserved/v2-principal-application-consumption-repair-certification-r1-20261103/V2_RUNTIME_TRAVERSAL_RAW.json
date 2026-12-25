@@ -1,0 +1,43 @@
+{
+  "gate": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_REPAIR_CERTIFICATION_R1",
+  "binding": {
+    "implementation": "v2-integration/approved/src/v2/rooms-ports.ts",
+    "export": "attachRoomsPorts",
+    "importer": "v2-integration/approved/src/v2/runtime.tsx",
+    "source_path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\gay chat\\v2-integration\\approved\\src\\v2\\rooms-ports.ts"
+  },
+  "read": {
+    "expected_rows": 500,
+    "reachable_rows": 500,
+    "pages": 5,
+    "page_size": 100,
+    "unique_rows": 500,
+    "duplicates": 0,
+    "missing": 0,
+    "cursor_loop": false,
+    "error": null
+  },
+  "replies": {
+    "expected": 33,
+    "mapped": 33,
+    "renderable": "33/33",
+    "historical_author_rows_corpus": 250,
+    "historical_author_mapped": 250
+  },
+  "reaction_hydration": {
+    "message_reactions_reads": 0,
+    "hydrated_operation_present": false,
+    "note": "V2 contract exposes no reaction operation; no reaction table read exists in the runtime path."
+  },
+  "reply_write": {
+    "ok": true,
+    "client_id": "00000000-0000-4000-8000-000000000502",
+    "inserted_reply_to_id": "00000000-0000-4000-8000-000000000001",
+    "inserted_reply_to": false,
+    "target": "00000000-0000-4000-8000-000000000001"
+  },
+  "network_calls": 0,
+  "source_changed": false,
+  "remote_writes": 0,
+  "pii_in_evidence": false
+}

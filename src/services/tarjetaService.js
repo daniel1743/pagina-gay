@@ -1,0 +1,1693 @@
+/**
+ * 📋 SERVICIO DE TARJETAS (Baúl de Perfiles)
+ * Sistema de identidad social persistente
+ *
+ * Cada usuario tiene una tarjeta que:
+ * - Se crea automáticamente al registrarse/entrar
+ * - Puede editarse (rol, medidas, horarios, etc.)
+ * - Acumula actividad (likes, mensajes, visitas)
+ * - Genera razones para volver
+ */
+
+import { db, functions } from '@/config/firebase';
+import { httpsCallable } from 'firebase/functions';
+import { track } from '@/services/eventTrackingService';
+import { isBlockedBetween } from '@/services/blockService';
+import { ENABLE_BAUL } from '@/config/featureFlags';
+import { isSupabaseAuthEnabled } from '@/config/supabase';
+import * as supabaseBaulService from '@/services/supabaseBaulService';
+import {
+  doc,
+  setDoc,
+  getDoc,
+  getDocs,
+  updateDoc,
+  addDoc,
+  collection,
+  query,
+  where,
+  orderBy,
+  limit,
+  serverTimestamp,
+  increment,
+  arrayUnion,
+  arrayRemove,
+  onSnapshot,
+  Timestamp
+} from 'firebase/firestore';
+
+const recordTarjetaInteractionCallable = httpsCallable(functions, 'recordTarjetaInteraction');
+const updateTarjetaPresenceCallable = httpsCallable(functions, 'updateTarjetaPresence');
+const isBaulRuntimeEnabled = () => ENABLE_BAUL === true;
+const useSupabaseBaul = () => isBaulRuntimeEnabled() && isSupabaseAuthEnabled();
+
+const callTarjetaInteraction = async (action, targetUserId = null, payload = {}) => {
+  if (!isBaulRuntimeEnabled()) {
+    return {
+      success: false,
+      skipped: true,
+      reason: 'baul_disabled',
+      action,
+    };
+  }
+
+  const result = await recordTarjetaInteractionCallable({
+    action,
+    ...(targetUserId ? { targetUserId } : {}),
+    payload,
+  });
+  return result?.data || {};
+};
+
+// ============================================
+// 📊 MODELO DE DATOS
+// ============================================
+
+/**
+ * Estructura de una Tarjeta en Firestore
+ * Colección: tarjetas/{odIdUsuari}
+ */
+export const TARJETA_SCHEMA = {
+  // Identificación
+  odIdUsuari: '',          // UID del usuario (mismo que el doc ID)
+  odIdUsuariNombre: '',    // Nombre de usuario (legacy, usar odIdUsuari)
+  odIdUsuari: '',               // UID del usuario (campo principal)
+  esInvitado: false,       // Si es usuario invitado o registrado
+
+  // Datos básicos (editables)
+  nombre: '',              // Nombre a mostrar
+  edad: null,              // Edad (número)
+  sexo: '',                // Hombre, Mujer, Trans, No binario, etc.
+  rol: '',                 // Activo, Pasivo, Versátil
+
+  // Datos físicos (opcionales)
+  alturaCm: null,          // Altura en cm
+  pesaje: null,           // Medida en cm (opcional)
+  etnia: '',               // Latino, Caucásico, etc.
+
+  // Ubicación
+  ubicacionTexto: '',      // Legacy: texto libre de ubicación
+  comuna: '',              // Comuna aproximada voluntaria, sin GPS exacto
+  ubicacion: null,         // Legacy: { latitude, longitude }; no se usa en Baúl activo
+  ubicacionActiva: false,  // Debe permanecer false mientras no exista consentimiento explícito
+
+  // Descripción e intención
+  bio: '',                 // Descripción corta (max 200 chars)
+  buscando: '',            // Legacy: qué busca (max 100 chars)
+  intencion: '',           // Valor de catálogo: conversar, cita, amistad, panorama
+  intencionFrase: '',      // Frase breve visible en la tarjeta (max 100 chars)
+  intencionExpiracion: null,
+  mostrarEdad: true,
+
+  // Horarios de conexión
+  horariosConexion: {
+    manana: false,         // 6-12
+    tarde: false,          // 12-18
+    noche: false,          // 18-00
+    madrugada: false       // 00-6
+  },
+
+  // Foto
+  fotoUrl: '',             // URL de foto optimizada (320x320)
+  fotoUrlThumb: '',        // Thumbnail (128x128) para chat
+  fotoUrlFull: '',         // Foto completa (800x800) para perfil
+
+  // Estado de conexión
+  estaOnline: false,
+  ultimaConexion: null,    // Timestamp
+
+  // Métricas de actividad
+  likesRecibidos: 0,
+  visitasRecibidas: 0,    // Clicks para abrir perfil
+  impresionesRecibidas: 0, // Visualizaciones (tarjeta vista en grid)
+  mensajesRecibidos: 0,
+
+  // Arrays de interacciones
+  likesDe: [],             // UIDs de quien dio like (max 100)
+  visitasDe: [],           // UIDs de últimas visitas (max 50)
+  impresionesDe: [],       // userId_YYYY-MM-DD para rate limit 1/día
+
+  // Metadata
+  creadaEn: null,          // Timestamp de creación
+  actualizadaEn: null,     // Timestamp de última actualización
+  actividadNoLeida: 0,     // Contador de actividad sin ver
+};
+
+// ============================================
+// 🎨 OPCIONES DE CAMPOS
+// ============================================
+
+export const OPCIONES_SEXO = [
+  'Hombre',
+  'Mujer',
+  'Trans',
+  'No binario',
+  'Prefiero no decir'
+];
+
+export const OPCIONES_ROL = [
+  'Activo',
+  'Pasivo',
+  'Versátil',
+  'Versátil Activo',
+  'Versátil Pasivo'
+];
+
+export const OPCIONES_ETNIA = [
+  'Latino',
+  'Caucásico',
+  'Afro',
+  'Asiático',
+  'Mestizo',
+  'Otro',
+  'Prefiero no decir'
+];
+
+export const HORARIOS_LABELS = {
+  manana: 'Mañana (6-12)',
+  tarde: 'Tarde (12-18)',
+  noche: 'Noche (18-00)',
+  madrugada: 'Madrugada (00-6)'
+};
+
+export const INTENCIONES_BAUL = [
+  { value: 'conversar', label: 'Conversar' },
+  { value: 'cita', label: 'Cita' },
+  { value: 'amistad', label: 'Amistad' },
+  { value: 'panorama', label: 'Panorama' },
+];
+
+export function getBaulDayKey(date = new Date()) {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Santiago' }).format(date);
+}
+
+export function getIntentExpirationMs(value) {
+  return getTimestampMs(value);
+}
+
+export function isTarjetaIntentActive(tarjeta, nowMs = Date.now()) {
+  const expirationMs = getIntentExpirationMs(tarjeta?.intencionExpiracion);
+  return !expirationMs || expirationMs > nowMs;
+}
+
+export function hasTarjetaIntent(tarjeta) {
+  return Boolean(String(tarjeta?.intencion || tarjeta?.buscando || tarjeta?.intencionFrase || '').trim());
+}
+
+export function filterTarjetasByIntent(tarjetas = [], filter = 'all', nowMs = Date.now()) {
+  const items = Array.isArray(tarjetas) ? tarjetas.filter(Boolean) : [];
+  if (filter === 'active') return items.filter((tarjeta) => hasTarjetaIntent(tarjeta) && isTarjetaIntentActive(tarjeta, nowMs));
+  if (filter === 'expired') return items.filter((tarjeta) => hasTarjetaIntent(tarjeta) && !isTarjetaIntentActive(tarjeta, nowMs));
+  return items;
+}
+
+export function sortTarjetasByDiscoveryMode(tarjetas = [], mode = 'profile') {
+  const items = [...(Array.isArray(tarjetas) ? tarjetas : [])];
+  if (mode === 'recent') {
+    return items.sort((a, b) => {
+      const updatedDiff = getTimestampMs(b.actualizadaEn || b.ultimaConexion) - getTimestampMs(a.actualizadaEn || a.ultimaConexion);
+      return updatedDiff || compareTarjetasBaul(a, b);
+    });
+  }
+  return items.sort(compareTarjetasBaul);
+}
+
+// ============================================
+// 🔧 FUNCIONES PRINCIPALES
+// ============================================
+
+/**
+ * Crear tarjeta automáticamente para un usuario
+ * Se llama al registrarse o al entrar como invitado
+ */
+export async function crearTarjetaAutomatica(usuario) {
+  if (useSupabaseBaul()) return supabaseBaulService.crearTarjetaAutomatica(usuario);
+  try {
+    console.log('[TARJETA] ========== CREAR TARJETA AUTOMÁTICA ==========');
+    console.log('[TARJETA] Datos recibidos:', JSON.stringify(usuario, null, 2));
+
+    const {
+      odIdUsuari,
+      username,
+      esInvitado = false,
+      edad,
+      avatar,
+      isProUser = false,
+      proUntil = null,
+      canUploadSecondPhoto = false,
+      hasFeaturedCard = false,
+      hasRainbowBorder = false,
+      hasProBadge = false
+    } = usuario;
+
+    if (!odIdUsuari) {
+      console.error('[TARJETA] ❌ No se puede crear tarjeta sin odIdUsuari');
+      return null;
+    }
+
+    // Verificar si ya existe
+    console.log('[TARJETA] Verificando si existe tarjeta para:', odIdUsuari);
+    const tarjetaExistente = await obtenerTarjeta(odIdUsuari);
+
+    if (tarjetaExistente) {
+      console.log('[TARJETA] ✅ Ya existe tarjeta para', odIdUsuari, '- Nombre:', tarjetaExistente.nombre);
+
+      // Actualizar estado online y sincronizar flags PRO si cambiaron en el perfil
+      const proUpdates = {};
+      if ((tarjetaExistente.isProUser || false) !== Boolean(isProUser)) {
+        proUpdates.isProUser = Boolean(isProUser);
+      }
+      if ((tarjetaExistente.canUploadSecondPhoto || false) !== Boolean(canUploadSecondPhoto)) {
+        proUpdates.canUploadSecondPhoto = Boolean(canUploadSecondPhoto);
+      }
+      if ((tarjetaExistente.hasFeaturedCard || false) !== Boolean(hasFeaturedCard)) {
+        proUpdates.hasFeaturedCard = Boolean(hasFeaturedCard);
+      }
+      if ((tarjetaExistente.hasRainbowBorder || false) !== Boolean(hasRainbowBorder)) {
+        proUpdates.hasRainbowBorder = Boolean(hasRainbowBorder);
+      }
+      if ((tarjetaExistente.hasProBadge || false) !== Boolean(hasProBadge)) {
+        proUpdates.hasProBadge = Boolean(hasProBadge);
+      }
+      if ((tarjetaExistente.proUntil || null) !== (proUntil || null)) {
+        proUpdates.proUntil = proUntil || null;
+      }
+
+      try {
+        await setDoc(doc(db, 'tarjetas', odIdUsuari), {
+          odIdUsuari,
+          estaOnline: false,
+          ultimaConexion: null,
+          ...(Object.keys(proUpdates).length > 0 ? { ...proUpdates, actualizadaEn: serverTimestamp() } : {})
+        }, { merge: true });
+        console.log('[TARJETA] 🔄 Estado online actualizado');
+      } catch (updateError) {
+        console.warn('[TARJETA] No se pudo actualizar estado online:', updateError.message);
+      }
+
+      return tarjetaExistente;
+    }
+
+    console.log('[TARJETA] 🆕 Creando NUEVA tarjeta para:', username, 'ID:', odIdUsuari);
+
+    const nuevaTarjeta = {
+      odIdUsuari,
+      odIdUsuariNombre: username || 'Usuario',
+      esInvitado,
+      nombre: username || 'Usuario',
+      edad: edad || null,
+      sexo: '',
+      rol: '',
+      alturaCm: null,
+      pesaje: null,
+      etnia: '',
+      ubicacionTexto: '',
+      comuna: '',
+      ubicacion: null,
+      ubicacionActiva: false,
+      bio: '',
+      buscando: '',
+      intencion: '',
+      intencionFrase: '',
+      intencionExpiracion: null,
+      mostrarEdad: true,
+      horariosConexion: {
+        manana: false,
+        tarde: false,
+        noche: true, // Por defecto noches
+        madrugada: false
+      },
+      fotoUrl: avatar || '',
+      fotoUrlThumb: avatar || '',
+      fotoUrlFull: avatar || '',
+      estaOnline: false,
+      ultimaConexion: null,
+      likesRecibidos: 0,
+      visitasRecibidas: 0,
+      impresionesRecibidas: 0,
+      impresionesDe: [],
+      huellasRecibidas: 0,
+      huellasDe: [],
+      mensajesRecibidos: 0,
+      likesDe: [],
+      visitasDe: [],
+      isProUser: Boolean(isProUser),
+      proUntil: proUntil || null,
+      canUploadSecondPhoto: Boolean(canUploadSecondPhoto),
+      hasFeaturedCard: Boolean(hasFeaturedCard),
+      hasRainbowBorder: Boolean(hasRainbowBorder),
+      hasProBadge: Boolean(hasProBadge),
+      creadaEn: serverTimestamp(),
+      actualizadaEn: serverTimestamp(),
+      actividadNoLeida: 0,
+    };
+
+    await setDoc(doc(db, 'tarjetas', odIdUsuari), nuevaTarjeta);
+    console.log('[TARJETA] ✅✅ TARJETA CREADA EXITOSAMENTE para:', username, '(', odIdUsuari, ')');
+
+    return nuevaTarjeta;
+  } catch (error) {
+    console.error('[TARJETA] ❌❌ ERROR CREANDO TARJETA:', error);
+    console.error('[TARJETA] Error code:', error.code);
+    console.error('[TARJETA] Error message:', error.message);
+    return null;
+  }
+}
+
+/**
+ * Obtener tarjeta de un usuario
+ */
+export async function obtenerTarjeta(odIdUsuari) {
+  if (useSupabaseBaul()) return supabaseBaulService.obtenerTarjeta(odIdUsuari);
+  try {
+    if (!odIdUsuari) return null;
+
+    const tarjetaDoc = await getDoc(doc(db, 'tarjetas', odIdUsuari));
+
+    if (tarjetaDoc.exists()) {
+      return { id: tarjetaDoc.id, ...tarjetaDoc.data() };
+    }
+
+    return null;
+  } catch (error) {
+    console.error('[TARJETA] Error obteniendo tarjeta:', error);
+    return null;
+  }
+}
+
+/**
+ * Actualizar tarjeta del usuario actual
+ */
+export async function actualizarTarjeta(odIdUsuari, datos) {
+  if (useSupabaseBaul()) return supabaseBaulService.actualizarTarjeta(odIdUsuari, datos);
+  try {
+    if (!odIdUsuari) {
+      console.error('[TARJETA] ❌ Error: Se requiere odIdUsuari');
+      throw new Error('Se requiere odIdUsuari');
+    }
+
+    console.log('[TARJETA] 📝 Actualizando tarjeta para:', odIdUsuari);
+    console.log('[TARJETA] 📝 Datos recibidos:', JSON.stringify(datos, null, 2));
+
+    // Campos permitidos para actualizar
+    const camposPermitidos = [
+      'nombre', 'edad', 'sexo', 'rol', 'alturaCm', 'pesaje', 'etnia',
+      'ubicacionTexto', 'ubicacion', 'ubicacionActiva', 'comuna',
+      'bio', 'buscando', 'intencion', 'intencionFrase', 'intencionExpiracion', 'mostrarEdad', 'horariosConexion',
+      'fotoUrl', 'fotoUrlThumb', 'fotoUrlFull', 'fotoUrl2',
+      'fotoSensible'
+    ];
+
+    // Filtrar solo campos permitidos y que no sean undefined
+    const datosLimpios = {};
+    for (const campo of camposPermitidos) {
+      if (datos[campo] !== undefined) {
+        // Convertir null a valor vacío para campos de texto
+        if (datos[campo] === null && ['nombre', 'sexo', 'rol', 'etnia', 'ubicacionTexto', 'comuna', 'bio', 'buscando', 'intencion', 'intencionFrase'].includes(campo)) {
+          datosLimpios[campo] = '';
+        } else {
+          datosLimpios[campo] = datos[campo];
+        }
+      }
+    }
+
+    datosLimpios.actualizadaEn = serverTimestamp();
+
+    console.log('[TARJETA] 📝 Datos limpios a guardar:', JSON.stringify(datosLimpios, (key, value) => {
+      if (key === 'actualizadaEn') return '[serverTimestamp]';
+      return value;
+    }, 2));
+
+    // Verificar que hay datos para guardar
+    if (Object.keys(datosLimpios).length <= 1) { // Solo actualizadaEn
+      console.warn('[TARJETA] ⚠️ No hay datos para actualizar');
+      return false;
+    }
+
+    const tarjetaRef = doc(db, 'tarjetas', odIdUsuari);
+    await setDoc(tarjetaRef, { odIdUsuari, ...datosLimpios }, { merge: true });
+    console.log('[TARJETA] ✅ Tarjeta actualizada exitosamente');
+
+    return true;
+  } catch (error) {
+    console.error('[TARJETA] ❌ Error actualizando tarjeta:', error);
+    console.error('[TARJETA] ❌ Error code:', error.code);
+    console.error('[TARJETA] ❌ Error message:', error.message);
+    return false;
+  }
+}
+
+/**
+ * Actualizar estado online del usuario
+ */
+export async function actualizarEstadoOnline(odIdUsuari, estaOnline) {
+  if (useSupabaseBaul()) return supabaseBaulService.actualizarEstadoOnline(odIdUsuari, estaOnline);
+  try {
+    if (!odIdUsuari || !isBaulRuntimeEnabled()) return { success: false, skipped: true };
+    const result = await updateTarjetaPresenceCallable({ online: Boolean(estaOnline) });
+    return result?.data || { success: false };
+  } catch (error) {
+    console.error('[TARJETA] Error actualizando estado online:', error?.code || error?.message);
+    return { success: false, reason: error?.code || 'error' };
+  }
+}
+
+// ============================================
+// 📋 OBTENER TARJETAS (BAÚL)
+// ============================================
+
+// ⚙️ CONFIGURACIÓN DEL BAÚL
+const BAUL_CONFIG = {
+  TARJETAS_MINIMAS: 60,         // Reducido para contener reads sin vaciar el Baul
+  QUERY_CAP: 120,               // Tope duro de documentos a leer por consulta de Baul
+};
+
+/**
+ * Obtener tarjetas cercanas ordenadas por proximidad y estado
+ * @param {Object} miUbicacion - { latitude, longitude }
+ * @param {string} miUserId - UID del usuario actual (para excluirlo o ponerlo primero)
+ * @param {number} limite - Número máximo de tarjetas
+ */
+export async function obtenerTarjetasCercanas(miUbicacion, miUserId, limite = 100) {
+  if (useSupabaseBaul()) return supabaseBaulService.obtenerTarjetasCercanas(miUbicacion, miUserId, limite);
+  try {
+    if (!isBaulRuntimeEnabled()) return [];
+    console.log('[TARJETA] Buscando tarjetas cercanas para:', miUserId);
+
+    const cantidadAObtener = Math.max(limite, BAUL_CONFIG.TARJETAS_MINIMAS);
+    // Sobrecapturar candidatas evita que perfiles completos queden fuera solo
+    // porque no entraron en el primer corte por ultimaConexion.
+    const queryCap = Math.min(
+      Math.max(Math.ceil(cantidadAObtener * 1.5), BAUL_CONFIG.TARJETAS_MINIMAS),
+      BAUL_CONFIG.QUERY_CAP
+    );
+    const tarjetasRef = collection(db, 'tarjetas');
+
+    // 🔧 FIX: Obtener TODAS las tarjetas sin depender de orderBy
+    // Firestore orderBy EXCLUYE documentos que no tienen el campo ordenado
+    // Esto causaba que perfiles sin ultimaConexion no aparecieran
+    let snapshot;
+    let tarjetasMap = new Map(); // Para evitar duplicados al combinar queries
+
+    // Query 1: Intentar con orderBy (para obtener las más recientes que SÍ tienen el campo)
+    try {
+      const qOrdered = query(
+        tarjetasRef,
+        orderBy('ultimaConexion', 'desc'),
+        limit(queryCap)
+      );
+      const snapshotOrdered = await getDocs(qOrdered);
+      snapshotOrdered.forEach(docSnap => {
+        tarjetasMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+      });
+      console.log('[TARJETA] Query ordenada retornó:', snapshotOrdered.size, 'tarjetas');
+    } catch (indexError) {
+      console.warn('[TARJETA] Index no disponible para query ordenada:', indexError.message);
+    }
+
+    // Query 2: solo completar faltantes si la query ordenada no alcanza.
+    const faltantes = Math.max(0, cantidadAObtener - tarjetasMap.size);
+    if (faltantes > 0) {
+      try {
+        const fallbackLimit = Math.min(Math.max(faltantes * 2, 40), queryCap);
+        const qAll = query(tarjetasRef, limit(fallbackLimit));
+        const snapshotAll = await getDocs(qAll);
+        snapshotAll.forEach(docSnap => {
+          tarjetasMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+        });
+        console.log('[TARJETA] Query fallback retornó:', snapshotAll.size, 'tarjetas (total únicos:', tarjetasMap.size, ')');
+      } catch (error) {
+        console.error('[TARJETA] Error en query fallback:', error.message);
+      }
+    }
+
+    let tarjetas = Array.from(tarjetasMap.values());
+
+    console.log('[TARJETA] ========== TARJETAS EN FIRESTORE ==========');
+    console.log('[TARJETA] Total tarjetas combinadas:', tarjetas.length);
+
+    // 🔍 DEBUG: Log detallado de cada tarjeta para diagnóstico
+    tarjetas.forEach((tarjeta, index) => {
+      const tieneUltimaConexion = !!tarjeta.ultimaConexion;
+      const fotoPrincipal = obtenerFotoPrincipal(tarjeta);
+      const tieneFoto = !!fotoPrincipal;
+      const fotoEsReal = tieneFoto && !esAvatarGenerico(fotoPrincipal);
+
+      if (index < 10) {
+        console.log(`[TARJETA] ${index + 1}. ${tarjeta.nombre || 'N/A'} | ID: ${tarjeta.odIdUsuari || tarjeta.id} | ultimaConexion: ${tieneUltimaConexion ? 'SÍ' : 'NO'} | foto: ${tieneFoto ? (fotoEsReal ? 'REAL' : 'AVATAR') : 'NO'}`);
+      }
+    });
+
+    console.log('[TARJETA] ==========================================');
+
+    // Calcular distancia y determinar estado REAL
+    const ahora = Date.now();
+    const dosHoras = 2 * 60 * 60 * 1000;
+
+    tarjetas = tarjetas.map(tarjeta => {
+      // Calcular distancia si hay ubicación
+      let distanciaKm = null;
+      let distanciaTexto = '';
+
+      // La distancia GPS exacta está deshabilitada. Solo se muestra una comuna/texto aproximado.
+      if (tarjeta.comuna || tarjeta.ubicacionTexto) {
+        distanciaTexto = tarjeta.comuna || tarjeta.ubicacionTexto;
+      } else {
+        distanciaTexto = '';
+        distanciaKm = 9999;
+      }
+
+      // Determinar estado real
+      let estadoReal = 'offline';
+      if (tarjeta.estaOnline) {
+        estadoReal = 'online';
+      } else if (tarjeta.ultimaConexion) {
+        const ultimaConexionMs = tarjeta.ultimaConexion.toMillis?.() || tarjeta.ultimaConexion;
+        if (ahora - ultimaConexionMs < dosHoras) {
+          estadoReal = 'reciente';
+        }
+      }
+
+      return {
+        ...tarjeta,
+        distanciaKm: distanciaKm || 9999,
+        distanciaTexto,
+        estadoReal,
+        estado: estadoReal,
+        esMiTarjeta: tarjeta.odIdUsuari === miUserId
+      };
+    });
+
+    // 📊 Calcular score y prioridad dura de perfil para orden obligatorio
+    tarjetas = tarjetas.map(t => ({
+      ...t,
+      puntajePerfil: calcularPuntajePerfil(t),
+      prioridadPerfil: calcularPrioridadPerfil(t),
+      tieneFotoReal: tieneFotoRealEnTarjeta(t),
+      tieneAvatarSolo: tieneAvatarSoloEnTarjeta(t),
+      tieneCamposClave: tieneCamposClavePerfil(t),
+      creadaEnMs: getTimestampMs(t.creadaEn) || 0
+    }));
+
+    // Ordenar: Mi tarjeta primero, luego por PUNTAJE DE PERFIL (foto + datos)
+    // Los que se esforzaron en configurar su perfil aparecen primero
+    tarjetas.sort(compareTarjetasBaul);
+
+    const conFotoReal = tarjetas.filter(t => t.tieneFotoReal).length;
+    console.log(`[BAUL] 📊 Ordenamiento aplicado: ${conFotoReal} con foto real, ${tarjetas.length - conFotoReal} solo avatar`);
+    console.log('[BAUL] Top 10:', tarjetas.slice(0, 10).map(t => `${t.nombre}: ${t.puntajePerfil}pts`));
+
+    // Retornar las últimas 100 (o el límite especificado)
+    return tarjetas.slice(0, cantidadAObtener);
+  } catch (error) {
+    console.error('[TARJETA] Error obteniendo tarjetas cercanas:', error);
+    return [];
+  }
+}
+
+/**
+ * Obtener tarjetas recientes (sin ubicación requerida)
+ * Muestra las últimas 100 tarjetas por última conexión
+ * Los usuarios nuevos van apareciendo y los antiguos salen del historial
+ */
+export async function obtenerTarjetasRecientes(miUserId, limite = 100) {
+  if (useSupabaseBaul()) return supabaseBaulService.obtenerTarjetasRecientes(miUserId, limite);
+  try {
+    if (!isBaulRuntimeEnabled()) return [];
+    console.log('[TARJETA] Buscando tarjetas recientes para usuario:', miUserId);
+
+    const cantidadAObtener = Math.max(limite, BAUL_CONFIG.TARJETAS_MINIMAS);
+    // Sobrecapturar candidatas evita que perfiles completos queden fuera solo
+    // porque no entraron en el primer corte por ultimaConexion.
+    const queryCap = Math.min(
+      Math.max(Math.ceil(cantidadAObtener * 1.5), BAUL_CONFIG.TARJETAS_MINIMAS),
+      BAUL_CONFIG.QUERY_CAP
+    );
+    const tarjetasRef = collection(db, 'tarjetas');
+
+    // 🔧 FIX: Obtener TODAS las tarjetas sin depender de orderBy
+    // Firestore orderBy EXCLUYE documentos que no tienen el campo ordenado
+    let tarjetasMap = new Map();
+
+    // Query 1: Intentar con orderBy
+    try {
+      const qOrdered = query(
+        tarjetasRef,
+        orderBy('ultimaConexion', 'desc'),
+        limit(queryCap)
+      );
+      const snapshotOrdered = await getDocs(qOrdered);
+      snapshotOrdered.forEach(docSnap => {
+        tarjetasMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+      });
+      console.log('[TARJETA] Query ordenada retornó:', snapshotOrdered.size, 'tarjetas');
+    } catch (indexError) {
+      console.warn('[TARJETA] Index no disponible:', indexError.message);
+    }
+
+    // Query 2: solo completar faltantes si la query ordenada no alcanza.
+    const faltantes = Math.max(0, cantidadAObtener - tarjetasMap.size);
+    if (faltantes > 0) {
+      try {
+        const fallbackLimit = Math.min(Math.max(faltantes * 2, 40), queryCap);
+        const qAll = query(tarjetasRef, limit(fallbackLimit));
+        const snapshotAll = await getDocs(qAll);
+        snapshotAll.forEach(docSnap => {
+          tarjetasMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+        });
+        console.log('[TARJETA] Query fallback capturó:', snapshotAll.size, 'tarjetas');
+      } catch (error) {
+        console.error('[TARJETA] Error en query fallback:', error.message);
+      }
+    }
+
+    console.log('[TARJETA] Total tarjetas combinadas:', tarjetasMap.size);
+
+    let tarjetas = [];
+    const ahora = Date.now();
+    const dosHoras = 2 * 60 * 60 * 1000;
+
+    // 🔍 DEBUG: Log detallado para diagnóstico
+    let contadorConFoto = 0;
+    let contadorSinUltimaConexion = 0;
+
+    tarjetasMap.forEach((data, docId) => {
+      // Determinar estado REAL
+      let estadoReal = 'offline';
+      if (data.estaOnline) {
+        estadoReal = 'online';
+      } else if (data.ultimaConexion) {
+        const ultimaConexionMs = data.ultimaConexion?.toMillis?.() || data.ultimaConexion;
+        if (ahora - ultimaConexionMs < dosHoras) {
+          estadoReal = 'reciente';
+        }
+      } else {
+        contadorSinUltimaConexion++;
+      }
+
+      // Detectar foto real (revisar todos los campos de foto)
+      const fotoPrincipal = data.fotoUrl || data.fotoUrlFull || data.fotoUrlThumb || '';
+      if (!esAvatarGenerico(fotoPrincipal)) {
+        contadorConFoto++;
+      }
+
+      tarjetas.push({
+        id: docId,
+        ...data,
+        estadoReal,
+        estado: estadoReal,
+        esMiTarjeta: docId === miUserId || data.odIdUsuari === miUserId,
+        distanciaTexto: data.comuna || data.ubicacionTexto || '',
+        distanciaKm: 9999
+      });
+    });
+
+    console.log(`[TARJETA] 📊 Stats: ${contadorConFoto} con foto real, ${contadorSinUltimaConexion} sin ultimaConexion`);
+
+
+    // 📊 Calcular score y prioridad dura de perfil para orden obligatorio
+    tarjetas = tarjetas.map(t => ({
+      ...t,
+      puntajePerfil: calcularPuntajePerfil(t),
+      prioridadPerfil: calcularPrioridadPerfil(t),
+      tieneFotoReal: tieneFotoRealEnTarjeta(t),
+      tieneAvatarSolo: tieneAvatarSoloEnTarjeta(t),
+      tieneCamposClave: tieneCamposClavePerfil(t),
+      creadaEnMs: getTimestampMs(t.creadaEn) || 0
+    }));
+
+    // Ordenar: Mi tarjeta primero, luego por PUNTAJE DE PERFIL (foto + datos)
+    // Los que se esforzaron en configurar su perfil aparecen primero
+    tarjetas.sort(compareTarjetasBaul);
+
+    const conFotoReal = tarjetas.filter(t => t.tieneFotoReal).length;
+    console.log(`[BAUL] 📊 Ordenamiento aplicado: ${conFotoReal} con foto real, ${tarjetas.length - conFotoReal} solo avatar`);
+    console.log('[BAUL] Top 10:', tarjetas.slice(0, 10).map(t => `${t.nombre}: ${t.puntajePerfil}pts`));
+
+    // Retornar las últimas 100 tarjetas
+    return tarjetas.slice(0, cantidadAObtener);
+  } catch (error) {
+    console.error('[TARJETA] Error obteniendo tarjetas recientes:', error);
+    return [];
+  }
+}
+
+// ============================================
+// ❤️ SISTEMA DE LIKES Y MATCHES
+// ============================================
+
+/**
+ * Dar like a una tarjeta
+ * Si es mutuo (el otro ya me dio like), se crea un MATCH
+ * @returns {Object} { success: boolean, isMatch: boolean, matchData?: object }
+ */
+export async function darLike(tarjetaId, miUserId, miUsername, miAvatar = '') {
+  if (useSupabaseBaul()) return supabaseBaulService.darLike(tarjetaId, miUserId, miUsername, miAvatar);
+  try {
+    if (!tarjetaId || !miUserId) {
+      throw new Error('Se requiere tarjetaId y miUserId');
+    }
+
+    if (tarjetaId === miUserId) {
+      console.warn('[TARJETA] No puedes darte like a ti mismo');
+      return { success: false, isMatch: false };
+    }
+    try {
+      const blocked = await isBlockedBetween(miUserId, tarjetaId);
+      if (blocked) {
+        return { success: false, isMatch: false, reason: 'blocked' };
+      }
+    } catch (blockError) {
+      console.warn('[TARJETA] Error verificando bloqueo (continuando):', blockError.message);
+    }
+
+    const resultado = await callTarjetaInteraction('toggle_like', tarjetaId);
+
+    track('tarjeta_like', { card_id: tarjetaId, viewer_id: miUserId }, { user: { id: miUserId } }).catch(() => {});
+
+    if (resultado?.success) {
+      console.log('[TARJETA] Like enviado a', tarjetaId);
+      return {
+        success: true,
+        isMatch: Boolean(resultado?.isMatch),
+        matchData: resultado?.matchData || null,
+      };
+    }
+
+    return { success: false, isMatch: false };
+  } catch (error) {
+    console.error('[TARJETA] Error dando like:', error);
+    if (error?.code === 'functions/permission-denied') {
+      return { success: false, isMatch: false, reason: 'blocked' };
+    }
+    return { success: false, isMatch: false };
+  }
+}
+
+/**
+ * Obtener mis matches
+ */
+export async function obtenerMisMatches(miUserId) {
+  if (useSupabaseBaul()) return supabaseBaulService.obtenerMisMatches(miUserId);
+  try {
+    if (!miUserId) return [];
+
+    const matchesRef = collection(db, 'matches');
+    const q = query(
+      matchesRef,
+      where('users', 'array-contains', miUserId),
+      orderBy('createdAt', 'desc'),
+      limit(50)
+    );
+
+    let snapshot;
+    try {
+      snapshot = await getDocs(q);
+    } catch (indexError) {
+      console.warn('[MATCH] Index no disponible, usando query simple');
+      const qSimple = query(
+        matchesRef,
+        where('users', 'array-contains', miUserId),
+        limit(50)
+      );
+      snapshot = await getDocs(qSimple);
+    }
+
+    const matches = snapshot.docs.map(doc => {
+      const data = doc.data();
+      // Determinar quién es "el otro" usuario
+      const otroUsuario = data.userA.odIdUsuari === miUserId ? data.userB : data.userA;
+      const yoSoy = data.userA.odIdUsuari === miUserId ? 'A' : 'B';
+      const tengoNoLeido = yoSoy === 'A' ? data.unreadByA : data.unreadByB;
+
+      return {
+        id: doc.id,
+        ...data,
+        otroUsuario,
+        yoSoy,
+        tengoNoLeido
+      };
+    });
+
+    console.log('[MATCH] Matches encontrados:', matches.length);
+    return matches;
+  } catch (error) {
+    console.error('[MATCH] Error obteniendo matches:', error);
+    return [];
+  }
+}
+
+/**
+ * Marcar match como leído
+ */
+export async function marcarMatchLeido(matchId, miUserId) {
+  if (useSupabaseBaul()) return supabaseBaulService.marcarMatchLeido(matchId, miUserId);
+  try {
+    const matchRef = doc(db, 'matches', matchId);
+    const matchDoc = await getDoc(matchRef);
+
+    if (!matchDoc.exists()) return;
+
+    const data = matchDoc.data();
+    const yoSoy = data.userA.odIdUsuari === miUserId ? 'A' : 'B';
+
+    await updateDoc(matchRef, {
+      [yoSoy === 'A' ? 'unreadByA' : 'unreadByB']: false
+    });
+  } catch (error) {
+    console.error('[MATCH] Error marcando como leído:', error);
+  }
+}
+
+/**
+ * Verificar si hay match entre dos usuarios
+ */
+export async function verificarMatch(userId1, userId2) {
+  if (useSupabaseBaul()) return supabaseBaulService.verificarMatch(userId1, userId2);
+  try {
+    const sortedIds = [userId1, userId2].sort();
+    const matchId = `${sortedIds[0]}_${sortedIds[1]}`;
+    const matchRef = doc(db, 'matches', matchId);
+    const matchDoc = await getDoc(matchRef);
+
+    return matchDoc.exists() ? { exists: true, data: matchDoc.data() } : { exists: false };
+  } catch (error) {
+    console.error('[MATCH] Error verificando match:', error);
+    return { exists: false };
+  }
+}
+
+/**
+ * Obtener cantidad de matches no leídos
+ */
+export async function contarMatchesNoLeidos(miUserId) {
+  try {
+    const matches = await obtenerMisMatches(miUserId);
+    return matches.filter(m => m.tengoNoLeido).length;
+  } catch (error) {
+    return 0;
+  }
+}
+
+/**
+ * Quitar like de una tarjeta
+ */
+export async function quitarLike(tarjetaId, miUserId) {
+  if (useSupabaseBaul()) {
+    const result = await supabaseBaulService.quitarLike(tarjetaId, miUserId);
+    return Boolean(result?.success && result?.liked === false);
+  }
+  try {
+    if (!tarjetaId || !miUserId) return false;
+    const resultado = await callTarjetaInteraction('toggle_like', tarjetaId);
+    if (resultado?.success && resultado?.liked === false) {
+      console.log('[TARJETA] Like removido de', tarjetaId);
+      return true;
+    }
+    return false;
+  } catch (error) {
+    console.error('[TARJETA] Error quitando like:', error);
+    return false;
+  }
+}
+
+/**
+ * Verificar si ya di like a una tarjeta
+ */
+export async function yaLeDiLike(tarjetaId, miUserId) {
+  if (useSupabaseBaul()) return supabaseBaulService.yaLeDiLike(tarjetaId, miUserId);
+  try {
+    const tarjeta = await obtenerTarjeta(tarjetaId);
+    return tarjeta?.likesDe?.includes(miUserId) || false;
+  } catch (error) {
+    return false;
+  }
+}
+
+/**
+ * Toggle like (dar o quitar)
+ */
+export async function toggleLike(tarjetaId, miUserId, miUsername) {
+  if (useSupabaseBaul()) return supabaseBaulService.toggleLike(tarjetaId, miUserId, miUsername);
+  const yaTieneLike = await yaLeDiLike(tarjetaId, miUserId);
+
+  if (yaTieneLike) {
+    return await quitarLike(tarjetaId, miUserId);
+  } else {
+    return await darLike(tarjetaId, miUserId, miUsername);
+  }
+}
+
+// ============================================
+// 💬 SISTEMA DE MENSAJES EN TARJETA
+// ============================================
+
+/**
+ * Enviar mensaje a una tarjeta
+ * Es diferente al chat privado - es como dejar una nota
+ */
+export async function enviarMensajeTarjeta(tarjetaId, miUserId, miUsername, mensaje) {
+  if (useSupabaseBaul()) return supabaseBaulService.enviarMensajeTarjeta(tarjetaId, miUsername, mensaje);
+  try {
+    if (!tarjetaId || !miUserId || !mensaje?.trim()) {
+      throw new Error('Datos incompletos');
+    }
+
+    if (tarjetaId === miUserId) {
+      console.warn('[TARJETA] No puedes enviarte mensaje a ti mismo');
+      return false;
+    }
+    try {
+      const blocked = await isBlockedBetween(miUserId, tarjetaId);
+      if (blocked) {
+        throw new Error('BLOCKED');
+      }
+    } catch (blockError) {
+      if (blockError.message === 'BLOCKED') throw blockError;
+      console.warn('[TARJETA] Error verificando bloqueo en mensaje (continuando):', blockError.message);
+    }
+
+    const mensajeLimpio = mensaje.trim().substring(0, 200);
+    const resultado = await callTarjetaInteraction('send_message', tarjetaId, {
+      message: mensajeLimpio,
+    });
+
+    track('tarjeta_message', { card_id: tarjetaId, viewer_id: miUserId }, { user: { id: miUserId } }).catch(() => {});
+
+    if (resultado?.success) {
+      console.log('[TARJETA] ✅ Mensaje enviado a', tarjetaId);
+      return true;
+    }
+    return false;
+  } catch (error) {
+    console.error('[TARJETA] Error enviando mensaje:', error);
+    return false;
+  }
+}
+
+// ============================================
+// 👁️ SISTEMA DE VISITAS
+// ============================================
+
+/**
+ * Registrar visita a una tarjeta
+ */
+export async function registrarVisita(tarjetaId, miUserId, miUsername) {
+  if (useSupabaseBaul()) return supabaseBaulService.registrarVisita(tarjetaId, miUserId, miUsername);
+  try {
+    if (!tarjetaId || !miUserId || tarjetaId === miUserId) return { success: false, recorded: false };
+    try {
+      const blocked = await isBlockedBetween(miUserId, tarjetaId);
+      if (blocked) return { success: false, recorded: false, reason: 'blocked' };
+    } catch (blockError) {
+      console.warn('[TARJETA] Error verificando bloqueo en visita:', blockError.message);
+    }
+    const resultado = await callTarjetaInteraction('record_visit', tarjetaId);
+    if (resultado?.recorded) {
+      track('tarjeta_view', { card_id: tarjetaId, viewer_id: miUserId }, { user: { id: miUserId } }).catch(() => {});
+    }
+    return { success: Boolean(resultado?.success), recorded: Boolean(resultado?.recorded), reason: resultado?.reason };
+  } catch (error) {
+    console.error('[TARJETA] Error registrando visita:', error?.code || error?.message);
+    return { success: false, recorded: false };
+  }
+}
+
+// ============================================
+// 📺 SISTEMA DE IMPRESIONES (visualizaciones en grid)
+// ============================================
+
+/**
+ * Registrar impresión: cuando la tarjeta entra en viewport del usuario
+ * Cuenta como "visualización" - alguien vio la tarjeta en el Baúl
+ * Rate limit: 1 por usuario por tarjeta por día (no spam al hacer scroll)
+ */
+export async function registrarImpresion(tarjetaId, miUserId, tarjetaData = null) {
+  if (useSupabaseBaul()) return supabaseBaulService.registrarImpresion(tarjetaId, miUserId, tarjetaData);
+  try {
+    if (!tarjetaId || !miUserId || tarjetaId === miUserId) return { success: false, recorded: false };
+    const resultado = await callTarjetaInteraction('record_impression', tarjetaId);
+    if (resultado?.recorded) {
+      track('tarjeta_impression', { card_id: tarjetaId, viewer_id: miUserId }, { user: { id: miUserId } }).catch(() => {});
+    }
+    return { success: Boolean(resultado?.success), recorded: Boolean(resultado?.recorded), reason: resultado?.reason };
+  } catch (error) {
+    console.warn('[TARJETA] Error registrando impresión:', error?.code || error?.message);
+    return { success: false, recorded: false };
+  }
+}
+
+// ============================================
+// 👣 SISTEMA "PASÉ POR AQUÍ" (HUELLAS)
+// ============================================
+
+const HUELLAS_MAX_POR_DIA = 15; // Máximo de huellas que un usuario puede dejar por día
+
+/**
+ * Dejar huella en una tarjeta ("Pasé por aquí")
+ * Más ligero que like - solo indica que viste el perfil
+ * Máx 1 por usuario por tarjeta por día; máx 15 huellas total por día
+ */
+export async function dejarHuella(tarjetaId, miUserId, miUsername) {
+  if (useSupabaseBaul()) return supabaseBaulService.dejarHuella(tarjetaId, miUserId, miUsername);
+  try {
+    if (!tarjetaId || !miUserId) {
+      throw new Error('Datos incompletos');
+    }
+    if (tarjetaId === miUserId) {
+      return { success: false, reason: 'own_card' };
+    }
+    try {
+      const blocked = await isBlockedBetween(miUserId, tarjetaId);
+      if (blocked) return { success: false, reason: 'blocked' };
+    } catch (blockError) {
+      if (blockError.message === 'BLOCKED') return { success: false, reason: 'blocked' };
+      console.warn('[TARJETA] Error verificando bloqueo en huella:', blockError?.message);
+    }
+
+    const resultado = await callTarjetaInteraction('leave_footprint', tarjetaId);
+    if (!resultado?.success) {
+      return {
+        success: false,
+        reason: resultado?.reason || 'error',
+        message: resultado?.message || 'No se pudo dejar la huella',
+      };
+    }
+
+    if (resultado.recorded) {
+      track('tarjeta_huella', { card_id: tarjetaId, viewer_id: miUserId }, { user: { id: miUserId } }).catch(() => {});
+    }
+    console.log('[TARJETA] Huella procesada en', tarjetaId);
+    return { success: true, recorded: Boolean(resultado.recorded) };
+  } catch (error) {
+    console.error('[TARJETA] Error dejando huella:', error?.code, error?.message, error);
+    if (error?.code === 'functions/permission-denied') {
+      return {
+        success: false,
+        reason: 'blocked',
+        message: 'No puedes interactuar con este perfil'
+      };
+    }
+    if (error?.code === 'permission-denied') {
+      return {
+        success: false,
+        reason: 'permissions',
+        message: 'Permisos insuficientes para dejar huella'
+      };
+    }
+    return {
+      success: false,
+      reason: 'error',
+      message: error?.message || 'Error inesperado al dejar huella'
+    };
+  }
+}
+
+/**
+ * Verificar si ya dejé huella hoy en esta tarjeta
+ */
+export async function yaDejeHuella(tarjetaId, miUserId) {
+  try {
+    if (!tarjetaId || !miUserId) return false;
+    const tarjeta = await obtenerTarjeta(tarjetaId);
+    const today = getBaulDayKey();
+    const huellaKey = `${miUserId}_${today}`;
+    return tarjeta?.huellasDe?.includes(huellaKey) || false;
+  } catch (error) {
+    return false;
+  }
+}
+
+// ============================================
+// 📊 ACTIVIDAD Y FEED
+// ============================================
+
+/**
+ * Agregar actividad a la tarjeta (subcolección)
+ */
+async function agregarActividad(tarjetaId, actividad) {
+  try {
+    const actividadRef = collection(db, 'tarjetas', tarjetaId, 'actividad');
+    await addDoc(actividadRef, {
+      ...actividad,
+      leida: false
+    });
+  } catch (error) {
+    console.error('[TARJETA] Error agregando actividad:', error);
+  }
+}
+
+/**
+ * Obtener actividad reciente de mi tarjeta (feed)
+ */
+export async function obtenerMiActividad(miUserId, limite = 20) {
+  if (useSupabaseBaul()) return supabaseBaulService.obtenerMiActividad(miUserId, limite);
+  try {
+    if (!isBaulRuntimeEnabled()) return [];
+    if (!miUserId) return [];
+
+    const actividadRef = collection(db, 'tarjetas', miUserId, 'actividad');
+    const q = query(
+      actividadRef,
+      orderBy('timestamp', 'desc'),
+      limit(limite)
+    );
+
+    const snapshot = await getDocs(q);
+    const actividades = [];
+
+    snapshot.forEach(doc => {
+      actividades.push({ id: doc.id, ...doc.data() });
+    });
+
+    return actividades;
+  } catch (error) {
+    console.error('[TARJETA] Error obteniendo actividad:', error);
+    return [];
+  }
+}
+
+/**
+ * Verificar si hay interés mutuo entre dos usuarios
+ * Retorna true si:
+ * - Hay match formal
+ * - O hay likes mutuos (sin leer actividad privada)
+ */
+export async function verificarInteresMutuo(userId1, userId2) {
+  try {
+    try {
+      const blocked = await isBlockedBetween(userId1, userId2);
+      if (blocked) {
+        return { hayInteres: false, tipo: 'bloqueado' };
+      }
+    } catch (blockError) {
+      console.warn('[TARJETA] Error verificando bloqueo mutuo (continuando):', blockError.message);
+    }
+    // 1. Verificar match formal
+    const matchResult = await verificarMatch(userId1, userId2);
+    if (matchResult.exists) {
+      return { hayInteres: true, tipo: 'match' };
+    }
+
+    // 2. Verificar likes mutuos en las tarjetas (sin leer actividad privada)
+    const tarjeta1 = await getDoc(doc(db, 'tarjetas', userId1));
+    const tarjeta2 = await getDoc(doc(db, 'tarjetas', userId2));
+
+    const user2LikedUser1 = tarjeta1.data()?.likesDe?.includes(userId2) || false;
+    const user1LikedUser2 = tarjeta2.data()?.likesDe?.includes(userId1) || false;
+
+    if (user1LikedUser2 && user2LikedUser1) {
+      return { hayInteres: true, tipo: 'likes_mutuos' };
+    }
+
+    // Si solo uno interactuó, hay interés parcial
+    if (user1LikedUser2 || user2LikedUser1) {
+      return { hayInteres: false, tipo: 'parcial', quienInteractuo: user1LikedUser2 ? userId1 : userId2 };
+    }
+
+    return { hayInteres: false, tipo: 'ninguno' };
+  } catch (error) {
+    console.error('[TARJETA] Error verificando interés mutuo:', error);
+    return { hayInteres: false, tipo: 'error' };
+  }
+}
+
+/**
+ * Obtener métricas completas de la tarjeta del usuario
+ * Para panel "Quién te vio, quién te escribió, quién te dio like, popularidad"
+ */
+export async function obtenerMetricasTarjeta(miUserId) {
+  if (useSupabaseBaul()) return supabaseBaulService.obtenerMetricasTarjeta(miUserId);
+  try {
+    if (!isBaulRuntimeEnabled()) return null;
+    if (!miUserId) return null;
+
+    const [tarjetaSnap, actividadSnap] = await Promise.all([
+      getDoc(doc(db, 'tarjetas', miUserId)),
+      getDocs(
+        query(
+          collection(db, 'tarjetas', miUserId, 'actividad'),
+          orderBy('timestamp', 'desc'),
+          limit(100)
+        )
+      )
+    ]);
+
+    const tarjetaData = tarjetaSnap.data() || {};
+    const visitasDe = tarjetaData.visitasDe || [];
+    const impresionesDe = tarjetaData.impresionesDe || [];
+    const likesDe = tarjetaData.likesDe || [];
+
+    // Extraer userIds únicos de impresionesDe (formato "userId_YYYY-MM-DD")
+    const impresionUserIds = [...new Set(
+      impresionesDe
+        .filter((k) => typeof k === 'string' && k.includes('_'))
+        .map((k) => k.split('_')[0])
+    )];
+    const visitasUserIds = [...new Set(visitasDe.filter((id) => typeof id === 'string'))];
+    const teVieronIds = [...new Set([...visitasUserIds, ...impresionUserIds])].filter((id) => id !== miUserId);
+
+    const actividades = [];
+    actividadSnap.forEach((d) => actividades.push({ id: d.id, ...d.data() }));
+
+    const teEscribieron = actividades.filter((a) => a.tipo === 'mensaje');
+    const teDieronLike = actividades.filter((a) => a.tipo === 'like');
+    const teVisitaronAct = actividades.filter((a) => a.tipo === 'visita');
+    const tePasaron = actividades.filter((a) => a.tipo === 'huella');
+
+    // Popularidad: score ponderado
+    const vistas = (tarjetaData.impresionesRecibidas || 0) + (tarjetaData.visitasRecibidas || 0);
+    const likes = tarjetaData.likesRecibidos || 0;
+    const mensajes = tarjetaData.mensajesRecibidos || 0;
+    const huellas = tarjetaData.huellasRecibidas || 0;
+    const score =
+      likes * 3 +
+      mensajes * 5 +
+      vistas * 0.5 +
+      huellas * 1;
+
+    let nivelPopularidad = 'Principiante';
+    if (score >= 50) nivelPopularidad = 'Popular';
+    else if (score >= 20) nivelPopularidad = 'Reconocido';
+    else if (score >= 5) nivelPopularidad = 'En crecimiento';
+
+    return {
+      totales: { vistas, likes, mensajes, huellas },
+      popularidad: { score: Math.round(score), nivel: nivelPopularidad },
+      teVieronIds,
+      teEscribieron,
+      teDieronLike,
+      teVisitaron: teVisitaronAct,
+      tePasaron,
+      likesDe,
+      actividades,
+    };
+  } catch (error) {
+    console.error('[TARJETA] Error obteniendo métricas:', error);
+    return null;
+  }
+}
+
+/**
+ * Marcar actividad como leída
+ */
+export async function marcarActividadLeida(miUserId) {
+  try {
+    if (!miUserId) return;
+
+    // Resetear contador de actividad no leída
+    await setDoc(doc(db, 'tarjetas', miUserId), {
+      odIdUsuari: miUserId,
+      actividadNoLeida: 0,
+      actualizadaEn: serverTimestamp()
+    }, { merge: true });
+
+    // TODO: Marcar items individuales como leídos si es necesario
+  } catch (error) {
+    console.error('[TARJETA] Error marcando actividad leída:', error);
+  }
+}
+
+/**
+ * Suscribirse a cambios en mi tarjeta (tiempo real)
+ */
+export function suscribirseAMiTarjeta(miUserId, callback) {
+  if (useSupabaseBaul()) return supabaseBaulService.suscribirseAMiTarjeta(miUserId, callback);
+  if (!isBaulRuntimeEnabled()) return () => {};
+  if (!miUserId) return () => {};
+
+  return onSnapshot(
+    doc(db, 'tarjetas', miUserId),
+    (snapshot) => {
+      if (snapshot.exists()) {
+        callback({ id: snapshot.id, ...snapshot.data() });
+      }
+    },
+    (error) => {
+      console.error('[TARJETA] Error en suscripción:', error);
+    }
+  );
+}
+
+// ============================================
+// 🔧 UTILIDADES
+// ============================================
+
+/**
+ * 🔍 Detectar si una URL es un avatar genérico (NO foto real)
+ * Retorna TRUE si es avatar genérico, FALSE si es foto real
+ */
+function esAvatarGenerico(fotoUrl) {
+  if (!fotoUrl || typeof fotoUrl !== 'string' || !fotoUrl.trim()) {
+    return true; // Sin foto = se trata como avatar genérico
+  }
+
+  const url = fotoUrl.toLowerCase();
+
+  // Patrones de servicios de avatares genéricos
+  const patronesGenericos = [
+    'dicebear',
+    'ui-avatars.com',
+    'robohash',
+    'gravatar.com/avatar',
+    'placeholder',
+    'default-avatar',
+    'default_avatar',
+    'no-avatar',
+    'no_avatar',
+    'anonymous',
+    'blank-profile',
+    'blank_profile'
+  ];
+
+  // Si contiene algún patrón de avatar genérico, es genérico
+  for (const patron of patronesGenericos) {
+    if (url.includes(patron)) {
+      return true;
+    }
+  }
+
+  // Si es una URL de Firebase Storage o CDN conocido, probablemente es foto real
+  const cdnsReales = [
+    'firebasestorage.googleapis.com',
+    'storage.googleapis.com',
+    'cloudinary.com',
+    'imgur.com',
+    'imgbb.com',
+    'ibb.co'
+  ];
+
+  for (const cdn of cdnsReales) {
+    if (url.includes(cdn)) {
+      return false; // Es foto real
+    }
+  }
+
+  // Si empieza con http/https y no es un patrón genérico, asumir que es real
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return false;
+  }
+
+  // Data URLs base64 de imágenes pequeñas suelen ser avatares generados
+  if (url.startsWith('data:image') && url.length < 5000) {
+    return true;
+  }
+
+  // Por defecto, asumir que es genérico si no podemos determinar
+  return true;
+}
+
+/**
+ * Obtener la URL de foto principal de una tarjeta
+ * Prioriza fotos REALES sobre avatares genéricos (DiceBear, etc.)
+ * Revisa los 3 campos de foto y retorna la primera foto real encontrada
+ */
+export function obtenerFotoPrincipal(tarjeta) {
+  const fotos = obtenerFotosTarjeta(tarjeta);
+  // Primero buscar una foto REAL (Cloudinary, Firebase Storage, etc.)
+  const fotoReal = fotos.find(f => !esAvatarGenerico(f));
+  if (fotoReal) return fotoReal;
+  // Fallback: cualquier URL disponible (puede ser avatar genérico)
+  return fotos[0] || '';
+}
+
+/**
+ * Calcular puntaje de completitud del perfil
+ * Los perfiles más completos aparecen primero
+ * Esto recompensa a usuarios que se tomaron el tiempo de configurar
+ */
+function calcularPuntajePerfil(tarjeta) {
+  let puntaje = 0;
+
+  // 🖼️ FOTO REAL (máxima prioridad: +1000)
+  const tieneFotoReal = tieneFotoRealEnTarjeta(tarjeta);
+  const tieneCamposClave = tieneCamposClavePerfil(tarjeta);
+
+  if (tieneFotoReal) {
+    puntaje += 1000; // Foto real = prioridad máxima
+  }
+
+  // 🔒 BONUS CRÍTICO: Rol + edad (campos clave del pedido)
+  if (tieneCamposClave) {
+    puntaje += 200;
+  }
+
+  // 📋 DATOS DEL PERFIL (secundarios)
+  if (tarjeta.rol && tarjeta.rol.trim()) puntaje += 50;        // Rol definido
+  if (tarjeta.bio && tarjeta.bio.trim()) puntaje += 40;        // Bio escrita
+  if (tarjeta.edad && tarjeta.edad > 0) puntaje += 30;         // Edad
+  if (tarjeta.buscando && tarjeta.buscando.trim()) puntaje += 25; // Qué busca
+  if (tarjeta.ubicacionTexto && tarjeta.ubicacionTexto.trim()) puntaje += 20; // Ubicación
+  if (tarjeta.etnia && tarjeta.etnia.trim()) puntaje += 15;    // Etnia
+  if (tarjeta.alturaCm && tarjeta.alturaCm > 0) puntaje += 10; // Altura
+  if (tarjeta.pesaje && tarjeta.pesaje > 0) puntaje += 10;     // Medida
+
+  // 🔥 ACTIVIDAD (bonus menor)
+  if ((tarjeta.likesRecibidos || 0) > 5) puntaje += 5;
+  if ((tarjeta.visitasRecibidas || 0) > 10) puntaje += 5;
+
+  return puntaje;
+}
+
+/**
+ * Devuelve todas las posibles URLs de foto de la tarjeta.
+ * Incluye campos legacy para no perder perfiles antiguos en el orden.
+ */
+function obtenerFotosTarjeta(tarjeta) {
+  return [
+    tarjeta?.fotoUrl,
+    tarjeta?.fotoUrlFull,
+    tarjeta?.fotoUrlThumb,
+    tarjeta?.fotoUrl2,
+    tarjeta?.avatar,
+    tarjeta?.avatarUrl,
+    tarjeta?.photoURL,
+    tarjeta?.foto
+  ].filter((v) => typeof v === 'string' && v.trim());
+}
+
+function tieneFotoRealEnTarjeta(tarjeta) {
+  const fotos = obtenerFotosTarjeta(tarjeta);
+  return fotos.some((f) => !esAvatarGenerico(f));
+}
+
+function tieneAvatarSoloEnTarjeta(tarjeta) {
+  const fotos = obtenerFotosTarjeta(tarjeta);
+  return fotos.length > 0 && fotos.every((f) => esAvatarGenerico(f));
+}
+
+function normalizarRol(rol) {
+  if (!rol || typeof rol !== 'string') return '';
+  return rol
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function tieneRolValidoPerfil(tarjeta) {
+  const rol = normalizarRol(tarjeta?.rol);
+  return rol.includes('activo') || rol.includes('pasivo') || rol.includes('versatil');
+}
+
+function tieneEdadValidaPerfil(tarjeta) {
+  const edad = Number(tarjeta?.edad);
+  return Number.isFinite(edad) && edad >= 18;
+}
+
+// Campos clave pedidos por negocio para destacar en primer nivel.
+function tieneCamposClavePerfil(tarjeta) {
+  return tieneRolValidoPerfil(tarjeta) && tieneEdadValidaPerfil(tarjeta);
+}
+
+function contarCamposConfigurados(tarjeta) {
+  let count = 0;
+  if (tarjeta?.rol?.trim()) count++;
+  if (tarjeta?.bio?.trim()) count++;
+  if (tarjeta?.edad && Number(tarjeta.edad) > 0) count++;
+  if (tarjeta?.buscando?.trim()) count++;
+  if (tarjeta?.comuna?.trim() || tarjeta?.ubicacionTexto?.trim()) count++;
+  if (tarjeta?.intencion?.trim() || tarjeta?.intencionFrase?.trim() || tarjeta?.buscando?.trim()) count++;
+  if (tarjeta?.etnia?.trim()) count++;
+  if (tarjeta?.alturaCm && Number(tarjeta.alturaCm) > 0) count++;
+  if (tarjeta?.pesaje && Number(tarjeta.pesaje) > 0) count++;
+  return count;
+}
+
+/**
+ * Prioridad dura para orden del Baúl:
+ * 4 = Foto real + campos clave (rol + edad)
+ * 3 = Foto real (aunque no tenga campos clave)
+ * 2 = Avatar solo (sin foto real)
+ * 1 = Resto de perfiles
+ */
+function calcularPrioridadPerfil(tarjeta) {
+  const tieneFotoReal = tieneFotoRealEnTarjeta(tarjeta);
+  const avatarSolo = tieneAvatarSoloEnTarjeta(tarjeta);
+  const tieneCamposClave = tieneCamposClavePerfil(tarjeta);
+
+  if (tieneFotoReal && tieneCamposClave) return 4;
+  if (tieneFotoReal) return 3;
+  if (avatarSolo) return 2;
+  return 1;
+}
+
+function getTimestampMs(value) {
+  if (!value) return 0;
+  if (typeof value?.toMillis === 'function') return value.toMillis();
+  if (typeof value?.seconds === 'number') return value.seconds * 1000;
+  if (typeof value === 'number') return value;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function compareTarjetasBaul(a, b) {
+  // 1. Mi tarjeta siempre primera
+  if (a.esMiTarjeta) return -1;
+  if (b.esMiTarjeta) return 1;
+
+  // 2. Prioridad por nivel
+  if (a.prioridadPerfil !== b.prioridadPerfil) {
+    return b.prioridadPerfil - a.prioridadPerfil;
+  }
+
+  // 3. Dentro del nivel 1 (foto real + rol + edad), mostrar primero los más antiguos (desde el principio)
+  if (a.prioridadPerfil === 4 && a.creadaEnMs !== b.creadaEnMs) {
+    return a.creadaEnMs - b.creadaEnMs;
+  }
+
+  // 4. Puntaje del perfil
+  if (a.puntajePerfil !== b.puntajePerfil) {
+    return b.puntajePerfil - a.puntajePerfil;
+  }
+
+  // 5. Recencia de actividad
+  const aTime = getTimestampMs(a.ultimaConexion);
+  const bTime = getTimestampMs(b.ultimaConexion);
+  if (aTime !== bTime) {
+    return bTime - aTime;
+  }
+
+  // 6. Desempate final por antigüedad
+  return (a.creadaEnMs || 0) - (b.creadaEnMs || 0);
+}
+
+/**
+ * Calcular distancia entre dos coordenadas (fórmula Haversine)
+ */
+function calcularDistancia(lat1, lon1, lat2, lon2) {
+  const R = 6371; // Radio de la Tierra en km
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function toRad(deg) {
+  return deg * (Math.PI / 180);
+}
+
+/**
+ * Formatear distancia para mostrar
+ */
+function formatearDistancia(km) {
+  if (km < 1) {
+    return `${Math.round(km * 1000)} m`;
+  }
+  if (km < 10) {
+    return `${km.toFixed(1)} km`;
+  }
+  return `${Math.round(km)} km`;
+}
+
+/**
+ * Formatear horarios de conexión para mostrar
+ */
+export function formatearHorarios(horariosConexion) {
+  if (!horariosConexion) return 'No especificado';
+
+  const activos = [];
+  if (horariosConexion.manana) activos.push('Mañanas');
+  if (horariosConexion.tarde) activos.push('Tardes');
+  if (horariosConexion.noche) activos.push('Noches');
+  if (horariosConexion.madrugada) activos.push('Madrugadas');
+
+  if (activos.length === 0) return 'No especificado';
+  if (activos.length === 4) return 'Todo el día';
+
+  return activos.join(', ');
+}
+
+/**
+ * Obtener color del rol
+ */
+export function getColorRol(rol) {
+  if (!rol) return 'bg-gray-500';
+
+  const rolLower = rol.toLowerCase();
+
+  if (rolLower.includes('activo') && !rolLower.includes('pasivo')) {
+    return 'bg-blue-500';
+  }
+  if (rolLower.includes('pasivo') && !rolLower.includes('activo')) {
+    return 'bg-pink-500';
+  }
+  if (rolLower.includes('versátil') || rolLower.includes('versatil')) {
+    return 'bg-purple-500';
+  }
+
+  return 'bg-gray-500';
+}
+
+/**
+ * Obtener emoji del estado
+ */
+export function getEmojiEstado(estado) {
+  switch (estado) {
+    case 'online': return '🟢';
+    case 'reciente': return '🟠';
+    case 'offline': return '⚫';
+    default: return '⚫';
+  }
+}
+
+export default {
+  crearTarjetaAutomatica,
+  obtenerTarjeta,
+  actualizarTarjeta,
+  actualizarEstadoOnline,
+  obtenerTarjetasCercanas,
+  obtenerTarjetasRecientes,
+  darLike,
+  quitarLike,
+  yaLeDiLike,
+  enviarMensajeTarjeta,
+  registrarVisita,
+  registrarImpresion,
+  obtenerMetricasTarjeta,
+  obtenerMiActividad,
+  marcarActividadLeida,
+  suscribirseAMiTarjeta,
+  formatearHorarios,
+  getColorRol,
+  getEmojiEstado,
+  // Match system
+  obtenerMisMatches,
+  marcarMatchLeido,
+  verificarMatch,
+  contarMatchesNoLeidos,
+  // Constants
+  OPCIONES_SEXO,
+  OPCIONES_ROL,
+  OPCIONES_ETNIA,
+  HORARIOS_LABELS,
+  INTENCIONES_BAUL,
+  getBaulDayKey,
+  isTarjetaIntentActive,
+  filterTarjetasByIntent,
+  sortTarjetasByDiscoveryMode,
+};

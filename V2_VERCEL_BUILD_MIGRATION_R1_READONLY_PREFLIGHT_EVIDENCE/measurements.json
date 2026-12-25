@@ -1,0 +1,125 @@
+{
+ "gate": "V2_VERCEL_BUILD_MIGRATION_R1_READONLY_PREFLIGHT",
+ "checkedAt": "2026-10-31T14:14:55.562Z",
+ "mode": "READ_ONLY",
+ "rootVercelJson": {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "redirects": 21,
+  "headers": 7,
+  "rewrites": 1
+ },
+ "headerGroups": [
+  {
+   "n": 1,
+   "source": "/(.*)",
+   "keys": [
+    "Access-Control-Allow-Origin",
+    "Access-Control-Allow-Methods",
+    "Access-Control-Allow-Headers",
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "X-XSS-Protection",
+    "Referrer-Policy"
+   ]
+  },
+  {
+   "n": 2,
+   "source": "/anonymous-chat",
+   "keys": [
+    "X-Robots-Tag"
+   ]
+  },
+  {
+   "n": 3,
+   "source": "/anonymous-chat/",
+   "keys": [
+    "X-Robots-Tag"
+   ]
+  },
+  {
+   "n": 4,
+   "source": "/static/(.*)",
+   "keys": [
+    "Access-Control-Allow-Origin",
+    "Cache-Control"
+   ]
+  },
+  {
+   "n": 5,
+   "source": "/assets/(.*)",
+   "keys": [
+    "Access-Control-Allow-Origin",
+    "Cache-Control"
+   ]
+  },
+  {
+   "n": 6,
+   "source": "/sitemap.xml",
+   "keys": [
+    "Content-Type",
+    "Cache-Control"
+   ]
+  },
+  {
+   "n": 7,
+   "source": "/robots.txt",
+   "keys": [
+    "Content-Type",
+    "Cache-Control"
+   ]
+  }
+ ],
+ "approved": {
+  "vercelJson": "ABSENT",
+  "dotVercel": "ABSENT",
+  "nitroPreset": "cloudflare-module",
+  "output": [
+   ".output/public",
+   ".output/server/index.mjs",
+   ".output/server/wrangler.json"
+  ],
+  "outputBytes": 4382720,
+  "vercelOutputConfig": "ABSENT",
+  "wranglerInOutput": "YES"
+ },
+ "root": {
+  "dotVercelProject": "pagina-gay.",
+  "dotVercelOutput": "ABSENT",
+  "outputDir": "dist (V1)",
+  "wrangler": "ABSENT"
+ },
+ "git": {
+  "approvedTrackedFiles": 0,
+  "v2IntegrationTrackedFiles": 0
+ },
+ "tooling": {
+  "bun": "NOT IN PATH",
+  "node": "v24.21.0",
+  "vercelCli": "58.3.0"
+ },
+ "disk": {
+  "freeGb": 1.7
+ },
+ "delta": {
+  "filesToChange": [
+   "v2-integration/approved/vite.config.ts",
+   "v2-integration/approved/nitro.config.ts (NEW)",
+   "v2-integration/approved/package.json",
+   "v2-integration/approved/.gitignore"
+  ],
+  "nitroConfigPresent": false,
+  "pluginNitroOptionTypedKeys": ["preset", "output", "cloudflare"],
+  "pluginNitroOptionAcceptsRouteRules": false,
+  "nitroPackageVersion": "3.0.260603-beta",
+  "nitroConfigModuleExports": ["defineConfig", "defineNitroConfig"],
+  "vercelHeaderEmission": {
+   "source": "node_modules/nitro/dist/_presets.mjs:1422-1450",
+   "pathTranslation": "'/**' -> '/(.*)'",
+   "ruleOrder": "descending depth; '/**' emitted LAST (vercel.json declares it FIRST)",
+   "collidingHeaderKeys": ["Access-Control-Allow-Origin"],
+   "resolvedBy": "preview P-3 (ACAO on /assets/<hash>.js must be '*')"
+  }
+ }
+}

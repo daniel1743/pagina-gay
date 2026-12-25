@@ -1,0 +1,152 @@
+{
+  "status": "BLOCKED",
+  "patterns": [
+    "profiles raw SELECT",
+    "room_presence raw SELECT",
+    "last_seen_at",
+    "in_private_with",
+    "comuna from presence"
+  ],
+  "hits": [
+    {
+      "file": "src/services/userService.js",
+      "line": 43,
+      "text": "let query = client.from('profiles').select('id').ilike('username', username.trim()).limit(1);",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/userService.js",
+      "line": 336,
+      "text": "const { data, error } = await supabase.from('profiles')",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/userService.js",
+      "line": 449,
+      "text": "const { data, error } = await supabase.from('profiles').select('*').in('id', normalizedIds).eq('profile_visible', true);",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 20,
+      "text": "const lastSeen = row.last_seen_at || row.updated_at || null;",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 49,
+      "text": "const { error } = await client.from('room_presence').upsert({",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 57,
+      "text": "last_seen_at: now,",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 65,
+      "text": "const { error } = await ensureClient().from('room_presence').update({ is_online: false, connection_status: 'offline', available_for_chat: false, last_seen_at: new Date().toISOString() }).eq('room_id', safeRoomId(roomId)).eq('user_id', actor.id);",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 80,
+      "text": "safeFields.last_seen_at = new Date().toISOString();",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 81,
+      "text": "const { error } = await ensureClient().from('room_presence').upsert({ room_id: safeRoomId(roomId), user_id: actor.id, ...safeFields }, { onConflict: 'room_id,user_id' });",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 88,
+      "text": "export const setInPrivateChat = async (roomId, partnerId) => { const actor = await currentUser(); const { error } = await ensureClient().from('room_presence').update({ in_private_with: partnerId || null, last_seen_at: new Date().toISOString() }).eq('room_id', safeRoomId(roomId)).eq('user_id', actor.id); if (error) throw error; return { success: true }; };",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 92,
+      "text": "const { data, error } = await ensureClient().from('room_presence').select(selectPresence).eq('room_id', safeRoomId(roomId)).eq('user_id', userId).maybeSingle();",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 107,
+      "text": "const { data } = await client.from('room_presence').select(selectPresence).eq('room_id', safeRoomId(roomId)).eq('is_online', true).order('last_seen_at', { ascending: false }).limit(Math.min(Number(limitCount) || 100, 200));",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 111,
+      "text": "const channel = client.channel(`room-presence:${safeRoomId(roomId)}`).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${safeRoomId(roomId)}` }, load).subscribe();",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 122,
+      "text": "const { count } = await ensureClient().from('room_presence').select('user_id', { count: 'exact', head: true }).eq('room_id', roomId).eq('is_online', true);",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 129,
+      "text": "const channel = ensureClient().channel(`room-count:${roomId}`).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${roomId}` }, load).subscribe();",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 93,
+      "text": "const { data: profiles, error: profileError } = ids.length ? await client.from('profiles').select('id, username, avatar_url, is_premium, profile_role, comuna').in('id', ids) : { data: [], error: null };",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 108,
+      "text": "const { data: profiles, error: profileError } = ids.length ? await client.from('profiles').select('id, username, avatar_url').in('id', ids) : { data: [], error: null };",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/supabasePrivateChatService.js",
+      "line": 401,
+      "text": "? client.from('profiles').select('id, username, avatar_url, is_premium, verified, role, profile_role').in('id', actorIds)",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/topParticipantsService.js",
+      "line": 58,
+      "text": "supabase.from('profiles').select('id,username,avatar_url,is_premium,verified').eq('profile_visible', true).eq('is_guest', false).limit(200),",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/topParticipantsService.js",
+      "line": 60,
+      "text": "supabase.from('room_presence').select('user_id,is_online,last_seen_at').eq('room_id', roomId).eq('is_online', true).gte('last_seen_at', new Date(Date.now() - ROOM_ACTIVE_THRESHOLD_MS).toISOString()).limit(200),",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/topParticipantsService.js",
+      "line": 216,
+      "text": "source: 'room_presence_realtime',",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/topParticipantsService.js",
+      "line": 465,
+      "text": "const channel = supabase.channel('top-participants-public').on('postgres_changes', { event: '*', schema: 'public', table: 'messages', filter: 'room_id=eq.principal' }, () => { void load(); }).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: 'room_id=eq.principal' }, () => { void load(); }).subscribe();",
+      "classification": "REQUIRED_MIGRATION"
+    },
+    {
+      "file": "src/services/topParticipantsService.js",
+      "line": 513,
+      "text": "const channel = supabase.channel(`top-participants:${effectiveRoom}`).on('postgres_changes', { event: '*', schema: 'public', table: 'messages', filter: `room_id=eq.${effectiveRoom}` }, () => { void load(); }).on('postgres_changes', { event: '*', schema: 'public', table: 'room_presence', filter: `room_id=eq.${effectiveRoom}` }, () => { void load(); }).subscribe();",
+      "classification": "REQUIRED_MIGRATION"
+    }
+  ],
+  "raw_fallbacks_forbidden": true,
+  "conclusion": "Supported callers still require raw profiles/room_presence and privacy-sensitive fields."
+}

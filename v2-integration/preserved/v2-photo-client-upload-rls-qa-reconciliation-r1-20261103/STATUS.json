@@ -1,0 +1,197 @@
+{
+  "gate": "V2_PHOTO_CLIENT_UPLOAD_RLS_QA_RECONCILIATION_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "mode": "QA READ_ONLY DISCOVERY + STORAGE POLICY CANDIDATE ONLY",
+  "verdict": "PHOTO_CLIENT_UPLOAD_RLS_RECONCILIATION_READY",
+  "findingReviewed": {
+    "code": "CLIENT_UPLOAD_RLS_ABSENT_IN_QA",
+    "origin": "V2_PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFICATION_R1",
+    "classification": "FALSE_POSITIVE_HARNESS_INDUCED",
+    "explanation": "El harness anterior envió x-upsert: true; Storage resolvió la rama UPDATE, para la que el contrato no concede policy. El cliente real no envía esa cabecera."
+  },
+  "target": {
+    "ref": "lbabocnkvdxjuddbaarn",
+    "productionRef": "uvggszuvxdrdbaaedqyr",
+    "productionContacted": "NO"
+  },
+  "run": {
+    "id": "20261103164356",
+    "startedAt": "2026-11-03T16:43:56Z",
+    "checks": 18,
+    "pass": 18,
+    "fail": 0,
+    "evidence": "CLIENT_UPLOAD_REPRO.json",
+    "harness": "recon_client_upload.mjs"
+  },
+  "actors": {
+    "PHOTO_OWNER_A": {
+      "uid": "64b114a4-aeb3-439e-be3e-6e46d3535d1f",
+      "jwtRole": "authenticated"
+    },
+    "VIEWER_B": {
+      "uid": "e889cc22-1c99-4861-8827-4e81e4f4e3f6",
+      "jwtRole": "authenticated"
+    },
+    "synthetic": "YES"
+  },
+  "uploadContract": {
+    "bucket": "profile-original",
+    "pathFormat": "<auth.uid()>/<uuid>/original.jpg",
+    "segments": 3,
+    "ownerComponent": "segment[0] = auth.uid() (storage.foldername(name))[1]",
+    "options": {
+      "method": "POST",
+      "apikey": "anon",
+      "authorization": "Bearer user-session",
+      "contentType": "bytes.type",
+      "cacheControl": "max-age=0",
+      "xUpsert": "ABSENT"
+    },
+    "sourceFile": "approved/src/v2/photo-ports.ts",
+    "function": "uploadBytes() via attachPhotoRuntimePorts().invoke('photo.upload')",
+    "uiEntry": "approved/src/components/v2/PhotoPipeline.tsx:90-106",
+    "runtimeComposition": "approved/src/v2/runtime.tsx:71"
+  },
+  "reproduction": {
+    "R1_prior_harness_upsert": { "http": 400, "code": "AccessDenied", "message": "new row violates row-level security policy" },
+    "R2_real_client": { "http": 200, "key": "profile-original/<A>/<uuid>/original.jpg" },
+    "R3_retry_no_upsert": { "http": 400, "code": "KeyAlreadyExists", "duplicate": true },
+    "R4_upsert_existing": { "http": 400, "code": "AccessDenied" },
+    "R5_foreign_user": { "http": 400, "code": "AccessDenied" },
+    "R6_foreign_overwrite": { "http": 400, "code": "AccessDenied" },
+    "R7_anon": { "http": 400, "code": "AccessDenied" },
+    "R8_arbitrary_bucket": { "http": 400, "code": "AccessDenied" },
+    "R9_client_select": { "http": 400, "imageBytesServed": 0 }
+  },
+  "rootCause": {
+    "code": "PRIOR_HARNESS_SENT_X_UPSERT",
+    "detail": "x-upsert activa la rama INSERT ... ON CONFLICT UPDATE de Storage; no existe policy UPDATE de cliente por diseño. Sin la cabecera el INSERT del dueño devuelve 200.",
+    "priorHarnessLocation": "preserved/v2-photo-block-grant-invalidation-qa-certification-r1-20261103/qa_block_grant_invalidation.mjs:188-193"
+  },
+  "buckets": {
+    "profile-original": { "public": false, "fileSizeLimit": 10485760, "mime": ["image/jpeg", "image/png", "image/webp"] },
+    "profile-blurred": { "public": false, "fileSizeLimit": 4194304, "mime": ["image/webp", "image/jpeg"] }
+  },
+  "policy": {
+    "CANONICAL_POLICY_FOUND": "YES",
+    "classification": "EXACT_CERTIFIED_POLICY_FOUND",
+    "name": "profile_original_owner_insert",
+    "command": "INSERT",
+    "roles": ["authenticated"],
+    "using": null,
+    "withCheck": "bucket_id = 'profile-original' and (storage.foldername(name))[1] = auth.uid()::text",
+    "blockSha256": "d1ce2d6bc893117649287f630c65469230e3c0d7b7ff80c97d75da524ee8ef68",
+    "canonicalSource": {
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/PHOTO_CORE_PRODUCTION_CANDIDATE.sql",
+      "lines": "201-207",
+      "fileSha256": "82b3c0369008c6c9a651fc19ab21aae34707032eb6cf58192667d179f27a9fc2"
+    },
+    "identicalCopies": [
+      {
+        "path": "preserved/agent2-stage2-qa-minimal-p0-sql-20261027/P0_MINIMAL_SCHEMA_DESIGN_ONLY.sql",
+        "lines": "525-531",
+        "fileSha256": "589b7ba5a16b592a6da61f500ff48dc6f4391149d6dd5e92153a734c58f79fc6"
+      },
+      {
+        "path": "preserved/agent2-stage2-qa-minimal-p0-sql-R4-20261027/P0_MINIMAL_SCHEMA_R4_DESIGN_ONLY.sql",
+        "lines": "558-564",
+        "fileSha256": "53bbbc117f9ef2bddccc9aeb8a13568fa0b4aba8d41619f6c629b1adf778e96b"
+      },
+      {
+        "path": "preserved/agent1-auth-profile-photo-20261025/migrations/drafts/001_photo_versions_and_storage.sql",
+        "lines": "69-75",
+        "fileSha256": "27fe5c82b6d9d219116cfc976e603973f7f0e07f62cd3ab1b1f690cb2deb1b78"
+      }
+    ],
+    "priorCertification": {
+      "gate": "V2_PHOTO_UPLOAD_PROCESSING_PRIVACY_QA_CLOSURE_R1",
+      "date": "2026-11-02",
+      "evidence": "approved/evidence/photo-upload-processing-r1/evidence.json",
+      "uploadStarted": "storage write HTTP 200",
+      "checks": "26/26 ok:true"
+    },
+    "actualTextReadableInQA": "NO",
+    "channel": "PostgREST no expone storage.objects ni pg_policies (404 PGRST205); no se usó canal SQL"
+  },
+  "candidate": {
+    "CANDIDATE_REQUIRED": "NO",
+    "file": "QA_PHOTO_CLIENT_UPLOAD_STORAGE_POLICY_CANDIDATE.sql",
+    "containsDDL": false,
+    "note": "Puntero al canónico; no se duplica el bloque"
+  },
+  "verifier": {
+    "file": "QA_PHOTO_CLIENT_UPLOAD_STORAGE_POLICY_VERIFIER_READONLY.sql",
+    "checks": 11,
+    "mutating": false,
+    "executed": "NO (sin canal SQL autorizado)"
+  },
+  "securityContract": {
+    "AUTHENTICATED_UPLOAD_CURRENT": "ALLOW",
+    "ANON_UPLOAD_CURRENT": "DENY",
+    "FOREIGN_UPLOAD_CURRENT": "DENY",
+    "FOREIGN_OVERWRITE_CURRENT": "DENY",
+    "ARBITRARY_BUCKET_CURRENT": "DENY",
+    "CLIENT_SELECT_CURRENT": "DENY",
+    "BUCKET_PRIVACY_PRESERVED": "YES",
+    "FOREIGN_PATH_PROTECTION": "YES",
+    "ANON_PROTECTION": "YES",
+    "CONTRACT_CHANGED": "NO"
+  },
+  "audit": {
+    "before": { "profiles": 36, "versions": 66, "requests": 28, "events": 125, "blocks": 0 },
+    "after": { "profiles": 36, "versions": 66, "requests": 28, "events": 125, "blocks": 0 },
+    "leftovers": { "profiles": 0, "versions": 0, "objects": 0, "auth": 0 },
+    "UNRELATED_DATA_CHANGED": "NO",
+    "REAL_USER_DATA_CHANGED": "NO"
+  },
+  "constraints": {
+    "QA_CHANGED": "NO",
+    "QA_TRANSIENT_SYNTHETIC_WRITES": "2 auth users + 2 profiles + 1 version + 1 object, all removed; final state identical",
+    "PRODUCTION_CONTACTED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "SQL_EXECUTED": "NO",
+    "MIGRATIONS_APPLIED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "REVEAL_FRONTEND_TOUCHED": "NO",
+    "V21_DECISION_CHANGED": "NO",
+    "PRINCIPAL500_OPIN_NORMS_REALTIME_TOUCHED": "NO",
+    "WORKER_HOST_TOUCHED": "NO"
+  },
+  "handoff": {
+    "HANDOFF_TO_MORADO": "NONE_REQUIRED",
+    "optional": "Ejecutar el verifier read-only cuando exista canal SQL; para Production usar el bloque del candidato P1 canónico, no duplicarlo"
+  },
+  "limits": [
+    "El texto real de las policies no es legible desde los canales disponibles en QA.",
+    "Los contratos negativos se prueban por comportamiento en los vectores ejecutados; no se enumera toda policy ajena a estos buckets.",
+    "No se probó concurrencia ni cuotas de Storage.",
+    "La ventana de ≤ 30 s de una URL firmada ya emitida pertenece a Reveal V2.1."
+  ],
+  "nextExactAction": "Ninguna acción SQL. Si se desea re-medir el gate de block/grant con el upload real del cliente, quitar x-upsert del harness y ejecutar POST_REPAIR_TEST_PLAN.md.",
+  "outputBlock": {
+    "GATE": "V2_PHOTO_CLIENT_UPLOAD_RLS_QA_RECONCILIATION_R1",
+    "AUTHENTICATED_UPLOAD_CURRENT": "ALLOW",
+    "ANON_UPLOAD_CURRENT": "DENY",
+    "FOREIGN_UPLOAD_CURRENT": "DENY",
+    "ROOT_CAUSE": "PRIOR_HARNESS_SENT_X_UPSERT",
+    "CANONICAL_POLICY_FOUND": "YES",
+    "CANONICAL_POLICY_SOURCE": "preserved/v2-photo-production-promotion-preflight-r1-20261102/PHOTO_CORE_PRODUCTION_CANDIDATE.sql:201-207",
+    "CANONICAL_POLICY_SHA256": "d1ce2d6bc893117649287f630c65469230e3c0d7b7ff80c97d75da524ee8ef68",
+    "CANDIDATE_REQUIRED": "NO",
+    "CANDIDATE": "NONE (canonical referenced)",
+    "VERIFIER": "QA_PHOTO_CLIENT_UPLOAD_STORAGE_POLICY_VERIFIER_READONLY.sql",
+    "BUCKET_PRIVACY_PRESERVED": "YES",
+    "FOREIGN_PATH_PROTECTION": "YES",
+    "ANON_PROTECTION": "YES",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CONTACTED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "SQL_EXECUTED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "HANDOFF_TO_MORADO": "NONE_REQUIRED",
+    "FINAL_VERDICT": "PHOTO_CLIENT_UPLOAD_RLS_RECONCILIATION_READY"
+  }
+}

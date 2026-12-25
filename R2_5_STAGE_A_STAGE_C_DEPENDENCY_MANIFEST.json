@@ -1,0 +1,25 @@
+{
+  "status": "REFERENCE_ONLY_NOT_EXECUTED",
+  "stage": "C_RAW_READ_RETIREMENT",
+  "production_changes": 0,
+  "retirement_targets": [
+    "profiles_public_read",
+    "room_presence_select_public",
+    "unsafe raw profile SELECT grants/policies",
+    "unsafe raw presence SELECT grants/policies"
+  ],
+  "prerequisites": [
+    "Stage A production poststate PASS",
+    "Stage B deployment PASS",
+    "runtime caller verification PASS",
+    "no deployed caller depends on raw reads",
+    "fresh drift recapture and explicit authorization"
+  ],
+  "explicitly_not_done": [
+    "no DROP POLICY",
+    "no REVOKE raw SELECT",
+    "no frontend deploy",
+    "no Realtime redesign",
+    "no R3"
+  ]
+}

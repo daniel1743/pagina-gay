@@ -1,0 +1,5797 @@
+{
+  "capturedAt": "2026-10-20T14:07:26.608Z",
+  "projectRef": "uvggszuvxdrdbaaedqyr",
+  "tables": [
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "audit_events",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "auth_identity_links",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "blocks",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversation_members",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "conversations",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "media_objects",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_reactions",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "message_receipts",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "messages",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "moderation_actions",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "notifications",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_actions",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_comments",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_follows",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_likes",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_posts",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_reactions",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "opin_saves",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_messages",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "private_requests",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profile_private_settings",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "profiles",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "reports",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "room_presence",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "rooms",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "tarot_cards",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_migration_map",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "user_preferences",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "name": "users",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    }
+  ],
+  "functions": [
+    {
+      "name": "handle_new_user_profile",
+      "args": "",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "handle_new_user_profile",
+      "args": "",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "handle_new_user_profile",
+      "args": "",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "handle_new_user_profile",
+      "args": "",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "handle_new_user_profile",
+      "args": "",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "is_conversation_member",
+      "args": "p_conversation_id uuid",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "is_conversation_member",
+      "args": "p_conversation_id uuid",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "is_conversation_member",
+      "args": "p_conversation_id uuid",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "is_conversation_member",
+      "args": "p_conversation_id uuid",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "is_conversation_member",
+      "args": "p_conversation_id uuid",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_profile_click",
+      "args": "p_post_id uuid",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_profile_click",
+      "args": "p_post_id uuid",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_profile_click",
+      "args": "p_post_id uuid",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_profile_click",
+      "args": "p_post_id uuid",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_profile_click",
+      "args": "p_post_id uuid",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_view",
+      "args": "p_post_id uuid",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_view",
+      "args": "p_post_id uuid",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_view",
+      "args": "p_post_id uuid",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_view",
+      "args": "p_post_id uuid",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "record_opin_view",
+      "args": "p_post_id uuid",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_updated_at",
+      "args": "",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_updated_at",
+      "args": "",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_updated_at",
+      "args": "",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_updated_at",
+      "args": "",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_updated_at",
+      "args": "",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_user_migration_map_updated_at",
+      "args": "",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_user_migration_map_updated_at",
+      "args": "",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_user_migration_map_updated_at",
+      "args": "",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_user_migration_map_updated_at",
+      "args": "",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "set_user_migration_map_updated_at",
+      "args": "",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_comment_counters",
+      "args": "",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_comment_counters",
+      "args": "",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_comment_counters",
+      "args": "",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_comment_counters",
+      "args": "",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_comment_counters",
+      "args": "",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_like_counter",
+      "args": "",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_like_counter",
+      "args": "",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_like_counter",
+      "args": "",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_like_counter",
+      "args": "",
+      "grantee": "PUBLIC",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "name": "sync_opin_like_counter",
+      "args": "",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    }
+  ],
+  "schemaAcl": [
+    {
+      "grantee": "pg_database_owner",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "grantee": "pg_database_owner",
+      "privilege": "CREATE",
+      "grantable": false
+    },
+    {
+      "grantee": "PUBLIC",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "grantee": "anon",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "grantee": "authenticated",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "grantee": "service_role",
+      "privilege": "USAGE",
+      "grantable": false
+    }
+  ]
+}

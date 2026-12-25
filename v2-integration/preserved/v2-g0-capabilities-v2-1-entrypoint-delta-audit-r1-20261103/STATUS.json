@@ -1,0 +1,29 @@
+{
+  "gate": "V2_G0_CAPABILITIES_AND_V2_1_ENTRYPOINT_DELTA_AUDIT_R1",
+  "mode": "STRICT_READ_ONLY",
+  "snapshot_time_utc": "2026-11-03T16:31:06Z",
+  "canonical_manifest": {
+    "path": "v2-integration/approved/src/contracts/capabilities.json",
+    "capabilitiesRevision": "r11-rooms-20261102.1",
+    "sha256": "aa97172fd2ca504a025edca5ad337e1a178fb53163fe1ed18504480d22a472a8",
+    "total": 102,
+    "certified_available": 26,
+    "accepted_without_reaudit": true
+  },
+  "remoteCertification": {"value": false, "classification": "OWNER_DECISION_REQUIRED", "path_line": "v2-integration/approved/src/contracts/capabilities.json:6"},
+  "scopeRevision": {"value": "unbound", "classification": "METADATA_DEBT", "path_line": "v2-integration/approved/src/contracts/capabilities.json:4", "runtime_binding": "none_reproduced"},
+  "stale_manifests": {
+    "root_copy": {"path": "v2-integration/capabilities.json", "revision": "r7-design2-20261022.1", "classification": "SUPERSEDED_COPY", "runtime_referenced": false},
+    "delivery_copy": {"path": "v2-integration/approved/delivery/PENDING_CAPABILITIES.json", "revision": "r7-design2-20261022.1", "classification": "DANGEROUS_STALE_ARTIFACT", "runtime_referenced": false, "documentation_referenced": true}
+  },
+  "onboarding": {"capability": "CAPABILITY_CORRECT", "capability_certified": true, "flow_currently_completable": false, "blocked_by": ["NORMS_OWNER_DECISION_PENDING", "MISSING_RECORDABLE_SERVER_RECEIPT"], "product_truth": "STALE", "reconciliation": "MULTIPLE_DEFECTS"},
+  "v2_1_tabs": {"private_chat_tab_visible": true, "requests_tab_visible": true, "destinations_fail_closed": true, "backend_available": false, "data_leak": false, "evidence": ["v2-integration/approved/src/components/v2/ChatParts.tsx:42-80", "v2-integration/approved/src/components/v2/ChatShell.tsx:81-88", "v2-integration/approved/src/routes/_app/chat/salas/index.tsx:5-8"]},
+  "gate_validity": {"V2_V2_1_ENTRYPOINT_ISOLATION_REGRESSION_REPAIR_R1": "REOPEN_REQUIRED", "V2_LAUNCH_NONFUNCTIONAL_CONTROL_CLEANUP_REGRESSION_REPAIR_R1": "REOPEN_REQUIRED"},
+  "g0_blockers": {"G0_B1_ACTIVE_WRITERS": "BLOCKED", "G0_B2_CANONICAL_TREE_NOT_PROTECTED": "BLOCKED", "G0_B3_CAPABILITIES": "BLOCKED_BY_NAMED_ITEMS", "G0_B5_FINAL_SUITE_NOT_MEASURED": "BLOCKED"},
+  "active_writer_detected": true,
+  "source_changed": false,
+  "git_changed": false,
+  "qa_changed": false,
+  "production_changed": false,
+  "final_verdict": "CURRENT_STATE_RECONCILED / NAMED_REPAIRS_REQUIRED"
+}

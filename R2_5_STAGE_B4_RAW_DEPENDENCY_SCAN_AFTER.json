@@ -1,0 +1,110 @@
+{
+  "stage": "R2_5_STAGE_B4",
+  "scan": "RAW_DEPENDENCY_SCAN_AFTER",
+  "generatedAt": "2026-10-25T03:00:38.343Z",
+  "scope": "src/**/*.{js,jsx}",
+  "filesScanned": 360,
+  "patterns": [
+    ".from('profiles'|'room_presence')",
+    "table: 'profiles'|'room_presence'",
+    ".select(... raw presence columns ...)",
+    "author|owner|profiles: profiles(...)"
+  ],
+  "summary": {
+    "totalRawReferences": 8,
+    "selfOnlyReferences": 8,
+    "crossUserReferences": 0,
+    "rawRealtimeSubscriptions": 0,
+    "rawCrossUserReads": 0
+  },
+  "allowlistedSelfOnly": [
+    [
+      "src/services/supabaseProfileService.js",
+      "profile_getOwn: auth-bound self row (assertSelfProfileAccess)"
+    ],
+    [
+      "src/services/supabasePresenceService.js",
+      "own heartbeat writes (actor.id)"
+    ],
+    [
+      "src/services/supabaseBaulService.js",
+      "own heartbeat write while creating an automatic card (actor.id)"
+    ]
+  ],
+  "findings": [
+    {
+      "file": "src/services/supabaseBaulService.js",
+      "line": 266,
+      "kind": "raw_table_access",
+      "table": "room_presence",
+      "selfOnly": true,
+      "approval": "own heartbeat write while creating an automatic card (actor.id)",
+      "excerpt": "const { error } = await client.from('room_presence').upsert(patch, { onConflict: 'room_id,user_id' });"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 61,
+      "kind": "raw_table_access",
+      "table": "room_presence",
+      "selfOnly": true,
+      "approval": "own heartbeat writes (actor.id)",
+      "excerpt": "const { error } = await client.from('room_presence').upsert({"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 77,
+      "kind": "raw_table_access",
+      "table": "room_presence",
+      "selfOnly": true,
+      "approval": "own heartbeat writes (actor.id)",
+      "excerpt": "const { error } = await ensureClient().from('room_presence').update({ is_online: false, connection_status: 'offline', available_for_chat: false, last_seen_at: n"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 93,
+      "kind": "raw_table_access",
+      "table": "room_presence",
+      "selfOnly": true,
+      "approval": "own heartbeat writes (actor.id)",
+      "excerpt": "const { error } = await ensureClient().from('room_presence').upsert({ room_id: safeRoomId(roomId), user_id: actor.id, ...safeFields }, { onConflict: 'room_id,us"
+    },
+    {
+      "file": "src/services/supabasePresenceService.js",
+      "line": 100,
+      "kind": "raw_table_access",
+      "table": "room_presence",
+      "selfOnly": true,
+      "approval": "own heartbeat writes (actor.id)",
+      "excerpt": "export const setInPrivateChat = async (roomId, partnerId) => { const actor = await currentUser(); const { error } = await ensureClient().from('room_presence').u"
+    },
+    {
+      "file": "src/services/supabaseProfileService.js",
+      "line": 158,
+      "kind": "raw_table_access",
+      "table": "profiles",
+      "selfOnly": true,
+      "approval": "profile_getOwn: auth-bound self row (assertSelfProfileAccess)",
+      "excerpt": ".from('profiles')"
+    },
+    {
+      "file": "src/services/supabaseProfileService.js",
+      "line": 188,
+      "kind": "raw_table_access",
+      "table": "profiles",
+      "selfOnly": true,
+      "approval": "profile_getOwn: auth-bound self row (assertSelfProfileAccess)",
+      "excerpt": ".from('profiles')"
+    },
+    {
+      "file": "src/services/supabaseProfileService.js",
+      "line": 226,
+      "kind": "raw_table_access",
+      "table": "profiles",
+      "selfOnly": true,
+      "approval": "profile_getOwn: auth-bound self row (assertSelfProfileAccess)",
+      "excerpt": "const result = await client.from('profiles').update(patch).eq('id', selfId).select(PROFILE_SELECT).single();"
+    }
+  ],
+  "violations": [],
+  "verdict": "RAW_DEPENDENCY_SCAN_PASS"
+}

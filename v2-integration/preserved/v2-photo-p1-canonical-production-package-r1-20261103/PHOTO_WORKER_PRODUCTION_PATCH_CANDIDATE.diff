@@ -1,0 +1,41 @@
+--- a/tools/photo-worker/worker.ts
++++ b/tools/photo-worker/worker.ts
+@@ -13,13 +13,15 @@
+  *   bun worker.ts --sweep --apply --profile <uuid> --older-than-minutes 0
+  *
+  * Seguridad:
+- *   - Sólo QA: `RUNTIME_TARGET=qa` + `QA_ALLOWED_REF=lbabocnkvdxjuddbaarn`.
+- *   - La clave de servicio se valida contra el ref del QA y nunca se registra.
++ *   - Producción: sin `RUNTIME_TARGET` (o `RUNTIME_TARGET=production`), la URL
++ *     y la clave de servicio deben ser del ref de producción del manifiesto.
++ *   - QA: `RUNTIME_TARGET=qa` + `QA_ALLOWED_REF=lbabocnkvdxjuddbaarn`.
++ *   - La clave de servicio se valida contra el ref RESUELTO y nunca se registra.
+  *   - `--sweep --apply` exige `--profile`; no hay purga global ni de terceros.
+  */
+ import { readFileSync } from 'node:fs';
+ import sharp from 'sharp';
+-import { resolveRuntimeEnvironment, decodeJwtPayload, QA_ALLOWED_REF } from '../../src/shared/runtime-environment.ts';
++import { resolveRuntimeEnvironment, decodeJwtPayload } from '../../src/shared/runtime-environment.ts';
+ import { pollProcessingJobs } from '../../src/server/photo/derivative/processor.ts';
+ import type { ProcessorDeps } from '../../src/server/photo/derivative/processor.ts';
+ import { createSharpEngine } from '../../src/server/photo/derivative/engine.ts';
+@@ -96,14 +98,16 @@
+   if (!payload || payload.role !== 'service_role') {
+     throw new Error('service role key rejected: not a service_role JWT');
+   }
+-  if (payload.ref !== QA_ALLOWED_REF) {
+-    throw new Error('service role key rejected: ref is not the QA project');
++  // El ref exigido sale del manifiesto resuelto, no de una constante de QA:
++  // ausencia de RUNTIME_TARGET = production, y QA exige sus dos llaves.
++  if (payload.ref !== resolution.projectRef) {
++    throw new Error(`service role key rejected: ref is not ${resolution.target}`);
+   }
+   if (!resolution.supabaseUrl.includes(`${payload.ref}.supabase.co`)) {
+     throw new Error('service role key rejected: url/ref mismatch');
+   }
+
+-  log({ event: 'worker.ready', projectRef: payload.ref });
++  log({ event: 'worker.ready', projectRef: payload.ref, target: resolution.target });
+   return { url: resolution.supabaseUrl, serviceRoleKey };
+ }
+

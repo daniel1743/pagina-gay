@@ -1,0 +1,229 @@
+{
+  "gate": "V2_PRINCIPAL500_OPIN_CONTINUATION_READINESS_R1",
+  "date": "2026-11-02",
+  "mode": "READ_ONLY / PREPARATION",
+  "snapshot_at": "2026-11-02T22:20Z",
+  "verdict": "PARTIAL / RUNNER_SCHEMA_ADAPTER_REQUIRED",
+  "canonical_dir": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\chactivo_legacy_exports_R1",
+  "principal500": {
+    "export": {
+      "exists": true,
+      "bytes": 321721,
+      "sha256": "4e00e755b61e81ddef07037e719553f7586cff4edc9674e3d0478c6c52771853",
+      "messages": 500,
+      "requested": 500,
+      "oldest_in_window": "2026-10-15T13:14:42.548Z",
+      "newest_in_window": "2026-11-02T18:01:19.220Z",
+      "distinct_authors": 201,
+      "registered_mapped_messages": 184,
+      "anonymous_or_unmapped_messages": 316,
+      "tombstones": 0,
+      "media": 0,
+      "replies": 33,
+      "status": "READY",
+      "created_at": "2026-11-02T22:11:34Z",
+      "created_by": "CONCURRENT_EXTERNAL_PROCESS (not this gate)"
+    },
+    "extractor": {
+      "exists": true,
+      "bytes": 12442,
+      "sha256": "13c6472b76d7c5a5605a37d90e90276d713ecd3b8e8cbe0248b3e5c6354d00c9",
+      "resumable": true,
+      "phases": ["messages", "auth", "profiles", "assemble", "done"],
+      "status_command": "node extract_principal500.mjs --status",
+      "reset_command": "node extract_principal500.mjs --reset",
+      "quota_guard": "429/503 backoff; persistent 429 writes BLOCKED_BY_QUOTA and exits 2"
+    },
+    "state": {
+      "exists": true,
+      "bytes": 452045,
+      "sha256": "19fd3ce386bdd2b841c7d367ee4bdb0707aaab5caaa405333252bfb3c00bf154",
+      "phase": "done",
+      "auth_map_entries": 201,
+      "profile_enrichment": "ERROR_HTTP_400 (profiles.__error chunk_start=0)"
+    },
+    "status_file": {
+      "exists": true,
+      "bytes": 418,
+      "sha256": "e05a815b428fd940e19d16c84830815c1518148075e7c797c95a15be01589cc2",
+      "status": "READY"
+    },
+    "retry_ready": "NOT_REQUIRED_AT_SNAPSHOT / YES_FOR_FUTURE_REEXTRACTION"
+  },
+  "opin": {
+    "export": {
+      "exists": true,
+      "bytes": 462535,
+      "sha256": "2c3de2a80fcf74582852b1e5a8620c224440d72d9d51466131c72cf50270019a",
+      "sha_match": true,
+      "modified": false
+    },
+    "posts": 256,
+    "comments": 427,
+    "pii_redacted_items": 28,
+    "pii_redacted_occurrences": 28,
+    "quarantined_total": 43,
+    "quarantined_posts": 8,
+    "quarantined_comments": 35,
+    "orphan_comments": 0,
+    "secret_patterns_found": 0,
+    "residual_phone_patterns": 0,
+    "residual_email_patterns": 0,
+    "live_delta_pending": {
+      "posts": 3,
+      "comments": 14,
+      "baseline_date": "2026-10-16",
+      "reconciled": false
+    }
+  },
+  "manifest": {
+    "exists": true,
+    "bytes": 6381,
+    "sha256": "e194837bba0f7880d2c9f7a5f22ce0a64de3f9efd46bdde9895234d1694559f1",
+    "stale": true,
+    "stale_fields": [
+      "corpora[0].output.present=false (file now exists)",
+      "corpora[0].status=BLOCKED_BY_QUOTA (now READY)",
+      "corpora[0].state.sha256=3f2d3f1a...8c73 (now 19fd3ce3...f154)",
+      "corpora[0].status_file.sha256=9ca31620...b198e (now e05a815b...9cc2)"
+    ],
+    "regenerated": "NO (would have written into canonical directory)"
+  },
+  "runner": {
+    "path": "scripts/v2-chat-opin-migration-runner.mjs",
+    "bytes_lines": 269,
+    "sha256": "c9fc8a3ec102fb0461a2f122c12e695ed7eac18ad5c350f158e856a212729ac2",
+    "offline": true,
+    "imports": ["node:fs", "node:path", "node:crypto"],
+    "self_test": "PASS 14/14",
+    "validate": {
+      "executed": true,
+      "exit_code": 0,
+      "source_rows": 1183,
+      "importable": 0,
+      "quarantined": 1183,
+      "duplicates": 298,
+      "result": "FAIL_SEMANTIC"
+    },
+    "dry_run": {
+      "executed": true,
+      "exit_code": 0,
+      "result": "FAIL_SEMANTIC (same as validate)"
+    },
+    "plan": {
+      "executed": true,
+      "exit_code": 0,
+      "output": "TEMP_ONLY_REMOVED",
+      "result": "FAIL_SEMANTIC (0 importable)"
+    },
+    "execute": "NOT_RUN",
+    "quarantine_reasons": {
+      "chat": {"MISSING_ROOM_ID": 500},
+      "opin_post": {"MISSING_LEGACY_ID": 256, "PII_UNSANITIZED": 256, "INVALID_STATUS": 108},
+      "opin_comment": {"MISSING_PARENT_POST_ID": 427, "INVALID_CONTENT": 427, "DUPLICATE_LEGACY_ID": 298}
+    },
+    "root_cause": "canonical export field contract differs from runner contract (legacy_doc_id, comment, legacy_post_id as parent, implicit room, contact_value key, status enum)",
+    "foreign_adapter": {
+      "path": "canonical_to_runner_adapter.mjs",
+      "sha256": "b7bf00d5441e6be78e9164c05c3024795c10e7f0514cc0b8d33facd4b45dd828",
+      "executed_by_this_gate": false,
+      "observed_runs": {
+        "run1": {"insert": 1182, "update": 0, "quarantined": 1, "duplicates": 0},
+        "run2": {"insert": 0, "update": 1182, "quarantined": 1, "duplicates": 0}
+      },
+      "adopted": "NO"
+    },
+    "author_map_supplied": false,
+    "author_map_missing_effect": "1183/1183 rows LEGACY_UNOWNED; 184 registered-author messages would lose linkage"
+  },
+  "remote_qa": {
+    "foundation_state": "LOCAL_REPAIRED_CLEAN / REMOTE_QA_REPAIR_PENDING",
+    "qa_project": "lbabocnkvdxjuddbaarn",
+    "remote_certified": "NO",
+    "observed_remote": {
+      "opin_posts": "HTTP 200 (exists)",
+      "opin_comments": "HTTP 404 (missing)",
+      "import_ledger": "HTTP 404 (missing)",
+      "messages_columns": 11,
+      "messages_legacy_columns": "ABSENT"
+    },
+    "dependencies": [
+      "D1 opin_comments table",
+      "D2 import_ledger table",
+      "D3 messages legacy lineage columns",
+      "D4 chat/OPIN repair applied and verified in remote QA",
+      "D5 Firebase UID -> Supabase UUID author map",
+      "D6 canonical-to-runner compatibility",
+      "D7 OPIN live delta reconciliation",
+      "D8 owner-authorized QA window"
+    ]
+  },
+  "concurrent_activity": {
+    "detected": true,
+    "window": "2026-11-02T19:06-19:20 local (22:06-22:20Z)",
+    "artifacts_created_by_other_process": [
+      "principal500_export.json",
+      "principal500_state.json (rewritten)",
+      "principal500_export.status.json (rewritten)",
+      "refresh_and_probe.mjs",
+      "qa_recon_readonly.mjs",
+      "canonical_to_runner_adapter.mjs",
+      "runner-input.chat.principal500.json",
+      "runner-input.opin.sanitized.json",
+      ".migration-runs-r2/",
+      "firebase-debug.log",
+      "_fb_projects.json",
+      "_fb_projects.err"
+    ],
+    "created_by_this_gate": false,
+    "note": "firebase-debug.log records `firebase projects:list --json` aborted by 30s timeout; no Firestore document read"
+  },
+  "constraints": {
+    "MIGRATION_EXECUTED": "NO",
+    "FIREBASE_READS_BY_THIS_GATE": "NO",
+    "FIREBASE_QUOTA_CONSUMED_BY_THIS_GATE": "0",
+    "QA_CHANGED_BY_THIS_GATE": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "SQL_EXECUTED": "NO",
+    "EXPORTS_MODIFIED": "NO",
+    "RUNNER_SOURCE_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "SECRETS_PRINTED": "NO",
+    "PII_PRINTED": "NO",
+    "COMMIT": "NO",
+    "PUSH": "NO"
+  },
+  "next_exact_action": "Decide and certify the canonical-to-runner contract (extend runner for legacy_doc_id/comment/legacy_post_id/implicit room/contact_value/status enum, or adopt the adapter with hash + tests), then rerun --validate expecting 1183 source rows with only the 1 INVALID_STATUS post quarantined.",
+  "blocked_by": [
+    "RUNNER_SCHEMA_ADAPTER_REQUIRED",
+    "AUTHOR_MAP_MISSING",
+    "REMOTE_QA_FOUNDATION_NOT_APPLIED",
+    "MANIFEST_STALE",
+    "OPIN_LIVE_DELTA_UNRECONCILED"
+  ],
+  "output_block": {
+    "GATE": "V2_PRINCIPAL500_OPIN_CONTINUATION_READINESS_R1",
+    "PRINCIPAL500_EXPORT_EXISTS": "YES (created 2026-11-02T22:11:34Z by concurrent external process)",
+    "PRINCIPAL500_EXTRACTOR_EXISTS": "YES",
+    "PRINCIPAL500_RETRY_READY": "YES (not required now; export READY)",
+    "OPIN_EXPORT_EXISTS": "YES",
+    "OPIN_EXPORT_SHA_MATCH": "YES",
+    "OPIN_POSTS": 256,
+    "OPIN_COMMENTS": 427,
+    "OPIN_PII_REDACTED": 28,
+    "OPIN_QUARANTINED": 43,
+    "RUNNER_EXISTS": "YES",
+    "RUNNER_VALIDATE": "PASS_MECHANICAL / FAIL_SEMANTIC (0/1183 importable)",
+    "RUNNER_DRY_RUN": "PASS_MECHANICAL / FAIL_SEMANTIC (0/1183 importable)",
+    "RUNNER_PLAN": "PASS_MECHANICAL / FAIL_SEMANTIC (0/1183 importable)",
+    "RUNNER_EXECUTE": "NOT_RUN",
+    "REMOTE_QA_FOUNDATION": "LOCAL_REPAIRED_CLEAN / REMOTE_QA_REPAIR_PENDING",
+    "FIREBASE_READS_EXECUTED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO",
+    "NEXT_EXACT_ACTION": "Certify the canonical-to-runner contract, then rerun --validate",
+    "BLOCKED_BY": "RUNNER_SCHEMA_ADAPTER_REQUIRED; AUTHOR_MAP_MISSING; REMOTE_QA_FOUNDATION_NOT_APPLIED; MANIFEST_STALE; OPIN_LIVE_DELTA_UNRECONCILED",
+    "FINAL_VERDICT": "PARTIAL / RUNNER_SCHEMA_ADAPTER_REQUIRED"
+  }
+}

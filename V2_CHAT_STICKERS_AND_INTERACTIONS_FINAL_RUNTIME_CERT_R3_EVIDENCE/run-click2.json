@@ -1,0 +1,38 @@
+{
+ "tap": {
+  "state": {
+   "dialog": true,
+   "title": "Acciones del mensaje"
+  },
+  "events": [
+   "pointerdown>P.break-words whitespace-p",
+   "touchstart>P.break-words whitespace-p",
+   "pointerup>P.break-words whitespace-p",
+   "touchend>P.break-words whitespace-p",
+   "click>P.break-words whitespace-p"
+  ]
+ },
+ "rightClick": {
+  "state": {
+   "dialog": true,
+   "title": "Acciones del mensaje"
+  },
+  "events": [
+   "pointerdown>P.break-words whitespace-p",
+   "pointerup>LI.group flex min-w-0 gap-2",
+   "contextmenu>P.break-words whitespace-p"
+  ]
+ },
+ "desktopClick": {
+  "state": {
+   "dialog": false,
+   "title": null
+  },
+  "events": [
+   "pointerdown>P.break-words whitespace-p",
+   "pointerup>LI.group flex min-w-0 gap-2",
+   "click>LI.group flex min-w-0 gap-2"
+  ]
+ },
+ "logs": []
+}

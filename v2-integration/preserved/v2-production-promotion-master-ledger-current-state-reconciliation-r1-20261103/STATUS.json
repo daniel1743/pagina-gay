@@ -1,0 +1,54 @@
+{
+  "gate": "V2_PRODUCTION_PROMOTION_MASTER_LEDGER_CURRENT_STATE_RECONCILIATION_R1",
+  "mode": "STRICT_READ_ONLY",
+  "historical_master": "V2_PRODUCTION_PROMOTION_MASTER_BUNDLE_PREP_R1",
+  "historical_master_modified": false,
+  "historical_named_gaps": 13,
+  "artifact_entries_reviewed": 61,
+  "classifications": {
+    "resolved_by_later_gate": 5,
+    "resolved_by_delta": 1,
+    "superseded_artifacts": 3,
+    "false_positive_closed": 1,
+    "still_open_primary_gaps": 4,
+    "owner_decision_pending": 3,
+    "deferred_v2_1": 5
+  },
+  "principal500": {
+    "qa_import": "CERTIFIED",
+    "production_import_package": "READY",
+    "application_consumption": "PARTIAL / NAMED_FAILURES",
+    "production_actual_import": "NOT_EXECUTED"
+  },
+  "auth_profile_trigger": "REAL / STILL_OPEN",
+  "realtime": {
+    "production_candidate": "READY",
+    "qa_delivery": "PARTIAL / ACTIVE_REPAIR",
+    "root_cause": "public.messages NOT IN supabase_realtime"
+  },
+  "photo": {
+    "worker_type_safety": "RESOLVED_BY_LATER_GATE",
+    "block_invalidation": "CERTIFIED",
+    "client_upload_rls": "FALSE_POSITIVE_HARNESS_INDUCED / CLOSED",
+    "host_operations_package": "READY",
+    "host_assigned": false,
+    "retirement_expiry_cleanup": "ACTIVE / NOT_YET_CERTIFIED"
+  },
+  "norms": {"owner_decision": "STILL_OPEN", "recordable": false, "onboarding_capability": "CERTIFIED", "onboarding_flow": "BLOCKED"},
+  "capabilities": {"revision": "r11-rooms-20261102.1", "sha256": "aa97172fd2ca504a025edca5ad337e1a178fb53163fe1ed18504480d22a472a8", "total": 102, "certified_available": 26},
+  "g0": {"B1_active_writers": "STILL_OPEN", "B2_tree_protection": "STILL_OPEN", "B3_capabilities": "STILL_OPEN / NAMED_ITEMS", "B5_final_suite": "STILL_OPEN"},
+  "blockers": {
+    "P0_product_blockers": 7,
+    "G0_release_blockers": 4,
+    "production_window_blockers": 8,
+    "owner_decisions": 6,
+    "postlaunch_v2_1_groups": 5
+  },
+  "master_ledger_stale": "RESOLVED_BY_DELTA",
+  "source_changed": false,
+  "git_changed": false,
+  "qa_changed": false,
+  "production_contacted": false,
+  "production_changed": false,
+  "final_verdict": "PARTIAL / NAMED_LEDGER_RECONCILIATION_GAPS"
+}

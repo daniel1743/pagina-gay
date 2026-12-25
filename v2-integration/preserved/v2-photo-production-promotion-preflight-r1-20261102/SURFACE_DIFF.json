@@ -1,0 +1,424 @@
+{
+  "capturedAt": "2026-11-02T19:18:23.115Z",
+  "reference": {
+    "production": {
+      "projectRef": "uvggszuvxdrdbaaedqyr",
+      "fingerprint": {
+        "sha256": "b47e720008d6acc82774278af48e744ff3761afae2dda15ee958cab77c7ec794",
+        "method": "sha256(JSON.stringify({paths: sorted openapi path keys, columns: {definition: sorted [{column,format,type,required}]}}))"
+      }
+    },
+    "qa": {
+      "projectRef": "lbabocnkvdxjuddbaarn",
+      "fingerprint": {
+        "sha256": "817d42e0ba3419cd41ba4601104dd7a8f3850f2e11817bf545063aa67cc7d2b9",
+        "method": "sha256(JSON.stringify({paths: sorted openapi path keys, columns: {definition: sorted [{column,format,type,required}]}}))"
+      }
+    },
+    "note": "Recon read-only vía PostgREST OpenAPI y Storage API. Producción no fue mutada."
+  },
+  "surfaceDelta": {
+    "paths": {
+      "production": 57,
+      "qa": 81
+    },
+    "tablesOnlyInProduction": [
+      "advisor_sessions",
+      "audit_events",
+      "auth_identity_links",
+      "media_objects",
+      "message_reactions",
+      "message_receipts",
+      "moderation_actions",
+      "opin_actions",
+      "opin_follows",
+      "opin_likes",
+      "opin_reactions",
+      "opin_saves",
+      "profile_private_settings",
+      "room_presence",
+      "tarot_cards",
+      "user_migration_map",
+      "users"
+    ],
+    "tablesOnlyInQA": [
+      "baul_cards",
+      "import_ledger",
+      "onboarding_completions",
+      "onboarding_policy_receipts",
+      "photo_reveal_events",
+      "photo_reveal_requests",
+      "platform_settings",
+      "presence_leases",
+      "product_rules",
+      "profile_photo_versions",
+      "profile_privacy",
+      "qa_r1_policy_backup",
+      "qa_r1_room_state"
+    ],
+    "rpcsOnlyInQA": [
+      "app_get_rules",
+      "current_age_rule_version",
+      "current_policy_version",
+      "is_eligible",
+      "onboarding_accept_policy_age",
+      "onboarding_complete",
+      "onboarding_get_state",
+      "onboarding_requirement_state",
+      "person_card",
+      "photo_activate",
+      "photo_authorize_original",
+      "photo_begin_upload",
+      "photo_cancel",
+      "photo_cancel_reveal",
+      "photo_fail",
+      "photo_get_operation",
+      "photo_get_rules",
+      "photo_list_reveal_requests",
+      "photo_operation_vm",
+      "photo_request_reveal",
+      "photo_respond_reveal",
+      "photo_reveal_vm",
+      "photo_revoke_reveal",
+      "photo_rules",
+      "photo_set_derivative",
+      "presence_heartbeat",
+      "presence_join",
+      "presence_leave",
+      "private_chat_get_messages",
+      "private_chat_mark_delivered",
+      "private_chat_mark_read",
+      "private_chat_send",
+      "private_message_vm",
+      "requests_cancel",
+      "requests_list",
+      "requests_respond",
+      "requests_send",
+      "requests_vm",
+      "safety_block",
+      "safety_blocked_between",
+      "safety_list_blocked",
+      "safety_report",
+      "safety_report_status",
+      "safety_unblock"
+    ],
+    "rpcsOnlyInProduction": [
+      "advisor_session_count",
+      "advisor_session_create",
+      "advisor_session_delete",
+      "advisor_session_read",
+      "advisor_session_sweep",
+      "advisor_session_write",
+      "mark_private_conversation_read",
+      "r25_safe_presence_read",
+      "r25_safe_profile_list",
+      "r25_safe_profile_read",
+      "r25_safe_top_participants",
+      "record_opin_profile_click",
+      "record_opin_view",
+      "respond_private_request",
+      "send_private_message",
+      "send_private_request"
+    ],
+    "profilesColumnsOnlyInProduction": [
+      "age_range",
+      "availability",
+      "avatar_url",
+      "comuna",
+      "intention",
+      "interests",
+      "is_active",
+      "is_premium",
+      "last_seen_at",
+      "profile_role",
+      "pronouns",
+      "role",
+      "verified",
+      "verified_state"
+    ],
+    "profilesColumnsOnlyInQA": [
+      "access_restricted",
+      "age",
+      "age_rule_version",
+      "community_policy_accepted_at",
+      "community_policy_version",
+      "email"
+    ]
+  },
+  "buckets": {
+    "production": [
+      {
+        "id": "user-media",
+        "name": "user-media",
+        "public": false,
+        "file_size_limit": null,
+        "allowed_mime_types": null
+      }
+    ],
+    "qa": [
+      {
+        "id": "card-media",
+        "name": "card-media",
+        "public": false,
+        "file_size_limit": 5242880,
+        "allowed_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      },
+      {
+        "id": "chat-private",
+        "name": "chat-private",
+        "public": false,
+        "file_size_limit": 143360,
+        "allowed_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      },
+      {
+        "id": "chat-public",
+        "name": "chat-public",
+        "public": false,
+        "file_size_limit": 143360,
+        "allowed_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      },
+      {
+        "id": "profile-blurred",
+        "name": "profile-blurred",
+        "public": false,
+        "file_size_limit": 4194304,
+        "allowed_mime_types": [
+          "image/webp",
+          "image/jpeg"
+        ]
+      },
+      {
+        "id": "profile-original",
+        "name": "profile-original",
+        "public": false,
+        "file_size_limit": 10485760,
+        "allowed_mime_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      }
+    ],
+    "profileBucketsInProduction": [],
+    "profileBucketsInQA": [
+      "profile-blurred",
+      "profile-original"
+    ]
+  },
+  "photoCore": {
+    "required": {
+      "buckets": [
+        "profile-original",
+        "profile-blurred"
+      ],
+      "tables": [
+        "platform_settings",
+        "profile_photo_versions",
+        "photo_reveal_requests",
+        "photo_reveal_events"
+      ],
+      "rpcs": [
+        "photo_get_rules",
+        "photo_begin_upload",
+        "photo_activate",
+        "photo_cancel",
+        "photo_get_operation",
+        "photo_set_derivative",
+        "photo_fail"
+      ]
+    },
+    "statusInProduction": {
+      "platform_settings": "ABSENT",
+      "profile_photo_versions": "ABSENT",
+      "photo_reveal_requests": "ABSENT",
+      "photo_reveal_events": "ABSENT",
+      "photo_get_rules": "ABSENT",
+      "photo_begin_upload": "ABSENT",
+      "photo_activate": "ABSENT",
+      "photo_cancel": "ABSENT",
+      "photo_get_operation": "ABSENT",
+      "photo_set_derivative": "ABSENT",
+      "photo_fail": "ABSENT",
+      "bucket:profile-original": "ABSENT",
+      "bucket:profile-blurred": "ABSENT"
+    }
+  },
+  "photoReadReveal": {
+    "required": {
+      "tables": [
+        "product_rules",
+        "onboarding_policy_receipts",
+        "onboarding_completions",
+        "profile_privacy",
+        "presence_leases"
+      ],
+      "rpcs": [
+        "photo_operation_vm",
+        "photo_authorize_original",
+        "photo_request_reveal",
+        "photo_respond_reveal",
+        "photo_cancel_reveal",
+        "photo_revoke_reveal",
+        "photo_list_reveal_requests",
+        "is_eligible",
+        "person_card",
+        "current_policy_version"
+      ]
+    },
+    "statusInProduction": {
+      "product_rules": "ABSENT",
+      "onboarding_policy_receipts": "ABSENT",
+      "onboarding_completions": "ABSENT",
+      "profile_privacy": "ABSENT",
+      "presence_leases": "ABSENT",
+      "photo_operation_vm": "ABSENT",
+      "photo_authorize_original": "ABSENT",
+      "photo_request_reveal": "ABSENT",
+      "photo_respond_reveal": "ABSENT",
+      "photo_cancel_reveal": "ABSENT",
+      "photo_revoke_reveal": "ABSENT",
+      "photo_list_reveal_requests": "ABSENT",
+      "is_eligible": "ABSENT",
+      "person_card": "ABSENT",
+      "current_policy_version": "ABSENT"
+    }
+  },
+  "productionRowCounts": {
+    "advisor_sessions": {
+      "status": 200,
+      "count": 0
+    },
+    "audit_events": {
+      "status": 200,
+      "count": 0
+    },
+    "auth_identity_links": {
+      "status": 206,
+      "count": 2
+    },
+    "blocks": {
+      "status": 200,
+      "count": 0
+    },
+    "conversation_members": {
+      "status": 200,
+      "count": 0
+    },
+    "conversations": {
+      "status": 200,
+      "count": 0
+    },
+    "media_objects": {
+      "status": 200,
+      "count": 0
+    },
+    "message_reactions": {
+      "status": 200,
+      "count": 0
+    },
+    "message_receipts": {
+      "status": 200,
+      "count": 0
+    },
+    "messages": {
+      "status": 200,
+      "count": 0
+    },
+    "moderation_actions": {
+      "status": 200,
+      "count": 0
+    },
+    "notifications": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_actions": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_comments": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_follows": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_likes": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_posts": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_reactions": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_saves": {
+      "status": 200,
+      "count": 0
+    },
+    "private_message_receipts": {
+      "status": 200,
+      "count": 0
+    },
+    "private_messages": {
+      "status": 200,
+      "count": 0
+    },
+    "private_requests": {
+      "status": 200,
+      "count": 0
+    },
+    "profile_private_settings": {
+      "status": 200,
+      "count": 0
+    },
+    "profiles": {
+      "status": 206,
+      "count": 4
+    },
+    "reports": {
+      "status": 200,
+      "count": 0
+    },
+    "room_presence": {
+      "status": 200,
+      "count": 0
+    },
+    "rooms": {
+      "status": 206,
+      "count": 10
+    },
+    "tarot_cards": {
+      "status": 200,
+      "count": 0
+    },
+    "user_migration_map": {
+      "status": 200,
+      "count": 0
+    },
+    "user_preferences": {
+      "status": 200,
+      "count": 0
+    },
+    "users": {
+      "status": 200,
+      "count": 0
+    }
+  }
+}

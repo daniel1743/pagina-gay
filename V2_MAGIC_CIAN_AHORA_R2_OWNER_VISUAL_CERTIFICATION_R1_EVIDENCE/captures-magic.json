@@ -1,0 +1,40 @@
+{
+  "MAGIC_AHORA_1440x900": {
+    "viewport": "1440x900",
+    "pageHeight": 1812,
+    "probe": {
+      "inner": 1280,
+      "headings": [
+        "Hola, Daniel",
+        "Continuar donde ibas",
+        "Disponibles ahora",
+        "Esencias",
+        "OPIN para ti",
+        "Salas con conversación",
+        "Novedades"
+      ],
+      "docW": 1440,
+      "vw": 1440,
+      "docH": 1812
+    }
+  },
+  "MAGIC_AHORA_390x844": {
+    "viewport": "390x844",
+    "pageHeight": 3476,
+    "probe": {
+      "inner": 390,
+      "headings": [
+        "Hola, Daniel",
+        "Continuar donde ibas",
+        "Disponibles ahora",
+        "Esencias",
+        "OPIN para ti",
+        "Salas con conversación",
+        "Novedades"
+      ],
+      "docW": 390,
+      "vw": 390,
+      "docH": 3476
+    }
+  }
+}

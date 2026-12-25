@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/v2-integration/approved
+
+
+ Test Files  78 passed (78)
+      Tests  1073 passed (1073)
+   Start at  20:00:05
+   Duration  204.05s (transform 27.35s, setup 105.12s, import 182.69s, tests 134.56s, environment 256.65s)
+

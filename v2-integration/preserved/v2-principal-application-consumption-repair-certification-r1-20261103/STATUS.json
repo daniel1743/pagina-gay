@@ -1,0 +1,226 @@
+{
+  "gate": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_REPAIR_CERTIFICATION_R1",
+  "owner": "CIAN / AGENTE 1",
+  "date": "2026-11-03",
+  "mode": "STRICT_READ_ONLY_OFFLINE_CERTIFICATION",
+  "qa_ref": "lbabocnkvdxjuddbaarn",
+  "production_ref_rejected": "uvggszuvxdrdbaaedqyr",
+  "final_verdict": "PARTIAL / REPAIR_APPLIED_TO_NON_RUNTIME_OR_LEGACY_SOURCE",
+  "hard_stop_triggered": true,
+  "hard_stop_reason": "ROOT_SRC_SUPABASE_CHAT_SERVICE_USED_BY_V2 = NO",
+  "runtime_binding": {
+    "v2_runtime_consumption_file": "v2-integration/approved/src/v2/rooms-ports.ts",
+    "v2_runtime_consumption_file_absolute": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\gay chat\\v2-integration\\approved\\src\\v2\\rooms-ports.ts",
+    "v2_runtime_exports": ["attachRoomsPorts"],
+    "v2_runtime_importer": "v2-integration/approved/src/v2/runtime.tsx",
+    "v2_entrypoint_reads": "v2-integration/approved/src/routes/_app/chat/salas/$threadId.tsx",
+    "v2_entrypoint_list": "v2-integration/approved/src/routes/_app/chat/salas/index.tsx",
+    "root_src_supabase_chat_service_used_by_v2": "NO",
+    "import_chain_certified": "YES",
+    "reaction_hydration_path_in_v2": "NONE",
+    "message_reactions_reads_in_v2_runtime": 0,
+    "proof": [
+      "0 matches for supabaseChatService under approved/src, approved/scripts, approved/tools",
+      "no relative import escapes approved/src to the repository root src",
+      "@/* resolves to approved/src/* in approved/tsconfig.json",
+      "no symlink under approved/src",
+      "verifier --source-root approved returns 0/4 SOURCE_SERVICE_NOT_FOUND",
+      "verifier default run loads root src/services/supabaseChatService.js sha256 0453aa9f24b8985397e0a6d00256e03ff76579b9527560fa47709251f193b79b"
+    ]
+  },
+  "source_boundary": {
+    "anti_gravity_reported_primary_target": "src/services/supabaseChatService.js",
+    "changed_files": [
+      {
+        "path": "src/services/supabaseChatService.js",
+        "mtime": "2026-11-03 14:05:33",
+        "sha256": "0453aa9f24b8985397e0a6d00256e03ff76579b9527560fa47709251f193b79b",
+        "classification": "LEGACY_V1",
+        "runtime_bound_to_v2": false
+      },
+      {
+        "path": "v2-integration/approved/src/components/v2/ChatParts.tsx",
+        "mtime": "2026-11-03 14:06:08",
+        "sha256": "d7d001b325259b6f3b4f1f381afccc66bd0b3526e378cc2db2a66b28fc66ed97",
+        "classification": "CANONICAL_V2",
+        "runtime_bound_to_v2": true
+      },
+      {
+        "path": "v2-integration/approved/src/components/v2/ChatShell.tsx",
+        "mtime": "2026-11-03 14:06:35",
+        "sha256": "77cba63c9e3d26a2959dd7aaee97510a8e81bdf3c2afc9006668b62b56c3947b",
+        "classification": "CANONICAL_V2",
+        "runtime_bound_to_v2": true
+      },
+      {
+        "path": "v2-integration/approved/src/test/chat-magic-fidelity-recovery.test.tsx",
+        "mtime": "2026-11-03 14:13:18",
+        "sha256": "3bbd95ce4c3d47690c43b9602ebf9ef065622af7b924477661ec31e5ca570d76",
+        "classification": "TEST_ONLY",
+        "runtime_bound_to_v2": false
+      },
+      {
+        "path": "v2-integration/approved/src/test/principal-consumption-nav-repair.test.tsx",
+        "mtime": "2026-11-03 14:20:00",
+        "sha256": "9ca676518946cab5c5e8c00b00808fc6f986aa3fa88f19797dd9a44178a47aa2",
+        "classification": "TEST_ONLY",
+        "runtime_bound_to_v2": false
+      }
+    ],
+    "shared_runtime_dependency": "NONE",
+    "unknown": "NONE"
+  },
+  "navigation": {
+    "private_chat_tab_visible": "NO",
+    "requests_tab_visible": "NO",
+    "private_request_badge_reads": "REMOVED",
+    "residual_unmounted_components": ["UnreadChatsBadge", "PendingRequestsBadge"],
+    "deep_links_fail_closed": "YES",
+    "deep_link_routes": [
+      "/chat/privados",
+      "/chat/privados/$threadId",
+      "/chat/solicitudes"
+    ]
+  },
+  "consumption_verifier": {
+    "verifier": "preserved/v2-principal-application-consumption-repair-verifier-prep-r1-20261103/PRINCIPAL_CONSUMPTION_REPAIR_VERIFIER.mjs",
+    "default_root": {
+      "source_root_label": "gay chat",
+      "loaded_service": "src/services/supabaseChatService.js",
+      "loaded_service_sha256": "0453aa9f24b8985397e0a6d00256e03ff76579b9527560fa47709251f193b79b",
+      "gaps_covered": "4/4",
+      "checks_passed": 4,
+      "final_verdict": "PRINCIPAL_CONSUMPTION_REPAIR_VERIFIER_READY",
+      "qualifies_for_v2": false
+    },
+    "approved_root": {
+      "gaps_covered": "0/4",
+      "checks": {
+        "REACTIONS_FAIL_SOFT": "NOT_RUN (SOURCE_SERVICE_NOT_FOUND)",
+        "PAGINATION_AVAILABLE": "NOT_RUN (SOURCE_SERVICE_NOT_FOUND)",
+        "REPLY_WRITE_CONTRACT": "NOT_RUN (SOURCE_SERVICE_NOT_FOUND)",
+        "REPLY_READ_CONTRACT": "NOT_RUN (SOURCE_SERVICE_NOT_FOUND)"
+      },
+      "final_verdict": "PARTIAL / NAMED_VERIFIER_GAPS"
+    },
+    "v2_runtime_traversal": {
+      "implementation": "v2-integration/approved/src/v2/rooms-ports.ts",
+      "reactions_fail_soft": "PASS",
+      "pagination": "PASS",
+      "reply_write": "PASS",
+      "reply_read": "PASS",
+      "network_calls": 0,
+      "remote_writes": 0
+    },
+    "v2_repair_certified": false
+  },
+  "local_traversal": {
+    "corpus": "synthetic",
+    "rows_expected": 500,
+    "rows_reachable": 500,
+    "rows_unique": 500,
+    "duplicates": 0,
+    "missing": 0,
+    "page_size": 100,
+    "pages": 5,
+    "cursor_loop": false,
+    "historical_replies_expected": 33,
+    "historical_replies_renderable": "33/33",
+    "historical_author_rows_corpus": 250,
+    "historical_author_mapped": 250,
+    "message_reactions_reads": 0,
+    "reply_write_inserted_column": "reply_to_id",
+    "reply_write_inserted_reply_to": false,
+    "network_calls": 0
+  },
+  "qa_readonly": {
+    "executed": false,
+    "reason": "RUNTIME_BINDING_INVALID",
+    "qa_contacted": false,
+    "qa_changed": false,
+    "production_contacted": false,
+    "production_changed": false,
+    "env_file_read": false,
+    "credentials_used": false,
+    "rows_reachable": "NOT_MEASURED",
+    "replies": "NOT_MEASURED",
+    "duplicates": "NOT_MEASURED",
+    "missing": "NOT_MEASURED"
+  },
+  "regression": {
+    "typecheck": "PASS",
+    "targeted_test_files": "4/4",
+    "targeted_tests": "41/41",
+    "full_test_files": "78/78",
+    "full_tests": "1073/1073",
+    "verifier_self_tests": "20/20",
+    "test_files_modified_by_gate": 0
+  },
+  "interrupted_gate": {
+    "gate": "V2_PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_ACCEPTANCE_CONTRACT_R1",
+    "package_created": false,
+    "files_written": 0,
+    "resume_required": true,
+    "checkpoint_file": "INTERRUPTED_GATE_CHECKPOINT.md"
+  },
+  "safety": {
+    "source_changed": false,
+    "qa_changed": false,
+    "qa_contacted": false,
+    "production_contacted": false,
+    "production_changed": false,
+    "sql_executed": false,
+    "network_calls_remote": 0,
+    "remote_writes": 0,
+    "deploy": false,
+    "push": false,
+    "credentials_included": false,
+    "pii_in_evidence": false
+  },
+  "required_output": {
+    "GATE": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_REPAIR_CERTIFICATION_R1",
+    "V2_RUNTIME_CONSUMPTION_FILE": "v2-integration/approved/src/v2/rooms-ports.ts",
+    "ROOT_SRC_SUPABASE_CHAT_SERVICE_USED_BY_V2": "NO",
+    "IMPORT_CHAIN_CERTIFIED": "YES",
+    "PRIVATE_CHAT_TAB_VISIBLE": "NO",
+    "REQUESTS_TAB_VISIBLE": "NO",
+    "PRIVATE_REQUEST_BADGE_READS": "REMOVED",
+    "REACTIONS_FAIL_SOFT": "PASS_NON_QUALIFYING_LEGACY_SOURCE",
+    "PAGINATION": "PASS_NON_QUALIFYING_LEGACY_SOURCE",
+    "REPLY_WRITE": "PASS_NON_QUALIFYING_LEGACY_SOURCE",
+    "REPLY_READ": "PASS_NON_QUALIFYING_LEGACY_SOURCE",
+    "LOCAL_ROWS_REACHABLE": 500,
+    "LOCAL_ROWS_UNIQUE": 500,
+    "LOCAL_DUPLICATES": 0,
+    "LOCAL_MISSING": 0,
+    "HISTORICAL_REPLIES_RENDERABLE": "33/33",
+    "QA_READONLY_EXECUTED": "NO",
+    "QA_ROWS_REACHABLE": "NOT_MEASURED",
+    "QA_REPLIES": "NOT_MEASURED",
+    "QA_DUPLICATES": "NOT_MEASURED",
+    "SOURCE_CHANGED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CONTACTED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "FINAL_VERDICT": "PARTIAL / REPAIR_APPLIED_TO_NON_RUNTIME_OR_LEGACY_SOURCE"
+  },
+  "package_files": [
+    "README.md",
+    "RUNTIME_IMPORT_GRAPH.md",
+    "SOURCE_BOUNDARY_AUDIT.md",
+    "NAV_CERTIFICATION.md",
+    "CONSUMPTION_4_GAP_RESULTS.md",
+    "PRINCIPAL500_TRAVERSAL.md",
+    "QA_READONLY_RESULTS.md",
+    "REGRESSION_RESULTS.md",
+    "INTERRUPTED_GATE_CHECKPOINT.md",
+    "VERIFIER_RESULT.json",
+    "verifier_summary_raw.txt",
+    "VERIFIER_APPROVED_ROOT_RAW.txt",
+    "V2_RUNTIME_TRAVERSAL_RAW.json",
+    "VERIFIER_SELF_TESTS_RAW.json",
+    "tools/v2-runtime-traversal.mjs",
+    "STATUS.json",
+    "SHA256SUMS.txt"
+  ]
+}

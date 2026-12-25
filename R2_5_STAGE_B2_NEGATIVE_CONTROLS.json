@@ -1,0 +1,13 @@
+{
+  "status":"PARTIAL_PASS_BLOCKED",
+  "profile_visible_removed":"PASS_EXPECTED_NEGATIVE_NOT_REINTRODUCED",
+  "bilateral_block_removed":"PASS_EXPECTED_NEGATIVE_NOT_REINTRODUCED",
+  "forbidden_comuna":"PASS_NOT_IN_GATEWAY",
+  "forbidden_last_seen":"PASS_NOT_IN_GATEWAY",
+  "forbidden_in_private_with":"PASS_NOT_IN_GATEWAY",
+  "raw_profiles_fallback":"FAIL_EXPECTED_REMAINING_CALLERS",
+  "raw_room_presence_fallback":"FAIL_EXPECTED_REMAINING_CALLERS",
+  "unsafe_viewer_identity":"PASS_GATEWAY_BINDS_AUTH_UID",
+  "anon_execution":"NOT_EXECUTED_IN_ISOLATED_RUN",
+  "historical_live_bypass":"BLOCKED_REVIEW"
+}

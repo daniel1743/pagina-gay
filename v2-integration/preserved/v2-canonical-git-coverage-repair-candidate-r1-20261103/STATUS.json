@@ -1,0 +1,231 @@
+{
+  "gate": "V2_CANONICAL_GIT_COVERAGE_REPAIR_CANDIDATE_R1",
+  "role": "REPO GOVERNANCE / GIT COVERAGE REPAIR CANDIDATE",
+  "mode": "READ_ONLY + CANDIDATE_DIFF_ONLY",
+  "date_local": "2026-11-03T11:12:09-03:00",
+  "date_utc": "2026-11-03T14:12:09Z",
+  "branch": "integrar-cambios",
+  "git_head": "f2d9d7d1ff793d9f43a59a1d8a1fbc5219375ddc",
+  "git_head_short": "f2d9d7d1",
+  "canonical_root": "v2-integration/approved",
+  "package": "v2-integration/preserved/v2-canonical-git-coverage-repair-candidate-r1-20261103",
+  "previous_gate": {
+    "name": "V2_G0_FREEZE_READINESS_PRECHECK_R1",
+    "verdict": "G0_FREEZE_ENTRY_PACKAGE_READY",
+    "g0_executed": false
+  },
+
+  "coordinator_corrections_applied": {
+    "principal_is_not_partial": {
+      "applied": true,
+      "operational_gate": "V2_MVP_PRINCIPAL_OPERATIONAL_QA_CLOSURE_R1 = CERTIFIED / FROZEN_100",
+      "historical_migration_gate": "V2_PRINCIPAL500_OPIN_CANONICAL_ADAPTER_CERTIFICATION_R1 = PARTIAL / NAMED_CONTRACT_GAPS",
+      "distinct_gates": true,
+      "g0_b4_principal_partial_blocker": "REMOVED"
+    },
+    "e2e_runner": {
+      "classified": "E2E_RUNNER_AVAILABLE = YES",
+      "path": "approved/evidence/e2e-runner-r1/e2e-runner.mjs",
+      "bytes": 39624,
+      "sha256": "607C33BC9DD098443CE49BFAE31F459B2C5B7C91247930245F98477CEE4B6219",
+      "executed": false
+    },
+    "bun": {
+      "classification": "BUN_PATH = ENVIRONMENT_CHECK_REQUIRED",
+      "toolchain_gap_classification_used": false,
+      "invoked_in_this_gate": false
+    }
+  },
+
+  "git_state": {
+    "tracked_files_head_tree": 886,
+    "tracked_files_under_v2_integration": 0,
+    "status_modified_tracked": 26,
+    "status_untracked_entries": 1018,
+    "index_modified_by_this_gate": false,
+    "worktree_modified_by_this_gate": false,
+    "git_add": false,
+    "git_commit": false,
+    "git_push": false,
+    "git_clean": false,
+    "git_rm": false,
+    "git_reset": false,
+    "files_moved": false,
+    "files_deleted": false
+  },
+
+  "current_plan": {
+    "exists": true,
+    "files": [
+      "v2-integration/.gitignore (43 lineas, bloque V2_CANONICAL_FRONTEND_GIT_VERSIONING_PLAN_R1 en 10-36)",
+      "v2-integration/approved/.gitignore (32 lineas)",
+      ".gitignore raiz (97 lineas; aplica patrones genericos sobre approved/)"
+    ],
+    "executed": false,
+    "blocking_rule": "v2-integration/.gitignore:7 approved/*"
+  },
+
+  "coverage": {
+    "product_paths_audited": 29,
+    "includable_now": 402,
+    "includable_after_candidate": 408,
+    "delta": 6,
+    "accidentally_excluded": {
+      "surfaces": 1,
+      "path": "approved/tools/**",
+      "files": 6,
+      "bytes": 57325,
+      "cause": "approved/* sin negacion !approved/tools/"
+    },
+    "per_surface": {
+      "src": { "on_disk": 343, "included": 343, "after_candidate": 343 },
+      "public": { "on_disk": 10, "included": 10, "after_candidate": 10 },
+      "scripts": { "on_disk": 6, "included": 6, "after_candidate": 6 },
+      "docs": { "on_disk": 4, "included": 4, "after_candidate": 4 },
+      "delivery": { "on_disk": 144, "included": 16, "after_candidate": 16 },
+      "tools": { "on_disk": 6, "included": 0, "after_candidate": 6 },
+      "evidence": { "on_disk": 344, "included": 0, "after_candidate": 0, "classification": "RELEASE_EVIDENCE" },
+      "delivery_evidence": { "on_disk": 128, "included": 0, "after_candidate": 0, "classification": "RELEASE_EVIDENCE" },
+      "root_config_docs": { "on_disk": 25, "included": 23, "after_candidate": 23 }
+    },
+    "mandatory_surfaces_absent_on_disk": [
+      "approved/nitro.config.*",
+      "approved/tailwind*",
+      "approved/postcss*",
+      "approved/tsconfig*.json distinto de tsconfig.json",
+      "approved/bun.lockb"
+    ]
+  },
+
+  "photo_worker": {
+    "path": "approved/tools/photo-worker",
+    "classification": "CANONICAL_PRODUCT / MUST_BE_VERSIONED",
+    "files": {
+      "worker.ts": 8567,
+      "e2e.ts": 27890,
+      "secret-scan.ts": 5831,
+      "package.json": 368,
+      "bun.lock": 8534,
+      "PRODUCTION_CANDIDATE.md": 6135
+    },
+    "currently_included": "NO (0/6)",
+    "candidate_included": "YES (6/6)",
+    "depends_on_canonical_src": [
+      "src/shared/runtime-environment.ts",
+      "src/server/photo/derivative/processor.ts",
+      "src/server/photo/derivative/engine.ts"
+    ],
+    "secret_literals_found": 0,
+    "secret_bearing_files": 0,
+    "executed_in_this_gate": false,
+    "modified_in_this_gate": false
+  },
+
+  "protected_zones": {
+    "ignored_files_under_approved_total": 38686,
+    "generated_ignored_files_under_approved": 38680,
+    "product_files_misclassified_as_ignored": 6,
+    "files_on_disk_under_approved": 39088,
+    "generated_breakdown": {
+      "node_modules": 37833,
+      "tools_photo_worker_node_modules": 125,
+      "evidence": 344,
+      "delivery_evidence": 128,
+      ".output": 246,
+      ".wrangler": 1,
+      ".lovable": 1,
+      "logs": 2
+    },
+    "secret_files_in_canonical_tree": 0,
+    "secret_rules_unchanged": true,
+    "preserved_ignored_files": 4866,
+    "reference_ignored_files": 2,
+    "incoming_ignored_files": 1,
+    "preserved_ownership_changed": false,
+    "evidence_promoted_to_product": false,
+    "classes": {
+      "PRODUCT_REQUIRED": 402,
+      "RELEASE_EVIDENCE": 472,
+      "LOCAL_PRESERVED": 4868,
+      "REGENERABLE": 38208,
+      "PRODUCT_MISCLASSIFIED_AS_EXCLUDED": 6,
+      "PRODUCT_REQUIRED_AFTER_CANDIDATE": 408
+    }
+  },
+
+  "candidate": {
+    "diff_path": "V2_CANONICAL_GITIGNORE_COVERAGE_CANDIDATE.diff",
+    "target_only": "v2-integration/.gitignore",
+    "changes": [
+      { "type": "ADD", "line": "!approved/tools/", "critical": true, "reason": "PHOTO WORKER queda fuera de Git sin esta linea" },
+      { "type": "GENERALIZE", "from": "!approved/bun.lock", "to": "!approved/bun.lock*", "reason": "cubre bun.lockb" },
+      { "type": "GENERALIZE", "from": "!approved/tsconfig.json", "to": "!approved/tsconfig*.json", "reason": "cubre tsconfig.node.json / tsconfig.app.json" },
+      { "type": "GENERALIZE", "from": ["!approved/eslint.config.js", "!approved/vite.config.ts", "!approved/vitest.config.ts"], "to": "!approved/*.config.*", "reason": "cubre nitro/tailwind/postcss y cualquier X.config.* futuro" }
+    ],
+    "new_exclusions_added": 0,
+    "blob_sha_current": "7a99e21984bbcc5a9c9e2cb0b5587223218a85c7",
+    "blob_sha_candidate": "645bc21b85df4be24d36b33711fb704a95e1dd90",
+    "diff_ready": true,
+    "diff_applied": false,
+    "apply_check_isolated_repo": "PASS",
+    "apply_check_canonical_repo_default_flags": "FAIL_ONLY_EOL (core.autocrlf=true vs archivo LF)",
+    "apply_check_canonical_repo_ignore_whitespace": "PASS",
+    "apply_check_canonical_repo_autocrlf_input": "PASS",
+    "recommended_apply_command": "git apply --ignore-whitespace <diff>"
+  },
+
+  "simulation": {
+    "method": "ISOLATED_DISPOSABLE_REPO_OUTSIDE_CANONICAL_TREE",
+    "location": "%TEMP%/gcc-r1/sim",
+    "git_init_inside_canonical_repo": false,
+    "dry_run_used_on_canonical_index": false,
+    "predicate": "git ls-files --others --exclude-standard",
+    "replica_paths": 51,
+    "includable_baseline": 28,
+    "includable_candidate": 37,
+    "delta_routes": 10,
+    "PHOTO_WORKER_INCLUDED_AFTER_CANDIDATE": "YES",
+    "generated_still_ignored": "YES",
+    "secrets_still_ignored": "YES",
+    "evidence_still_excluded": "YES",
+    "preserved_still_excluded": "YES",
+    "nothing_flipped_from_included_to_excluded": true
+  },
+
+  "residual_gaps": [
+    { "id": "GAP-1", "code": "E2E_RUNNER_NOT_VERSIONED", "status": "BY_DESIGN_RELEASE_EVIDENCE", "detail": "approved/evidence/e2e-runner-r1/e2e-runner.mjs no se versiona; si debe ser reconstruible desde Git, debe vivir en approved/tools/ (decision del owner; no se mueve aqui)" },
+    { "id": "GAP-2", "code": "ROOT_GITIGNORE_GENERIC_NAME_RULES", "status": "HAZARD_NO_VICTIMS_TODAY", "detail": "*RESUMEN*.md / *MIGRACION*.md / CONFIGURAR-*.md / VERIFICAR-*.md / *.local / *.bak / *.tmp / *.backup aplican sobre approved/ desde la raiz; 0 coincidencias medidas" },
+    { "id": "GAP-3", "code": "BROAD_CONFIG_NEGATION", "status": "ACCEPTED_DECLARED_RISK", "detail": "!approved/*.config.* incluiria un futuro *.config.* de la raiz de approved; no afecta .env*, .dev.vars, *.local, secrets.json, credentials.json" },
+    { "id": "GAP-4", "code": "BUN_PATH_UNVERIFIED", "status": "ENVIRONMENT_CHECK_REQUIRED", "detail": "no se invoca Bun en este gate" }
+  ],
+
+  "forbidden_actions_ledger": {
+    "git_add": false,
+    "git_commit": false,
+    "git_push": false,
+    "git_clean": false,
+    "git_rm": false,
+    "git_reset": false,
+    "backup_executed": false,
+    "g0_executed": false,
+    "build_executed": false,
+    "deploy_executed": false,
+    "tests_executed": false,
+    "files_moved": false,
+    "files_deleted": false,
+    "gitignore_modified_in_canonical_repo": false
+  },
+
+  "blocked_by": [
+    "NINGUNO PARA ESTE GATE",
+    "G0-B1 ACTIVE_WRITER",
+    "G0-B2 UNPROTECTED_CANONICAL_TREE",
+    "G0-B3 STALE_CAPABILITIES",
+    "G0-B5 FAILED_TEST_NOT_MEASURED",
+    "BUN_PATH = ENVIRONMENT_CHECK_REQUIRED"
+  ],
+  "g0_b4_principal_partial": "REMOVED_BY_COORDINATOR",
+
+  "next_exact_action": "OWNER_AUTHORIZES_GIT_CHECKPOINT_THEN_APPLY_CANDIDATE_DIFF_THEN_REVERIFY_COVERAGE_408",
+  "verdict": "CANONICAL_GIT_COVERAGE_CANDIDATE_READY"
+}

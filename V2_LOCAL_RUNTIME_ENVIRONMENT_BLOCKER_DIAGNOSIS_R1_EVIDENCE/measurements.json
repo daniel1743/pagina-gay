@@ -1,0 +1,118 @@
+{
+  "gate": "V2_LOCAL_RUNTIME_ENVIRONMENT_BLOCKER_DIAGNOSIS_R1",
+  "date": "2026-10-31",
+  "identity": "S-1-5-21-1014530657-257638903-1105140166-1001",
+  "runtimeIdentity": {
+    "node": "v24.21.0",
+    "npm": "11.19.0",
+    "nodePath": "C:\\Program Files\\nodejs\\node.exe",
+    "secondNode": "C:\\Users\\Lenovo\\scoop\\apps\\nodejs-lts\\current\\node.exe v24.11.1",
+    "arch": "AMD64/x64",
+    "bunExe": "C:\\Users\\Lenovo\\.bun\\bin\\bun.exe",
+    "bunVersionOnPath": null,
+    "bunVersionDirect": "1.3.3"
+  },
+  "packageManagers": {
+    "approvedPackageManager": "bun@1.3.3",
+    "approvedLock": "bun.lock 172240 B 22-10",
+    "approvedBunfig": "present",
+    "rootLock": "package-lock.json 508949 B 27-09",
+    "rootNodeModules": false,
+    "approvedNodeModules": true,
+    "binShimStyle": ".bunx + .exe (bun)"
+  },
+  "nodeModules": {
+    "files": 37834,
+    "bytes": 373339833,
+    "gb": 0.35,
+    "topLevelDirs": 336,
+    "esbuild": false,
+    "rollup": false,
+    "@esbuild/win32-x64": false,
+    "@rollup/rollup-win32-x64-msvc": false,
+    "rolldown": "1.2.1",
+    "@rolldown/binding-win32-x64-msvc": true,
+    "vite": "8.1.5",
+    "classification": "HEALTHY"
+  },
+  "tailwindOxide": {
+    "oxide": "4.3.3",
+    "nativePackage": "4.3.3",
+    "nativeBinaryBytes": 3190272,
+    "inLockfile": true,
+    "optionalDependency": true,
+    "requireResolve": "OK",
+    "require": "OK (Scanner)",
+    "dlopen": "DLOPEN_OK",
+    "pluginLoad": "OK",
+    "archMatch": true,
+    "motw": false,
+    "verdict": "NOT_A_CAUSE"
+  },
+  "spawn": {
+    "spawnSyncSelf": "status 0",
+    "spawnShell": "status 0",
+    "spawnFromBash": "status 0",
+    "epremReproduced": false
+  },
+  "launches": [
+    {
+      "id": "existing-4390",
+      "cmd": "node node_modules/vite/bin/vite.js --port 4390",
+      "pid": 21784,
+      "started": "2026-10-30T16:24:45",
+      "http": 200,
+      "bytes": 20756
+    },
+    {
+      "id": "A-direct-4399",
+      "cmd": "node node_modules/vite/bin/vite.js --port 4399 --strictPort",
+      "readyMs": 7120,
+      "http": "timeout-on-first-request (cold SSR)"
+    },
+    {
+      "id": "B-npmrun-4398",
+      "cmd": "npm run dev -- --port 4398 --strictPort",
+      "readyMs": 6252,
+      "http": 200,
+      "bytes": 20756
+    }
+  ],
+  "acl": {
+    "user": "DANIEL-FALCON\\Lenovo",
+    "userRights": "FullControl",
+    "unresolvedSids": 6,
+    "sampleSids": [
+      "S-1-5-21-1843621485-2797020975-1692942958-3237515986",
+      "S-1-5-21-3068153956-326144073-2634133578-65169402",
+      "S-1-5-21-1340369252-3973568341-2864870976-4119772329"
+    ],
+    "interpretation": "AppContainer/restricted-token grants left by a sandboxed runner"
+  },
+  "codexConfig": {
+    "sandbox_mode": "workspace-write",
+    "windowsSandbox": "unelevated",
+    "approval_policy": "never",
+    "ownerStatement": "Tu runner tiene restricción spawn EPERM."
+  },
+  "security": {
+    "smartAppControl": 0,
+    "defenderAMService": false,
+    "realTimeProtection": false,
+    "threatDetections": 0,
+    "motwOnBinaries": false
+  },
+  "disk": {
+    "freeBytes": 114876416,
+    "freeGB": 0.107,
+    "totalGB": 475.58,
+    "percentFree": 0.023,
+    "writeTest50MB": "OK"
+  },
+  "freeze": {
+    "productFilesChanged": 0,
+    "codeChanged": false,
+    "installsExecuted": 0,
+    "nodeModulesDeleted": false
+  }
+}

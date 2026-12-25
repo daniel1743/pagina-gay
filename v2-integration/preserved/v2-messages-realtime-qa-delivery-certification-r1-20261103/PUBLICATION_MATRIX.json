@@ -1,0 +1,145 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+  "probe": "PUBLICATION_MATRIX",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "captured_at": "2026-11-03T16:28:08.891Z",
+  "results": [
+    {
+      "topic": "rt-probe:msgs-insert-nofilter",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "topic": "rt-probe:msgs-insert-filter",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]",
+      "accepted": false
+    },
+    {
+      "topic": "rt-probe:msgs-star",
+      "cfg": {
+        "event": "*",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: *, schema: public, table: messages, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "topic": "rt-probe:rooms-insert",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "rooms"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: rooms, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "topic": "rt-probe:profiles-insert",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "profiles"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profiles, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "topic": "rt-probe:notifications-insert",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "topic": "rt-probe:opin_posts-insert",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "opin_posts"
+      },
+      "join_status": "ok",
+      "join_error": [
+        null
+      ],
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: opin_posts, filters: [], select: nil]",
+      "accepted": false
+    }
+  ],
+  "system_errors": [
+    {
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [], select: nil]",
+      "status": "error",
+      "extension": "postgres_changes",
+      "channel": "rt-probe:msgs-insert-nofilter"
+    },
+    {
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: *, schema: public, table: messages, filters: [], select: nil]",
+      "status": "error",
+      "extension": "postgres_changes",
+      "channel": "rt-probe:msgs-star"
+    },
+    {
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: rooms, filters: [], select: nil]",
+      "status": "error",
+      "extension": "postgres_changes",
+      "channel": "rt-probe:rooms-insert"
+    },
+    {
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profiles, filters: [], select: nil]",
+      "status": "error",
+      "extension": "postgres_changes",
+      "channel": "rt-probe:profiles-insert"
+    },
+    {
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [{\"room_id\", \"eq\", \"principal\", false}], select: nil]",
+      "status": "error",
+      "extension": "postgres_changes",
+      "channel": "rt-probe:msgs-insert-filter"
+    },
+    {
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: opin_posts, filters: [], select: nil]",
+      "status": "error",
+      "extension": "postgres_changes",
+      "channel": "rt-probe:opin_posts-insert"
+    }
+  ]
+}

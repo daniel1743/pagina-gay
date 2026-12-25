@@ -1,0 +1,262 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Inter se sirve desde el propio dominio (`public/fonts/`), no desde Google.
+
+  Motivo: la hoja externa era la única transferencia a un tercero que la app hacía
+  en cada carga —Google recibía la IP y el `User-Agent` de cada visita— y eso es un
+  dato que la política de privacidad tendría que poder explicar. Servir los mismos
+  archivos desde aquí lo elimina sin cambiar la tipografía.
+
+  Los dos `.woff2` son la variable oficial de Inter v20 (pesos 400–800), subset
+  `latin` y `latin-ext`, con sus `unicode-range` copiados tal cual: el navegador
+  descarga sólo el subset que necesita. `font-display: swap` se mantiene igual que
+  en la hoja original, así que el comportamiento frente a CLS no cambia.
+*/
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext-var.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+  CHACTIVO V2 — DESIGN TOKENS (from the approved Magic/Patterns prototype).
+  Single source of truth: bg-brand, text-fg, border-line, shadow-e2 …
+  Values are RGB triplets so alpha modifiers work (bg-surface/95).
+*/
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: rgb(var(--brand));
+  --color-brand-strong: rgb(var(--brand-strong));
+  --color-brand-soft: rgb(var(--brand-soft));
+  --color-navy: rgb(var(--navy));
+  --color-accent: rgb(var(--accent));
+  --color-accent-strong: rgb(var(--accent-strong));
+  --color-accent-soft: rgb(var(--accent-soft));
+  --color-canvas: rgb(var(--bg));
+  --color-surface: rgb(var(--surface));
+  --color-surface-elevated: rgb(var(--surface-elevated));
+  --color-surface-muted: rgb(var(--surface-muted));
+  --color-fg: rgb(var(--text));
+  --color-fg-muted: rgb(var(--text-secondary));
+  --color-fg-subtle: rgb(var(--text-tertiary));
+  --color-line: rgb(var(--border));
+  --color-line-strong: rgb(var(--border-strong));
+  --color-success: rgb(var(--success));
+  --color-success-strong: rgb(var(--success-strong));
+  --color-success-soft: rgb(var(--success-soft));
+  --color-warning: rgb(var(--warning));
+  --color-warning-strong: rgb(var(--warning-strong));
+  --color-warning-soft: rgb(var(--warning-soft));
+  --color-danger: rgb(var(--error));
+  --color-danger-strong: rgb(var(--error-strong));
+  --color-danger-soft: rgb(var(--error-soft));
+  --color-info: rgb(var(--info));
+  --color-info-soft: rgb(var(--info-soft));
+  --color-chrome: rgb(var(--chrome));
+  --color-white: rgb(255 255 255);
+
+  /* shadcn compatibility */
+  --color-background: rgb(var(--bg));
+  --color-foreground: rgb(var(--text));
+  --color-primary: rgb(var(--brand));
+  --color-primary-foreground: rgb(var(--on-solid));
+  --color-muted: rgb(var(--surface-muted));
+  --color-muted-foreground: rgb(var(--text-secondary));
+  --color-border: rgb(var(--border));
+  --color-input: rgb(var(--border));
+  --color-ring: rgb(var(--brand));
+
+  --shadow-e1: var(--shadow-1);
+  --shadow-e2: var(--shadow-2);
+  --shadow-e3: var(--shadow-3);
+  --z-index-nav: 30;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --radius: 0.75rem;
+}
+
+@utility z-nav { z-index: 30; }
+@utility z-banner { z-index: 35; }
+@utility z-overlay { z-index: 40; }
+@utility z-modal { z-index: 50; }
+@utility z-toast { z-index: 60; }
+@utility text-display {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+@utility pt-safe { padding-top: env(safe-area-inset-top); }
+@utility bg-scrim { background-image: var(--gradient-scrim); }
+@utility h-viewport { height: 100vh; height: 100svh; height: 100dvh; }
+
+/*
+  Variantes de TEXTO de success, warning y error. Los valores base se usan como
+  relleno, como color de icono y como texto sobre superficies claras; sobre
+  blanco o sobre su propio `-soft` no llegan a 4,5:1 a tamaño normal (warning
+  3,77:1, success 3,82:1, error sobre error-soft 4,10:1). Igual que
+  `accent-strong`, estas variantes suben sólo el uso como texto: el relleno, la
+  familia y la geometría no cambian. En oscuro valen lo mismo que el token base,
+  así que el tema oscuro no cambia en absoluto.
+*/
+:root,
+.light {
+  --brand: 23 98 240;
+  --brand-strong: 14 76 204;
+  --brand-soft: 231 239 254;
+  --navy: 24 32 47;
+  /*
+    `--accent` (#ff2d95) con texto blanco da 3.46:1: sirve para iconos y adornos
+    (basta 3:1), no para texto normal. Las superficies de acento que llevan TEXTO
+    usan `accent-strong`, que sube a 4.59:1 sin salirse de la familia del rosa.
+  */
+  --accent: 255 45 149;
+  --accent-strong: 224 22 124;
+  --accent-soft: 255 230 242;
+  --bg: 246 247 251;
+  --surface: 255 255 255;
+  --surface-elevated: 255 255 255;
+  --surface-muted: 239 241 246;
+  --chrome: 11 16 32;
+  --on-solid: 255 255 255;
+  --text: 17 22 35;
+  --text-secondary: 80 89 108;
+  --text-tertiary: 124 132 150;
+  --border: 226 229 237;
+  --border-strong: 200 205 216;
+  --success: 22 150 74;
+  --success-strong: 15 118 58;
+  --success-soft: 226 246 234;
+  --warning: 196 110 0;
+  --warning-strong: 160 90 0;
+  --warning-soft: 255 243 219;
+  --error: 220 30 72;
+  --error-strong: 185 20 60;
+  --error-soft: 253 230 236;
+  --info: 14 116 214;
+  --info-soft: 224 239 253;
+  --gradient-scrim: linear-gradient(90deg, rgb(11 16 32 / 0.92) 0%, rgb(11 16 32 / 0.65) 45%, rgb(11 16 32 / 0.1) 100%);
+  --shadow-1: 0 1px 2px rgb(17 22 35 / 0.06), 0 1px 1px rgb(17 22 35 / 0.04);
+  --shadow-2: 0 4px 16px -4px rgb(17 22 35 / 0.12), 0 2px 4px rgb(17 22 35 / 0.04);
+  --shadow-3: 0 24px 48px -12px rgb(17 22 35 / 0.28);
+  color-scheme: light;
+}
+
+.dark {
+  --brand: 74 138 255;
+  --brand-strong: 90 146 255;
+  --brand-soft: 22 36 74;
+  --accent: 255 70 163;
+  --accent-strong: 255 105 180;
+  --accent-soft: 64 18 44;
+  --bg: 8 11 20;
+  --surface: 16 20 33;
+  --surface-elevated: 23 28 44;
+  --surface-muted: 28 34 52;
+  --chrome: 6 9 18;
+  --on-solid: 10 15 28;
+  --text: 236 239 246;
+  --text-secondary: 166 174 192;
+  --text-tertiary: 118 126 146;
+  --border: 38 45 66;
+  --border-strong: 56 65 90;
+  --success: 52 199 110;
+  --success-strong: 52 199 110;
+  --success-soft: 14 48 30;
+  --warning: 245 166 35;
+  --warning-strong: 245 166 35;
+  --warning-soft: 56 38 8;
+  --error: 255 82 115;
+  --error-strong: 255 82 115;
+  --error-soft: 64 16 28;
+  --info: 80 160 255;
+  --info-soft: 14 36 66;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 6px 20px -6px rgb(0 0 0 / 0.6);
+  --shadow-3: 0 24px 56px -12px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+  button, a, [role="button"] { touch-action: manipulation; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+/*
+  A11Y-01 — texto sobre rellenos sólidos.
+
+  En oscuro, `brand` (74 138 255), `brand-strong`, `accent-strong` y `danger`
+  tienen que servir a la vez como RELLENO y como color de TEXTO sobre
+  superficies oscuras. Los dos usos piden direcciones opuestas: el relleno pide
+  un tono claro para que el blanco encima llegue a AA, y el texto sobre
+  `surface-muted` pide un tono aún más claro. Un solo valor no puede cumplir
+  ambos con texto blanco: el máximo alcanzable es ~4,4:1.
+
+  La salida no toca la paleta: sobre estos cuatro rellenos el color del texto
+  pasa a tinta (`--on-solid`), igual que ya se hace en los rellenos claros. En
+  tema claro `--on-solid` es blanco, así que nada cambia ahí. Esta regla va
+  fuera de `@layer` a propósito: gana a las utilidades `text-white` que llevan
+  los botones sin reescribirlos uno por uno.
+*/
+.dark .bg-brand,
+.dark .bg-brand-strong,
+.dark .bg-accent-strong,
+.dark .bg-danger {
+  color: rgb(var(--on-solid));
+}
+
+/*
+  MOB-01 (y su residuo a ≥768) — el aviso de notificaciones flota sobre el final
+  del hilo en cualquier ancho. Mientras está visible publica su altura real en
+  `--notif-prompt-h` y el último mensaje reserva ese hueco, de modo que nada
+  queda debajo. Sin aviso el hueco es 0 y la geometría del hilo no cambia en
+  absoluto: la regla sólo existe mientras el aviso existe.
+
+  En escritorio el aviso se aparta además del compositor, cuya altura publica
+  `--chat-composer-h` el propio compositor (medida, no supuesta).
+*/
+html[data-notif-prompt] [data-chat-messages] {
+  padding-bottom: calc(0.75rem + var(--notif-prompt-h, 0px) + 1.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

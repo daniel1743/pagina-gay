@@ -1,0 +1,17 @@
+{
+  "status": "WORKSPACE_CALLER_INVENTORY",
+  "profiles": [
+    "supabaseProfileService.ensureSupabaseProfile: INSERT own uid",
+    "profile update callers: own profile service/UI",
+    "delete callers: none found"
+  ],
+  "blocks": [
+    "block service/UI reads/inserts/deletes own block; server RPC consumers: get_or_create_direct_conversation, send_private_message, send_private_request"
+  ],
+  "presence": [
+    "room_presence reads/writes in presence services/components; direct own write policy",
+    "user_preferences show_online_status read/write own"
+  ],
+  "unknown_privilege_removal_callers": [],
+  "scan_scope": "workspace source; deployed external consumers not certified"
+}

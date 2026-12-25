@@ -1,0 +1,58 @@
+{
+ "gate": "V2_MAGIC_CIAN_AHORA_FULL_DEMO_OWNER_COMPARISON_R1",
+ "capturedAt": "2026-10-30",
+ "mode": "READ_ONLY MAGIC VS V2 COMPARISON",
+ "canonical": "v2-integration/approved",
+ "magicAuthority": { "zip": "153402f9-85c7-42cb-8795-d1f302b1e31c.zip", "sha256": "c4d20d794802eb43aebdcf412f66c2b7087c41eb5677e802fee6b448c69085fe" },
+ "shots": {
+  "MAGIC_DESKTOP": "magic-ahora-full-1440x900.png",
+  "V2_DESKTOP": "v2-ahora-full-1440x900.png",
+  "MAGIC_MOBILE": "magic-ahora-full-390x844.png",
+  "V2_MOBILE": "v2-ahora-full-390x844.png"
+ },
+ "reviewUrl": "http://127.0.0.1:4390/__review?embed=1&path=/ahora&theme=light&plan=free&res=normal&notif=granted&stage=complete&audit=full",
+ "reviewUrlHttp": 200,
+ "fullDemoVisible": true,
+ "sectionsVisible": 6,
+ "sections": ["Continuar donde ibas", "Disponibles ahora", "Esencias", "OPIN para ti", "Salas con conversación", "Novedades"],
+ "density": {
+  "desktop1440x900": {
+   "magic": { "docH": 1812, "contentWidth": 1216, "containerMax": "1280px", "blocks": { "continuar": { "items": 4, "cols": 2, "h": 252, "w": 836 }, "disponibles": { "items": 3, "cardW": 318, "h": 252, "w": 360 }, "esencias": { "cards": 5, "cardW": [148, 200, 200, 200, 200], "h": 197, "w": 1216 }, "opin": { "cards": 5, "cols": 3, "cardW": 395, "h": 727, "imgs": "2/2/1/1/1" }, "salas": { "rows": 3, "h": 290, "w": 592 }, "novedades": { "items": 2, "h": 290, "w": 592 } } },
+   "v2": { "docH": 1972, "contentWidth": 1088, "containerMax": "1152px", "blocks": { "continuar": { "items": 4, "cols": 2, "h": 241, "w": 732 }, "disponibles": { "items": 4, "cardW": 66, "h": 241, "w": 340 }, "esencias": { "cards": 5, "cardW": [220, 220, 220, 220, 220], "h": 270, "w": 1088 }, "opin": { "cards": 5, "cols": 2, "cardW": 538, "h": 507, "imgs": "0/0/0/0/0" }, "salas": { "rows": 5, "h": 374, "w": 1088 }, "novedades": { "items": 3, "h": 251, "w": 1088 } } }
+  },
+  "mobile390x844": {
+   "magic": { "docH": 3394, "bodyScrollWidth": 500, "blocks": { "continuar": { "items": 4, "tileW": 484, "h": 374, "overflowsViewport": true }, "disponibles": { "items": 3, "avatarW": 80, "h": 169, "w": 484, "overflowsViewport": true }, "esencias": { "cards": 5, "cardW": [148, 200, 200, 200, 200], "h": 197 }, "opin": { "cards": 5, "cardW": 358, "h": 1698, "imgs": "2/2/1/1/1" }, "salas": { "rows": 3, "h": 222, "w": 440, "overflowsViewport": true }, "novedades": { "items": 2, "h": 290, "w": 440, "overflowsViewport": true } } },
+   "v2": { "docH": 2780, "bodyScrollWidth": 413, "blocks": { "continuar": { "items": 4, "tileW": 380, "trackW": 324, "h": 393, "overflowsViewport": 23 }, "disponibles": { "items": 4, "cardW": 112, "h": 216, "railScrolls": true }, "esencias": { "cards": 5, "cardW": 220, "h": 262, "railScrolls": true }, "opin": { "cards": 5, "cardW": 358, "h": 900, "imgs": "0/0/0/0/0" }, "salas": { "rows": 5, "h": 374 }, "novedades": { "items": 3, "h": 243 } } }
+  }
+ },
+ "parity": {
+  "CONTINUE_PARITY": "HIGH",
+  "AVAILABLE_PARITY": "LOW",
+  "ESSENCES_PARITY": "MEDIUM",
+  "OPIN_PARITY": "LOW",
+  "ROOMS_PARITY": "MEDIUM",
+  "NEWS_PARITY": "MEDIUM",
+  "AHORA_VISUAL_PARITY": "PARTIAL"
+ },
+ "deltas": [
+  { "id": "D1", "area": "Disponibles ahora", "magic": "3 filas: avatar + nombre completo + «comuna · disponibilidad», tarjeta de 318 px", "v2": "4 tarjetas de 66 px dentro de 340: nombre y comuna truncados (Mati…, Ca…, Vale…)", "ownerVisibleDelta": "HIGH", "correctableNow": "YES", "blockedByRealProduct": "NO", "file": "src/routes/_app/ahora.tsx" },
+  { "id": "D2", "area": "Continuar donde ibas (móvil)", "magic": "tarjetas de 484 px: desbordan 94 px; sin hora en solicitudes", "v2": "tarjetas de 380 px en una pista de 324: 23 px fuera del viewport; se cortan la hora y el badge", "ownerVisibleDelta": "MEDIUM", "correctableNow": "YES", "blockedByRealProduct": "NO", "file": "src/routes/_app/ahora.tsx" },
+  { "id": "D3", "area": "OPIN para ti", "magic": "3 columnas, tarjeta con imagen, badge de categoría y título", "v2": "2 columnas, tarjeta de texto de 149 px sin imagen, categoría ni título", "ownerVisibleDelta": "HIGH", "correctableNow": "PARCIAL (la rejilla a 3 columnas sí; imagen, categoría y título no)", "blockedByRealProduct": "YES", "file": "src/routes/_app/ahora.tsx + src/contracts/models.ts (OpinPostVM sin media/título/categoría)" },
+  { "id": "D4", "area": "Salas + Novedades", "magic": "dos mitades lado a lado; 3 salas y 2 novedades sin leer", "v2": "ambas a ancho completo y apiladas; 5 salas y 3 novedades (incluye leídas)", "ownerVisibleDelta": "MEDIUM", "correctableNow": "YES", "blockedByRealProduct": "NO", "file": "src/routes/_app/ahora.tsx" },
+  { "id": "D5", "area": "Ancho de página", "magic": "max-w-7xl: 1216 px de contenido", "v2": "max-w-6xl: 1088 px de contenido", "ownerVisibleDelta": "MEDIUM", "correctableNow": "YES", "blockedByRealProduct": "NO", "file": "src/routes/_app/ahora.tsx:357 (PageContainer recibe max-w-6xl; el valor por defecto de src/components/v2/views.tsx:12 es max-w-5xl)" },
+  { "id": "D6", "area": "Esencias", "magic": "tarjeta «Tu esencia» con borde discontinuo y «+», anillo de acento en el autor, sin likes", "v2": "5 tarjetas planas con corazón y conteo; sin tarjeta de creación", "ownerVisibleDelta": "MEDIUM", "correctableNow": "PARCIAL (anillo y likes sí; publicar esencia no)", "blockedByRealProduct": "YES", "file": "src/routes/_app/ahora.tsx + src/proposals (esencias fuera del contrato)" }
+ ],
+ "ownerVisibleDeltasRemaining": 6,
+ "freezeRecommendation": "NO",
+ "measurementCorrections": [
+  "La primera captura móvil usó emulación móvil (mobile:true): el viewport fijo de la barra inferior se dimensionó a 977 px y la instantánea salió con recortes que no eran del producto. Todas las capturas se repitieron con viewport CSS de 390 px (mobile:false) y espera de asentamiento del layout.",
+  "document.documentElement.scrollWidth sigue reportando 976 en /ahora con el dataset demo, pero el cuerpo mide 413 y no hay ningún elemento sin recortar más allá de 391: el ancho sobrante procede del contenido del raíl de Esencias (scrollWidth 1148) heredado al documento. No se cuenta como delta de producto; el recorte visible (23 px) sí."
+ ],
+ "instrumentLimitations": [
+  "Ningún estado de foto del arnés pinta avatares: photo=blurred, reveal_granted y reveal_own dejan 21 marcas «Contenido no disponible» y 0 imágenes en main. Magic sí muestra fotos reales. La diferencia de avatar no se registra como delta.",
+  "Los rótulos «Solo revisión visual» de Esencias, OPIN y Novedades son del arnés, no del producto."
+ ],
+ "validation": { "typecheck": "PASS (tsgo --noEmit, exit 0)", "build": "PASS (vite 8.1.5 + nitro, 5,96 s)", "runCount": "una vez" },
+ "servers": { "v2": { "url": "http://127.0.0.1:4390", "http": 200, "status": "RUNNING" }, "magic": { "url": "http://127.0.0.1:4410", "http": 200, "status": "RUNNING" } },
+ "mutations": { "CODE_CHANGED": "NO", "APPROVED_CHANGED_BY_THIS_GATE": "NO", "BACKEND_CHANGED": "NO", "PRODUCTION_CHANGED": "NO", "DEPLOY": "NO" }
+}

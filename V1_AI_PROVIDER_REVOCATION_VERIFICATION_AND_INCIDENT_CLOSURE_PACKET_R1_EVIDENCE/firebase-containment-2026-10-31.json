@@ -1,0 +1,122 @@
+{
+  "gate": "V1_FIREBASE_HOSTING_AI_CREDENTIAL_EXPOSURE_CONTAINMENT_PREFLIGHT_R1",
+  "expect": "TOMBSTONE",
+  "hosts": [
+    {
+      "base": "https://chat-gay-3016f.web.app",
+      "state": "TOMBSTONE",
+      "html": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "04a4e1c6b97c39f2869004ab4d7b88512319e16df75ca19830968ef76668fafe",
+        "bytes": 448
+      },
+      "entry": null,
+      "chunks_scanned": 0,
+      "secret_refs": 0
+    },
+    {
+      "base": "https://chat-gay-3016f.firebaseapp.com",
+      "state": "TOMBSTONE",
+      "html": {
+        "status": 200,
+        "type": "text/html",
+        "sha256": "04a4e1c6b97c39f2869004ab4d7b88512319e16df75ca19830968ef76668fafe",
+        "bytes": 448
+      },
+      "entry": null,
+      "chunks_scanned": 0,
+      "secret_refs": 0
+    }
+  ],
+  "active_secret_references": 0,
+  "checks": [
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_STATE",
+      "status": "PASS",
+      "detail": "state=TOMBSTONE http=200 type=text/html sha256=04a4e1c6b97c39f2… bytes=448"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_ENTRY",
+      "status": "PASS",
+      "detail": "ningún entry JS referenciado por el HTML servido"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_LEGACY_index-e693f9b3.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_LEGACY_AdminPage-ee2b8ac5.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_LEGACY_index-bc764c90.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_LEGACY_AdminPage-4fc558c7.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.web.app_AUTH_HANDLER",
+      "status": "PASS",
+      "detail": "http=200 sha256=ce225ee3bd2a8ad9…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_STATE",
+      "status": "PASS",
+      "detail": "state=TOMBSTONE http=200 type=text/html sha256=04a4e1c6b97c39f2… bytes=448"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_ENTRY",
+      "status": "PASS",
+      "detail": "ningún entry JS referenciado por el HTML servido"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_LEGACY_index-e693f9b3.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_LEGACY_AdminPage-ee2b8ac5.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_LEGACY_index-bc764c90.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_LEGACY_AdminPage-4fc558c7.js",
+      "status": "PASS",
+      "detail": "http=404 type=text/html sha256=a5209717d04e1213…"
+    },
+    {
+      "id": "HOST_https://chat-gay-3016f.firebaseapp.com_AUTH_HANDLER",
+      "status": "PASS",
+      "detail": "http=200 sha256=ce225ee3bd2a8ad9…"
+    },
+    {
+      "id": "CANONICAL_HTML",
+      "status": "PASS",
+      "detail": "http=200 bytes=21950 entry=index-6af59282.js sk_literals=0"
+    },
+    {
+      "id": "CANONICAL_ENTRY",
+      "status": "PASS",
+      "detail": "http=200 type=application/javascript sha256=69fec24baed4bee2… sk_literals=0"
+    },
+    {
+      "id": "ACTIVE_SECRET_REFERENCES",
+      "status": "PASS",
+      "detail": "total=0 (esperado: 0)"
+    }
+  ],
+  "verdict": "PASS",
+  "failures": []
+}

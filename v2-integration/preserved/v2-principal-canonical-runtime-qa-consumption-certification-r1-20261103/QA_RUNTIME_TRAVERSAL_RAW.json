@@ -1,0 +1,125 @@
+{
+  "gate": "V2_PRINCIPAL_CANONICAL_RUNTIME_QA_CONSUMPTION_CERTIFICATION_R1",
+  "phase": "QA_RUNTIME_TRAVERSAL",
+  "timestamp_utc": "2026-11-03T22:50:17.270Z",
+  "target": {
+    "qa_ref": "lbabocnkvdxjuddbaarn",
+    "production_ref_rejected": "uvggszuvxdrdbaaedqyr"
+  },
+  "binding": {
+    "implementation": "v2-integration/approved/src/v2/rooms-ports.ts",
+    "export": "attachRoomsPorts",
+    "transport": "v2-integration/approved/src/v2/supabase-rest.ts",
+    "transport_export": "createSupabaseRest",
+    "room": "principal",
+    "page_size": 100
+  },
+  "baselines": {
+    "messages_principal_live": 500,
+    "messages_principal_replies": 33,
+    "messages_principal_historical": 500,
+    "profiles_before": 36
+  },
+  "viewer": {
+    "source": "existing QA profile (read-only discovery)",
+    "profiles_sampled": 36,
+    "eligibility_checks": 2,
+    "eligible": true,
+    "viewer_hash": "ca3ed7ced1c5efd4",
+    "user_created": false,
+    "profile_created": false,
+    "session_created": false,
+    "token_issued": false
+  },
+  "transport": {
+    "configured": true,
+    "target": "qa",
+    "denial": null,
+    "credential": "QA service_role injected at fetch layer for read-only methods",
+    "viewer_claim_token_sent_to_backend": false
+  },
+  "read": {
+    "expected_rows": 500,
+    "reachable_rows": 500,
+    "unique_rows": 500,
+    "duplicates": 0,
+    "missing": 0,
+    "pages": 5,
+    "page_sizes": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "cursor_requests": 4,
+    "cursor_loop": false,
+    "error": null,
+    "identity_set_hash": "6d76499aeeb0e269e5bc4cb7f4a4d3d2248e1dd97fd2a46f101367492d380f44",
+    "single_request_bulk_download": false
+  },
+  "replies": {
+    "expected_from_head": 33,
+    "mapped": 33,
+    "renderable": 33,
+    "unavailable": 0,
+    "renderable_ratio": "33/33",
+    "reply_set_hash": "e1989b85aacb56cbe3b0f72333b9b383c591b8acd695afebfc3ab8fb7eb947bc"
+  },
+  "historical_authors": {
+    "expected_from_head": 500,
+    "mapped": 500,
+    "fake_users_created": false,
+    "canonical_author_mapped": 0,
+    "attribution": "historical_snapshot with authorProfileId=null"
+  },
+  "reactions": {
+    "source_message_reactions_occurrences": 0,
+    "source_files": [
+      {
+        "file": "v2-integration/approved/src/v2/rooms-ports.ts",
+        "message_reactions_occurrences": 0
+      },
+      {
+        "file": "v2-integration/approved/src/v2/supabase-rest.ts",
+        "message_reactions_occurrences": 0
+      },
+      {
+        "file": "v2-integration/approved/src/v2/runtime.tsx",
+        "message_reactions_occurrences": 0
+      },
+      {
+        "file": "v2-integration/approved/src/contracts/capabilities.json",
+        "message_reactions_occurrences": 0
+      }
+    ],
+    "base_messages_preserved": true,
+    "room_empty_due_to_reactions": false,
+    "table_created": false
+  },
+  "profiles_after": 36,
+  "no_creation": {
+    "profiles_unchanged": true,
+    "messages_unchanged": true,
+    "auth_writes": 0,
+    "user_creations": 0,
+    "profile_creations": 0,
+    "table_creations": 0,
+    "message_writes": 0
+  },
+  "transport_calls": {
+    "total": 57,
+    "by_kind": {
+      "HEAD /rest/v1/messages": 4,
+      "HEAD /rest/v1/profiles": 2,
+      "GET /rest/v1/profiles": 1,
+      "POST is_eligible": 7,
+      "GET /rest/v1/rooms": 5,
+      "GET /rest/v1/messages": 38
+    },
+    "write_attempts_blocked": 0
+  },
+  "production_contacted": false,
+  "remote_writes": 0,
+  "pii_or_content_in_evidence": false
+}

@@ -1,0 +1,141 @@
+{
+  "gate": "V2_PRINCIPAL_APPLICATION_CONSUMPTION_REPAIR_VERIFIER_PREP_R1",
+  "owner": "CIAN / AGENTE 1",
+  "mode": "READ_ONLY / LOCAL VERIFIER PREPARATION",
+  "generated_at": "2026-11-03T16:56:44.621Z",
+  "source_gate": "V2_PRINCIPAL500_QA_APPLICATION_CONSUMPTION_CERTIFICATION_R1",
+  "source_gate_verdict": "PARTIAL / NAMED_PRINCIPAL500_CONSUMPTION_FAILURES",
+  "verifier_ready": true,
+  "final_verdict": "PRINCIPAL_CONSUMPTION_REPAIR_VERIFIER_READY",
+  "gaps_covered": "4/4",
+  "checks_executed": 4,
+  "checks_passed_against_current_source": 0,
+  "checks_failed_against_current_source": 4,
+  "current_source_baseline": {
+    "REACTIONS_FAIL_SOFT": {
+      "gap": "GAP-01",
+      "status": "FAIL",
+      "code": "REACTIONS_FAILURE_DISCARDS_BASE_MESSAGES",
+      "summary": "message_reactions returns PGRST205; hydration throws; getRoomMessages returns messages: []; 0 base messages delivered."
+    },
+    "PAGINATION_AVAILABLE": {
+      "gap": "GAP-02",
+      "status": "FAIL",
+      "code": "NO_CONTINUATION_TOKEN",
+      "summary": "100 of 500 rows reachable at page size 100; no cursor or continuation token; 400 missing."
+    },
+    "REPLY_WRITE_CONTRACT": {
+      "gap": "GAP-03",
+      "status": "FAIL",
+      "code": "WRITE_PAYLOAD_USES_REPLY_TO_COLUMN",
+      "summary": "validate and insert payloads contain reply_to; reply_to_id absent; no remote write."
+    },
+    "REPLY_READ_CONTRACT": {
+      "gap": "GAP-04",
+      "status": "FAIL",
+      "code": "MAPPER_IGNORES_REPLY_TO_ID",
+      "summary": "33 reply rows read; 0 reply objects mapped; 0/33 renderable; UI quote renderer exists."
+    }
+  },
+  "local_tests": {
+    "runner": "LOCAL_VERIFIER_TESTS.mjs",
+    "output": "LOCAL_VERIFIER_TEST_OUTPUT.json",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "network_calls": 0,
+    "repaired_fixture_all_pass": true,
+    "negative_fixtures": {
+      "reaction_hydration_throws": "FAILS_AS_EXPECTED",
+      "read_returns_only_100_no_continuation": "FAILS_AS_EXPECTED",
+      "cursor_repeats_rows": "FAILS_AS_EXPECTED",
+      "cursor_skips_rows": "FAILS_AS_EXPECTED",
+      "write_payload_contains_reply_to": "FAILS_AS_EXPECTED",
+      "mapper_ignores_reply_to_id": "FAILS_AS_EXPECTED",
+      "reply_target_missing": "FAILS_AS_EXPECTED"
+    }
+  },
+  "expected_after_repair": {
+    "PRINCIPAL500_ROWS": 500,
+    "REACHABLE_ROWS": 500,
+    "UNIQUE_ROWS": 500,
+    "DUPLICATES": 0,
+    "MISSING": 0,
+    "CURSOR_LOOP": "NO",
+    "BASE_MESSAGES_RENDER_WITHOUT_REACTIONS_TABLE": "YES",
+    "REPLY_WRITE_COLUMN": "reply_to_id",
+    "HISTORICAL_REPLIES_RENDERABLE": "33/33",
+    "RUNTIME_ERRORS": 0
+  },
+  "message_reactions_table_required": false,
+  "qa_readonly": {
+    "implemented": true,
+    "executed": false,
+    "qa_contacted": false,
+    "qa_changed": false,
+    "target_ref": "lbabocnkvdxjuddbaarn",
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_rejected": true,
+    "methods_allowed": ["GET", "HEAD"],
+    "batch_id": "principal500-qa-retry-r1-20261103-1210",
+    "page_size": 100,
+    "select_fields": ["id", "created_at", "reply_to_id", "legacy_message_id", "room_id", "import_batch"],
+    "network_calls": 0,
+    "certified": false
+  },
+  "safety": {
+    "source_changed": false,
+    "source_hashes_stable": true,
+    "approved_src_changed": false,
+    "qa_changed": false,
+    "production_contacted": false,
+    "production_changed": false,
+    "sql_executed": false,
+    "schema_changed": false,
+    "frontend_changed": false,
+    "backend_changed": false,
+    "deploy": false,
+    "push": false,
+    "network_calls_local": 0,
+    "remote_writes": 0,
+    "credentials_included": false,
+    "pii_in_evidence": false
+  },
+  "certification": {
+    "repair_applied": false,
+    "certified": false,
+    "note": "This gate prepares and exercises the verifier only. The future certification gate must run it against the repaired source and then execute the QA read-only traversal."
+  },
+  "source_inventory": {
+    "chat_service": {
+      "rel": "src/services/supabaseChatService.js",
+      "sha256": "aba0935e1471731364df90ed077b0cf99a6a68cb4e2e986ca9cf56df33f592e0",
+      "bytes": 18251
+    },
+    "chat_facade": {
+      "rel": "src/services/chatService.js",
+      "sha256": "81aa0dbca256b118eff43c33fdec208997f05e1b430982f0a3685ef4b3a253c6",
+      "bytes": 50556
+    },
+    "chat_page": {
+      "rel": "src/pages/ChatPage.jsx",
+      "sha256": "d1fcca46382f036658da2e738e893693e5ac88244d70732e21dcacdc0cc5cd45",
+      "bytes": 334999
+    },
+    "chat_messages": {
+      "rel": "src/components/chat/ChatMessages.jsx",
+      "sha256": "21d00cc2861afe7f49700d23ee1194a4edd60c1847f2d96ea9df78a50eb8cace",
+      "bytes": 57531
+    },
+    "message_quote": {
+      "rel": "src/components/chat/MessageQuote.jsx",
+      "sha256": "e4aecccc6c556721fc64aa6ae27abb06935ba2fc241ba727f5ac5337f47fa8f2",
+      "bytes": 1438
+    },
+    "chat_input": {
+      "rel": "src/components/chat/ChatInput.jsx",
+      "sha256": "0371fbefd737d22462f0ad80b2041f81723e990383a64a5c4af0edd37e08e46e",
+      "bytes": 72342
+    }
+  }
+}

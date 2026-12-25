@@ -1,0 +1,314 @@
+{
+  "gate": "V2_MVP_AUTH_RULES_ELIGIBILITY_QA_CLOSURE_R1",
+  "classification": "QA_ONLY",
+  "projectRef": "lbabocnkvdxjuddbaarn",
+  "startedAt": "2026-11-02T18:44:54.775Z",
+  "finishedAt": "2026-11-02T18:45:19.190Z",
+  "verdict": "PASS",
+  "fatal": null,
+  "checks": [
+    {
+      "name": "A.SIGNED_OUT",
+      "expected": "signed_out",
+      "actual": "signed_out",
+      "pass": true
+    },
+    {
+      "name": "A.NO_PROFILE_ID",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "A.ANONYMOUS_ONBOARDING_DENIED",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "A.ANONYMOUS_RULES_DENIED",
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    {
+      "name": "b.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "b.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "B.AUTH_USER_CREATED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "B.PROFILE_CREATED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "B.PROFILE_COUNT_FOR_USER",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "B.SESSION_STATUS",
+      "expected": "bootstrap",
+      "actual": "bootstrap",
+      "pass": true
+    },
+    {
+      "name": "B.ONBOARDING_STAGE",
+      "expected": "age_policy",
+      "actual": "age_policy",
+      "pass": true
+    },
+    {
+      "name": "B.ELIGIBLE",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "c.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "c.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "C.POLICY_RECEIPT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "C.AGE_RECEIPT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "C.ONBOARDING_STAGE",
+      "expected": "photo",
+      "actual": "photo",
+      "pass": true
+    },
+    {
+      "name": "C.PHOTO_REQUIRED",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "C.ELIGIBLE",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "C.AUTH_STATUS",
+      "expected": "bootstrap",
+      "actual": "bootstrap",
+      "pass": true
+    },
+    {
+      "name": "d.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "d.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "D.PHOTO_REQUIREMENT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "D.ONBOARDING_COMPLETE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "D.ELIGIBLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "D.AUTH_STATUS",
+      "expected": "eligible",
+      "actual": "eligible",
+      "pass": true
+    },
+    {
+      "name": "D.BEARER_TO_PROTECTED_BLUR",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "name": "D.BLUR_CONTENT_TYPE",
+      "expected": "image/jpeg",
+      "actual": "image/jpeg",
+      "pass": true
+    },
+    {
+      "name": "D.AUTH_RELOAD",
+      "expected": "eligible",
+      "actual": "eligible",
+      "pass": true
+    },
+    {
+      "name": "D.AUTH_LOGOUT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "D.AFTER_LOGOUT_STATUS",
+      "expected": "signed_out",
+      "actual": "signed_out",
+      "pass": true
+    },
+    {
+      "name": "D.AFTER_LOGOUT_NO_PROFILE",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "e.signUp",
+      "expected": "observado",
+      "actual": {
+        "ok": false,
+        "code": "RATE_LIMITED",
+        "message": "Espera antes de volver a intentarlo.",
+        "retryable": true
+      },
+      "pass": true
+    },
+    {
+      "name": "e.adminFallback",
+      "expected": "observado",
+      "actual": {
+        "status": 200,
+        "reason": "RATE_LIMITED"
+      },
+      "pass": true
+    },
+    {
+      "name": "E.AUTH_STATUS",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "name": "E.ONBOARDING_STAGE",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "name": "E.ELIGIBLE",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "actors": {
+    "A": {
+      "status": "signed_out",
+      "anonymousOnboardingStatus": 401,
+      "anonymousRulesStatus": 401
+    },
+    "B": {
+      "userId": "17c22c66-7b1d-4c18-9fbb-5d150dcc5753",
+      "status": "bootstrap",
+      "stage": "age_policy"
+    },
+    "C": {
+      "userId": "2c3fdc43-ebec-4c81-a751-0ff5e24ccc79",
+      "stage": "photo",
+      "policyVersion": "2026-10-28",
+      "ageRuleVersion": "18_PLUS_V1",
+      "photoSatisfied": false
+    },
+    "D": {
+      "userId": "9ab76ad7-3e97-493c-bebd-219648324bb0",
+      "photoVersion": "5b6c29af-8c31-480b-ab49-d252f3bd9d4f",
+      "stage": "complete",
+      "status": "eligible",
+      "blurStatus": 200
+    },
+    "E": {
+      "userId": "e98c5a3a-ece2-4098-8889-b38786e8f241",
+      "status": "blocked",
+      "stage": "blocked"
+    }
+  },
+  "cleanup": {
+    "users": {
+      "17c22c66-7b1d-4c18-9fbb-5d150dcc5753": 200,
+      "17c22c66-7b1d-4c18-9fbb-5d150dcc5753.profilesAfterDelete": 0,
+      "2c3fdc43-ebec-4c81-a751-0ff5e24ccc79": 200,
+      "2c3fdc43-ebec-4c81-a751-0ff5e24ccc79.profilesAfterDelete": 0,
+      "9ab76ad7-3e97-493c-bebd-219648324bb0": 200,
+      "9ab76ad7-3e97-493c-bebd-219648324bb0.profilesAfterDelete": 0,
+      "e98c5a3a-ece2-4098-8889-b38786e8f241": 200,
+      "e98c5a3a-ece2-4098-8889-b38786e8f241.profilesAfterDelete": 0
+    },
+    "storage": {
+      "profile-original/9ab76ad7-3e97-493c-bebd-219648324bb0/6247cf66-f30b-4903-98ec-89c3708af3cb/original.png": 200,
+      "profile-blurred/9ab76ad7-3e97-493c-bebd-219648324bb0/5b6c29af-8c31-480b-ab49-d252f3bd9d4f.jpg": 200
+    },
+    "authDeletesFailed": [],
+    "completedAt": "2026-11-02T18:45:19.189Z"
+  }
+}

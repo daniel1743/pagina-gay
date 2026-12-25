@@ -1,0 +1,14 @@
+{
+  "artifact": "R2_5_STAGE_B2A_PRODUCTION_POSTSTATE_VALIDATION_V2",
+  "source": "owner report vs frozen V2 expectations",
+  "checks": 36,
+  "passed": 36,
+  "failed": 0,
+  "all_match": true,
+  "failures": [],
+  "verdict": "POSTSTATE_VALIDATED",
+  "frozen_candidate": {
+    "freeze_sha256": "83f33a152b7032c59dc4435292c4deb296a7d7f590e515914bf4e0de930e18de",
+    "aggregate": "ec7acb003be0be7d007115df71254e378d3092472210a0642d89ae4ffc626df5"
+  }
+}

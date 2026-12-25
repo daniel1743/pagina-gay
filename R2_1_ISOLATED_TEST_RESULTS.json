@@ -1,0 +1,1588 @@
+{
+  "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_PREFLIGHT",
+  "result": "PASS_LOCAL_ISOLATED_SQL_ONLY",
+  "environment": {
+    "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_PREFLIGHT",
+    "host": "127.0.0.1",
+    "port": 59884,
+    "database": "r2_1_isolated",
+    "cluster": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\chactivo-v2-r2-1-notification-preflight-20261022\\pgdata",
+    "bootstrap_user": "r2_1_qa_bootstrap",
+    "source_production_version": "17.6 /170006",
+    "local_version": "postgres (PostgreSQL) 17.11",
+    "postgres_executable_sha256": "4125c1e963072d929f6468a449ad184b26d3be7d97cae3181c3d613dace49c8d",
+    "production_connections_in_local_processes": false,
+    "auth": "loopback trust only bootstrap; all other connections rejected",
+    "bootstrap_is_runtime_actor": false,
+    "started_at": "2026-10-22T20:27:37.101623+00:00",
+    "running": false,
+    "stopped_at": "2026-10-22T20:36:11.508961+00:00"
+  },
+  "shutdown_verification": {
+    "port": 59884,
+    "host": "127.0.0.1",
+    "connection_refused": true,
+    "postmaster_pid_absent": true,
+    "other_servers_stopped": false
+  },
+  "source_production_capture": {
+    "database": "postgres",
+    "isolation": "read committed",
+    "captured_at": "2026-10-22T20:21:56.80056+00:00",
+    "session_user": "supabase_read_only_user",
+    "execution_role": "supabase_read_only_user",
+    "server_version_num": "170006",
+    "transaction_read_only": "on"
+  },
+  "comparison": {
+    "comparisons": [
+      {
+        "object": "public.notifications",
+        "match": true,
+        "ignored": "instance OIDs and ACL ordering only"
+      },
+      {
+        "object": "auth.jwt()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "7ce3ad8fb99f7ad5f5cd869fbd5479a6325e9444da472c26394cfa66c83b2d11"
+      },
+      {
+        "object": "auth.uid()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "7c1ff2ecbe653c9358b3115a2607db9573f88a2944ae4eca9e296a89cc5186a7"
+      },
+      {
+        "object": "public.get_or_create_direct_conversation(target_user_id uuid)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "be1756fa8970481ffeaefb3f54e1eee07fcda1a6114278a0cf56ccfe7c246c2a"
+      },
+      {
+        "object": "public.handle_new_user_profile()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "a350bb64c059c0fb39dfbd041024deeb6d9b4720ab17859a2307e096c7476830"
+      },
+      {
+        "object": "public.is_conversation_member(p_conversation_id uuid)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "1b0f6afb7d8e078d870e8a6249469807cf9eb566268ebcc54952d0e05ae394da"
+      },
+      {
+        "object": "public.is_conversation_member(target_conversation_id uuid, target_user_id uuid)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc"
+      },
+      {
+        "object": "public.mark_private_conversation_read(target_conversation_id uuid)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "a463eb3dd1276feffc40a9cacaa9b0d308757cdc9a816037f654d02a88c048f5"
+      },
+      {
+        "object": "public.mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "e3d69630df0370f28b6a2d3cbd622435934cc8bebf845f9938be244dca8673f5"
+      },
+      {
+        "object": "public.protect_profile_system_fields()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "051e3324ee8df853385dd386e2767955766844de24e5879f591be7bb37062c5b"
+      },
+      {
+        "object": "public.record_opin_profile_click(p_post_id uuid)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "8ef4ccde636dae1d05df0437fa3b3829def2e982bb4434d3238efe66b3f8dc95"
+      },
+      {
+        "object": "public.record_opin_view(p_post_id uuid)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "58b9f6619a435db2609a977653184f5e8adbde49adf824ccaee1ed816384e243"
+      },
+      {
+        "object": "public.respond_private_request(target_request_id uuid, accept_request boolean)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "3a0082aed379fb8a1a19e18ec4c81d8ffe4d01377134f67a1e88466d76e0ae02"
+      },
+      {
+        "object": "public.send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "9674b085b2dff304c1bf4f1bdd006b3cb3f9ff0a004bd1858019e068abd20517"
+      },
+      {
+        "object": "public.send_private_request(target_user_id uuid, request_message text)",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30"
+      },
+      {
+        "object": "public.set_updated_at()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "3d8363deb1de45de3a5f723b3ce19141545172a013cae72b0580947bce30ec4a"
+      },
+      {
+        "object": "public.set_user_migration_map_updated_at()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "943f0711bc21f9a42941bb38576b646edbc0d380110c3244a1572404e0028d8a"
+      },
+      {
+        "object": "public.sync_opin_comment_counters()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "ae8af50c14aad84afd68496bf6dc474a2e9edd982dc353ba9aeb81d04434c1ec"
+      },
+      {
+        "object": "public.sync_opin_like_counter()",
+        "match": true,
+        "differences": [],
+        "exact_definition_sha256": "b064dda148a8d9b593e39bfac27f259c6a6d5e18e276fef1e27aa046aa05c3f4"
+      },
+      {
+        "object": "policy users.Users can read all profiles",
+        "match": true
+      },
+      {
+        "object": "policy users.Users can update own profile",
+        "match": true
+      },
+      {
+        "object": "policy users.Anyone can create user",
+        "match": true
+      },
+      {
+        "object": "policy messages.Anyone can read messages",
+        "match": true
+      },
+      {
+        "object": "policy messages.Authenticated and anonymous can create messages",
+        "match": true
+      },
+      {
+        "object": "policy messages.Users can update own messages",
+        "match": true
+      },
+      {
+        "object": "policy messages.Users can delete own messages",
+        "match": true
+      },
+      {
+        "object": "policy notifications.Users can read own notifications",
+        "match": true
+      },
+      {
+        "object": "policy notifications.Anyone can create notifications",
+        "match": true
+      },
+      {
+        "object": "policy notifications.Users can update own notifications",
+        "match": true
+      },
+      {
+        "object": "policy rooms.Anyone can read rooms",
+        "match": true
+      },
+      {
+        "object": "policy profiles.profiles_public_read",
+        "match": true
+      },
+      {
+        "object": "policy profiles.profiles_insert_own",
+        "match": true
+      },
+      {
+        "object": "policy profiles.profiles_update_own",
+        "match": true
+      },
+      {
+        "object": "policy profile_private_settings.profile_private_settings_own_read",
+        "match": true
+      },
+      {
+        "object": "policy profile_private_settings.profile_private_settings_own_insert",
+        "match": true
+      },
+      {
+        "object": "policy profile_private_settings.profile_private_settings_own_update",
+        "match": true
+      },
+      {
+        "object": "policy user_preferences.user_preferences_own_all",
+        "match": true
+      },
+      {
+        "object": "policy rooms.rooms_public_read",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_public_read",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_auth_insert",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_own_update",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_own_delete",
+        "match": true
+      },
+      {
+        "object": "policy conversations.conversations_member_read",
+        "match": true
+      },
+      {
+        "object": "policy conversations.conversations_owner_insert",
+        "match": true
+      },
+      {
+        "object": "policy conversation_members.conversation_members_member_read",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_member_read",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_own_update",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_own_delete",
+        "match": true
+      },
+      {
+        "object": "policy private_requests.private_requests_participant_read",
+        "match": true
+      },
+      {
+        "object": "policy private_requests.private_requests_sender_insert",
+        "match": true
+      },
+      {
+        "object": "policy private_requests.private_requests_participant_update",
+        "match": true
+      },
+      {
+        "object": "policy room_presence.room_presence_public_read",
+        "match": true
+      },
+      {
+        "object": "policy room_presence.room_presence_own_write",
+        "match": true
+      },
+      {
+        "object": "policy blocks.blocks_involved_read",
+        "match": true
+      },
+      {
+        "object": "policy blocks.blocks_own_write",
+        "match": true
+      },
+      {
+        "object": "policy reports.reports_own_read",
+        "match": true
+      },
+      {
+        "object": "policy reports.reports_auth_insert",
+        "match": true
+      },
+      {
+        "object": "policy notifications.notifications_own_read",
+        "match": true
+      },
+      {
+        "object": "policy notifications.notifications_own_update",
+        "match": true
+      },
+      {
+        "object": "policy notifications.notifications_own_delete",
+        "match": true
+      },
+      {
+        "object": "policy media_objects.media_objects_own_read",
+        "match": true
+      },
+      {
+        "object": "policy media_objects.media_objects_own_insert",
+        "match": true
+      },
+      {
+        "object": "policy media_objects.media_objects_own_update",
+        "match": true
+      },
+      {
+        "object": "policy media_objects.media_objects_own_delete",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_select_public",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_insert_self",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_update_self",
+        "match": true
+      },
+      {
+        "object": "policy messages.messages_delete_self",
+        "match": true
+      },
+      {
+        "object": "policy conversations.conversations_member_select",
+        "match": true
+      },
+      {
+        "object": "policy conversations.conversations_create_self",
+        "match": true
+      },
+      {
+        "object": "policy conversations.conversations_owner_update",
+        "match": true
+      },
+      {
+        "object": "policy conversation_members.conversation_members_member_select",
+        "match": true
+      },
+      {
+        "object": "policy conversation_members.conversation_members_self_insert",
+        "match": true
+      },
+      {
+        "object": "policy conversation_members.conversation_members_self_update",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_member_select",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_member_insert",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_sender_update",
+        "match": true
+      },
+      {
+        "object": "policy private_messages.private_messages_sender_delete",
+        "match": true
+      },
+      {
+        "object": "policy private_message_receipts.private_message_receipts_member_select",
+        "match": true
+      },
+      {
+        "object": "policy room_presence.room_presence_select_public",
+        "match": true
+      },
+      {
+        "object": "policy room_presence.room_presence_owner",
+        "match": true
+      },
+      {
+        "object": "policy notifications.notifications_owner_select",
+        "match": true
+      },
+      {
+        "object": "policy notifications.notifications_owner_update",
+        "match": true
+      },
+      {
+        "object": "role anon",
+        "match": true
+      },
+      {
+        "object": "role authenticated",
+        "match": true
+      },
+      {
+        "object": "role postgres",
+        "match": true
+      },
+      {
+        "object": "role service_role",
+        "match": true
+      },
+      {
+        "object": "effective_relation_privileges notifications",
+        "match": true
+      },
+      {
+        "object": "effective_column_privileges notifications",
+        "match": true
+      },
+      {
+        "object": "publication_tables notifications",
+        "match": true
+      },
+      {
+        "object": "client role memberships",
+        "match": true
+      }
+    ],
+    "all_match": true,
+    "limitations": [
+      "OID-dependent full snapshot hashes necessarily rebound locally",
+      "All relevant roles/objects are compared semantically; platform service processes not cloned",
+      "Only notifications publication member replicated; other global publication members outside notification QA"
+    ],
+    "SQL_compilation": "functions were created normally, check_function_bodies never disabled"
+  },
+  "candidate_binding": {
+    "production": {
+      "destination": {
+        "database": "postgres",
+        "database_oid": "5",
+        "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+        "server_port": 5432,
+        "server_version_num": "170006",
+        "cluster_name": "main",
+        "target_oid": "17529"
+      },
+      "prestate": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+      "invariants": "c10cdce080cb02f4b7c2228ca8efce533da6791f4754329bf83b6e6b69288125"
+    },
+    "isolated": {
+      "destination": {
+        "database": "r2_1_isolated",
+        "target_oid": "16468",
+        "server_addr": "127.0.0.1/32",
+        "server_port": 59884,
+        "cluster_name": "chactivo_r2_1_isolated_qa",
+        "database_oid": "16384",
+        "server_version_num": "170011"
+      },
+      "prestate": "3ad1766229904701526132152a9d53ab3b12d6cd0f3aa69c840e1b56406e89ed",
+      "invariants": "d901eaae5be40a15439ae78708adf12414f96e00e2db06c5569f907ab7fe674b"
+    },
+    "only_substitutions": [
+      "destination identity JSON constant",
+      "exact full prestate SHA256",
+      "invariant SHA256 (same normalization)"
+    ],
+    "mutation_and_assertion_logic_unchanged": true
+  },
+  "candidate_binding_proof": {
+    "same_bytes_except_three_recorded_constants": true,
+    "mutations_guards_and_assertion_SQL_unchanged": true,
+    "unchanged_production_candidate_execution_on_local_database": "EXPECTED_ABORT_DESTINATION_MISMATCH",
+    "production_candidate_successfully_applied_in_production": false
+  },
+  "assessment": {
+    "result": "PASS",
+    "gated_checks_per_phase": 18,
+    "total_gated_checks": 54,
+    "product_diagnostics_per_phase": 2,
+    "product_diagnostics_are_journey_pass": false,
+    "diagnostics_unchanged": true,
+    "diagnostics": [
+      {
+        "case": "real_respond_private_request_diagnostic",
+        "sqlstate": "42702",
+        "message": "column reference \"conversation_id\" is ambiguous",
+        "current_user": "authenticated"
+      },
+      {
+        "case": "real_send_private_message_diagnostic",
+        "sqlstate": "42702",
+        "message": "column reference \"client_id\" is ambiguous",
+        "current_user": "authenticated"
+      }
+    ],
+    "unrelated_catalog_equal_before_after_rollback": true,
+    "rollback_restores_exact_acl_and_policy_semantics": true,
+    "rollback_original_policy_oid": "16985",
+    "rollback_new_policy_oid": "17063",
+    "full_snapshot_equal_after_rebinding_only_recreated_policy_oid": true,
+    "negative_guards": {
+      "exact_production_candidate_wrong_destination": "PASS_EXPECTED_ABORT",
+      "local_candidate_unrelated_policy_drift": "PASS_EXPECTED_ABORT",
+      "rollback_against_already_restored_state": "PASS_EXPECTED_ABORT"
+    },
+    "final_local_table_counts": {
+      "auth.users": 0,
+      "public.rooms": 0,
+      "public.users": 0,
+      "public.blocks": 0,
+      "public.reports": 0,
+      "public.messages": 0,
+      "public.profiles": 0,
+      "public.opin_posts": 0,
+      "public.conversations": 0,
+      "public.media_objects": 0,
+      "public.notifications": 0,
+      "public.opin_comments": 0,
+      "public.room_presence": 0,
+      "public.private_messages": 0,
+      "public.private_requests": 0,
+      "public.user_preferences": 0,
+      "public.conversation_members": 0,
+      "public.private_message_receipts": 0,
+      "public.profile_private_settings": 0
+    },
+    "production_mutations": 0
+  },
+  "phases": {
+    "before": {
+      "phase": "before",
+      "cases": [
+        {
+          "case": "anon_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "anon",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "anon_select_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "anon",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "authenticated_insert_other",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "authenticated_insert_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "cannot_change_recipient",
+          "result": "PASS",
+          "message": "new row violates row-level security policy for table \"notifications\"",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "column_scoped_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "delete_other_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "delete_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "existing_own_wide_update_preserved",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "mark_all_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 3,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "mark_one_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "other_notification_unreadable",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "read_own_exact_seed_ids",
+          "result": "PASS",
+          "message": null,
+          "payload": [
+            "11bae8f4-0a7d-45b5-9992-47372b1d4c3d",
+            "25b60c8f-bfb7-4627-9344-0b6be95f6bec"
+          ],
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "real_producer_notification_delivered_to_recipient_sql",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "e3aef14c-8e88-43c8-8035-4002c9b29625",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "real_respond_private_request_diagnostic",
+          "kind": "PRODUCT_DIAGNOSTIC_NOT_GATE_TEST",
+          "message": "column reference \"conversation_id\" is ambiguous",
+          "payload": null,
+          "auth_uid": "e3aef14c-8e88-43c8-8035-4002c9b29625",
+          "sqlstate": "42702",
+          "current_user": "authenticated"
+        },
+        {
+          "case": "real_send_private_message_diagnostic",
+          "kind": "PRODUCT_DIAGNOSTIC_NOT_GATE_TEST",
+          "message": "column reference \"client_id\" is ambiguous",
+          "payload": null,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "sqlstate": "42702",
+          "current_user": "authenticated"
+        },
+        {
+          "case": "real_send_private_request",
+          "result": "PASS",
+          "message": null,
+          "payload": {
+            "created": true,
+            "request_id": "a5643b23-b58e-4a03-b28e-835c2e99acd1"
+          },
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "service_role_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": true,
+          "superuser": false,
+          "current_user": "service_role",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": false
+        },
+        {
+          "case": "trusted_definer_privilege_probe",
+          "result": "PASS",
+          "message": null,
+          "payload": {
+            "id": "d39b213d-11f3-4b46-b3e4-d6461c8081a6",
+            "bypassrls": true,
+            "superuser": false,
+            "owner_context": "postgres"
+          },
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "update_other_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        }
+      ],
+      "fixture_counts_after_rollback": {
+        "profiles": 0,
+        "requests": 0,
+        "auth_users": 0,
+        "memberships": 0,
+        "legacy_users": 0,
+        "conversations": 0,
+        "notifications": 0
+      },
+      "fixtures_committed": false,
+      "Auth_HTTP_JWT_transport": false
+    },
+    "after": {
+      "phase": "after",
+      "cases": [
+        {
+          "case": "anon_insert",
+          "result": "PASS",
+          "message": "permission denied for table notifications",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": null,
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "anon",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "anon_select_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "anon",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "authenticated_insert_other",
+          "result": "PASS",
+          "message": "permission denied for table notifications",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "authenticated_insert_own",
+          "result": "PASS",
+          "message": "permission denied for table notifications",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "cannot_change_recipient",
+          "result": "PASS",
+          "message": "new row violates row-level security policy for table \"notifications\"",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "column_scoped_insert",
+          "result": "PASS",
+          "message": "permission denied for table notifications",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "delete_other_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "delete_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "existing_own_wide_update_preserved",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "mark_all_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "mark_one_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "other_notification_unreadable",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "read_own_exact_seed_ids",
+          "result": "PASS",
+          "message": null,
+          "payload": [
+            "11bae8f4-0a7d-45b5-9992-47372b1d4c3d",
+            "25b60c8f-bfb7-4627-9344-0b6be95f6bec"
+          ],
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "real_producer_notification_delivered_to_recipient_sql",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "e3aef14c-8e88-43c8-8035-4002c9b29625",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "real_respond_private_request_diagnostic",
+          "kind": "PRODUCT_DIAGNOSTIC_NOT_GATE_TEST",
+          "message": "column reference \"conversation_id\" is ambiguous",
+          "payload": null,
+          "auth_uid": "e3aef14c-8e88-43c8-8035-4002c9b29625",
+          "sqlstate": "42702",
+          "current_user": "authenticated"
+        },
+        {
+          "case": "real_send_private_message_diagnostic",
+          "kind": "PRODUCT_DIAGNOSTIC_NOT_GATE_TEST",
+          "message": "column reference \"client_id\" is ambiguous",
+          "payload": null,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "sqlstate": "42702",
+          "current_user": "authenticated"
+        },
+        {
+          "case": "real_send_private_request",
+          "result": "PASS",
+          "message": null,
+          "payload": {
+            "created": true,
+            "request_id": "dbd88282-c549-4020-885b-56b8b6cceca4"
+          },
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "service_role_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": true,
+          "superuser": false,
+          "current_user": "service_role",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": false
+        },
+        {
+          "case": "trusted_definer_privilege_probe",
+          "result": "PASS",
+          "message": null,
+          "payload": {
+            "id": "25c2a35f-1fe0-4886-bf14-68195817c771",
+            "bypassrls": true,
+            "superuser": false,
+            "owner_context": "postgres"
+          },
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "update_other_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        }
+      ],
+      "fixture_counts_after_rollback": {
+        "profiles": 0,
+        "requests": 0,
+        "auth_users": 0,
+        "memberships": 0,
+        "legacy_users": 0,
+        "conversations": 0,
+        "notifications": 0
+      },
+      "fixtures_committed": false,
+      "Auth_HTTP_JWT_transport": false
+    },
+    "restored": {
+      "phase": "restored",
+      "cases": [
+        {
+          "case": "anon_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "anon",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "anon_select_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "anon",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "authenticated_insert_other",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "authenticated_insert_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "cannot_change_recipient",
+          "result": "PASS",
+          "message": "new row violates row-level security policy for table \"notifications\"",
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "DENIED",
+          "sqlstate": "42501",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "column_scoped_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "delete_other_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "delete_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "existing_own_wide_update_preserved",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "mark_all_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 3,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "mark_one_own",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "other_notification_unreadable",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "read_own_exact_seed_ids",
+          "result": "PASS",
+          "message": null,
+          "payload": [
+            "11bae8f4-0a7d-45b5-9992-47372b1d4c3d",
+            "25b60c8f-bfb7-4627-9344-0b6be95f6bec"
+          ],
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "real_producer_notification_delivered_to_recipient_sql",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": "e3aef14c-8e88-43c8-8035-4002c9b29625",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "real_respond_private_request_diagnostic",
+          "kind": "PRODUCT_DIAGNOSTIC_NOT_GATE_TEST",
+          "message": "column reference \"conversation_id\" is ambiguous",
+          "payload": null,
+          "auth_uid": "e3aef14c-8e88-43c8-8035-4002c9b29625",
+          "sqlstate": "42702",
+          "current_user": "authenticated"
+        },
+        {
+          "case": "real_send_private_message_diagnostic",
+          "kind": "PRODUCT_DIAGNOSTIC_NOT_GATE_TEST",
+          "message": "column reference \"client_id\" is ambiguous",
+          "payload": null,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "sqlstate": "42702",
+          "current_user": "authenticated"
+        },
+        {
+          "case": "real_send_private_request",
+          "result": "PASS",
+          "message": null,
+          "payload": {
+            "created": true,
+            "request_id": "bfa18a17-0bf0-4f56-8a9e-7003851e1359"
+          },
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "service_role_insert",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 1,
+          "auth_uid": null,
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": true,
+          "superuser": false,
+          "current_user": "service_role",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": false
+        },
+        {
+          "case": "trusted_definer_privilege_probe",
+          "result": "PASS",
+          "message": null,
+          "payload": {
+            "id": "f895888f-d0ab-4156-a25d-5e9b87e11d47",
+            "bypassrls": true,
+            "superuser": false,
+            "owner_context": "postgres"
+          },
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        },
+        {
+          "case": "update_other_zero_rows",
+          "result": "PASS",
+          "message": null,
+          "payload": null,
+          "affected": 0,
+          "auth_uid": "de072923-1571-4477-a34b-8e233462ceb8",
+          "expected": "ALLOWED",
+          "sqlstate": "00000",
+          "bypassrls": false,
+          "superuser": false,
+          "current_user": "authenticated",
+          "session_user": "r2_1_qa_bootstrap",
+          "row_security_active": true
+        }
+      ],
+      "fixture_counts_after_rollback": {
+        "profiles": 0,
+        "requests": 0,
+        "auth_users": 0,
+        "memberships": 0,
+        "legacy_users": 0,
+        "conversations": 0,
+        "notifications": 0
+      },
+      "fixtures_committed": false,
+      "Auth_HTTP_JWT_transport": false
+    }
+  },
+  "local_apply_receipt": {
+    "phase": "poststate_assertions_passed_precommit",
+    "packet": "R2_1",
+    "database": "r2_1_isolated",
+    "target_oid": "16468",
+    "server_time": "2026-10-22T17:34:00.134821-03:00",
+    "transaction_id": "1493"
+  },
+  "local_rollback_receipt": {
+    "phase": "poststate_assertions_passed_precommit",
+    "packet": "R2_1",
+    "database": "r2_1_isolated",
+    "target_oid": "16468",
+    "server_time": "2026-10-22T17:34:09.307754-03:00",
+    "transaction_id": "1505"
+  },
+  "future_production_matrix": [
+    {
+      "case": "authenticated_own_insert",
+      "role": "authenticated",
+      "expected": "DENIED_42501",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "authenticated_other_insert",
+      "role": "authenticated",
+      "expected": "DENIED_42501",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "anon_insert",
+      "role": "anon",
+      "expected": "DENIED_42501",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "column_scoped_insert",
+      "role": "authenticated",
+      "expected": "DENIED_42501",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "legitimate_definer_producer",
+      "role": "authenticated",
+      "expected": "CONFIRMED_SERVER_NOTIFICATION_ONLY_IF_SOURCE_OPERATION_SUCCEEDS",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "recipient_read_own",
+      "role": "authenticated",
+      "expected": "OWN_IDS_ONLY",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "other_user_cannot_read",
+      "role": "authenticated",
+      "expected": "NO_RECIPIENT_ROWS",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "mark_one_own",
+      "role": "authenticated",
+      "expected": "CONFIRMED_AFFECTED_OWN_ROW",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "mark_all_own",
+      "role": "authenticated",
+      "expected": "CONFIRMED_OWN_ROWS_WHERE_CURRENT_SCHEMA_PERMITS",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    },
+    {
+      "case": "service_role_insert_control",
+      "role": "service_role",
+      "expected": "ALLOWED_PRIVILEGED_CONTROL_NOT_MEMBER_PROOF",
+      "status": "NOT_EXECUTED_PREPARE_ONLY",
+      "requires": "Authorized real actor/session and data scope; never synthesize identities in production under this task."
+    }
+  ],
+  "source_function_diagnostics_are_not_successful_product_journeys": true,
+  "transport_HTTP_Auth_JWT": "NOT_EXECUTED",
+  "production_fixtures": 0,
+  "production_mutations": 0,
+  "limitations": [
+    "PostgreSQL 17.11 local versus 17.6 production, not a binary Supabase clone.",
+    "Platform services, full role membership graph, default privileges and global publication members were not replicated. Relevant client roles have no escalation memberships in either instance.",
+    "All local fixtures are new synthetic IDs; legacy users rows exist only locally to satisfy the captured FK, not as a proposed product identity workaround.",
+    "Rollback intentionally recreates a policy with a new OID. SQL semantics and ACL restored; unrelated catalog unchanged."
+  ]
+}

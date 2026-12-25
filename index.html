@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+
+    <!-- Tipografía canónica: Inter 400/500/600/700/800 (identidad Magic Patterns).
+         Mismos pesos y familia que el prototipo. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Canonical host: forzar non-www -->
+    <script>
+      (function () {
+        if (window.location.hostname === "www.chactivo.com") {
+          const nextUrl = `https://chactivo.com${window.location.pathname}${window.location.search}${window.location.hash}`;
+          window.location.replace(nextUrl);
+        }
+      })();
+    </script>
+
+    <!-- Tema rápido -->
+    <!-- Identidad canónica (Magic Patterns): el tema claro es el predeterminado.
+         Se respeta un "dark" guardado explícitamente por el usuario. -->
+    <script>
+      (function () {
+        const savedTheme = localStorage.getItem("chactivo-theme");
+        const html = document.documentElement;
+        if (savedTheme === "dark") {
+          html.classList.remove("light");
+          html.classList.add("dark");
+        } else {
+          html.classList.remove("dark");
+          html.classList.add("light");
+        }
+      })();
+    </script>
+
+    <!-- Favicons -->
+    <!-- Favicon canónico: símbolo generado desde src/utils/brandSvg.js -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-chactivo.svg" />
+    <!-- PNG canónicos, rasterizados desde src/utils/brandSvg.js (misma geometría
+         que el SVG y que el prototipo). -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    <meta name="google-site-verification" content="m4Wrv1KeHpGhpLDkbmTpQerXSbWIjF7_a02YdmQp0rM" />
+
+    <!-- SEO -->
+    <title>Chat Gay Chile En Vivo | Entra Gratis y Habla al Instante | Chactivo</title>
+    <meta
+      name="description"
+      content="Conversa con la comunidad de Chile en segundos. Entra gratis, sin registro obligatorio y revisa la actividad disponible desde tu navegador."
+    />
+    <meta name="author" content="Chactivo" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="application-name" content="Chactivo" />
+
+    <!-- Canonical base: / es la superficie principal -->
+    <link rel="canonical" href="https://chactivo.com/" />
+    <link rel="image_src" href="https://chactivo.com/og-preview.png" />
+    <script>
+      (function () {
+        const normalizeSeoPath = (pathname) => {
+          if (!pathname || pathname === "/") return "/";
+          return pathname.replace(/\/+$/, "");
+        };
+        const toAbsoluteSeoUrl = (pathname) => {
+          const normalizedPath = normalizeSeoPath(pathname);
+          return normalizedPath === "/"
+            ? "https://chactivo.com/"
+            : `https://chactivo.com${normalizedPath}`;
+        };
+        const rawPath = normalizeSeoPath(window.location.pathname);
+        const canonicalPath =
+          rawPath === "/gay" || rawPath === "/landing"
+            ? "/"
+            : rawPath;
+        const canonicalTag = document.querySelector('link[rel="canonical"]');
+        if (canonicalTag) canonicalTag.setAttribute("href", toAbsoluteSeoUrl(canonicalPath));
+      })();
+    </script>
+    <!-- hreflang:start -->
+    <link rel="alternate" hreflang="es-CL" href="https://chactivo.com/" data-chactivo-hreflang="true" />
+    <link rel="alternate" hreflang="x-default" href="https://chactivo.com/" data-chactivo-hreflang="true" />
+    <link rel="alternate" hreflang="es-MX" href="https://chactivo.com/mx" data-chactivo-hreflang="true" />
+    <link rel="alternate" hreflang="es-AR" href="https://chactivo.com/ar" data-chactivo-hreflang="true" />
+    <link rel="alternate" hreflang="es-ES" href="https://chactivo.com/es" data-chactivo-hreflang="true" />
+    <link rel="alternate" hreflang="pt-BR" href="https://chactivo.com/br" data-chactivo-hreflang="true" />
+    <!-- hreflang:end -->
+    <script>
+      (function () {
+        const normalizeSeoPath = (pathname) => {
+          if (!pathname || pathname === "/") return "/";
+          return pathname.replace(/\/+$/, "");
+        };
+        const toAbsoluteSeoUrl = (pathname) => {
+          const normalizedPath = normalizeSeoPath(pathname);
+          return normalizedPath === "/"
+            ? "https://chactivo.com/"
+            : `https://chactivo.com${normalizedPath}`;
+        };
+        const hreflangEntries = [
+          { hreflang: "es-CL", path: "/" },
+          { hreflang: "x-default", path: "/" },
+          { hreflang: "es-MX", path: "/mx" },
+          { hreflang: "es-AR", path: "/ar" },
+          { hreflang: "es-ES", path: "/es" },
+          { hreflang: "pt-BR", path: "/br" },
+        ];
+        const supportedPaths = new Set(["/", "/mx", "/ar", "/es", "/br"]);
+        const currentPath = normalizeSeoPath(window.location.pathname);
+
+        document
+          .querySelectorAll('link[rel="alternate"][data-chactivo-hreflang="true"]')
+          .forEach((tag) => tag.remove());
+
+        if (!supportedPaths.has(currentPath)) return;
+
+        const canonicalTag = document.querySelector('link[rel="canonical"]');
+        const anchorNode = canonicalTag || document.querySelector('meta[name="robots"]');
+
+        hreflangEntries.forEach(({ hreflang, path }) => {
+          const link = document.createElement("link");
+          link.rel = "alternate";
+          link.hreflang = hreflang;
+          link.href = toAbsoluteSeoUrl(path);
+          link.setAttribute("data-chactivo-hreflang", "true");
+          if (anchorNode?.parentNode) {
+            anchorNode.parentNode.insertBefore(link, anchorNode.nextSibling);
+          } else {
+            document.head.appendChild(link);
+          }
+        });
+      })();
+    </script>
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chactivo" />
+    <meta property="og:title" content="Chat Gay Chile En Vivo | Entra Gratis y Habla al Instante | Chactivo" />
+    <meta property="og:description" content="Conversa con la comunidad de Chile en segundos. Entra gratis, sin registro obligatorio y revisa la actividad disponible desde tu navegador." />
+    <meta property="og:url" content="https://chactivo.com/" />
+    <meta property="og:image" content="https://chactivo.com/og-preview.png" />
+    <meta property="og:image:secure_url" content="https://chactivo.com/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Chactivo, chat gay Chile en vivo y sin registro" />
+    <meta property="og:locale" content="es_CL" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Chactivo" />
+    <meta name="twitter:title" content="Chat Gay Chile En Vivo | Entra Gratis y Habla al Instante | Chactivo" />
+    <meta name="twitter:description" content="Conversa con la comunidad de Chile en segundos. Entra gratis, sin registro obligatorio y revisa la actividad disponible desde tu navegador." />
+    <meta name="twitter:image" content="https://chactivo.com/og-preview.png" />
+    <meta name="twitter:image:alt" content="Chactivo, chat gay Chile en vivo y sin registro" />
+
+    <!-- PWA -->
+    <meta name="theme-color" content="#1560EF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Chactivo" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://firebase.googleapis.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.gstatic.com" />
+
+    <!-- GA4 (ok dejarlo; si te molesta en dev, puedes condicionarlo por env) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZQQL7WH39"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-PZQQL7WH39", {
+        send_page_view: true,
+        anonymize_ip: true,
+        cookie_flags: "SameSite=None;Secure",
+      });
+    </script>
+
+    <!-- Structured Data: limpio y consistente -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://chactivo.com/#website",
+        "url": "https://chactivo.com/",
+        "name": "Chactivo - Chat Gay Chile",
+        "description": "Chat gay en Chile para conversar desde el navegador, con acceso sin costo y salas sujetas a la actividad real.",
+        "publisher": { "@id": "https://chactivo.com/#organization" }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://chactivo.com/#organization",
+        "name": "Chactivo",
+        "url": "https://chactivo.com/",
+        "description": "Plataforma de chat gay en vivo para Chile con acceso rápido desde navegador.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://chactivo.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": [
+          "https://chactivo.com/icon-512.png",
+          "https://chactivo.com/og-preview.png"
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://chactivo.com/#webpage",
+        "url": "https://chactivo.com/",
+        "name": "Chat Gay Chile En Vivo | Chactivo",
+        "description": "Conversa con la comunidad de Chile en segundos. Entra gratis, sin registro obligatorio y revisa la actividad disponible desde tu navegador.",
+        "isPartOf": { "@id": "https://chactivo.com/#website" },
+        "about": { "@id": "https://chactivo.com/#organization" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://chactivo.com/og-preview.png",
+          "width": 1200,
+          "height": 630
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://chactivo.com/#webapp",
+        "name": "Chactivo - Chat Gay Chile",
+        "description": "Chat LGBTQ+ en Chile para conversar en línea. Entra desde el navegador y decide qué información compartir.",
+        "url": "https://chactivo.com/",
+        "publisher": { "@id": "https://chactivo.com/#organization" },
+        "image": "https://chactivo.com/og-preview.png",
+        "applicationCategory": "SocialNetworkingApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CLP",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    </script>
+
+    <!-- FAQ Schema para Rich Snippets -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Necesito registrarme para usar Chactivo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Puedes entrar como invitado y chatear al instante. El registro es opcional si quieres reservar tu nombre de usuario."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Chactivo es gratis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El acceso al chat principal está disponible sin costo. Las condiciones de futuras funciones se informarán de forma clara antes de usarlas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuántas personas hay conectadas en el chat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La cantidad de personas y respuestas depende de la actividad real de la comunidad y puede variar durante el día."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Es seguro y anónimo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes usar un nombre visible distinto al correo de tu cuenta y controlar qué compartes en la comunidad. Revisa las normas y la política de privacidad antes de publicar información personal."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- SEO shell styles -->
+    <style>
+      #seo-shell {
+        padding: 20px;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      #seo-shell a {
+        text-decoration: underline;
+      }
+
+      /* Ocultar el shell SEO solo cuando React realmente montó */
+      html.app-loaded #seo-shell {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ✅ CONTENIDO SEO REAL (sin SSR): para crawlers / fallback -->
+    <!-- Nota: se oculta solo después del primer mount de React; si la app falla, esto evita pantalla blanca -->
+    <main id="seo-shell">
+      <header>
+        <h1>Chat Gay Chile: conversa en línea desde tu navegador</h1>
+        <p>
+          <strong>Chactivo</strong> es un espacio de conversación LGBTQ+ en Chile. Entra desde tu navegador,
+          revisa la actividad disponible y decide qué información compartir.
+        </p>
+      </header>
+
+      <section>
+        <h2>Chat gay en Santiago y otras ciudades</h2>
+        <p>
+          Encuentra conversaciones de la comunidad en Santiago y otras ciudades. La disponibilidad de salas,
+          mensajes y respuestas depende de la participación real de las personas.
+        </p>
+      </section>
+
+      <section>
+        <h2>¿Es gratis? ¿Necesito registrarme?</h2>
+        <p>
+          <strong>Acceso sin costo y registro opcional.</strong> Entra desde el navegador y revisa las condiciones
+          antes de decidir si quieres reservar tu nombre.
+        </p>
+      </section>
+
+      <section>
+        <h2>¿Es seguro y anónimo?</h2>
+        <p>
+          Puedes usar un nombre visible distinto al correo de tu cuenta y controlar qué compartes en la comunidad.
+          Revisa las normas y la política de privacidad antes de publicar información personal.
+        </p>
+      </section>
+
+      <nav aria-label="Enlaces principales">
+        <p><strong>Entrar ahora:</strong></p>
+        <ul>
+          <li><a href="/chat/principal"><strong>💬 Entrar al Chat Gay Chile Gratis</strong></a></li>
+          <li><a href="/santiago">📍 Entrada local Santiago</a></li>
+          <li><a href="/mas-30">💪 Entrada Mayores de 30</a></li>
+          <li><a href="/faq">❓ Preguntas frecuentes</a></li>
+          <li><a href="/global">🌐 Entrada general online</a></li>
+        </ul>
+      </nav>
+
+      <footer>
+                  <p><small>Activa JavaScript para acceder a las funciones interactivas. © 2026 Chactivo</small></p>
+
+      </footer>
+    </main>
+
+    <!-- App React -->
+    <div id="root" role="application" aria-label="Aplicación de chat LGBTQ+ Chactivo"></div>
+
+    <!-- El shell SEO anterior ya funciona como fallback sin JavaScript; no duplicar H1 con noscript. -->
+
+    <!-- ✅ Vite DEV entry: evita 404 de /assets/index-hash.* -->
+    <!-- Cambia a /src/main.tsx si tu proyecto usa TS -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

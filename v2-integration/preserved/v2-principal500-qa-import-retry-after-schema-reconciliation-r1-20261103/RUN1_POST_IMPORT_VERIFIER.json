@@ -1,0 +1,187 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_IMPORT_RETRY_AFTER_SCHEMA_RECONCILIATION_R1",
+  "mode": "REMOTE_READ_ONLY_VERIFIER",
+  "verifier_contract": "QA_POST_IMPORT_VERIFIER_R2_RECONCILED.sql",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "production_ref_rejected": true,
+  "batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "captured_at": "2026-11-03T15:10:03.790Z",
+  "http_method_counts": {
+    "GET": 3,
+    "HEAD": 5
+  },
+  "writes": 0,
+  "content_printed": false,
+  "pre_snapshot": {
+    "messages_total": 0,
+    "profiles": 36,
+    "opin_posts": 0,
+    "opin_comments": 0
+  },
+  "remote": {
+    "batch_rows": 500,
+    "principal_rows": 500,
+    "ledger_rows": 500,
+    "messages_excluding_batch": 0,
+    "other_rooms_excluding_batch": 0,
+    "profiles": 36,
+    "opin_posts_total": 0,
+    "opin_comments_total": 0,
+    "opin_posts_batch": 0,
+    "opin_comments_batch": 0
+  },
+  "checks": [
+    {
+      "check_name": "BATCH_ROWS",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    },
+    {
+      "check_name": "PRINCIPAL_ROWS",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    },
+    {
+      "check_name": "ROOM_ALL_PRINCIPAL",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    },
+    {
+      "check_name": "LEGACY_IDS_UNIQUE",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    },
+    {
+      "check_name": "DUPLICATES",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "LEGACY_SOURCE_MATCH",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "IMPORTED_AT_NON_NULL",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "CREATED_AT_NON_NULL",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "HISTORICAL_AUTHOR_PRESENT",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "HISTORICAL_AUTHOR_LEGACY_UNOWNED",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "AUTHOR_IDS_NON_NULL",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "FABRICATED_UUIDS",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "CLIENT_ID_NON_NULL",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "EDITED_AT_NON_NULL",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "REPLIES_RESOLVED",
+      "observed": 33,
+      "expected": 33,
+      "status": "PASS"
+    },
+    {
+      "check_name": "SELF_REPLIES",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "REPLIES_OUTSIDE_BATCH",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "UNRELATED_MESSAGES_CHANGED",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "OTHER_ROOMS_CHANGED",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "PROFILES_CHANGED",
+      "observed": 36,
+      "expected": 36,
+      "status": "PASS"
+    },
+    {
+      "check_name": "OPIN_ROWS_IMPORTED",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "OPIN_TOTAL_CHANGED",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check_name": "LEDGER_ROWS",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    },
+    {
+      "check_name": "LEDGER_IDS_UNIQUE",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    },
+    {
+      "check_name": "LEDGER_HASHES_VALID",
+      "observed": 500,
+      "expected": 500,
+      "status": "PASS"
+    }
+  ],
+  "principal_preexisting_changed": false,
+  "final_verdict": "PASS"
+}

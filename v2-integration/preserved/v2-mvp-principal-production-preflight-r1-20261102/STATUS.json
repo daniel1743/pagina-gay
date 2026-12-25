@@ -1,0 +1,228 @@
+{
+  "gate": "V2_MVP_PRINCIPAL_PRODUCTION_PREFLIGHT_R1",
+  "status": "PARTIAL",
+  "verdict": "PARTIAL / NAMED_PRODUCTION_DEPENDENCIES",
+  "ready": false,
+  "measuredAt": "2026-11-02T22:48:16Z",
+  "qaProjectRef": "lbabocnkvdxjuddbaarn",
+  "productionRef": "uvggszuvxdrdbaaedqyr",
+  "qaPrincipalCertified": true,
+  "qaPrincipalGate": "V2_MVP_PRINCIPAL_OPERATIONAL_QA_CLOSURE_R1",
+  "qaPrincipalChecks": "63/63 PASS",
+  "productionRoomsState": {
+    "table": "public.rooms",
+    "exists": true,
+    "rows": 10,
+    "active": 10,
+    "publicActive": null,
+    "publicActiveReason": "rooms.is_public does not exist (PostgREST 42703)",
+    "columns": [
+      "id",
+      "name",
+      "description",
+      "created_at",
+      "slug",
+      "category",
+      "rules",
+      "is_active",
+      "is_indexable",
+      "updated_at"
+    ],
+    "isPublicColumn": false,
+    "principalRow": {
+      "id": "principal",
+      "name": "Chat Principal",
+      "is_active": true,
+      "is_public": null
+    }
+  },
+  "productionMessagesState": {
+    "table": "public.messages",
+    "exists": true,
+    "rows": 0,
+    "columns": [
+      "id",
+      "room_id",
+      "user_id",
+      "username",
+      "content",
+      "type",
+      "timestamp",
+      "_unauthenticated",
+      "sender_uid",
+      "author_id",
+      "client_id",
+      "username_snapshot",
+      "avatar_url_snapshot",
+      "city_snapshot",
+      "message_type",
+      "media",
+      "reply_to_id",
+      "status",
+      "is_guest",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "edited_at",
+      "media_path",
+      "media_bucket",
+      "media_mime",
+      "media_size"
+    ],
+    "openApiRequired": ["id", "room_id", "username", "content"],
+    "missingContractColumns": ["legacy_source", "historical_author"],
+    "legacyWriteBlocker": "username is marked required by OpenAPI but omitted by rooms.send",
+    "idempotency": "clientId UUID used as messages.id PK",
+    "pk": "id uuid primary key (migration artifact 202608270002; catalog unverified)",
+    "fkRooms": "embed 200",
+    "fkAuthorProfiles": "embed 200"
+  },
+  "productionPrincipalExists": true,
+  "productionPrincipal": {
+    "id": "principal",
+    "name": "Chat Principal",
+    "is_active": true,
+    "is_public": null
+  },
+  "qaState": {
+    "roomsTotal": 7,
+    "roomsActive": 1,
+    "roomsActivePublic": 1,
+    "principal": {
+      "id": "principal",
+      "name": "Principal",
+      "is_active": true,
+      "is_public": true
+    },
+    "messagesTotal": 20,
+    "messagesInPrincipal": 20,
+    "profilesTotal": 38,
+    "productRulesRows": 1,
+    "eligibilityRpcs": [
+      "current_age_rule_version",
+      "current_policy_version",
+      "is_eligible",
+      "onboarding_accept_policy_age",
+      "onboarding_complete",
+      "onboarding_get_state",
+      "onboarding_requirement_state",
+      "person_card"
+    ]
+  },
+  "schemaMatch": false,
+  "rlsMatch": false,
+  "rlsMatchDetail": "QA policies depend on is_public and is_eligible, both absent in Production; policy text of Production unreadable without SQL catalog.",
+  "grantsMatch": "UNKNOWN",
+  "grantsMatchDetail": "anon denied 42501 in both; authenticated grants unreadable and not exercised because no Production session was created.",
+  "eligibilityDependenciesMatch": false,
+  "eligibilityMissing": [
+    "is_eligible",
+    "onboarding_policy_receipts",
+    "onboarding_completions",
+    "profile_photo_versions",
+    "platform_settings",
+    "product_rules",
+    "person_card",
+    "app_get_rules",
+    "profiles.access_restricted",
+    "profiles.age",
+    "profiles.community_policy_accepted_at",
+    "profiles.community_policy_version",
+    "profiles.age_rule_version"
+  ],
+  "alreadyPresent": [
+    "public.rooms",
+    "rooms.id primary key (artifact-backed)",
+    "rooms.name",
+    "rooms.is_active",
+    "principal row (id=principal, is_active=true)",
+    "public.messages",
+    "messages.id UUID primary key (artifact-backed)",
+    "messages.room_id FK to rooms (embed 200)",
+    "messages.author_id FK to profiles (embed 200)",
+    "messages.content",
+    "messages.message_type",
+    "messages.media_path",
+    "messages.created_at",
+    "messages.deleted_at",
+    "messages.reply_to_id column",
+    "messages.client_id + legacy unique index",
+    "public.profiles (4 rows)",
+    "public.reports (legacy shape)",
+    "anon denied on rooms/messages",
+    "service_role read access"
+  ],
+  "needsPromotion": [
+    "eligibility substrate from QA (platform_settings, product_rules, onboarding receipts/completions, is_eligible, profile columns)",
+    "photo substrate (profile_photo_versions and required photo RPCs)",
+    "person_card and profile privacy substrate",
+    "RLS policies and grants for rooms/messages/profiles/onboarding",
+    "visibility decision for 9 legacy active rooms",
+    "reply_to_id FK/trigger verification and addition if absent"
+  ],
+  "needsNewMigration": [
+    "rooms.is_public + backfill principal only",
+    "messages.legacy_source",
+    "messages.historical_author",
+    "messages.username legacy compatibility (drop not null or default)",
+    "profiles.email",
+    "profiles.access_restricted",
+    "any missing reply FK/trigger/index confirmed by catalog"
+  ],
+  "blockedDependencies": [
+    "Profile/People: person_card",
+    "Onboarding/Eligibility: is_eligible, receipts, photo",
+    "ProductRules: product_rules",
+    "Ledger reports target columns (outside Principal)"
+  ],
+  "normsStatus": "BLOCKED_OWNER_DECISION",
+  "normsApplied": false,
+  "normsOwnerDecisionRequired": "NORMS_VERSION_APPROVAL",
+  "normsNote": "Separate pending owner decision; not applied, not assumed resolved, no version invented.",
+  "ledgerReconciliation": {
+    "ledger": "V2_PRODUCTION_PROMOTION_LEDGER_R1",
+    "productionSubstrateChangedSinceLedger": false,
+    "items": {
+      "product_rules": "still absent",
+      "reportsTargetColumns": "still legacy",
+      "profilesAccessRestricted": "still absent",
+      "profilesEmail": "still absent",
+      "roomsIsPublic": "still absent",
+      "roomsRows": "still 10, all active",
+      "profilesRows": "still 4",
+      "messages": "present, 0 rows",
+      "principal": "ledger said NOT CERTIFIED; QA now certified, Production unchanged"
+    }
+  },
+  "contamination": [
+    {
+      "object": "advisor_sessions",
+      "classification": "UNRELATED_PRODUCTION_OBJECT / DO_NOT_TOUCH"
+    },
+    {
+      "object": "tarot_cards",
+      "classification": "UNRELATED_PRODUCTION_OBJECT / DO_NOT_TOUCH"
+    },
+    {
+      "object": "advisor_session_count/create/read/sweep/write/delete",
+      "classification": "UNRELATED_PRODUCTION_OBJECT / DO_NOT_TOUCH"
+    }
+  ],
+  "noReuseOfQaSql": true,
+  "fixturesNeverProduction": true,
+  "productionReadOnly": true,
+  "productionChanged": false,
+  "qaChanged": false,
+  "sqlExecuted": false,
+  "deploy": false,
+  "push": false,
+  "profileGateReopened": false,
+  "limitations": [
+    "No SQL channel to Production: pg_policies, grants, indexes, constraints and triggers are CATALOG_UNVERIFIED.",
+    "Authenticated RLS behavior not exercised; no Production user was created or authenticated.",
+    "Message insert behavior inferred from OpenAPI required columns and migration artifacts; no write was attempted."
+  ],
+  "nextExactAction": "Owner approves this package and authorizes creation (not application) of clean canonical migrations in the order of PROMOTION_SEQUENCE_CANDIDATE.md, starting with a read-only catalog capture of Production pg_policies/grants.",
+  "principalProductionPreflightReady": false,
+  "finalVerdict": "PARTIAL / NAMED_PRODUCTION_DEPENDENCIES"
+}

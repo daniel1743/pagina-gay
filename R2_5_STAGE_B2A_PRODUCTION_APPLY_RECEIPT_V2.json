@@ -1,0 +1,123 @@
+{
+  "artifact": "R2_5_STAGE_B2A_PRODUCTION_APPLY_RECEIPT_V2",
+  "task": "R2_5_STAGE_B2A_PRODUCTION_POSTSTATE_CLOSEOUT",
+  "stage": "R2_5_STAGE_B2A",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "environment": "PRODUCTION",
+  "applied_at": "2026-10-24",
+  "receipt_frozen_at": "2026-10-24",
+  "attestation": {
+    "executor": "OWNER_MANUAL",
+    "channel": "SUPABASE_SQL_EDITOR",
+    "agent_connected_to_production": false,
+    "poststate_source": "owner-provided output of R2_5_STAGE_B2A_POSTSTATE_VERIFICATION.sql",
+    "poststate_transaction": "REPEATABLE READ, READ ONLY, transaction_read_only = on",
+    "poststate_database": "postgres",
+    "poststate_server_version_num": "170006"
+  },
+  "applied_candidate": {
+    "executable": {
+      "file": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+      "bytes": 17267,
+      "sha256": "4300051bb365d9a5815251f508416527a73b1842cce2949bb4322f5e3a8c6a5f"
+    },
+    "guard_manifest": {
+      "file": "R2_5_STAGE_B2A_BACKEND_GUARD_MANIFEST_V2.json",
+      "sha256": "5cd4a31780832435fba7fa5eff4c065762697a87d71aadd7848da34b0fe60c8a"
+    },
+    "freeze": {
+      "file": "R2_5_STAGE_B2A_FREEZE_V2.json",
+      "sha256": "83f33a152b7032c59dc4435292c4deb296a7d7f590e515914bf4e0de930e18de",
+      "aggregate_sha256": "ec7acb003be0be7d007115df71254e378d3092472210a0642d89ae4ffc626df5"
+    },
+    "superseded_v1_applied": false
+  },
+  "objects_created": [
+    "public.r25_safe_profile_list(uuid,text,text,text,uuid,integer)",
+    "public.r25_safe_top_participants(uuid,text,integer)"
+  ],
+  "objects_modified": [],
+  "objects_dropped": [],
+  "verification": {
+    "new_surfaces": [
+      {
+        "function": "public.r25_safe_profile_list(uuid,text,text,text,uuid,integer)",
+        "fingerprint_observed": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+        "fingerprint_expected": "8cb493f6d2df65c7e4ae20b621cac4ffde11a146b304113fc2d47bb316c74bff",
+        "match": true,
+        "owner": "postgres",
+        "security_definer": true,
+        "search_path_exact": true,
+        "public_denied": true,
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "service_role_execute": true
+      },
+      {
+        "function": "public.r25_safe_top_participants(uuid,text,integer)",
+        "fingerprint_observed": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96",
+        "fingerprint_expected": "e3174af11521515e97607fda1b839c51f6d5fe3ab5b396cd4ddebcadf362ec96",
+        "match": true,
+        "owner": "postgres",
+        "security_definer": true,
+        "search_path_exact": true,
+        "public_denied": true,
+        "anon_execute": false,
+        "authenticated_execute": true,
+        "service_role_execute": true,
+        "is_active_exclusion_present": true
+      }
+    ],
+    "prior_functions": [
+      { "function": "r25_safe_profile_read(uuid,uuid)", "observed": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72", "expected": "7194f9d7ae6823b1e5f3b9fb3ad87617c48c65e16d8e3880d42c02c5a73fcc72", "match": true },
+      { "function": "r25_safe_presence_read(uuid)", "observed": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6", "expected": "780fa3f7e48ae2dd2960a47d35ee3097c18a205300e30e11ba56b091985014d6", "match": true },
+      { "function": "respond_private_request(uuid,boolean)", "observed": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6", "expected": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6", "match": true },
+      { "function": "send_private_message(9 args)", "observed": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02", "expected": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02", "match": true },
+      { "function": "send_private_request(uuid,text)", "observed": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad", "expected": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad", "match": true },
+      { "function": "is_conversation_member(uuid,uuid)", "observed": "fd41e5f177d9ed8553084d2dd77603a362064f0a2779b504a8aa4f709d8155fa", "expected": "fd41e5f177d9ed8553084d2dd77603a362064f0a2779b504a8aa4f709d8155fa", "match": true },
+      { "function": "is_conversation_member(uuid)", "observed": "c94eabeb7622539986d742a8b9c8d23852a5fd582c05ad791bb4be8cc0eb3a37", "expected": "c94eabeb7622539986d742a8b9c8d23852a5fd582c05ad791bb4be8cc0eb3a37", "match": true }
+    ],
+    "invariants": {
+      "b2a_search_path_exact": true,
+      "f1_trigger": true,
+      "rls_enabled": { "profiles": true, "room_presence": true, "blocks": true, "messages": true },
+      "raw_policies": { "profiles_public_read": true, "room_presence_select_public": true, "room_presence_public_read": true },
+      "raw_reads_retired": false,
+      "stage_a_modified": false,
+      "unrelated_objects_changed": "none observed in the verified surface set"
+    },
+    "all_expected_values_match": true,
+    "checks": 36,
+    "failures": 0,
+    "validation_artifact": "R2_5_STAGE_B2A_PRODUCTION_POSTSTATE_VALIDATION_V2.json"
+  },
+  "production_side_effects": {
+    "functions_created": 2,
+    "functions_altered": 0,
+    "functions_dropped": 0,
+    "tables_policies_triggers_modified": 0,
+    "business_rows_written": 0,
+    "deploy": false,
+    "stage_c": false,
+    "rollback_executed": false
+  },
+  "verdict": "PRODUCTION_APPLY_AND_POSTSTATE_VERIFIED",
+  "states_emitted": [
+    "R2_5_STAGE_B2A_APPLIED",
+    "R2_5_STAGE_B2A_POSTSTATE_PASS"
+  ],
+  "states_not_emitted": [
+    "R2_5_STAGE_B_DEPLOYED",
+    "R2_5_STAGE_B_RUNTIME_PASS",
+    "READY_FOR_R2_5_STAGE_C_PREPARATION",
+    "R2_5_COMPLETE",
+    "R2_COMPLETE",
+    "PRIVATE_CHAT_READY",
+    "PRODUCTION_READY"
+  ],
+  "next_gate": {
+    "name": "EXPLICIT_R2_5_STAGE_B_CALLER_MIGRATION_DEPLOY_AUTHORIZATION",
+    "scope": "Deploy the frozen caller migration candidate (R2_5_STAGE_B_CALLER_MIGRATION_CANDIDATE_V1.json, aggregate bead985f…) so supported callers consume r25_safe_profile_list and r25_safe_top_participants instead of raw profiles/room_presence reads, then certify runtime.",
+    "not_started": true
+  }
+}

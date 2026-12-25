@@ -1,0 +1,109 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_REMOTE_EXECUTOR_CANDIDATE_R1",
+  "date": "2026-11-03",
+  "mode": "LOCAL_OFFLINE_CANDIDATE_ONLY",
+  "scope": "PRINCIPAL500_ONLY",
+  "final_verdict": "PRINCIPAL500_QA_EXECUTOR_CANDIDATE_READY",
+  "foundation_status": "NOT_CERTIFIED",
+  "blocked_by": "REMOTE_QA_FOUNDATION_NOT_CERTIFIED",
+  "next_exact_action": "WAIT_FOR_MORADO_FOUNDATION_CERTIFICATION",
+  "interrupted_artifact": {
+    "found": true,
+    "path": "principal500-qa-import-executor.INTERRUPTED_SNAPSHOT.mjs",
+    "bytes": 41931,
+    "lines": 1141,
+    "sha256": "e78740fe5ab7f8b581fa4c4d5f9bea37eeef9d2b9e425e22d7b6e2b94f9f98a8",
+    "syntax_valid": true,
+    "truncated": false,
+    "safe_to_continue": true
+  },
+  "executor": {
+    "path": "principal500-qa-import-executor.mjs",
+    "version": "PRINCIPAL500_QA_IMPORT_EXECUTOR_CANDIDATE_R1",
+    "bytes": 44076,
+    "lines": 1181,
+    "sha256": "8c2773a6220d3349c88a75ea58359be7907d8d8e1a58fb702490a6dea6d8ec3f",
+    "syntax_valid": true,
+    "audit_corrections": [
+      "D01 replies_outside_batch identifier space",
+      "D02 plan author_id without authoritative map",
+      "D03 preexisting row room re-check",
+      "D04 dry-run guard evidence",
+      "D05 second-run pre-snapshot excluding batch"
+    ]
+  },
+  "guards": {
+    "target_guard_ready": true,
+    "foundation_guard_ready": true,
+    "hash_guards_ready": true,
+    "batch_tracking_ready": true,
+    "fk_resolution_ready": true,
+    "write_boundary_ready": true,
+    "dry_run_ready": true,
+    "opin_rejection_ready": true
+  },
+  "authoritative_inputs": {
+    "adapter_sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "opin_empty_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "runner_plan_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+    "verified_against_local_files": true
+  },
+  "batch_expectations": {
+    "rows": 500,
+    "replies": 33,
+    "authors_null": 500,
+    "authors_mapped": 0,
+    "room": "principal",
+    "opin_rows": 0,
+    "run2_inserts": 0,
+    "run2_updates": 500,
+    "duplicate_inserts": 0
+  },
+  "tests": {
+    "suite": "EXECUTOR_TESTS.mjs",
+    "sha256": "cabd4e42e41a8d429bbd1eea791956973341910dce909ec62930033429fdc51d",
+    "run1": "PASS",
+    "run2": "PASS",
+    "total": 22,
+    "failed": 0,
+    "output_deterministic": true,
+    "output_sha256": "063a237131b3261e4d9ba4ca5b8f9aedf417f1cc64ace6417733634ade802c7e",
+    "ids": [
+      "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08",
+      "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16",
+      "T17", "T18", "T19", "T20", "T21", "T22"
+    ]
+  },
+  "safety": {
+    "network_during_tests": 0,
+    "remote_writes": 0,
+    "fake_users": 0,
+    "fabricated_uuids": 0,
+    "qa_changed": false,
+    "production_changed": false,
+    "sql_executed": false,
+    "import_executed": false,
+    "deploy": false,
+    "push": false
+  },
+  "prohibited_actions": {
+    "qa_network_write": false,
+    "qa_mutation": false,
+    "production_read": false,
+    "production_write": false,
+    "sql_execution": false,
+    "import_execution": false,
+    "firebase": false,
+    "deploy": false,
+    "push": false
+  },
+  "named_boundaries": [
+    "A legacy_id already bound to a different import_batch aborts with LEGACY_ID_BOUND_TO_OTHER_BATCH. The candidate does not perform cross-batch updates; the operator must resolve the prior batch before importing. This is stricter than the R2 same-batch RUN2 path and is fail-closed by design."
+  ],
+  "r2_runbook": {
+    "gate": "V2_PRINCIPAL500_QA_IMPORT_FINAL_RUNBOOK_R2",
+    "status": "PRINCIPAL500_QA_IMPORT_RUNBOOK_READY",
+    "modified": false
+  }
+}

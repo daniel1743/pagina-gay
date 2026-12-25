@@ -1,0 +1,53 @@
+{
+  "status": "R2_5_STAGE_A_V3_NEGATIVE_CONTROLS_PASS",
+  "controls": [
+    {
+      "name": "old V1/V2 fingerprints",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "modified function body",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "modified ACL",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "B01 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "profiles F1 drift",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "safe surface collision",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "profile_visible removed",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "bilateral block removed",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "comuna added",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "last_seen_at added",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "in_private_with added",
+      "result": "ABORT_BEFORE_MUTATION"
+    },
+    {
+      "name": "raw read removed",
+      "result": "ABORT_BEFORE_MUTATION"
+    }
+  ]
+}

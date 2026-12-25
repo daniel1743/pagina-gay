@@ -1,0 +1,26 @@
+{
+  "captured_at": "2026-11-03T14:29:31.772Z",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "batch_id": "principal500-qa-r2-20261103-1428",
+  "room_counts": {
+    "qa-room-off-20261028222314": 0,
+    "qa-room-off-20261028222649": 0,
+    "principal": 0,
+    "qa-room-1-20261028222314": 0,
+    "qa-room-2-20261028222314": 0,
+    "qa-room-1-20261028222649": 0,
+    "qa-room-2-20261028222649": 0
+  },
+  "excluding_batch_room_counts": {},
+  "excluding_batch_fingerprints": {},
+  "messages_total": 0,
+  "profiles": 36,
+  "ledger_total": 0,
+  "ledger_batch": 0,
+  "opin": {
+    "posts": 0,
+    "comments": 0,
+    "postsTotal": 0,
+    "commentsTotal": 0
+  }
+}

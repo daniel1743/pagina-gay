@@ -1,0 +1,5119 @@
+{
+  "schema_version": "r2-security-graph-1",
+  "generated_at_utc": "2026-10-22T20:14:10.096Z",
+  "audit_id": "CHACTIVO_V2_R2_SHARED_PRIVACY_INTEGRITY_AUDIT",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "capture": {
+    "channel": "official Supabase read-only query endpoint (psql over session pooler)",
+    "captured_at": "2026-10-22T20:01:00.971511+00:00",
+    "database": "postgres",
+    "server_version": "17.6",
+    "session_user": "postgres",
+    "current_user": "postgres",
+    "transaction_read_only": "on",
+    "read_only_enforcement": "explicit BEGIN READ ONLY + in-transaction guard; capture reports transaction_read_only=on",
+    "no_mutation_performed": true,
+    "evidence_sha256": {
+      "10_catalog.sql": "0736cd83a687e5f51190891fa9341b63c21c483e16d49df37c6ee81fed955933",
+      "10_catalog.out.json": "c8df99cd46576ef350e0382b8e483864968c5787dc7ea10e88f5293fe05132ee",
+      "11_notification_preferences.sql": "8c64036cd2e40a97ea592380ebc8ff223fa045b4207d2a1d01eb313519393cd0",
+      "11_notification_preferences.out.json": "ed5ebb8ca09e74d0307b3fc409c32e69fe24616e76f1ef202d3492b27fdb625c",
+      "12_supplement.sql": "48b46634a8f69da320c073469dd00997ae950ca772e07c32db9b4cfcc717fd5c",
+      "12_supplement.out.json": "e68d903cda26f8bf542e55844cfe820f277ef6c2ae1dccb43157b554fbe119af",
+      "14_counts.sql": "09079e3018ac2892cd52c26d09e4225fc72b7a984d7b65353185b4270befab3c",
+      "14_counts.out.json": "a971275053fcf5b8e042f50c397237b732dd640393028da33a65054619863712",
+      "15_function_hashes.sql": "a4ca6e6fc82471cb47e3a1ce7ad0bcaa45558ba5e2ab8b7e80b58d1c97f16b1e",
+      "15_function_hashes.out.json": "dd24b843fe89e20ab6c21eade8049ee25496f11a03dd26f9a3fa209b81316424",
+      "16_storage_policies.sql": "be47367bb65413f21cb2230168144cd7c39fc32530814f6827ad1363330324b6",
+      "16_storage_policies.out.json": "7f0f9ebd6cbe51ecab282c6ca4c3e0d5553a49e1928a31f267222fa28580dd61",
+      "17_function_probe.sql": "a6703b801309c1278311c0f0b763b7fdc526ee5d7c61e796cc191a9544a52ac0",
+      "17_function_probe.out.json": "e7fc71553f5d3182ae6e71c01ed1b8f4e6baaf8af0acfbc398b42ae15d5e01b3",
+      "18_private_surface.sql": "b560be1f58c00305b6ad378c3b8157ddca18e7710ec3fc49af790210aa26bbe9",
+      "18_private_surface.out.json": "3eb259afd43ab7a889e8266fc7afe7aafde33f1fcc6594bcfd5dfc50a29618b6",
+      "run_readonly.sh": "75ba4660bde36e7e524997c14bffaae5502bf762bbfd5f01021af2a23f2e3bb6"
+    }
+  },
+  "actors": [
+    {
+      "object": "actor:anon",
+      "super": false,
+      "bypass_rls": false,
+      "can_login": false
+    },
+    {
+      "object": "actor:authenticated",
+      "super": false,
+      "bypass_rls": false,
+      "can_login": false
+    },
+    {
+      "object": "actor:authenticator",
+      "super": false,
+      "bypass_rls": false,
+      "can_login": true
+    },
+    {
+      "object": "actor:postgres",
+      "super": false,
+      "bypass_rls": true,
+      "can_login": true
+    },
+    {
+      "object": "actor:service_role",
+      "super": false,
+      "bypass_rls": true,
+      "can_login": false
+    },
+    {
+      "object": "actor:supabase_admin",
+      "super": true,
+      "bypass_rls": true,
+      "can_login": true
+    },
+    {
+      "object": "actor:supabase_read_only_user",
+      "super": false,
+      "bypass_rls": true,
+      "can_login": true
+    }
+  ],
+  "tables": [
+    {
+      "object": "table:blocks",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": false,
+      "columns": [
+        {
+          "name": "blocker_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "blocked_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        }
+      ],
+      "policy_count": 2,
+      "policies": [
+        {
+          "name": "blocks_involved_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((blocker_id = auth.uid()) OR (blocked_id = auth.uid()))",
+          "with_check": null
+        },
+        {
+          "name": "blocks_own_write",
+          "cmd": "ALL",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(blocker_id = auth.uid())",
+          "with_check": "((blocker_id = auth.uid()) AND (blocker_id <> blocked_id))"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "blocks_blocked_id_fkey",
+          "definition": "FOREIGN KEY (blocked_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "blocks_blocker_id_fkey",
+          "definition": "FOREIGN KEY (blocker_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:conversation_members",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": false,
+      "columns": [
+        {
+          "name": "conversation_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "member_role",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'member'::text",
+          "sensitive": false
+        },
+        {
+          "name": "joined_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "last_read_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "left_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "muted",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "false",
+          "sensitive": false
+        }
+      ],
+      "policy_count": 4,
+      "policies": [
+        {
+          "name": "conversation_members_member_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(is_conversation_member(conversation_id) OR (user_id = auth.uid()))",
+          "with_check": null
+        },
+        {
+          "name": "conversation_members_member_select",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "is_conversation_member(conversation_id, auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "conversation_members_self_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "((user_id = auth.uid()) AND ((EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))) OR is_conversation_member(conversation_id, auth.uid())))"
+        },
+        {
+          "name": "conversation_members_self_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": "(user_id = auth.uid())"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": false,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": false,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "conversation_members_conversation_id_fkey",
+          "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "conversation_members_user_id_fkey",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:conversations",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": "gen_random_uuid()",
+          "sensitive": false
+        },
+        {
+          "name": "conversation_type",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'private'::text",
+          "sensitive": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "is_active",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "true",
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'direct'::text",
+          "sensitive": false
+        },
+        {
+          "name": "direct_key",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "last_message_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "last_message_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "last_message_preview",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "last_message_type",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "last_message_sender_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        }
+      ],
+      "policy_count": 5,
+      "policies": [
+        {
+          "name": "conversations_create_self",
+          "cmd": "INSERT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "(created_by = auth.uid())"
+        },
+        {
+          "name": "conversations_member_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(is_conversation_member(id) OR (created_by = auth.uid()))",
+          "with_check": null
+        },
+        {
+          "name": "conversations_member_select",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "is_conversation_member(id, auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "conversations_owner_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "(created_by = auth.uid())"
+        },
+        {
+          "name": "conversations_owner_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(created_by = auth.uid())",
+          "with_check": "(created_by = auth.uid())"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": false,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": false,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "conversations_created_by_fkey",
+          "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "conversations_last_message_sender_id_fkey",
+          "definition": "FOREIGN KEY (last_message_sender_id) REFERENCES profiles(id) ON DELETE SET NULL"
+        }
+      ]
+    },
+    {
+      "object": "table:notifications",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": "gen_random_uuid()",
+          "sensitive": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "nullable": "YES",
+          "default": "'info'::text",
+          "sensitive": false
+        },
+        {
+          "name": "read",
+          "type": "bool",
+          "nullable": "YES",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": "now()",
+          "sensitive": false
+        },
+        {
+          "name": "actor_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "notification_type",
+          "type": "text",
+          "nullable": "YES",
+          "default": "'system'::text",
+          "sensitive": false
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": "YES",
+          "default": "''::text",
+          "sensitive": false
+        },
+        {
+          "name": "resource_type",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "resource_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "is_read",
+          "type": "bool",
+          "nullable": "YES",
+          "default": "false",
+          "sensitive": false
+        }
+      ],
+      "policy_count": 8,
+      "policies": [
+        {
+          "name": "Anyone can create notifications",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "true"
+        },
+        {
+          "name": "Users can read own notifications",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(auth.uid() = user_id)",
+          "with_check": null
+        },
+        {
+          "name": "Users can update own notifications",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(auth.uid() = user_id)",
+          "with_check": null
+        },
+        {
+          "name": "notifications_own_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "notifications_own_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "notifications_own_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": "(user_id = auth.uid())"
+        },
+        {
+          "name": "notifications_owner_select",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "notifications_owner_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": "(user_id = auth.uid())"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "notifications_user_id_fkey",
+          "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:private_message_receipts",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": true,
+      "columns": [
+        {
+          "name": "private_message_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "delivered_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "read_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        }
+      ],
+      "policy_count": 1,
+      "policies": [
+        {
+          "name": "private_message_receipts_member_select",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM private_messages pm\n  WHERE ((pm.id = private_message_receipts.private_message_id) AND is_conversation_member(pm.conversation_id, auth.uid())))))",
+          "with_check": null
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": false,
+          "INSERT": false,
+          "SELECT": true,
+          "UPDATE": false,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "private_message_receipts_private_message_id_fkey",
+          "definition": "FOREIGN KEY (private_message_id) REFERENCES private_messages(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "private_message_receipts_user_id_fkey",
+          "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:private_messages",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": true,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": "gen_random_uuid()",
+          "sensitive": false
+        },
+        {
+          "name": "conversation_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "author_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "message_type",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'text'::text",
+          "sensitive": false
+        },
+        {
+          "name": "media",
+          "type": "jsonb",
+          "nullable": "NO",
+          "default": "'{}'::jsonb",
+          "sensitive": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'sent'::text",
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "sender_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "client_id",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "reply_to",
+          "type": "jsonb",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "edited_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "media_path",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "media_bucket",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "media_mime",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "media_size",
+          "type": "int4",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        }
+      ],
+      "policy_count": 7,
+      "policies": [
+        {
+          "name": "private_messages_member_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))"
+        },
+        {
+          "name": "private_messages_member_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "is_conversation_member(conversation_id)",
+          "with_check": null
+        },
+        {
+          "name": "private_messages_member_select",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(is_conversation_member(conversation_id, auth.uid()) AND (deleted_at IS NULL))",
+          "with_check": null
+        },
+        {
+          "name": "private_messages_own_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(author_id = auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "private_messages_own_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(author_id = auth.uid())",
+          "with_check": "((author_id = auth.uid()) AND is_conversation_member(conversation_id))"
+        },
+        {
+          "name": "private_messages_sender_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(sender_id = auth.uid())",
+          "with_check": null
+        },
+        {
+          "name": "private_messages_sender_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+          "with_check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "private_messages_author_id_fkey",
+          "definition": "FOREIGN KEY (author_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "private_messages_conversation_id_fkey",
+          "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "private_messages_sender_id_fkey",
+          "definition": "FOREIGN KEY (sender_id) REFERENCES profiles(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:private_requests",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": "gen_random_uuid()",
+          "sensitive": false
+        },
+        {
+          "name": "from_user_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "to_user_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "source_type",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'profile'::text",
+          "sensitive": false
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'pending'::text",
+          "sensitive": false
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "conversation_id",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        }
+      ],
+      "policy_count": 3,
+      "policies": [
+        {
+          "name": "private_requests_participant_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))",
+          "with_check": null
+        },
+        {
+          "name": "private_requests_participant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))",
+          "with_check": "((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))"
+        },
+        {
+          "name": "private_requests_sender_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "(from_user_id = auth.uid())"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "private_requests_conversation_id_fkey",
+          "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE SET NULL"
+        },
+        {
+          "name": "private_requests_from_user_id_fkey",
+          "definition": "FOREIGN KEY (from_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "private_requests_to_user_id_fkey",
+          "definition": "FOREIGN KEY (to_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:profiles",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 4,
+      "realtime": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "pronouns",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "age_range",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "profile_role",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "comuna",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "intention",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "availability",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "bio",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "interests",
+          "type": "_text",
+          "nullable": "NO",
+          "default": "'{}'::text[]",
+          "sensitive": false
+        },
+        {
+          "name": "is_guest",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "verified_state",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'none'::text",
+          "sensitive": false
+        },
+        {
+          "name": "is_active",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "true",
+          "sensitive": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "is_premium",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "verified",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'user'::text",
+          "sensitive": false
+        },
+        {
+          "name": "profile_visible",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "true",
+          "sensitive": false
+        }
+      ],
+      "policy_count": 3,
+      "policies": [
+        {
+          "name": "profiles_insert_own",
+          "cmd": "INSERT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "(id = auth.uid())"
+        },
+        {
+          "name": "profiles_public_read",
+          "cmd": "SELECT",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(is_active = true)",
+          "with_check": null
+        },
+        {
+          "name": "profiles_update_own",
+          "cmd": "UPDATE",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(id = auth.uid())",
+          "with_check": "(id = auth.uid())"
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "profiles_id_fkey",
+          "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:room_presence",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": true,
+      "columns": [
+        {
+          "name": "room_id",
+          "type": "text",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "is_online",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "true",
+          "sensitive": false
+        },
+        {
+          "name": "connection_status",
+          "type": "text",
+          "nullable": "NO",
+          "default": "'connected'::text",
+          "sensitive": false
+        },
+        {
+          "name": "available_for_chat",
+          "type": "bool",
+          "nullable": "NO",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "available_for_chat_expires_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "in_private_with",
+          "type": "uuid",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "comuna",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "chat_seeking_badge_key",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "chat_seeking_badge_label",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": "NO",
+          "default": "timezone('utc'::text, now())",
+          "sensitive": false
+        }
+      ],
+      "policy_count": 4,
+      "policies": [
+        {
+          "name": "room_presence_own_write",
+          "cmd": "ALL",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": "(user_id = auth.uid())"
+        },
+        {
+          "name": "room_presence_owner",
+          "cmd": "ALL",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(user_id = auth.uid())",
+          "with_check": "(user_id = auth.uid())"
+        },
+        {
+          "name": "room_presence_public_read",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((is_online = true) AND (last_seen_at > (timezone('utc'::text, now()) - '00:15:00'::interval)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = room_presence.user_id) AND (p.is_active = true) AND (COALESCE(( SELECT up.show_online_status\n           FROM user_preferences up\n          WHERE (up.user_id = p.id)), true) = true)))))",
+          "with_check": null
+        },
+        {
+          "name": "room_presence_select_public",
+          "cmd": "SELECT",
+          "roles": [
+            "authenticated"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "(auth.uid() IS NOT NULL)",
+          "with_check": null
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": [
+        {
+          "name": "room_presence_in_private_with_fkey",
+          "definition": "FOREIGN KEY (in_private_with) REFERENCES auth.users(id) ON DELETE SET NULL"
+        },
+        {
+          "name": "room_presence_room_id_fkey",
+          "definition": "FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "room_presence_user_id_fkey",
+          "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        }
+      ]
+    },
+    {
+      "object": "table:users",
+      "owner": "postgres",
+      "rls_enabled": true,
+      "force_rls": false,
+      "estimated_rows": -1,
+      "exact_rows": 0,
+      "realtime": false,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": "NO",
+          "default": "gen_random_uuid()",
+          "sensitive": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": true
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": "NO",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "avatar",
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "sensitive": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": "YES",
+          "default": "'user'::text",
+          "sensitive": false
+        },
+        {
+          "name": "is_premium",
+          "type": "bool",
+          "nullable": "YES",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "verified",
+          "type": "bool",
+          "nullable": "YES",
+          "default": "false",
+          "sensitive": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": "now()",
+          "sensitive": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": "YES",
+          "default": "now()",
+          "sensitive": false
+        }
+      ],
+      "policy_count": 3,
+      "policies": [
+        {
+          "name": "Anyone can create user",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": null,
+          "with_check": "true"
+        },
+        {
+          "name": "Users can read all profiles",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "true",
+          "with_check": null
+        },
+        {
+          "name": "Users can update own profile",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "permissive": "PERMISSIVE",
+          "using": "((auth.uid())::text = (id)::text)",
+          "with_check": null
+        }
+      ],
+      "effective_privileges": {
+        "anon": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "service_role": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        },
+        "authenticated": {
+          "DELETE": true,
+          "INSERT": true,
+          "SELECT": true,
+          "UPDATE": true,
+          "TRIGGER": true,
+          "TRUNCATE": true,
+          "REFERENCES": true
+        }
+      },
+      "foreign_keys_out": []
+    }
+  ],
+  "functions": [
+    {
+      "object": "function:get_or_create_direct_conversation(target_user_id uuid)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "effective_execute": {
+        "anon": true,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "9c9e734ce688a31b42873f1d771a6225"
+    },
+    {
+      "object": "function:is_conversation_member(p_conversation_id uuid)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "s",
+      "search_path": [
+        "search_path=public"
+      ],
+      "effective_execute": {
+        "anon": true,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "1254cabcb5a718a598b7a5e843d90572"
+    },
+    {
+      "object": "function:is_conversation_member(target_conversation_id uuid, target_user_id uuid)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "s",
+      "search_path": [
+        "search_path=public, pg_temp"
+      ],
+      "effective_execute": {
+        "anon": false,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "ca446fb529e6221b8ab4aff3abecf1a7"
+    },
+    {
+      "object": "function:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "effective_execute": {
+        "anon": true,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "2c4e3e0d38b91577277081f8c80b7eab"
+    },
+    {
+      "object": "function:respond_private_request(target_request_id uuid, accept_request boolean)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "effective_execute": {
+        "anon": true,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "d03bfe3ac94f79f824b63a1b94192aa5"
+    },
+    {
+      "object": "function:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "effective_execute": {
+        "anon": true,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "afb8ad6e7cb676440291d23053481f04"
+    },
+    {
+      "object": "function:send_private_request(target_user_id uuid, request_message text)",
+      "owner": "postgres",
+      "security_definer": true,
+      "volatility": "v",
+      "search_path": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "effective_execute": {
+        "anon": true,
+        "service_role": true,
+        "authenticated": true
+      },
+      "md5_definition": "a8e6d110c316687c97d8acf37a13e63a"
+    }
+  ],
+  "helper_functions": {
+    "function:is_conversation_member(uuid)": {
+      "md5_definition": "1254cabcb5a718a598b7a5e843d90572",
+      "checks_left_at": false,
+      "note": "legacy one-UUID overload; consumes auth.uid(); no left_at predicate"
+    },
+    "function:is_conversation_member(uuid,uuid)": {
+      "md5_definition": "ca446fb529e6221b8ab4aff3abecf1a7",
+      "checks_left_at": true,
+      "note": "B01-certified overload; outside R2 change scope"
+    }
+  },
+  "data_state": {
+    "blocks": 0,
+    "profiles": 4,
+    "auth_users": 4,
+    "public_users": 0,
+    "conversations": 0,
+    "notifications": 0,
+    "room_presence": 0,
+    "private_messages": 0,
+    "private_requests": 0,
+    "user_preferences": 0,
+    "profiles_inactive": 0,
+    "counts_only_no_rows": true,
+    "conversation_members": 0,
+    "profiles_not_visible": 0,
+    "transaction_read_only": "on",
+    "notifications_read_true": 0,
+    "private_message_receipts": 0,
+    "notifications_is_read_only": 0,
+    "notifications_is_read_true": 0,
+    "private_requests_by_status": {},
+    "notifications_body_nonempty": 0,
+    "notifications_message_empty": 0,
+    "notifications_with_actor_id": 0,
+    "private_messages_author_null": 0,
+    "conversation_members_departed": 0,
+    "room_presence_in_private_with": 0,
+    "public_users_missing_from_auth": 0,
+    "user_preferences_online_hidden": 0,
+    "profiles_not_visible_but_active": 0,
+    "profiles_missing_from_public_users": 4,
+    "user_preferences_private_disallowed": 0,
+    "auth_users_missing_from_public_users": 4,
+    "notifications_user_id_not_in_auth_users": 0,
+    "notifications_user_id_not_in_public_users": 0,
+    "private_messages_author_differs_from_sender": 0
+  },
+  "notification_surface": {
+    "writers": [
+      "respond_private_request",
+      "send_private_message",
+      "send_private_request"
+    ],
+    "platform_function_create_system_notification": null,
+    "note": "create_system_notification does not exist live (17_function_probe), although systemNotificationsService.js calls it"
+  },
+  "rpc_surface": {
+    "security_definer_functions": [
+      {
+        "name": "get_or_create_direct_conversation",
+        "touches": [
+          "profiles",
+          "blocks",
+          "conversations",
+          "conversation_members"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "target_user_id uuid"
+      },
+      {
+        "name": "handle_new_user_profile",
+        "touches": [
+          "profiles"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": ""
+      },
+      {
+        "name": "is_conversation_member",
+        "touches": [
+          "conversation_members"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "p_conversation_id uuid"
+      },
+      {
+        "name": "is_conversation_member",
+        "touches": [
+          "conversation_members"
+        ],
+        "effective_execute": {
+          "anon": false,
+          "authenticated": true
+        },
+        "identity_arguments": "target_conversation_id uuid, target_user_id uuid"
+      },
+      {
+        "name": "mark_private_conversation_read",
+        "touches": [
+          "conversation_members"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "target_conversation_id uuid"
+      },
+      {
+        "name": "mark_private_message_receipts",
+        "touches": [
+          "conversation_members",
+          "private_messages"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "target_conversation_id uuid, target_message_ids uuid[], mark_read boolean"
+      },
+      {
+        "name": "record_opin_profile_click",
+        "touches": null,
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "p_post_id uuid"
+      },
+      {
+        "name": "record_opin_view",
+        "touches": null,
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "p_post_id uuid"
+      },
+      {
+        "name": "respond_private_request",
+        "touches": [
+          "notifications",
+          "private_requests"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "target_request_id uuid, accept_request boolean"
+      },
+      {
+        "name": "send_private_message",
+        "touches": [
+          "notifications",
+          "blocks",
+          "conversations",
+          "conversation_members",
+          "private_messages"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb"
+      },
+      {
+        "name": "send_private_request",
+        "touches": [
+          "notifications",
+          "profiles",
+          "blocks",
+          "private_requests"
+        ],
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": "target_user_id uuid, request_message text"
+      },
+      {
+        "name": "sync_opin_comment_counters",
+        "touches": null,
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": ""
+      },
+      {
+        "name": "sync_opin_like_counter",
+        "touches": null,
+        "effective_execute": {
+          "anon": true,
+          "authenticated": true
+        },
+        "identity_arguments": ""
+      }
+    ]
+  },
+  "storage_state": {
+    "buckets": [
+      {
+        "id": "user-media",
+        "name": "user-media",
+        "public": false,
+        "file_size_limit": null,
+        "allowed_mime_types": null
+      }
+    ],
+    "objects_rls": true,
+    "objects_force_rls": false,
+    "objects_policy_count": 1,
+    "membership_policy_count": 0,
+    "note": "live bucket list does not include chat-private"
+  },
+  "edges": [
+    {
+      "id": "policy:blocks.blocks_involved_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:blocks.blocks_involved_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((blocker_id = auth.uid()) OR (blocked_id = auth.uid()))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:blocks.blocks_own_write:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "ALL",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:blocks.blocks_own_write",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(blocker_id = auth.uid())",
+        "with_check": "((blocker_id = auth.uid()) AND (blocker_id <> blocked_id))"
+      }
+    },
+    {
+      "id": "grant:blocks.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:blocks",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:blocks",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "grant:blocks.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:blocks",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:blocks"
+    },
+    {
+      "id": "fk:blocks.blocks_blocked_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:blocks",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:blocks_blocked_id_fkey",
+      "definition": "FOREIGN KEY (blocked_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:blocks.blocks_blocker_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:blocks",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:blocks_blocker_id_fkey",
+      "definition": "FOREIGN KEY (blocker_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:conversation_members.conversation_members_member_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversation_members.conversation_members_member_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(is_conversation_member(conversation_id) OR (user_id = auth.uid()))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:conversation_members.conversation_members_member_select:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversation_members.conversation_members_member_select",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "is_conversation_member(conversation_id, auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:conversation_members.conversation_members_self_insert:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversation_members.conversation_members_self_insert",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "((user_id = auth.uid()) AND ((EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))) OR is_conversation_member(conversation_id, auth.uid())))"
+      }
+    },
+    {
+      "id": "policy:conversation_members.conversation_members_self_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversation_members.conversation_members_self_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      }
+    },
+    {
+      "id": "grant:conversation_members.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversation_members",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversation_members",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "grant:conversation_members.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversation_members",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:conversation_members"
+    },
+    {
+      "id": "fk:conversation_members.conversation_members_conversation_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:conversation_members",
+      "to": "table:public.conversations",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:conversation_members_conversation_id_fkey",
+      "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:conversation_members.conversation_members_user_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:conversation_members",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:conversation_members_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:conversations.conversations_create_self:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversations.conversations_create_self",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "(created_by = auth.uid())"
+      }
+    },
+    {
+      "id": "policy:conversations.conversations_member_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversations.conversations_member_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(is_conversation_member(id) OR (created_by = auth.uid()))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:conversations.conversations_member_select:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversations.conversations_member_select",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "is_conversation_member(id, auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:conversations.conversations_owner_insert:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversations.conversations_owner_insert",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "(created_by = auth.uid())"
+      }
+    },
+    {
+      "id": "policy:conversations.conversations_owner_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:conversations.conversations_owner_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(created_by = auth.uid())",
+        "with_check": "(created_by = auth.uid())"
+      }
+    },
+    {
+      "id": "grant:conversations.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:conversations",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:conversations",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "grant:conversations.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:conversations",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:conversations"
+    },
+    {
+      "id": "fk:conversations.conversations_created_by_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:conversations",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:conversations_created_by_fkey",
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:conversations.conversations_last_message_sender_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:conversations",
+      "to": "table:public.profiles",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:conversations_last_message_sender_id_fkey",
+      "definition": "FOREIGN KEY (last_message_sender_id) REFERENCES profiles(id) ON DELETE SET NULL"
+    },
+    {
+      "id": "policy:notifications.Anyone can create notifications:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.Anyone can create notifications",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "true"
+      }
+    },
+    {
+      "id": "policy:notifications.Anyone can create notifications:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.Anyone can create notifications",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "true"
+      }
+    },
+    {
+      "id": "policy:notifications.Users can read own notifications:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.Users can read own notifications",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(auth.uid() = user_id)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.Users can read own notifications:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.Users can read own notifications",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(auth.uid() = user_id)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.Users can update own notifications:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.Users can update own notifications",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(auth.uid() = user_id)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.Users can update own notifications:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.Users can update own notifications",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(auth.uid() = user_id)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.notifications_own_delete:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "DELETE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.notifications_own_delete",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.notifications_own_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.notifications_own_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.notifications_own_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.notifications_own_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      }
+    },
+    {
+      "id": "policy:notifications.notifications_owner_select:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.notifications_owner_select",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:notifications.notifications_owner_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:notifications.notifications_owner_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      }
+    },
+    {
+      "id": "grant:notifications.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:notifications",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:notifications",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "grant:notifications.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:notifications",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:notifications"
+    },
+    {
+      "id": "realtime:notifications",
+      "kind": "REALTIME_PUBLICATION",
+      "from": "table:notifications",
+      "to": "channel:supabase_realtime",
+      "command": "PUBLISH",
+      "effect": "ENABLED",
+      "source": "publication:supabase_realtime"
+    },
+    {
+      "id": "fk:notifications.notifications_user_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:notifications",
+      "to": "table:public.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:notifications_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:private_message_receipts.private_message_receipts_member_select:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_message_receipts",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_message_receipts.private_message_receipts_member_select",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM private_messages pm\n  WHERE ((pm.id = private_message_receipts.private_message_id) AND is_conversation_member(pm.conversation_id, auth.uid())))))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "grant:private_message_receipts.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_message_receipts",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_message_receipts",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_message_receipts",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_message_receipts",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_message_receipts",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "grant:private_message_receipts.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_message_receipts",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_message_receipts"
+    },
+    {
+      "id": "realtime:private_message_receipts",
+      "kind": "REALTIME_PUBLICATION",
+      "from": "table:private_message_receipts",
+      "to": "channel:supabase_realtime",
+      "command": "PUBLISH",
+      "effect": "ENABLED",
+      "source": "publication:supabase_realtime"
+    },
+    {
+      "id": "fk:private_message_receipts.private_message_receipts_private_message_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_message_receipts",
+      "to": "table:public.private_messages",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_message_receipts_private_message_id_fkey",
+      "definition": "FOREIGN KEY (private_message_id) REFERENCES private_messages(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:private_message_receipts.private_message_receipts_user_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_message_receipts",
+      "to": "table:public.profiles",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_message_receipts_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:private_messages.private_messages_member_insert:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_member_insert",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))"
+      }
+    },
+    {
+      "id": "policy:private_messages.private_messages_member_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_member_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "is_conversation_member(conversation_id)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:private_messages.private_messages_member_select:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_member_select",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(is_conversation_member(conversation_id, auth.uid()) AND (deleted_at IS NULL))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:private_messages.private_messages_own_delete:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "DELETE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_own_delete",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(author_id = auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:private_messages.private_messages_own_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_own_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(author_id = auth.uid())",
+        "with_check": "((author_id = auth.uid()) AND is_conversation_member(conversation_id))"
+      }
+    },
+    {
+      "id": "policy:private_messages.private_messages_sender_delete:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "DELETE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_sender_delete",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(sender_id = auth.uid())",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:private_messages.private_messages_sender_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_messages.private_messages_sender_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+        "with_check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))"
+      }
+    },
+    {
+      "id": "grant:private_messages.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_messages",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_messages",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "grant:private_messages.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_messages",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_messages"
+    },
+    {
+      "id": "realtime:private_messages",
+      "kind": "REALTIME_PUBLICATION",
+      "from": "table:private_messages",
+      "to": "channel:supabase_realtime",
+      "command": "PUBLISH",
+      "effect": "ENABLED",
+      "source": "publication:supabase_realtime"
+    },
+    {
+      "id": "fk:private_messages.private_messages_author_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_messages",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_messages_author_id_fkey",
+      "definition": "FOREIGN KEY (author_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:private_messages.private_messages_conversation_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_messages",
+      "to": "table:public.conversations",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_messages_conversation_id_fkey",
+      "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:private_messages.private_messages_sender_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_messages",
+      "to": "table:public.profiles",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_messages_sender_id_fkey",
+      "definition": "FOREIGN KEY (sender_id) REFERENCES profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:private_requests.private_requests_participant_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_requests.private_requests_participant_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:private_requests.private_requests_participant_update:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_requests.private_requests_participant_update",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))",
+        "with_check": "((from_user_id = auth.uid()) OR (to_user_id = auth.uid()))"
+      }
+    },
+    {
+      "id": "policy:private_requests.private_requests_sender_insert:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:private_requests.private_requests_sender_insert",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "(from_user_id = auth.uid())"
+      }
+    },
+    {
+      "id": "grant:private_requests.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:private_requests",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:private_requests",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "grant:private_requests.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:private_requests",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:private_requests"
+    },
+    {
+      "id": "fk:private_requests.private_requests_conversation_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_requests",
+      "to": "table:public.conversations",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_requests_conversation_id_fkey",
+      "definition": "FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE SET NULL"
+    },
+    {
+      "id": "fk:private_requests.private_requests_from_user_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_requests",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_requests_from_user_id_fkey",
+      "definition": "FOREIGN KEY (from_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:private_requests.private_requests_to_user_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:private_requests",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:private_requests_to_user_id_fkey",
+      "definition": "FOREIGN KEY (to_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:profiles.profiles_insert_own:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:profiles.profiles_insert_own",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "(id = auth.uid())"
+      }
+    },
+    {
+      "id": "policy:profiles.profiles_public_read:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:profiles.profiles_public_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(is_active = true)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:profiles.profiles_public_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:profiles.profiles_public_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(is_active = true)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:profiles.profiles_update_own:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:profiles.profiles_update_own",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(id = auth.uid())",
+        "with_check": "(id = auth.uid())"
+      }
+    },
+    {
+      "id": "grant:profiles.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:profiles",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:profiles",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "grant:profiles.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:profiles",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:profiles"
+    },
+    {
+      "id": "fk:profiles.profiles_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:profiles",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:profiles_id_fkey",
+      "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:room_presence.room_presence_own_write:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "ALL",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:room_presence.room_presence_own_write",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      }
+    },
+    {
+      "id": "policy:room_presence.room_presence_owner:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "ALL",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:room_presence.room_presence_owner",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
+      }
+    },
+    {
+      "id": "policy:room_presence.room_presence_public_read:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:room_presence.room_presence_public_read",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((is_online = true) AND (last_seen_at > (timezone('utc'::text, now()) - '00:15:00'::interval)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = room_presence.user_id) AND (p.is_active = true) AND (COALESCE(( SELECT up.show_online_status\n           FROM user_preferences up\n          WHERE (up.user_id = p.id)), true) = true)))))",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:room_presence.room_presence_select_public:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:room_presence.room_presence_select_public",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "(auth.uid() IS NOT NULL)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "grant:room_presence.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:room_presence",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:room_presence",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "grant:room_presence.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:room_presence",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:room_presence"
+    },
+    {
+      "id": "realtime:room_presence",
+      "kind": "REALTIME_PUBLICATION",
+      "from": "table:room_presence",
+      "to": "channel:supabase_realtime",
+      "command": "PUBLISH",
+      "effect": "ENABLED",
+      "source": "publication:supabase_realtime"
+    },
+    {
+      "id": "fk:room_presence.room_presence_in_private_with_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:room_presence",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:room_presence_in_private_with_fkey",
+      "definition": "FOREIGN KEY (in_private_with) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "id": "fk:room_presence.room_presence_room_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:room_presence",
+      "to": "table:public.rooms",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:room_presence_room_id_fkey",
+      "definition": "FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "fk:room_presence.room_presence_user_id_fkey",
+      "kind": "FOREIGN_KEY",
+      "from": "table:room_presence",
+      "to": "table:auth.users",
+      "command": "REFERENCES",
+      "effect": "ENFORCED",
+      "source": "constraint:room_presence_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "policy:users.Anyone can create user:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:users.Anyone can create user",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "true"
+      }
+    },
+    {
+      "id": "policy:users.Anyone can create user:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "INSERT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:users.Anyone can create user",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": null,
+        "with_check": "true"
+      }
+    },
+    {
+      "id": "policy:users.Users can read all profiles:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:users.Users can read all profiles",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "true",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:users.Users can read all profiles:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "SELECT",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:users.Users can read all profiles",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "true",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:users.Users can update own profile:anon",
+      "kind": "RLS_POLICY",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:users.Users can update own profile",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((auth.uid())::text = (id)::text)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "policy:users.Users can update own profile:authenticated",
+      "kind": "RLS_POLICY",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "UPDATE",
+      "effect": "ALLOW_ON_MATCH",
+      "source": "policy:users.Users can update own profile",
+      "permissive": "PERMISSIVE",
+      "condition": {
+        "using": "((auth.uid())::text = (id)::text)",
+        "with_check": null
+      }
+    },
+    {
+      "id": "grant:users.anon.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.anon.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.anon.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.anon.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.anon.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.anon.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.anon.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:anon",
+      "to": "table:users",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.service_role.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:service_role",
+      "to": "table:users",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.DELETE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "DELETE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.INSERT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "INSERT",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.SELECT",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "SELECT",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.UPDATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "UPDATE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.TRIGGER",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "TRIGGER",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.TRUNCATE",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "TRUNCATE",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "grant:users.authenticated.REFERENCES",
+      "kind": "TABLE_PRIVILEGE",
+      "from": "actor:authenticated",
+      "to": "table:users",
+      "command": "REFERENCES",
+      "effect": "GRANTED",
+      "source": "acl:users"
+    },
+    {
+      "id": "execute:get_or_create_direct_conversation(target_user_id uuid):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:get_or_create_direct_conversation(target_user_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:get_or_create_direct_conversation(target_user_id uuid):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:get_or_create_direct_conversation(target_user_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:get_or_create_direct_conversation(target_user_id uuid):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:get_or_create_direct_conversation(target_user_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:is_conversation_member(p_conversation_id uuid):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:is_conversation_member(p_conversation_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:is_conversation_member(p_conversation_id uuid):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:is_conversation_member(p_conversation_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:is_conversation_member(p_conversation_id uuid):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:is_conversation_member(p_conversation_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:is_conversation_member(target_conversation_id uuid, target_user_id uuid):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:is_conversation_member(target_conversation_id uuid, target_user_id uuid)",
+      "command": "EXECUTE",
+      "effect": "DENIED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:is_conversation_member(target_conversation_id uuid, target_user_id uuid):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:is_conversation_member(target_conversation_id uuid, target_user_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:is_conversation_member(target_conversation_id uuid, target_user_id uuid):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:is_conversation_member(target_conversation_id uuid, target_user_id uuid)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:respond_private_request(target_request_id uuid, accept_request boolean):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:respond_private_request(target_request_id uuid, accept_request boolean)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:respond_private_request(target_request_id uuid, accept_request boolean):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:respond_private_request(target_request_id uuid, accept_request boolean)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:respond_private_request(target_request_id uuid, accept_request boolean):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:respond_private_request(target_request_id uuid, accept_request boolean)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:send_private_request(target_user_id uuid, request_message text):anon",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:anon",
+      "to": "function:send_private_request(target_user_id uuid, request_message text)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:send_private_request(target_user_id uuid, request_message text):service_role",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:service_role",
+      "to": "function:send_private_request(target_user_id uuid, request_message text)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "execute:send_private_request(target_user_id uuid, request_message text):authenticated",
+      "kind": "FUNCTION_EXECUTE",
+      "from": "actor:authenticated",
+      "to": "function:send_private_request(target_user_id uuid, request_message text)",
+      "command": "EXECUTE",
+      "effect": "GRANTED",
+      "source": "acl:function"
+    },
+    {
+      "id": "write:respond_private_request:notifications",
+      "kind": "TRUSTED_WRITE",
+      "from": "function:respond_private_request(target_request_id uuid, accept_request boolean)",
+      "to": "table:notifications",
+      "command": "INSERT/UPDATE",
+      "effect": "BYPASSES_RLS_BY_SECURITY_DEFINER",
+      "source": "function:body"
+    },
+    {
+      "id": "write:send_private_message:notifications",
+      "kind": "TRUSTED_WRITE",
+      "from": "function:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "to": "table:notifications",
+      "command": "INSERT/UPDATE",
+      "effect": "BYPASSES_RLS_BY_SECURITY_DEFINER",
+      "source": "function:body"
+    },
+    {
+      "id": "write:send_private_request:notifications",
+      "kind": "TRUSTED_WRITE",
+      "from": "function:send_private_request(target_user_id uuid, request_message text)",
+      "to": "table:notifications",
+      "command": "INSERT/UPDATE",
+      "effect": "BYPASSES_RLS_BY_SECURITY_DEFINER",
+      "source": "function:body"
+    },
+    {
+      "id": "consume:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean):is_conversation_member",
+      "kind": "MEMBERSHIP_HELPER_CONSUMER",
+      "from": "function:mark_private_message_receipts(target_conversation_id uuid, target_message_ids uuid[], mark_read boolean)",
+      "to": "function:is_conversation_member",
+      "command": "CALL",
+      "effect": "DEPENDS_ON",
+      "source": "function:body"
+    },
+    {
+      "id": "consume:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb):is_conversation_member",
+      "kind": "MEMBERSHIP_HELPER_CONSUMER",
+      "from": "function:send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "to": "function:is_conversation_member",
+      "command": "CALL",
+      "effect": "DEPENDS_ON",
+      "source": "function:body"
+    }
+  ],
+  "risk_overlay": {
+    "R2_1": {
+      "severity": "CRITICAL",
+      "objects": [
+        "table:notifications",
+        "table:users"
+      ]
+    },
+    "R2_2": {
+      "severity": "HIGH",
+      "objects": [
+        "function:is_conversation_member(uuid)",
+        "table:conversations",
+        "table:conversation_members",
+        "table:private_messages"
+      ]
+    },
+    "R2_3": {
+      "severity": "HIGH",
+      "objects": [
+        "table:notifications",
+        "table:users",
+        "table:profiles"
+      ]
+    },
+    "R2_4": {
+      "severity": "HIGH",
+      "objects": [
+        "table:private_messages",
+        "table:private_requests",
+        "function:get_or_create_direct_conversation(uuid)",
+        "function:send_private_request(uuid,text)",
+        "function:send_private_message(uuid,text,text,text,text,text,text,integer,jsonb)"
+      ]
+    },
+    "R2_5": {
+      "severity": "HIGH",
+      "objects": [
+        "table:profiles",
+        "table:room_presence",
+        "table:blocks",
+        "table:users"
+      ]
+    }
+  }
+}

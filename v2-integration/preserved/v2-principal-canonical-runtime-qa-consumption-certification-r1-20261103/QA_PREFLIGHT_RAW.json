@@ -1,0 +1,105 @@
+{
+  "gate": "V2_PRINCIPAL_CANONICAL_RUNTIME_QA_CONSUMPTION_CERTIFICATION_R1",
+  "phase": "PREFLIGHT",
+  "room": {
+    "status": 200,
+    "rows": 1,
+    "activePublic": true
+  },
+  "counts": {
+    "principal_live": 500,
+    "principal_replies": 33,
+    "principal_historical_author": 500,
+    "principal_deleted": 0
+  },
+  "schema": {
+    "status": 200,
+    "rows": 1,
+    "fields": [
+      "author_id",
+      "content",
+      "created_at",
+      "deleted_at",
+      "historical_author",
+      "id",
+      "legacy_source",
+      "media_path",
+      "message_type",
+      "reply_to_id",
+      "room_id"
+    ],
+    "historical_author_present": true,
+    "reply_to_id_present": true,
+    "error": null
+  },
+  "authors": {
+    "status": 200,
+    "distinct_authors_sampled": 0,
+    "id_hashes": []
+  },
+  "historicalRows": {
+    "status": 200,
+    "sampled": 5,
+    "non_null_snapshots": 5
+  },
+  "viewerClaim": {
+    "source": "preserved/AI_PRINCIPAL_QA_EVIDENCE.actors.A.userId",
+    "uuid": true,
+    "value_hash": "505bfe0d93c575be"
+  },
+  "eligibility": {
+    "status": 200,
+    "data": false
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/rest/v1/rooms"
+    },
+    {
+      "method": "HEAD",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "HEAD",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "HEAD",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "HEAD",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/messages"
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/is_eligible",
+      "rpc": "is_eligible"
+    }
+  ],
+  "counts_of_calls": {
+    "GET /rest/v1/rooms": 1,
+    "HEAD /rest/v1/messages": 4,
+    "GET /rest/v1/messages": 3,
+    "POST is_eligible": 1
+  },
+  "auth_writes": 0,
+  "user_creations": 0,
+  "profile_creations": 0,
+  "table_creations": 0,
+  "remote_writes": 0,
+  "production_contacted": false
+}

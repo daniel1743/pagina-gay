@@ -1,0 +1,192 @@
+{
+  "packet": "CHACTIVO_V2_R2_3_NOTIFICATION_IDENTITY_PREFLIGHT",
+  "artifact": "R2_3_NOTIFICATION_IDENTITY_GRAPH",
+  "captured_at": "2026-10-22T23:45:36.410031+00:00",
+  "source_capture_sql_sha256": "569a41383cd48fba1f713a468406478714c41bfed62b814a3fc6d415e4e2ed0b",
+  "state": "R2_3_REVIEW_COMPLETE",
+
+  "authoritative_identity": {
+    "table": "auth.users",
+    "column": "id",
+    "basis": [
+      "Every producer derives the recipient from application participants that are themselves auth/profile identities: target_user_id, request_row.from_user_id, conversation_members.user_id.",
+      "public.profiles.id REFERENCES auth.users(id) ON DELETE CASCADE and holds 4/4 accounts (auth_users_missing_from_profiles = 0).",
+      "handle_new_user_profile() is an AFTER INSERT trigger on auth.users and writes public.profiles; it does not write public.users.",
+      "AuthContext and supabase services call assertActor(userId) against the live session; the app's user identity is auth.uid()."
+    ]
+  },
+
+  "nodes": [
+    {
+      "id": "auth.users",
+      "kind": "schema_table",
+      "role": "authoritative_identity",
+      "rows": 4,
+      "client_writable": false,
+      "client_readable": false,
+      "client_privileges": "none for anon/authenticated",
+      "evidence": "capture.tables[auth.users].effective_table_privileges; counts.auth_users_total"
+    },
+    {
+      "id": "public.profiles",
+      "kind": "schema_table",
+      "role": "canonical_application_projection",
+      "rows": 4,
+      "fk": "profiles.id -> auth.users(id) ON DELETE CASCADE",
+      "writable_by_owner": true,
+      "evidence": "capture.tables[public.profiles].constraints; profiles_id_fkey"
+    },
+    {
+      "id": "public.users",
+      "kind": "schema_table",
+      "role": "legacy_identity_mirror",
+      "rows": 0,
+      "fk_out": ["messages.user_id -> public.users(id) ON DELETE SET NULL", "notifications.user_id -> public.users(id) ON DELETE CASCADE"],
+      "client_privileges": "none for anon/authenticated (contained)",
+      "policies": 0,
+      "written_by": ["postgres", "service_role"],
+      "written_by_any_function": false,
+      "evidence": "capture.tables[public.users]; counts.public_users_total; handle_new_user_profile definition"
+    },
+    {
+      "id": "public.notifications",
+      "kind": "schema_table",
+      "role": "notification_store",
+      "rows": 0,
+      "recipient_column": "user_id",
+      "recipient_nullable": true,
+      "actor_column": "actor_id",
+      "actor_fk": null,
+      "evidence": "capture.tables[public.notifications].columns"
+    },
+    {
+      "id": "public.profile_private_settings",
+      "kind": "schema_table",
+      "role": "recipient_preferences_candidate",
+      "rows": 0,
+      "fk": "user_id -> auth.users(id) ON DELETE CASCADE",
+      "readers_in_repo": 0,
+      "writers_in_repo": 0,
+      "evidence": "capture.tables[public.profile_private_settings]; repo caller inventory"
+    },
+    {
+      "id": "public.user_preferences",
+      "kind": "schema_table",
+      "role": "preference_store_partial",
+      "rows": 0,
+      "fk": "user_id -> auth.users(id)",
+      "has_notification_toggles": false,
+      "has_preferences_jsonb": false,
+      "evidence": "supplement.tables[public.user_preferences]"
+    }
+  ],
+
+  "edges": [
+    {
+      "from": "public.notifications.user_id",
+      "to": "public.users.id",
+      "kind": "foreign_key",
+      "constraint": "notifications_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE",
+      "target_rows": 0,
+      "status": "BROKEN_IDENTITY_EDGE",
+      "consequence": "Any insert whose user_id is a real account UUID fails the FK, because no such row exists in public.users. All three trusted producers insert a notification inside their transaction, so the whole RPC aborts."
+    },
+    {
+      "from": "public.notifications.user_id",
+      "to": "public.profiles.id",
+      "kind": "logical_only",
+      "status": "INTENDED_NOT_ENFORCED",
+      "evidence": "Producers write participant UUIDs that exist in public.profiles; there is no FK to profiles."
+    },
+    {
+      "from": "public.notifications.user_id",
+      "to": "auth.users.id",
+      "kind": "logical_only",
+      "status": "INTENDED_NOT_ENFORCED",
+      "evidence": "Same participant UUIDs; no FK to auth.users."
+    },
+    {
+      "from": "public.profiles.id",
+      "to": "auth.users.id",
+      "kind": "foreign_key",
+      "constraint": "profiles_id_fkey",
+      "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "status": "HEALTHY"
+    },
+    {
+      "from": "public.profile_private_settings.user_id",
+      "to": "auth.users.id",
+      "kind": "foreign_key",
+      "constraint": "profile_private_settings_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "status": "HEALTHY_BUT_UNUSED"
+    },
+    {
+      "from": "public.users.id",
+      "to": "auth.users.id",
+      "kind": "none",
+      "status": "DISCONNECTED_MIRROR",
+      "evidence": "public.users has no FK to auth.users and no producer; auth_users_missing_from_public_users = 4."
+    },
+    {
+      "from": "public.messages.user_id",
+      "to": "public.users.id",
+      "kind": "foreign_key",
+      "status": "SECOND_CONSUMER_OF_LEGACY_EDGE",
+      "note": "Same legacy bridge, different table. Fixing notifications without considering messages leaves the mirror load-bearing."
+    }
+  ],
+
+  "producer_recipient_resolution": [
+    {
+      "producer": "public.send_private_request",
+      "recipient_expression": "target_user_id",
+      "precondition": "exists (select 1 from public.profiles where id = target_user_id) else TARGET_USER_NOT_FOUND",
+      "identity_domain": "auth.users via profiles",
+      "fk_satisfied": false
+    },
+    {
+      "producer": "public.respond_private_request",
+      "recipient_expression": "request_row.from_user_id",
+      "precondition": "private_requests row where to_user_id = auth.uid()",
+      "identity_domain": "auth.users via profiles",
+      "fk_satisfied": false
+    },
+    {
+      "producer": "public.send_private_message",
+      "recipient_expression": "cm.user_id from conversation_members where left_at is null and user_id <> actor_id",
+      "precondition": "is_conversation_member(target_conversation_id, auth.uid())",
+      "identity_domain": "auth.users via profiles",
+      "fk_satisfied": false
+    }
+  ],
+
+  "trusted_producer_assumes_public_users_recipient": {
+    "answer": false,
+    "detail": "No producer reads, writes, or validates public.users. Their recipient values are profile/auth identities. The dependency is only the FK constraint on notifications.user_id, which coerces them into a population that does not exist."
+  },
+
+  "can_public_users_remain_as_legacy_fk_bridge": {
+    "short_term": "Only if it is never relied upon for identity and the FK is never exercised by a real writer. Today it silently blocks every notification insert.",
+    "verdict": "No. Keeping the FK is functionally equivalent to keeping notifications disabled. The bridge must be re-pointed; public.users should not be repopulated to satisfy it."
+  },
+
+  "migration_implications_with_zero_public_users_rows": [
+    "Re-pointing notifications.user_id requires no data backfill: notifications has 0 rows and public.users has 0 rows, so there is no orphan set to reconcile.",
+    "The only sequencing hazard is the other FK consumer, messages.user_id. messages is also empty today, but the constraint must be handled in the same phase or explicitly deferred with a recorded debt.",
+    "Re-pointing to public.profiles(id) gives application-level semantics and an existing ON DELETE CASCADE; re-pointing to auth.users(id) gives the strictest identity guarantee but couples the notification schema to the auth schema.",
+    "Because profiles is a complete projection (4/4) produced by trigger, profiles is the lower-risk target; auth.users remains the ultimate authority behind it.",
+    "No step here is authorized in this lane. The design is illustrative and non-executable."
+  ],
+
+  "identity_review_conclusions": {
+    "exact_current_fk_target": "public.users(id) ON DELETE CASCADE",
+    "canonical_recipient_identity_for_v2": "auth.users.id, projected as public.profiles.id",
+    "should_auth_users_be_authoritative": "Yes. It already is in every producer, in the profile projection, and in auth.uid() RLS.",
+    "can_public_users_remain_legacy_bridge": "No — see can_public_users_remain_as_legacy_fk_bridge.",
+    "any_trusted_producer_assumes_public_users_recipient": "No.",
+    "preferred_target": "public.profiles(id)",
+    "rationale_for_profiles_over_auth_users": "Profiles is a public-schema, app-owned projection with ON DELETE CASCADE already wired and full coverage; it avoids granting client-visible schema code a direct dependency on auth internals while preserving referential integrity to the authority."
+  }
+}

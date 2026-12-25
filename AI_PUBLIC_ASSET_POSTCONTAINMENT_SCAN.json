@@ -1,0 +1,50 @@
+{
+  "scanned_at": "2026-10-22T22:07:46.516723+00:00",
+  "authenticated": false,
+  "provider_api_calls": 0,
+  "raw_secret_values_stored": false,
+  "landing": {
+    "status": 200,
+    "sha256": "23b77685f398128f3c48f468165f0215285aafa40229b881fe516a09e9ffe314",
+    "bytes": 22493
+  },
+  "entry_scripts": [
+    "/assets/index-bc764c90.js"
+  ],
+  "assets": [
+    {
+      "url": "https://chactivo.com/assets/index-bc764c90.js",
+      "status": 200,
+      "bytes": 1668196,
+      "sha256": "4504e61582c49df87d7839b5bbda3ecd9cc3c2a0069990dc133e80450fab47be",
+      "matches_previous_exposed_bundle": true,
+      "known_compromised_literals_present": [
+        {
+          "provider": "OpenAI",
+          "sha256_of_literal": "8615730898c04a90aa7dfb01ba345636a01c78bb14721fa8e1662c72d70a2392",
+          "length": 164,
+          "status": "KNOWN_COMPROMISED_CREDENTIAL_LITERAL"
+        },
+        {
+          "provider": "DeepSeek",
+          "sha256_of_literal": "4e6094ff85dc8f858358164c39354ce7c04d669d9083418b1e4dc5e3bd1ba841",
+          "length": 35,
+          "status": "KNOWN_COMPROMISED_CREDENTIAL_LITERAL"
+        }
+      ],
+      "unknown_provider_secret_literals_present": [],
+      "replacement_secret_present": false,
+      "provider_endpoints": {
+        "api.openai.com": 1,
+        "api.deepseek.com": 1,
+        "dashscope.aliyuncs.com": 1,
+        "functions/v1": 0
+      }
+    }
+  ],
+  "canonical_v2_source_scan": "CLEAN (0 provider references, 0 literals)",
+  "local_env_scan": "CLEAN for sk- provider literals; Firebase/Supabase public+server vars preserved",
+  "vercel_environment_scan": "CLEAN: VITE_OPENAI_API_KEY and VITE_DEEPSEEK_API_KEY removed; no VITE_QWEN_*",
+  "replacement_credentials_created": 0,
+  "interpretation": "The immutable legacy bundle still contains the previously exposed literals and remains downloadable; this is expected and cannot be undone by redeployment. Containment depends on provider-side revocation, which is owner-only and still pending."
+}

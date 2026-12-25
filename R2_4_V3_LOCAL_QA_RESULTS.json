@@ -1,0 +1,36 @@
+{
+  "status": "LOCAL_RECERTIFICATION_PASS",
+  "production_mutations": 0,
+  "candidate": {
+    "bytes": 15828,
+    "sha256": "e26a831cb3cfae2e906b0721b62e66f1dee235a99a981145df31279117ce22cd",
+    "line_endings": "LF-only"
+  },
+  "rollback": {
+    "bytes": 10536,
+    "sha256": "d5503f3caf8b1277f18a00f8e26516622194801312dc8f44c1ec266614162c19",
+    "local_apply_pass": true,
+    "local_rollback_pass": true
+  },
+  "qa": {
+    "rpc_matrix": "PASS",
+    "dml_denials_42501": {
+      "private_requests": "INSERT/UPDATE/DELETE",
+      "private_messages": "INSERT"
+    },
+    "preserved_private_messages_update_delete": "PASS",
+    "fixtures_committed": false,
+    "cluster_shutdown": true
+  },
+  "local_binding": {
+    "database": "r22_exec_isolated",
+    "version": "170011",
+    "private_requests_oid": 16527,
+    "private_messages_oid": 16516
+  },
+  "limits": [
+    "isolated PostgreSQL 17.11",
+    "no production apply",
+    "no HTTP/Auth/JWT transport"
+  ]
+}

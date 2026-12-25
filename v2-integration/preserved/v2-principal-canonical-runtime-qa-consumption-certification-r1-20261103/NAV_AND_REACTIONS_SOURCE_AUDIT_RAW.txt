@@ -1,0 +1,31 @@
+== TABS ==
+//   { to: '/chat/solicitudes', label: 'Solicitudes', key: 'solicitudes' },
+// MVP V2.0 renders only active rooms ('salas'):
+const TABS: ReadonlyArray<{ to: '/chat/salas' | '/chat/privados' | '/chat/solicitudes'; label: string; key: 'salas' | 'privados' | 'solicitudes' }> = [
+  { to: '/chat/salas', label: 'Salas', key: 'salas' },
+];
+
+
+== ChatTabs invocation ==
+83:          <ChatTabs />
+
+== badge mounts ==
+0_MOUNTS
+
+== shell reads reachable only under non-salas sections ==
+131:  const inbox = useOp('privateChat.list', { cursor: null, limit });
+143:  const list = useOp('requests.list', { direction: 'incoming', cursor: null, limit }, ['incoming']);
+205:  const list = useOp('privateChat.list', { cursor: null, limit: rules.pageLimitMax });
+
+== production chat routes ==
+src/routes/_app/chat/salas/index.tsx:8:  return <ChatShell section="salas" pageTitle="Salas" />;
+src/routes/_app/chat/salas/$threadId.tsx:99:    <ChatShell section="salas" activeThreadId={threadId} people={<RoomReader roomId={threadId}>{(room) => <ChatRoomInfo room={room} presenceControls={<PresenceControls roomId={threadId} compact />} />}</RoomReader>}>
+src/routes/_app/chat/privados/index.tsx:2:import { HiddenSurface } from '@/components/v2/HiddenSurface';
+src/routes/_app/chat/privados/index.tsx:9:    <HiddenSurface
+src/routes/_app/chat/privados/$threadId.tsx:2:import { HiddenSurface } from '@/components/v2/HiddenSurface';
+src/routes/_app/chat/privados/$threadId.tsx:9:    <HiddenSurface
+src/routes/_app/chat/solicitudes.tsx:2:import { HiddenSurface } from '@/components/v2/HiddenSurface';
+src/routes/_app/chat/solicitudes.tsx:9:    <HiddenSurface
+
+== message_reactions in approved/src ==
+src/test/principal-consumption-nav-repair.test.tsx:167:    it('GAP-01: Reactions fail-soft preserva mensajes base cuando message_reactions no existe', async () => {

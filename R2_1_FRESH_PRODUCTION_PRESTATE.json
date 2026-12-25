@@ -1,0 +1,457 @@
+{
+ "task": "CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_EXECUTION_PREFLIGHT",
+ "mode": "READ_ONLY_PRODUCTION_RECAPTURE",
+ "date": "2026-10-22",
+ "project": {
+  "ref": "uvggszuvxdrdbaaedqyr",
+  "database": "postgres",
+  "server_version_num": "170006",
+  "target": "public.notifications",
+  "target_oid": "17529"
+ },
+ "read_only_evidence": {
+  "runner": "R2_EVIDENCE/run_readonly.sh",
+  "sql": "R2_EVIDENCE/20_r2_1_prestate.sql",
+  "transaction": "BEGIN READ ONLY; default_transaction_read_only=on",
+  "project_identity_gate": "runner refuses unless the URL contains uvggszuvxdrdbaaedqyr; SQL re-asserts header/destination",
+  "production_business_rows_read": 0,
+  "production_mutations_by_this_session": 0,
+  "rollback_executed_by_this_session": false
+ },
+ "capture_pre_drift": {
+  "captured_at_utc": "2026-10-22T20:49:43.731414Z",
+  "header": {
+   "database": "postgres",
+   "isolation": "read committed",
+   "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+   "server_port": 5432,
+   "cluster_name": "main",
+   "current_user": "postgres",
+   "database_oid": "5",
+   "session_user": "postgres",
+   "server_version": "17.6",
+   "server_version_num": "170006",
+   "transaction_read_only": "on"
+  },
+  "destination": {
+   "database": "postgres",
+   "target_oid": "17529",
+   "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+   "server_port": 5432,
+   "cluster_name": "main",
+   "database_oid": "5",
+   "server_version_num": "170006"
+  },
+  "target": {
+   "oid": "17529",
+   "rls": true,
+   "name": "notifications",
+   "owner": "postgres",
+   "relacl": [
+    "postgres=arwdDxtm/postgres",
+    "anon=arwdDxtm/postgres",
+    "authenticated=arwdDxtm/postgres",
+    "service_role=arwdDxtm/postgres"
+   ],
+   "schema": "public",
+   "force_rls": false
+  },
+  "policies": [
+   {
+    "oid": "17557",
+    "name": "Anyone can create notifications",
+    "check": "true",
+    "roles": [
+     "PUBLIC"
+    ],
+    "using": null,
+    "command": "a",
+    "permissive": true
+   },
+   {
+    "oid": "17556",
+    "name": "Users can read own notifications",
+    "check": null,
+    "roles": [
+     "PUBLIC"
+    ],
+    "using": "(auth.uid() = user_id)",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "17558",
+    "name": "Users can update own notifications",
+    "check": null,
+    "roles": [
+     "PUBLIC"
+    ],
+    "using": "(auth.uid() = user_id)",
+    "command": "w",
+    "permissive": true
+   },
+   {
+    "oid": "18479",
+    "name": "notifications_own_delete",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "d",
+    "permissive": true
+   },
+   {
+    "oid": "18477",
+    "name": "notifications_own_read",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "18478",
+    "name": "notifications_own_update",
+    "check": "(user_id = auth.uid())",
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "w",
+    "permissive": true
+   },
+   {
+    "oid": "25812",
+    "name": "notifications_owner_select",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "25813",
+    "name": "notifications_owner_update",
+    "check": "(user_id = auth.uid())",
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "w",
+    "permissive": true
+   }
+  ],
+  "policy_count": 8,
+  "effective_relation_privileges": [
+   {
+    "role": "anon",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "postgres",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   }
+  ],
+  "effective_column_privileges_summary": {
+   "anon": {
+    "True": 13,
+    "False": 0
+   },
+   "authenticated": {
+    "True": 13,
+    "False": 0
+   },
+   "service_role": {
+    "True": 13,
+    "False": 0
+   }
+  },
+  "public_insert_aclexplode": [],
+  "public_column_insert_aclexplode": [],
+  "invariant_sha256": "210423d7eb451920a501dd471b6541a3436d7cff0abdd076c48443b1ff917cae",
+  "notifications_row_count": 0,
+  "file": "R2_EVIDENCE/20_r2_1_prestate.out.json",
+  "file_sha256": "53bab60bc9c7a0f9c80d07c56ec5d4513617e9dfb5b2bffa6ec551147d076901"
+ },
+ "capture_recheck": {
+  "captured_at_utc": "2026-10-22T21:02:05.774353Z",
+  "header": {
+   "database": "postgres",
+   "isolation": "read committed",
+   "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+   "server_port": 5432,
+   "cluster_name": "main",
+   "current_user": "postgres",
+   "database_oid": "5",
+   "session_user": "postgres",
+   "server_version": "17.6",
+   "server_version_num": "170006",
+   "transaction_read_only": "on"
+  },
+  "destination": {
+   "database": "postgres",
+   "target_oid": "17529",
+   "server_addr": "2600:1f16:1e8d:b801:2d3b:9b8b:de09:2e11/128",
+   "server_port": 5432,
+   "cluster_name": "main",
+   "database_oid": "5",
+   "server_version_num": "170006"
+  },
+  "target": {
+   "oid": "17529",
+   "rls": true,
+   "name": "notifications",
+   "owner": "postgres",
+   "relacl": [
+    "postgres=arwdDxtm/postgres",
+    "anon=rwdDxtm/postgres",
+    "authenticated=rwdDxtm/postgres",
+    "service_role=arwdDxtm/postgres"
+   ],
+   "schema": "public",
+   "force_rls": false
+  },
+  "policies": [
+   {
+    "oid": "17556",
+    "name": "Users can read own notifications",
+    "check": null,
+    "roles": [
+     "PUBLIC"
+    ],
+    "using": "(auth.uid() = user_id)",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "17558",
+    "name": "Users can update own notifications",
+    "check": null,
+    "roles": [
+     "PUBLIC"
+    ],
+    "using": "(auth.uid() = user_id)",
+    "command": "w",
+    "permissive": true
+   },
+   {
+    "oid": "18479",
+    "name": "notifications_own_delete",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "d",
+    "permissive": true
+   },
+   {
+    "oid": "18477",
+    "name": "notifications_own_read",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "18478",
+    "name": "notifications_own_update",
+    "check": "(user_id = auth.uid())",
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "w",
+    "permissive": true
+   },
+   {
+    "oid": "25812",
+    "name": "notifications_owner_select",
+    "check": null,
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "r",
+    "permissive": true
+   },
+   {
+    "oid": "25813",
+    "name": "notifications_owner_update",
+    "check": "(user_id = auth.uid())",
+    "roles": [
+     "authenticated"
+    ],
+    "using": "(user_id = auth.uid())",
+    "command": "w",
+    "permissive": true
+   }
+  ],
+  "policy_count": 7,
+  "effective_relation_privileges": [
+   {
+    "role": "anon",
+    "DELETE": true,
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "authenticated",
+    "DELETE": true,
+    "INSERT": false,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "postgres",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   },
+   {
+    "role": "service_role",
+    "DELETE": true,
+    "INSERT": true,
+    "SELECT": true,
+    "UPDATE": true,
+    "TRIGGER": true,
+    "MAINTAIN": true,
+    "TRUNCATE": true,
+    "REFERENCES": true
+   }
+  ],
+  "effective_column_privileges_summary": {
+   "anon": {
+    "True": 0,
+    "False": 13
+   },
+   "authenticated": {
+    "True": 0,
+    "False": 13
+   },
+   "service_role": {
+    "True": 13,
+    "False": 0
+   }
+  },
+  "public_insert_aclexplode": [],
+  "public_column_insert_aclexplode": [],
+  "invariant_sha256": "210423d7eb451920a501dd471b6541a3436d7cff0abdd076c48443b1ff917cae",
+  "notifications_row_count": 0,
+  "file": "R2_EVIDENCE/20b_r2_1_prestate_recheck.out.json",
+  "file_sha256": "34dc4ee71ba70ec2040b4d375582c8cbb2065ed46d748079d10b5da9af028aca"
+ },
+ "drift": {
+  "detected": true,
+  "between": "2026-10-22T20:49:43Z and 2026-10-22T21:02:05Z",
+  "changed_sections": [
+   "target.relacl",
+   "policies",
+   "effective_relation_privileges",
+   "effective_column_privileges"
+  ],
+  "unchanged_sections": [
+   "columns",
+   "constraints",
+   "indexes",
+   "triggers",
+   "functions",
+   "destination",
+   "invariant_sha256"
+  ],
+  "exact_delta": {
+   "dropped_policy": {
+    "name": "Anyone can create notifications",
+    "oid": "17557",
+    "cmd": "a",
+    "roles": [
+     "PUBLIC"
+    ],
+    "check": "true"
+   },
+   "policy_count": "8 -> 7",
+   "relacl_anon": "arwdDxtm/postgres -> rwdDxtm/postgres",
+   "relacl_authenticated": "arwdDxtm/postgres -> rwdDxtm/postgres",
+   "relacl_postgres": "arwdDxtm/postgres (unchanged)",
+   "relacl_service_role": "arwdDxtm/postgres (unchanged)",
+   "effective_insert_anon": "true -> false",
+   "effective_insert_authenticated": "true -> false",
+   "column_insert_anon_authenticated": "26 true -> 26 false",
+   "public_insert": "absent -> absent"
+  },
+  "cause": "Independent packet CHACTIVO_V2_R2_1_NOTIFICATION_LOCKDOWN_PRODUCTION_APPLY reports an owner-authorized single execution of candidate 5dd4dafc... at 2026-10-22T20:57:24Z (txid 1480, HTTP 201). This session did not perform it.",
+  "candidate_prestate_sha256": "6018a83ecfe4ed8dca7773d4f117233bae1aebfee52d8adf75204947d3f8a3d9",
+  "candidate_now_applicable": false,
+  "candidate_guard_behaviour": "aborts with R2_1 STOP: exact fresh prestate drift",
+  "rollback_authorized": false,
+  "rollback_executed": false
+ },
+ "cross_check_with_independent_apply_packet": {
+  "report": "R2_1_APPLY_POSTSTATE_REPORT.md",
+  "report_sha256": "b527a26493cb89120cc6adc8ee6477bae6e1a40b1af692c8efc3245341d601e1",
+  "json": "R2_1_APPLY_POSTSTATE.json",
+  "json_sha256": "66e2593ce3503d6dd6d3acbbec5700262b780a63eb2728e7f15f55573266a942",
+  "reported_poststate_catalog_sha256": "9229ddd904fcf71be8a04ce802b27d490acca175988c0c69b03c5b9499251a45",
+  "independent_notification_surface_match": true,
+  "independent_match_scope": "notifications target, ACL, policies, effective table/column privileges, PUBLIC absence, service_role/postgres INSERT"
+ },
+ "conclusion": "FRESH_PRESTATE_CAPTURED; DRIFT_DETECTED_DURING_PREFLIGHT; CANDIDATE_NOT_REAPPLICABLE; PRODUCTION_ALREADY_AT_INTENDED_POSTSTATE"
+}

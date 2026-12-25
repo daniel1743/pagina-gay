@@ -1,0 +1,38 @@
+{
+  "measuredAt": "2026-11-02",
+  "method": "read-only PostgREST with QA service_role on lbabocnkvdxjuddbaarn; no writes",
+  "platformSettings": [
+    { "key": "age_rule", "value": { "version": "18_PLUS_V1" } },
+    { "key": "community_policy", "value": { "version": "2026-10-28" } },
+    { "key": "photo_rules", "value": { "revision": "2026-10-28", "recipeVersion": "blur-v1" } }
+  ],
+  "normsSettingExists": false,
+  "normsReceiptTableExists": false,
+  "acceptNormsRpcExists": false,
+  "openApiOnboardingPaths": [
+    "/onboarding_completions",
+    "/onboarding_policy_receipts",
+    "/rpc/onboarding_accept_policy_age",
+    "/rpc/onboarding_complete",
+    "/rpc/onboarding_get_state",
+    "/rpc/onboarding_requirement_state"
+  ],
+  "requirementKeys": [
+    "auth_confirmation",
+    "age",
+    "policy",
+    "photo"
+  ],
+  "policyReceiptTable": "public.onboarding_policy_receipts",
+  "policyReceiptColumns": [
+    "user_id",
+    "policy_version",
+    "age_rule_version",
+    "age_attestation",
+    "accepted_at",
+    "client_mutation_id"
+  ],
+  "onboardingCompletionTable": "public.onboarding_completions",
+  "eligibilitySource": "public.is_eligible(uuid) derives from onboarding_requirement_state + onboarding_completions",
+  "conclusion": "No existe recibo ni versión de Normas; aceptar Policy no puede equipararse a aceptar Normas."
+}

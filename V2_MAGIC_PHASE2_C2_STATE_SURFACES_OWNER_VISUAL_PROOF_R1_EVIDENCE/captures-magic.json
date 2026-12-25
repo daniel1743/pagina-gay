@@ -1,0 +1,524 @@
+{
+ "side": "magic",
+ "base": "http://127.0.0.1:4410",
+ "capturedAt": "2026-10-30T19:41:24.372Z",
+ "viewports": [
+  [
+   390,
+   844,
+   true
+  ],
+  [
+   430,
+   932,
+   true
+  ],
+  [
+   768,
+   1024,
+   false
+  ],
+  [
+   1280,
+   800,
+   false
+  ],
+  [
+   1440,
+   900,
+   false
+  ]
+ ],
+ "rows": [
+  {
+   "side": "magic",
+   "viewport": "390x844",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "magic-legal-normas-390x844.png",
+   "path": "/legal/normas",
+   "h1": {
+    "text": "Normas de comunidad",
+    "box": {
+     "x": 40,
+     "y": 354,
+     "w": 310,
+     "h": 72,
+     "right": 350
+    },
+    "font": {
+     "size": 30,
+     "weight": "800",
+     "lh": 36,
+     "ls": -0.7,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 2,
+   "cards": [
+    {
+     "box": {
+      "x": 40,
+      "y": 192,
+      "w": 310,
+      "h": 106,
+      "right": 350
+     },
+     "surface": {
+      "bg": "rgb(255, 243, 219)",
+      "border": "1px rgba(196, 110, 0, 0.3)",
+      "radius": 16,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "12px 16px"
+     },
+     "tag": "DIV",
+     "cls": "mb-8 flex items-start gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3"
+    },
+    {
+     "box": {
+      "x": 12,
+      "y": 583,
+      "w": 366,
+      "h": 249,
+      "right": 378
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.28) 0px 24px 48px -12px",
+      "maxW": "none",
+      "pad": "20px"
+     },
+     "tag": "DIV",
+     "cls": "rounded-2xl border border-line bg-surface-elevated p-5 shadow-e3"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 40,
+     "y": 192,
+     "w": 310,
+     "h": 106,
+     "right": 350
+    },
+    "surface": {
+     "bg": "rgb(255, 243, 219)",
+     "border": "1px rgba(196, 110, 0, 0.3)",
+     "radius": 16,
+     "shadow": "none",
+     "maxW": "none",
+     "pad": "12px 16px"
+    },
+    "leftGap": 40,
+    "rightGap": 40,
+    "centered": true
+   },
+   "stateBody": null,
+   "panelTitle": null,
+   "panelDesc": null,
+   "actions": [],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 390,
+   "innerW": 390,
+   "docH": 1314,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "430x932",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "magic-legal-normas-430x932.png",
+   "path": "/legal/normas",
+   "h1": {
+    "text": "Normas de comunidad",
+    "box": {
+     "x": 40,
+     "y": 354,
+     "w": 350,
+     "h": 36,
+     "right": 390
+    },
+    "font": {
+     "size": 30,
+     "weight": "800",
+     "lh": 36,
+     "ls": -0.7,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 2,
+   "cards": [
+    {
+     "box": {
+      "x": 40,
+      "y": 192,
+      "w": 350,
+      "h": 106,
+      "right": 390
+     },
+     "surface": {
+      "bg": "rgb(255, 243, 219)",
+      "border": "1px rgba(196, 110, 0, 0.3)",
+      "radius": 16,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "12px 16px"
+     },
+     "tag": "DIV",
+     "cls": "mb-8 flex items-start gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3"
+    },
+    {
+     "box": {
+      "x": 12,
+      "y": 671,
+      "w": 406,
+      "h": 249,
+      "right": 418
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.28) 0px 24px 48px -12px",
+      "maxW": "none",
+      "pad": "20px"
+     },
+     "tag": "DIV",
+     "cls": "rounded-2xl border border-line bg-surface-elevated p-5 shadow-e3"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 40,
+     "y": 192,
+     "w": 350,
+     "h": 106,
+     "right": 390
+    },
+    "surface": {
+     "bg": "rgb(255, 243, 219)",
+     "border": "1px rgba(196, 110, 0, 0.3)",
+     "radius": 16,
+     "shadow": "none",
+     "maxW": "none",
+     "pad": "12px 16px"
+    },
+    "leftGap": 40,
+    "rightGap": 40,
+    "centered": true
+   },
+   "stateBody": null,
+   "panelTitle": null,
+   "panelDesc": null,
+   "actions": [],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 430,
+   "innerW": 430,
+   "docH": 1278,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "768x1024",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "magic-legal-normas-768x1024.png",
+   "path": "/legal/normas",
+   "h1": {
+    "text": "Normas de comunidad",
+    "box": {
+     "x": 64,
+     "y": 330,
+     "w": 640,
+     "h": 40,
+     "right": 704
+    },
+    "font": {
+     "size": 36,
+     "weight": "800",
+     "lh": 40,
+     "ls": -0.9,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 2,
+   "cards": [
+    {
+     "box": {
+      "x": 64,
+      "y": 208,
+      "w": 640,
+      "h": 66,
+      "right": 704
+     },
+     "surface": {
+      "bg": "rgb(255, 243, 219)",
+      "border": "1px rgba(196, 110, 0, 0.3)",
+      "radius": 16,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "12px 16px"
+     },
+     "tag": "DIV",
+     "cls": "mb-8 flex items-start gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3"
+    },
+    {
+     "box": {
+      "x": 20,
+      "y": 776,
+      "w": 448,
+      "h": 228,
+      "right": 468
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.28) 0px 24px 48px -12px",
+      "maxW": "none",
+      "pad": "20px"
+     },
+     "tag": "DIV",
+     "cls": "rounded-2xl border border-line bg-surface-elevated p-5 shadow-e3"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 64,
+     "y": 208,
+     "w": 640,
+     "h": 66,
+     "right": 704
+    },
+    "surface": {
+     "bg": "rgb(255, 243, 219)",
+     "border": "1px rgba(196, 110, 0, 0.3)",
+     "radius": 16,
+     "shadow": "none",
+     "maxW": "none",
+     "pad": "12px 16px"
+    },
+    "leftGap": 64,
+    "rightGap": 64,
+    "centered": true
+   },
+   "stateBody": null,
+   "panelTitle": null,
+   "panelDesc": null,
+   "actions": [],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 768,
+   "innerW": 768,
+   "docH": 1062,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1280x800",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "magic-legal-normas-1280x800.png",
+   "path": "/legal/normas",
+   "h1": {
+    "text": "Normas de comunidad",
+    "box": {
+     "x": 396,
+     "y": 274,
+     "w": 740,
+     "h": 40,
+     "right": 1136
+    },
+    "font": {
+     "size": 36,
+     "weight": "800",
+     "lh": 40,
+     "ls": -0.9,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 2,
+   "cards": [
+    {
+     "box": {
+      "x": 396,
+      "y": 152,
+      "w": 740,
+      "h": 66,
+      "right": 1136
+     },
+     "surface": {
+      "bg": "rgb(255, 243, 219)",
+      "border": "1px rgba(196, 110, 0, 0.3)",
+      "radius": 16,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "12px 16px"
+     },
+     "tag": "DIV",
+     "cls": "mb-8 flex items-start gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3"
+    },
+    {
+     "box": {
+      "x": 20,
+      "y": 552,
+      "w": 448,
+      "h": 228,
+      "right": 468
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.28) 0px 24px 48px -12px",
+      "maxW": "none",
+      "pad": "20px"
+     },
+     "tag": "DIV",
+     "cls": "rounded-2xl border border-line bg-surface-elevated p-5 shadow-e3"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 396,
+     "y": 152,
+     "w": 740,
+     "h": 66,
+     "right": 1136
+    },
+    "surface": {
+     "bg": "rgb(255, 243, 219)",
+     "border": "1px rgba(196, 110, 0, 0.3)",
+     "radius": 16,
+     "shadow": "none",
+     "maxW": "none",
+     "pad": "12px 16px"
+    },
+    "leftGap": 396,
+    "rightGap": 144,
+    "centered": false
+   },
+   "stateBody": null,
+   "panelTitle": null,
+   "panelDesc": null,
+   "actions": [],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 1280,
+   "innerW": 1280,
+   "docH": 1006,
+   "overflow": false
+  },
+  {
+   "side": "magic",
+   "viewport": "1440x900",
+   "surface": "legal-normas",
+   "kind": "legal",
+   "file": "magic-legal-normas-1440x900.png",
+   "path": "/legal/normas",
+   "h1": {
+    "text": "Normas de comunidad",
+    "box": {
+     "x": 476,
+     "y": 274,
+     "w": 740,
+     "h": 40,
+     "right": 1216
+    },
+    "font": {
+     "size": 36,
+     "weight": "800",
+     "lh": 40,
+     "ls": -0.9,
+     "color": "rgb(17, 22, 35)"
+    }
+   },
+   "cardCount": 2,
+   "cards": [
+    {
+     "box": {
+      "x": 476,
+      "y": 152,
+      "w": 740,
+      "h": 66,
+      "right": 1216
+     },
+     "surface": {
+      "bg": "rgb(255, 243, 219)",
+      "border": "1px rgba(196, 110, 0, 0.3)",
+      "radius": 16,
+      "shadow": "none",
+      "maxW": "none",
+      "pad": "12px 16px"
+     },
+     "tag": "DIV",
+     "cls": "mb-8 flex items-start gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3"
+    },
+    {
+     "box": {
+      "x": 20,
+      "y": 652,
+      "w": 448,
+      "h": 228,
+      "right": 468
+     },
+     "surface": {
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px rgb(226, 229, 237)",
+      "radius": 16,
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(17, 22, 35, 0.28) 0px 24px 48px -12px",
+      "maxW": "none",
+      "pad": "20px"
+     },
+     "tag": "DIV",
+     "cls": "rounded-2xl border border-line bg-surface-elevated p-5 shadow-e3"
+    }
+   ],
+   "doubleSurface": false,
+   "nestedPairs": [],
+   "primaryCard": {
+    "box": {
+     "x": 476,
+     "y": 152,
+     "w": 740,
+     "h": 66,
+     "right": 1216
+    },
+    "surface": {
+     "bg": "rgb(255, 243, 219)",
+     "border": "1px rgba(196, 110, 0, 0.3)",
+     "radius": 16,
+     "shadow": "none",
+     "maxW": "none",
+     "pad": "12px 16px"
+    },
+    "leftGap": 476,
+    "rightGap": 224,
+    "centered": false
+   },
+   "stateBody": null,
+   "panelTitle": null,
+   "panelDesc": null,
+   "actions": [],
+   "actionRowWrap": null,
+   "clipped": [],
+   "docW": 1440,
+   "innerW": 1440,
+   "docH": 1006,
+   "overflow": false
+  }
+ ]
+}

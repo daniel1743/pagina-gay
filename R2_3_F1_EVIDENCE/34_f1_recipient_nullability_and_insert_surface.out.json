@@ -1,0 +1,83 @@
+{
+    "packet": "CHACTIVO_V2_R2_3_F1_RECIPIENT_NULLABILITY_AND_INSERT_SURFACE",
+    "recipient_columns": [
+        {
+            "type": "uuid",
+            "table": "public.conversation_members",
+            "column": "user_id",
+            "not_null": true
+        },
+        {
+            "type": "timestamp with time zone",
+            "table": "public.conversation_members",
+            "column": "left_at",
+            "not_null": false
+        },
+        {
+            "type": "uuid",
+            "table": "public.notifications",
+            "column": "user_id",
+            "not_null": false
+        },
+        {
+            "type": "uuid",
+            "table": "public.notifications",
+            "column": "actor_id",
+            "not_null": false
+        },
+        {
+            "type": "uuid",
+            "table": "public.private_requests",
+            "column": "from_user_id",
+            "not_null": true
+        },
+        {
+            "type": "uuid",
+            "table": "public.private_requests",
+            "column": "to_user_id",
+            "not_null": true
+        }
+    ],
+    "counts_only_no_rows": true,
+    "transaction_read_only": "on",
+    "notifications_client_insert_surface": {
+        "rls_enabled": true,
+        "insert_policies": [
+        ],
+        "policy_commands": [
+            {
+                "name": "Users can read own notifications",
+                "command": "r"
+            },
+            {
+                "name": "Users can update own notifications",
+                "command": "w"
+            },
+            {
+                "name": "notifications_own_delete",
+                "command": "d"
+            },
+            {
+                "name": "notifications_own_read",
+                "command": "r"
+            },
+            {
+                "name": "notifications_own_update",
+                "command": "w"
+            },
+            {
+                "name": "notifications_owner_select",
+                "command": "r"
+            },
+            {
+                "name": "notifications_owner_update",
+                "command": "w"
+            }
+        ],
+        "effective_insert": {
+            "anon": false,
+            "service_role": true,
+            "authenticated": false
+        }
+    }
+}

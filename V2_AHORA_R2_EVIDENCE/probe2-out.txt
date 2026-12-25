@@ -1,0 +1,178 @@
+
+=== picker vs composer 360 ===
+{
+ "picker": {
+  "w": 320,
+  "h": 336,
+  "l": 52,
+  "t": 405,
+  "r": 372,
+  "b": 740
+ },
+ "stickerBtn": {
+  "w": 44,
+  "h": 44,
+  "l": 52,
+  "t": 748,
+  "r": 96,
+  "b": 792
+ },
+ "form": {
+  "w": 360,
+  "h": 83,
+  "l": 0,
+  "t": 717,
+  "r": 360,
+  "b": 800
+ },
+ "textarea": {
+  "w": 162,
+  "h": 66,
+  "l": 96,
+  "t": 726,
+  "r": 258,
+  "b": 792
+ },
+ "overlapWithTextarea": 14,
+ "overlapPct": 21,
+ "pickerAboveButton": 8,
+ "docW": 360,
+ "vw": 360
+}
+
+=== picker vs composer 390 ===
+{
+ "picker": {
+  "w": 320,
+  "h": 336,
+  "l": 52,
+  "t": 449,
+  "r": 372,
+  "b": 784
+ },
+ "stickerBtn": {
+  "w": 44,
+  "h": 44,
+  "l": 52,
+  "t": 792,
+  "r": 96,
+  "b": 836
+ },
+ "form": {
+  "w": 390,
+  "h": 83,
+  "l": 0,
+  "t": 761,
+  "r": 390,
+  "b": 844
+ },
+ "textarea": {
+  "w": 192,
+  "h": 66,
+  "l": 96,
+  "t": 770,
+  "r": 288,
+  "b": 836
+ },
+ "overlapWithTextarea": 14,
+ "overlapPct": 21,
+ "pickerAboveButton": 8,
+ "docW": 390,
+ "vw": 390
+}
+
+=== picker vs composer 430 ===
+{
+ "picker": {
+  "w": 320,
+  "h": 336,
+  "l": 52,
+  "t": 537,
+  "r": 372,
+  "b": 872
+ },
+ "stickerBtn": {
+  "w": 44,
+  "h": 44,
+  "l": 52,
+  "t": 880,
+  "r": 96,
+  "b": 924
+ },
+ "form": {
+  "w": 430,
+  "h": 61,
+  "l": 0,
+  "t": 871,
+  "r": 430,
+  "b": 932
+ },
+ "textarea": {
+  "w": 232,
+  "h": 44,
+  "l": 96,
+  "t": 880,
+  "r": 328,
+  "b": 924
+ },
+ "overlapWithTextarea": 0,
+ "overlapPct": 0,
+ "pickerAboveButton": 8,
+ "docW": 430,
+ "vw": 430
+}
+
+=== umbral de swipe ===
+  swipe 40px → reply=false
+  swipe 50px → reply=false
+  swipe 54px → reply=false
+  swipe 58px → reply=true
+  swipe 64px → reply=true
+
+=== long press ===
+  hold 280ms → durante=false, tras soltar=true
+  hold 620ms → durante=true, tras soltar=false
+
+=== action sheet 390 ===
+{
+ "sheet": null,
+ "padBottom": null,
+ "padTop": null,
+ "minRowH": null,
+ "rowCount": 0,
+ "rows": []
+}
+copiar → no-btn
+notice: null
+
+=== tonos del picker ===
+[
+ {
+  "name": "Orgullo",
+  "bg": "rgb(255, 255, 255)",
+  "radius": "30%",
+  "border": "2px rgb(255, 255, 255)",
+  "transform": "matrix(0.997564, -0.0697565, 0.0697565, 0.997564, 0, 0)"
+ },
+ {
+  "name": "Fuego",
+  "bg": "rgb(255, 90, 31)",
+  "radius": "30%",
+  "border": "2px rgb(255, 255, 255)",
+  "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, 0, 0)"
+ },
+ {
+  "name": "Ahora",
+  "bg": "rgb(46, 211, 160)",
+  "radius": "30%",
+  "border": "2px rgb(255, 255, 255)",
+  "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, 0, 0)"
+ },
+ {
+  "name": "Una chela",
+  "bg": "rgb(255, 201, 60)",
+  "radius": "30%",
+  "border": "2px rgb(255, 255, 255)",
+  "transform": "matrix(0.99863, 0.052336, -0.052336, 0.99863, 0, 0)"
+ }
+]

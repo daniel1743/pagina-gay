@@ -1,0 +1,8 @@
+{
+  "status":"PARTIAL",
+  "baseline_tests":{"passed":70,"failed":0},
+  "focused_safe_adapter_tests":{"passed":5,"failed":0},
+  "build":{"status":"PASS","command":"NODE_OPTIONS=--max-old-space-size=8192 npm run build","modules_transformed":9473},
+  "typecheck":"NOT_AVAILABLE_ROOT_SCRIPT",
+  "migration":"BLOCKED_BY_PRODUCT_CONTRACTS"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "SAFE_READ_GATEWAY_APPROVED_READ_ONLY",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "captured_at": "2026-10-23T17:31:43.876526+00:00",
+  "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da",
+  "production_mutations": 0,
+  "architecture": "SAFE_READ_GATEWAY",
+  "preserved": [
+    "R2_1",
+    "PUBLIC_USERS_P0",
+    "R2_2",
+    "R2_3",
+    "R2_4",
+    "B01",
+    "PROFILES_F1"
+  ],
+  "production_apply_authorized": false
+}

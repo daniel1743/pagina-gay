@@ -1,0 +1,298 @@
+{
+    "user": "postgres",
+    "tables": [
+        {
+            "rls": true,
+            "name": "blocks",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "conversation_members",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "conversations",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "notifications",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "private_message_receipts",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "private_messages",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "private_requests",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "profiles",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "room_presence",
+            "schema": "public",
+            "force_rls": false
+        },
+        {
+            "rls": true,
+            "name": "users",
+            "schema": "public",
+            "force_rls": false
+        }
+    ],
+    "database": "postgres",
+    "functions": [
+        {
+            "args": "target_user_id uuid",
+            "name": "get_or_create_direct_conversation",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        },
+        {
+            "args": "p_conversation_id uuid",
+            "name": "is_conversation_member",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        },
+        {
+            "args": "target_conversation_id uuid, target_user_id uuid",
+            "name": "is_conversation_member",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        },
+        {
+            "args": "target_conversation_id uuid, target_message_ids uuid[], mark_read boolean",
+            "name": "mark_private_message_receipts",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        },
+        {
+            "args": "target_request_id uuid, accept_request boolean",
+            "name": "respond_private_request",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        },
+        {
+            "args": "target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb",
+            "name": "send_private_message",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        },
+        {
+            "args": "target_user_id uuid, request_message text",
+            "name": "send_private_request",
+            "owner": "postgres",
+            "schema": "public",
+            "secdef": true
+        }
+    ],
+    "server_version": "17.6",
+    "realtime_publication": [
+        {
+            "table": "message_reactions",
+            "schema": "public"
+        },
+        {
+            "table": "messages",
+            "schema": "public"
+        },
+        {
+            "table": "notifications",
+            "schema": "public"
+        },
+        {
+            "table": "opin_comments",
+            "schema": "public"
+        },
+        {
+            "table": "opin_posts",
+            "schema": "public"
+        },
+        {
+            "table": "private_message_receipts",
+            "schema": "public"
+        },
+        {
+            "table": "private_messages",
+            "schema": "public"
+        },
+        {
+            "table": "room_presence",
+            "schema": "public"
+        }
+    ],
+    "transaction_read_only": "off",
+    "notification_insert_grantees": [
+        {
+            "grantee": "anon",
+            "privilege": "INSERT",
+            "is_grantable": "NO"
+        },
+        {
+            "grantee": "authenticated",
+            "privilege": "INSERT",
+            "is_grantable": "NO"
+        },
+        {
+            "grantee": "postgres",
+            "privilege": "INSERT",
+            "is_grantable": "YES"
+        },
+        {
+            "grantee": "service_role",
+            "privilege": "INSERT",
+            "is_grantable": "NO"
+        }
+    ],
+    "policies_referencing_membership": [
+        {
+            "cmd": "SELECT",
+            "qual": "(is_conversation_member(conversation_id) OR (user_id = auth.uid()))",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "conversation_members",
+            "policy": "conversation_members_member_read",
+            "schema": "public"
+        },
+        {
+            "cmd": "SELECT",
+            "qual": "is_conversation_member(conversation_id, auth.uid())",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "conversation_members",
+            "policy": "conversation_members_member_select",
+            "schema": "public"
+        },
+        {
+            "cmd": "INSERT",
+            "qual": null,
+            "check": "((user_id = auth.uid()) AND ((EXISTS ( SELECT 1\n   FROM conversations c\n  WHERE ((c.id = conversation_members.conversation_id) AND (c.created_by = auth.uid())))) OR is_conversation_member(conversation_id, auth.uid())))",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "conversation_members",
+            "policy": "conversation_members_self_insert",
+            "schema": "public"
+        },
+        {
+            "cmd": "SELECT",
+            "qual": "(is_conversation_member(id) OR (created_by = auth.uid()))",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "conversations",
+            "policy": "conversations_member_read",
+            "schema": "public"
+        },
+        {
+            "cmd": "SELECT",
+            "qual": "is_conversation_member(id, auth.uid())",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "conversations",
+            "policy": "conversations_member_select",
+            "schema": "public"
+        },
+        {
+            "cmd": "SELECT",
+            "qual": "((user_id = auth.uid()) OR (EXISTS ( SELECT 1\n   FROM private_messages pm\n  WHERE ((pm.id = private_message_receipts.private_message_id) AND is_conversation_member(pm.conversation_id, auth.uid())))))",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "private_message_receipts",
+            "policy": "private_message_receipts_member_select",
+            "schema": "public"
+        },
+        {
+            "cmd": "INSERT",
+            "qual": null,
+            "check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "private_messages",
+            "policy": "private_messages_member_insert",
+            "schema": "public"
+        },
+        {
+            "cmd": "SELECT",
+            "qual": "is_conversation_member(conversation_id)",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "private_messages",
+            "policy": "private_messages_member_read",
+            "schema": "public"
+        },
+        {
+            "cmd": "SELECT",
+            "qual": "(is_conversation_member(conversation_id, auth.uid()) AND (deleted_at IS NULL))",
+            "check": null,
+            "roles": [
+                "authenticated"
+            ],
+            "table": "private_messages",
+            "policy": "private_messages_member_select",
+            "schema": "public"
+        },
+        {
+            "cmd": "UPDATE",
+            "qual": "(author_id = auth.uid())",
+            "check": "((author_id = auth.uid()) AND is_conversation_member(conversation_id))",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "private_messages",
+            "policy": "private_messages_own_update",
+            "schema": "public"
+        },
+        {
+            "cmd": "UPDATE",
+            "qual": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+            "check": "((sender_id = auth.uid()) AND is_conversation_member(conversation_id, auth.uid()))",
+            "roles": [
+                "authenticated"
+            ],
+            "table": "private_messages",
+            "policy": "private_messages_sender_update",
+            "schema": "public"
+        }
+    ]
+}

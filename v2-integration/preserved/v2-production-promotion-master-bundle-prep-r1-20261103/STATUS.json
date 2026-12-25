@@ -1,0 +1,233 @@
+{
+  "gate": "V2_PRODUCTION_PROMOTION_MASTER_BUNDLE_PREP_R1",
+  "date": "2026-11-03",
+  "agent": "MORADO_AGENTE_2",
+  "mode": ["LOCAL", "READ_ONLY", "PRESERVED_ARTIFACTS_ONLY"],
+  "targets": {
+    "qa": "lbabocnkvdxjuddbaarn",
+    "production": "uvggszuvxdrdbaaedqyr",
+    "qa_contacted": false,
+    "production_contacted": false,
+    "legacy_qa_tjigzcyoogmvdkivypym": "DO_NOT_USE"
+  },
+  "scope": {
+    "qa_writes": false,
+    "production_writes": false,
+    "sql_executed": false,
+    "deploy": false,
+    "push": false,
+    "canonical_source_changed": false,
+    "fixtures_promoted": false,
+    "new_giant_migration_created": false,
+    "sql_semantics_merged": false
+  },
+  "verdict": "PARTIAL / NAMED_PRODUCTION_BUNDLE_GAPS",
+  "status": "PARTIAL",
+  "counts": {
+    "artifacts_referenced": 61,
+    "production_candidate": 40,
+    "read_only_verifier": 18,
+    "qa_only_in_bundle": 0,
+    "test_fixture_in_bundle": 0,
+    "superseded": 3,
+    "required_gaps": 5,
+    "additional_gaps": 8,
+    "total_gaps": 13,
+    "resolved_gaps": 0,
+    "production_units_applied": 0
+  },
+  "messages_contract": {
+    "client_id": "CANONICAL",
+    "edited_at": "CANONICAL",
+    "is_historical": "NOT_A_MESSAGES_COLUMN",
+    "is_historical_tables": ["opin_posts", "opin_comments"],
+    "m02_does_not_recreate": ["client_id", "edited_at"],
+    "r2_verifier_contract_drift_owner": "CIAN",
+    "source_gate": "V2_QA_MESSAGES_SCHEMA_PRINCIPAL500_RECONCILIATION_R1"
+  },
+  "phases": [
+    {
+      "id": "P00",
+      "name": "CATALOG_CAPTURE",
+      "status": "NOT_EXECUTED",
+      "artifacts": ["PRE-01", "PRE-05", "PRE-06", "PRE-07"],
+      "blocked_by": ["PRODUCTION_CATALOG_CAPTURE_PENDING", "PRODUCTION_AUTHORIZATION_PENDING"]
+    },
+    {
+      "id": "P01",
+      "name": "STRUCTURAL_PROFILE_COLUMNS",
+      "status": "NOT_EXECUTED",
+      "artifacts": ["PPS-01", "PPS-03", "PRIN-01..12"],
+      "blocked_by": ["PRODUCTION_CATALOG_CAPTURE_PENDING", "PRODUCTION_AUTHORIZATION_PENDING"]
+    },
+    {
+      "id": "P02",
+      "name": "PHOTO_P1_SCHEMA_STORAGE_WORKER",
+      "status": "NOT_EXECUTED",
+      "artifacts": ["PHOTO-01..25"],
+      "blocked_by": ["PRODUCTION_CATALOG_CAPTURE_PENDING", "PHOTO_WORKER_HOST_NOT_ASSIGNED", "PHOTO_BLOCK_INVALIDATION_NOT_CERTIFIED", "PRODUCTION_AUTHORIZATION_PENDING"]
+    },
+    {
+      "id": "P03",
+      "name": "RULES_SAFETY_ONBOARDING_PRIVACY",
+      "status": "NOT_EXECUTED",
+      "artifacts": ["AUTH-01..05", "PPS-04..08"],
+      "blocked_by": ["P0_SUBSTRATES_DESIGN_ONLY", "AUTH_PROFILE_TRIGGER_QA_EVIDENCE_MISSING", "PRODUCTION_CATALOG_CAPTURE_PENDING", "PRODUCTION_AUTHORIZATION_PENDING"]
+    },
+    {
+      "id": "P04",
+      "name": "RLS_GRANTS",
+      "status": "NAMED_GAP",
+      "artifacts": [],
+      "blocked_by": ["PRODUCTION_RLS_GRANTS_CANDIDATE_MISSING"]
+    },
+    {
+      "id": "P05",
+      "name": "REALTIME_PUBLICATION",
+      "status": "NAMED_GAP",
+      "artifacts": [],
+      "blocked_by": ["REALTIME_PUBLICATION_CANDIDATE_MISSING", "PRODUCTION_RLS_GRANTS_CANDIDATE_MISSING"]
+    },
+    {
+      "id": "P06",
+      "name": "FULL_VERIFICATION_WINDOW",
+      "status": "NOT_OPEN",
+      "artifacts": ["PRE-02", "PRE-03", "PRE-04"],
+      "blocked_by": ["P01", "P02", "P03", "P04", "P05"]
+    },
+    {
+      "id": "P07",
+      "name": "CLOSURE_AUTHORIZATION",
+      "status": "NOT_AUTHORIZED",
+      "artifacts": [],
+      "blocked_by": ["PRODUCTION_AUTHORIZATION_PENDING", "NORMS_OWNER_DECISION_PENDING", "EMAIL_CONFIRMATION_CONFIG_PENDING"]
+    }
+  ],
+  "superseded": [
+    {
+      "id": "SUP-01",
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/PHOTO_CORE_PRODUCTION_CANDIDATE.sql",
+      "sha256": "82b3c0369008c6c9a651fc19ab21aae34707032eb6cf58192667d179f27a9fc2",
+      "superseded_by": "PHOTO-01",
+      "action": "DO_NOT_EXECUTE"
+    },
+    {
+      "id": "SUP-02",
+      "path": "preserved/v2-photo-production-promotion-preflight-r1-20261102/WORKER_PRODUCTION_PATCH.diff",
+      "sha256": "0b212eee1a4c5d15d61f0efde07ac8de6fbb1d4c27670ba07ff1145b67d58c4f",
+      "superseded_by": "PHOTO-04",
+      "action": "DO_NOT_EXECUTE"
+    },
+    {
+      "id": "SUP-03",
+      "path": "preserved/p0-canonical-backend-sql-r1/V2_P0_ART03_PHOTO_RULES_R1.sql",
+      "sha256": "1c01b85d9e0c11d11fc8fd96b91e7dc686fb0c3160a696d370ef15dedadfd1ca",
+      "superseded_by": "PHOTO-01",
+      "action": "DO_NOT_EXECUTE"
+    }
+  ],
+  "excluded_from_production": [
+    "PRINCIPAL500_QA_IMPORT",
+    "OPIN_HISTORICAL_IMPORT",
+    "QA_SCHEMA_REPAIR_ARTIFACTS",
+    "QA_CHAT_OPIN_MIGRATION_FOUNDATION",
+    "QA_RECEIPTS_AND_EVIDENCE",
+    "TEST_FIXTURES_AND_QA_ROOMS",
+    "NORMS_DRAFT_LEGAL_TEXT_PUBLIC_COPY",
+    "ROOT_MIGRATIONS_001_040_UNCERTIFIED",
+    "SOCIAL_REQUESTS_PRIVATE_CHAT_ART07_ART08"
+  ],
+  "named_gaps": [
+    {
+      "code": "PRODUCTION_CATALOG_CAPTURE_PENDING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P00", "P01", "P02", "P03"]
+    },
+    {
+      "code": "PHOTO_WORKER_HOST_NOT_ASSIGNED",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P02E", "P02F", "P02G"]
+    },
+    {
+      "code": "PRODUCTION_AUTHORIZATION_PENDING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["ALL"]
+    },
+    {
+      "code": "NORMS_OWNER_DECISION_PENDING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P07"]
+    },
+    {
+      "code": "EMAIL_CONFIRMATION_CONFIG_PENDING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P03G"]
+    },
+    {
+      "code": "PRODUCTION_RLS_GRANTS_CANDIDATE_MISSING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P04", "P05", "P06"]
+    },
+    {
+      "code": "REALTIME_PUBLICATION_CANDIDATE_MISSING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P05"]
+    },
+    {
+      "code": "P0_SUBSTRATES_DESIGN_ONLY",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P03A", "P03B", "P03C", "P03D", "P03E"]
+    },
+    {
+      "code": "AUTH_PROFILE_TRIGGER_QA_EVIDENCE_MISSING",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P03G"]
+    },
+    {
+      "code": "PHOTO_BLOCK_INVALIDATION_NOT_CERTIFIED",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P02C", "P02G"]
+    },
+    {
+      "code": "WORKER_TYPE_SAFETY_APPLIED_LOCAL_ONLY",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["P02D"]
+    },
+    {
+      "code": "MASTER_LEDGER_STALE",
+      "status": "REGISTERED_NOT_RESOLVED",
+      "blocks": ["TRACEABILITY"]
+    },
+    {
+      "code": "R2_VERIFIER_CONTRACT_DRIFT",
+      "status": "OPEN_OWNED_BY_CIAN",
+      "blocks": ["QA_PRINCIPAL500_RERUN"]
+    }
+  ],
+  "package_files": [
+    "MASTER_PROMOTION_MANIFEST.md",
+    "DEPENDENCY_ORDER.md",
+    "ARTIFACT_HASH_MATRIX.md",
+    "QA_TO_PRODUCTION_CLASSIFICATION.md",
+    "PREFLIGHT_VERIFIER_ROLLBACK_MATRIX.md",
+    "NAMED_GAPS.md",
+    "STATUS.json",
+    "SHA256SUMS.txt"
+  ],
+  "blocked_by": [
+    "PRODUCTION_CATALOG_CAPTURE_PENDING",
+    "PHOTO_WORKER_HOST_NOT_ASSIGNED",
+    "PRODUCTION_AUTHORIZATION_PENDING",
+    "NORMS_OWNER_DECISION_PENDING",
+    "EMAIL_CONFIRMATION_CONFIG_PENDING",
+    "PRODUCTION_RLS_GRANTS_CANDIDATE_MISSING",
+    "REALTIME_PUBLICATION_CANDIDATE_MISSING",
+    "P0_SUBSTRATES_DESIGN_ONLY",
+    "AUTH_PROFILE_TRIGGER_QA_EVIDENCE_MISSING",
+    "PHOTO_BLOCK_INVALIDATION_NOT_CERTIFIED",
+    "WORKER_TYPE_SAFETY_APPLIED_LOCAL_ONLY",
+    "MASTER_LEDGER_STALE"
+  ],
+  "next_exact_action": "OWNER_AUTHORIZE_P00_CATALOG_CAPTURE_THEN_REVIEW_NAMED_GAPS_BEFORE_ANY_PRODUCTION_STEP",
+  "stop": true
+}

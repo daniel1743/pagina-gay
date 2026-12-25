@@ -1,0 +1,69 @@
+{
+  "gate": "V2_MVP_PROFILE_PEOPLE_SAFETY_QA_CLOSURE_R1",
+  "classification": "QA_ONLY",
+  "capabilitiesRevision": "r10-profile-people-safety-20261102.2",
+  "manifestPath": "approved/src/contracts/capabilities.json",
+  "manifestSha256": "d1cee87ad1f46a2502963d562dc05ab8e46e7c7bfe536e1b79367a7f5b7fde6b",
+  "availableOperations": [
+    "app.getRules",
+    "auth.getState",
+    "auth.signIn",
+    "auth.signUp",
+    "auth.signOut",
+    "onboarding.getState",
+    "onboarding.acceptPolicyAge",
+    "onboarding.complete",
+    "photo.getRules",
+    "photo.beginUpload",
+    "photo.upload",
+    "photo.getOperation",
+    "photo.activate",
+    "photo.cancel",
+    "photo.readBlurred",
+    "photo.readOriginal",
+    "safety.block",
+    "safety.unblock"
+  ],
+  "promotedByThisGate": [
+    "safety.block",
+    "safety.unblock"
+  ],
+  "measuredButNotPromoted": [
+    {
+      "operation": "profile.getOwn",
+      "reason": "El puerto y la proyección pasan, pero la tabla public.profiles sigue exponiendo email a authenticated por SELECT directo; el candidato de Producción debe aplicarse antes de promover."
+    },
+    {
+      "operation": "profile.updateOwn",
+      "reason": "El endpoint server-side y la allowlist pasan; se retiene junto con el dominio de perfil hasta cerrar la lectura directa de email."
+    },
+    {
+      "operation": "profile.get",
+      "reason": "person_card no expone PII y pasa; se retiene con el dominio hasta aplicar el candidato de privilegios."
+    },
+    {
+      "operation": "people.list",
+      "reason": "El endpoint y sus filtros pasan en QA; su promoción exige reconciliar el registro product-truth del asistente (product.people), que sigue cerrando el tema Personas. Ese registro pertenece a otro gate."
+    },
+    {
+      "operation": "safety.report",
+      "reason": "Reporter, idempotencia, categoría, timestamp, estado y deny de mutación pasan; falla el target inexistente: safety_report acepta un UUID de perfil que no existe y crea una denuncia huérfana. QA no tiene canal DDL para validar el target en el backend."
+    }
+  ],
+  "stillBlocked": [
+    "safety.listBlocked",
+    "safety.listOwnReports",
+    "safety.report"
+  ],
+  "qaEvidencePath": "preserved/v2-mvp-profile-people-safety-qa-r1-20261102/QA_EVIDENCE.json",
+  "qaEvidenceSha256": "6da768fe98480bc950b1d2e983c5c8cc89137d5696250ab3e6a91781134f8fab",
+  "qaEvidenceVerdict": "FAIL",
+  "qaEvidenceChecks": 83,
+  "qaEvidencePassed": 81,
+  "qaEvidenceFailed": [
+    "PROFILE_AUTHENTICATED_PRIVATE_READ_DENIED",
+    "REPORT_INVALID_TARGET_DENIED"
+  ],
+  "productionCandidate": "PRODUCTION_CANDIDATE_PROFILE_PRIVILEGES.sql",
+  "productionCandidateApplied": false
+}

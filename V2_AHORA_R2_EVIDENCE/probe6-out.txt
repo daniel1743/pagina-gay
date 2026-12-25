@@ -1,0 +1,145 @@
+abrir sheet del sticker → ok
+
+=== sheet del mensaje de sticker (390) ===
+{
+ "sheet": {
+  "w": 390,
+  "h": 324,
+  "l": 0,
+  "t": 520,
+  "r": 390,
+  "b": 844
+ },
+ "rows": [
+  {
+   "label": "Cerrar",
+   "box": {
+    "w": 36,
+    "h": 36,
+    "l": 340,
+    "t": 546,
+    "r": 376,
+    "b": 582
+   }
+  },
+  {
+   "label": "Reaccionar con ❤️",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 48,
+    "t": 596,
+    "r": 92,
+    "b": 640
+   }
+  },
+  {
+   "label": "Reaccionar con 😂",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 98,
+    "t": 596,
+    "r": 142,
+    "b": 640
+   }
+  },
+  {
+   "label": "Reaccionar con 😮",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 148,
+    "t": 596,
+    "r": 192,
+    "b": 640
+   }
+  },
+  {
+   "label": "Reaccionar con 🔥",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 198,
+    "t": 596,
+    "r": 242,
+    "b": 640
+   }
+  },
+  {
+   "label": "Reaccionar con 👏",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 248,
+    "t": 596,
+    "r": 292,
+    "b": 640
+   }
+  },
+  {
+   "label": "Reaccionar con 😈",
+   "box": {
+    "w": 44,
+    "h": 44,
+    "l": 298,
+    "t": 596,
+    "r": 342,
+    "b": 640
+   }
+  },
+  {
+   "label": "Copiar mensaje",
+   "box": {
+    "w": 350,
+    "h": 48,
+    "l": 20,
+    "t": 728,
+    "r": 370,
+    "b": 776
+   }
+  },
+  {
+   "label": "Eliminar para todos",
+   "box": {
+    "w": 350,
+    "h": 48,
+    "l": 20,
+    "t": 776,
+    "r": 370,
+    "b": 824
+   }
+  }
+ ],
+ "hasCopiar": true,
+ "closeBtn": {
+  "w": 36,
+  "h": 36,
+  "l": 340,
+  "t": 546,
+  "r": 376,
+  "b": 582
+ },
+ "previewText": "❤️😂😮🔥👏😈"
+}
+clipboard antes → ERR Failed to execute 'writeText' on 'Clipboard': Document is not focused.
+click Copiar → ok
+clipboard después → ERR Failed to execute 'readText' on 'Clipboard': Document is not focused.
+notice → Mensaje copiado (review).
+
+=== preview del menú propio ===
+{
+ "preview": "❤️😂😮🔥👏😈DanielLes dejo una foto del lugar para que lo ubiquen.Copiar mensaje",
+ "previewBg": "rgba(0, 0, 0, 0)",
+ "rows": [
+  "Cerrar",
+  "Reaccionar con ❤️",
+  "Reaccionar con 😂",
+  "Reaccionar con 😮",
+  "Reaccionar con 🔥",
+  "Reaccionar con 👏",
+  "Reaccionar con 😈",
+  "Copiar mensaje",
+  "Eliminar para todos"
+ ]
+}

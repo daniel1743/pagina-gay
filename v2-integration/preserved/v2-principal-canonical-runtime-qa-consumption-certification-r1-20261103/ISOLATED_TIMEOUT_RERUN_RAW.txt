@@ -1,0 +1,12 @@
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `externalize-deps`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+
+ RUN  v4.1.11 C:/Users/Lenovo/Desktop/proyectos desplegados importante/gay chat/v2-integration/approved
+
+
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+   Start at  20:05:16
+   Duration  17.76s (transform 6.77s, setup 7.05s, import 16.48s, tests 10.30s, environment 14.85s)
+
+isolated_exit=0

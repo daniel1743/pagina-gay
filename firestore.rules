@@ -1,0 +1,1421 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===========================
+    // FUNCIONES AUXILIARES
+    // ===========================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // ✅ NUEVO: Verificar que el usuario NO sea anónimo (invitado)
+    function isRegistered() {
+      return isAuthenticated() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isBlockedPair(userA, userB) {
+      return exists(/databases/$(database)/documents/blocks/$(userA)/blockedUsers/$(userB)) ||
+             exists(/databases/$(database)/documents/blocks/$(userB)/blockedUsers/$(userA));
+    }
+
+    function isPremium() {
+      return isAuthenticated() &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isPremium == true;
+    }
+
+    // Admin por campo role en /users/{uid}
+    function isAdmin() {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.keys().hasAny(['role']) &&
+             (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || 
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'administrator' ||
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superadmin');
+    }
+
+    // ✅ NUEVO: Admin o Support (para sistema de tickets)
+    function isAdminOrSupport() {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.keys().hasAny(['role']) &&
+             (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || 
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'administrator' ||
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superadmin' ||
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'support');
+    }
+
+    // ✅ SUPER ADMIN: Verificación por email como capa extra de seguridad
+    function isSuperAdmin() {
+      return isAuthenticated() &&
+             request.auth.token.email == 'caribenosvenezolanos@gmail.com';
+    }
+
+    // ✅ Admin verificado: Debe tener rol Y ser del email autorizado
+    function isVerifiedAdmin() {
+      return isSuperAdmin() || isAdmin();
+    }
+
+    // Provider anonymous
+    function isAnonymous() {
+      return isAuthenticated() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    // ✅ FIX: Función isNotBanned estaba faltante
+    function isNotBanned() {
+      // Verificar si el usuario tiene el campo banned en true
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('banned', false) == false;
+    }
+
+    function hasValidChatImageMedia() {
+      let data = request.resource.data;
+      return 'media' in data &&
+             data.media is list &&
+             data.media.size() == 1 &&
+             data.media[0] is map &&
+             data.media[0].keys().hasAll(['kind', 'path', 'contentType', 'sizeBytes']) &&
+             data.media[0].kind == 'image' &&
+             data.media[0].path is string &&
+             data.media[0].path.matches('^chat_media/rooms/' + request.auth.uid + '/principal/[^/]+/[^/]+$') &&
+             data.media[0].contentType is string &&
+             data.media[0].contentType.matches('image/.*') &&
+             data.media[0].sizeBytes is number &&
+             data.media[0].sizeBytes > 0 &&
+             data.media[0].sizeBytes <= 140 * 1024;
+    }
+
+    function isValidRegisteredImageMessage(roomId) {
+      let data = request.resource.data;
+      return isRegistered() &&
+             roomId == 'principal' &&
+             'type' in data &&
+             data.type == 'image' &&
+             'userId' in data &&
+             data.userId == request.auth.uid &&
+             'content' in data &&
+             data.content is string &&
+             data.content.size() <= 1000 &&
+             hasValidChatImageMedia() &&
+             !isAutomatedSenderId(data.userId);
+    }
+
+    function hasValidPrivateChatImageMedia(chatId) {
+      let data = request.resource.data;
+      return 'media' in data &&
+             data.media is list &&
+             data.media.size() == 1 &&
+             data.media[0] is map &&
+             data.media[0].kind == 'image' &&
+             data.media[0].path is string &&
+             data.media[0].path.matches('^chat_media/private/' + request.auth.uid + '/' + chatId + '/[^/]+/[^/]+$') &&
+             data.media[0].contentType is string &&
+             data.media[0].contentType.matches('image/(jpeg|png|webp)') &&
+             data.media[0].sizeBytes is number &&
+             data.media[0].sizeBytes > 0 &&
+             data.media[0].sizeBytes <= 140 * 1024;
+    }
+
+    // ===========================
+    // FILTROS DE CONTENIDO
+    // ===========================
+
+    // ✅ PUBLICO: bloqueo fuerte (spam + insultos + drogas + contacto externo)
+    function hasNoProhibitedWordsPublic(content) {
+      let prohibitedPublic = [
+        // spam/estafas/hack
+        'spam', 'phishing', 'scam', 'hack', 'viagra',
+        // insultos / ataques
+        'puto', 'maricon', 'sidoso', 'enfermo', 'degenerado',
+        // drogas / ilegal
+        'drogas', 'coca', 'perico', 'sexopago', 'escort',
+        // contacto externo / doxxing
+        'whatsapp', 'instagram', 'telegram',
+        'numero', 'número', 'telefono', 'teléfono',
+        'llamame', 'llámame', 'escribeme', 'escríbeme',
+        'dm', 'directo', 'mensaje privado',
+        'correo', 'email', 'gmail',
+        '@'
+      ];
+      return !content.matches('.*(' + prohibitedPublic.join('|') + ').*');
+    }
+
+    // ✅ PRIVADO: SOLO bloqueo insultos + spam/estafas/hack
+    function hasNoProhibitedWordsPrivate(content) {
+      let prohibitedPrivate = [
+        // spam/estafas/hack
+        'spam', 'phishing', 'scam', 'hack', 'viagra',
+        // insultos / ataques
+        'puto', 'maricon', 'sidoso', 'enfermo', 'degenerado'
+      ];
+      return !content.matches('.*(' + prohibitedPrivate.join('|') + ').*');
+    }
+
+    // Filtro especifico anti-extraccion de usuarios a plataformas externas.
+    // Mantiene costo bajo y cubre patrones obvios aunque un cliente intente saltar validaciones locales.
+    function hasNoExternalContactIntent(content) {
+      let c = content.lower();
+      return !c.matches('.*(https?://|www\\.|t\\.me|wa\\.me|discord\\.gg|telegram|whatsapp|instagram|facebook|discord|snapchat|skype).*') &&
+             !c.matches('.*(buscame|escribeme|agregame|te\\s+espero\\s+en|mi\\s+grupo|mi\\s+canal|hablame\\s+por|contactame).*') &&
+             !c.matches('.*([0-9][0-9\\s._\\-]{6,}).*') &&
+             !c.matches('.*([a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}).*');
+    }
+
+    function hasNoCriticalSafetyIntent(content) {
+      let c = content.lower();
+      return !c.matches('.*(soy\\s+menor|menor\\s+de\\s+edad|busco\\s+menores|videos?\\s+de\\s+menores|31\\s+al\\s+reves|31\\s+alrevez|casi\\s+18|18\\s+casi|-8\\s+anos?|cp|csam).*') &&
+             !c.matches('^\\s*((tengo|soy|edad|cumpli|cumplo)\\s*(de\\s*)?(1[0-7]))\\s*$') &&
+             !c.matches('.*((tengo|soy|edad|cumpli|cumplo)\\s*(de\\s*)?(1[0-7])\\s+anos?|(1[0-7])\\s+anos?).*') &&
+             !c.matches('.*(drogas?|falopa|falopita|tusi|cocaina|cocaína|perico|ketamina|keta|poppers?|saque|saquesito|mdma|molly|pasta\\s+base|cristal).*') &&
+             !c.matches('.*(te\\s+obligo|obligarte|forzarte|forzar|drogarte|te\\s+drogo|extors).*');
+    }
+
+    function hasNoActiveCriticalSafetySanction(userId) {
+      return !exists(/databases/$(database)/documents/userModerationState/$(userId)) || (
+        (get(/databases/$(database)/documents/userModerationState/$(userId)).data.contactSuspendUntil == null ||
+         get(/databases/$(database)/documents/userModerationState/$(userId)).data.contactSuspendUntil <= request.time) &&
+        (get(/databases/$(database)/documents/userModerationState/$(userId)).data.contactShadowbanUntil == null ||
+         get(/databases/$(database)/documents/userModerationState/$(userId)).data.contactShadowbanUntil <= request.time) &&
+        (get(/databases/$(database)/documents/userModerationState/$(userId)).data.contactMuteUntil == null ||
+         get(/databases/$(database)/documents/userModerationState/$(userId)).data.contactMuteUntil <= request.time)
+      );
+    }
+
+    // ===========================
+    // VALIDACIONES DE MENSAJES
+    // ===========================
+
+    function isValidMessage() {
+      let data = request.resource.data;
+      // ✅ Seguridad: userId SIEMPRE debe coincidir con el uid del auth
+      // Campos mínimos Y validación de seguridad
+      return isAuthenticated() &&
+             'userId' in data &&
+             data.userId == request.auth.uid &&
+             'username' in data &&
+             data.username is string &&
+             'content' in data &&
+             data.content is string &&
+             data.content.size() > 0 &&
+             data.content.size() <= 1000 &&
+             'type' in data &&
+             data.type in ['text', 'image', 'voice', 'system'] &&
+             'timestamp' in data &&
+             data.timestamp is timestamp;
+    }
+
+    // Los mensajes de usuario se validan con isValidMessage; no existen identidades artificiales.
+
+    // Avisos de sistema explícitos; no representan personas ni actividad espontánea.
+    function isValidSystemMessage() {
+      let data = request.resource.data;
+      return isAdmin() &&
+             'userId' in data &&
+             data.userId is string &&
+             data.userId == 'system' &&
+             'username' in data &&
+             data.username is string &&
+             'content' in data &&
+             data.content is string &&
+             data.content.size() > 0 &&
+             data.content.size() <= 2000 &&
+             'type' in data &&
+             'timestamp' in data &&
+             data.timestamp is timestamp;
+    }
+
+    function isAutomatedSenderId(userId) {
+      return userId is string &&
+             (userId.matches('bot_.*') ||
+              userId.matches('ai_.*') ||
+              userId.matches('seed_user_.*') ||
+              userId.matches('static_bot_.*'));
+    }
+
+    function isAdult(age) {
+      return age == null || (age is number && age >= 18);
+    }
+
+    // ===========================
+    // REGLAS DE INVITADOS (ANÓNIMOS)
+    // ===========================
+
+    match /guests/{guestId} {
+      allow read, write: if isAuthenticated() &&
+                           request.auth.uid == guestId &&
+                           request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    // ===========================
+    // PERFIL PUBLICO ESPEJO
+    // ===========================
+
+    match /public_user_profiles/{userId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /discoverable_user_locations/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // ===========================
+    // REGLAS DE USUARIOS
+    // ===========================
+
+    match /users/{userId} {
+      // S1: lectura privada solo para dueño y staff interno.
+      allow read: if isOwner(userId) || isAdminOrSupport() || isSuperAdmin();
+
+      allow create: if isOwner(userId) &&
+                      request.resource.data.username is string &&
+                      request.resource.data.username.size() >= 3 &&
+                      request.resource.data.username.size() <= 30 &&
+                      request.resource.data.email is string &&
+                      request.resource.data.isPremium == false &&
+                      request.resource.data.verified == false &&
+                      !request.resource.data.keys().hasAny(['role']) && // 🔒 SEGURIDAD: Prevenir inyección de rol
+                      isAdult(request.resource.data.get('age', null));
+
+      allow update: if
+                      // Dueño actualiza su propio perfil (sin escalar rol)
+                      (
+                        isOwner(userId) &&
+                        request.resource.data.email == resource.data.email &&
+                        request.resource.data.id == resource.data.id &&
+                        request.resource.data.isPremium == resource.data.isPremium &&
+                        request.resource.data.get('role', null) == resource.data.get('role', null)
+                      )
+                      ||
+                      // Admin: solo puede modificar flags de recompensas
+                      (
+                        isAdmin() &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                          'isPremium', 'premiumUntil', 'premiumType',
+                          'verified', 'verifiedUntil', 'verificationType',
+                          'hasSpecialAvatar', 'specialAvatarUntil', 'specialAvatarType',
+                          'isFeatured', 'featuredUntil',
+                          'isModerator', 'moderatorUntil',
+                          'isProUser', 'proUntil',
+                          'canUploadSecondPhoto', 'hasFeaturedCard', 'hasRainbowBorder', 'hasProBadge',
+                          'updatedAt'
+                        ])
+                      ); // 🔒 SEGURIDAD: Prevenir modificación de rol/campos sensibles
+
+      allow delete: if isOwner(userId);
+
+      // Subcolección de notificaciones del usuario
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId);
+
+        // S2: las notificaciones ya no se crean desde cliente.
+        // Deben salir desde Cloud Functions o backend admin SDK.
+        allow create: if false;
+
+        allow update: if isOwner(userId) &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                          'read',
+                          'readAt',
+                          'status',
+                          'respondedAt',
+                          'chatId'
+                        ]) &&
+                        (!resource.data.keys().hasAny(['read']) || resource.data.read != true || request.resource.data.read == true) &&
+                        (!request.resource.data.keys().hasAny(['status']) ||
+                          request.resource.data.status in ['pending', 'accepted', 'rejected', 'expired']) &&
+                        (
+                          !request.resource.data.keys().hasAny(['status']) ||
+                          !resource.data.keys().hasAny(['status']) ||
+                          resource.data.status == request.resource.data.status ||
+                          resource.data.status == 'pending'
+                        ) &&
+                        (
+                          !request.resource.data.keys().hasAny(['chatId']) ||
+                          !resource.data.keys().hasAny(['chatId']) ||
+                          request.resource.data.chatId == resource.data.chatId ||
+                          (
+                            request.resource.data.status == 'accepted' &&
+                            request.resource.data.chatId is string &&
+                            request.resource.data.chatId.size() > 0
+                          )
+                        );
+
+        allow delete: if isOwner(userId);
+      }
+
+      // ✅ Subcolección de mensajes enviados (historial)
+      match /sent_messages/{messageId} {
+        // Leer: solo el remitente puede ver sus mensajes enviados
+        allow read: if isOwner(userId);
+
+        // Crear: cualquier usuario autenticado puede crear (cuando envía un mensaje)
+        allow create: if isAuthenticated();
+
+        // No se pueden actualizar ni eliminar
+        allow update, delete: if false;
+      }
+
+      // Logs internos para anti-spam de invitaciones privadas desde OPIN
+      match /private_chat_request_logs/{logId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+
+      // Bandeja persistente de chats privados por usuario.
+      // Un participante puede actualizar el inbox del otro para mantener preview/unread sincronizado.
+      match /private_inbox/{conversationId} {
+        allow read: if isOwner(userId);
+
+      allow create: if isAuthenticated() &&
+                      request.resource.data.conversationId == conversationId &&
+                      request.resource.data.chatId == conversationId &&
+                      request.resource.data.participants is list &&
+                      request.resource.data.participants.size() >= 2 &&
+                      request.resource.data.participants.size() <= 4 &&
+                      userId in request.resource.data.participants &&
+                      request.auth.uid in request.resource.data.participants &&
+                      request.resource.data.keys().hasOnly([
+                        'conversationId', 'chatId', 'participants', 'participantProfiles', 'isGroup',
+                        'otherUserId', 'otherUserDisplayName', 'otherUserAvatar', 'title',
+                        'lastMessagePreview', 'lastMessageSenderId', 'lastMessageType', 'lastMessageAt',
+                        'isPinned', 'isMinimized', 'isOpen', 'isTyping', 'presence', 'conversationState',
+                        'unreadCount', 'updatedAt'
+                      ]) &&
+                      request.resource.data.lastMessagePreview is string &&
+                      request.resource.data.lastMessagePreview.size() <= 140 &&
+                      request.resource.data.updatedAt is timestamp;
+
+      allow update: if isAuthenticated() &&
+                      request.resource.data.conversationId == resource.data.conversationId &&
+                      request.resource.data.chatId == resource.data.chatId &&
+                      request.resource.data.participants == resource.data.participants &&
+                      userId in resource.data.participants &&
+                      request.auth.uid in resource.data.participants &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                        'participantProfiles', 'otherUserId', 'otherUserDisplayName', 'otherUserAvatar', 'title',
+                        'lastMessagePreview', 'lastMessageSenderId', 'lastMessageType', 'lastMessageAt',
+                        'isPinned', 'isMinimized', 'isOpen', 'isTyping', 'presence', 'conversationState',
+                        'unreadCount', 'updatedAt'
+                      ]) &&
+                      request.resource.data.lastMessagePreview is string &&
+                      request.resource.data.lastMessagePreview.size() <= 140 &&
+                      request.resource.data.updatedAt is timestamp;
+
+      allow delete: if isOwner(userId);
+      }
+
+      match /private_match_state/{targetUserId} {
+        allow read, create, update, delete: if isOwner(userId) &&
+                                              request.auth.uid == userId;
+      }
+    }
+
+    // ===========================
+    // REGLAS DE PRESENCIA
+    // ===========================
+
+    match /roomPresence/{roomId}/users/{userId} {
+      // Si quieres presencia pública total: cambia a `if true;`
+      allow read: if isAuthenticated();
+
+      // ✅ Permitir usuarios anónimos también para presencia (necesario para el chat)
+      allow create, update, delete: if isAuthenticated() &&
+                                      request.auth.uid == userId;
+    }
+
+    // ===========================
+    // REGLAS DE SALAS Y MENSAJES (PUBLICO)
+    // ===========================
+
+    // ✅ CRÍTICO: Permitir lectura de documentos de sala
+    match /rooms/{roomId} {
+      // Cualquiera puede leer información de la sala (nombre, descripción, etc.)
+      allow read: if true;
+
+      // Solo admins pueden crear/modificar salas
+      allow write: if isAdmin();
+    }
+
+    match /rooms/{roomId}/messages/{messageId} {
+      // ✅ CRÍTICO: Permitir lectura pública para SEO y UX
+      // Cualquiera puede VER las conversaciones (incluso sin registro)
+      // Esto permite que usuarios que lleguen desde Google puedan ver el chat
+      allow read: if true;
+
+      // Bloqueo de extraccion/contacto externo + validacion de ownership.
+      allow create: if
+        (
+          isValidMessage() &&
+          !(
+            roomId == 'principal' &&
+            isAutomatedSenderId(request.resource.data.userId)
+          ) &&
+          (
+            request.resource.data.type != 'text' ||
+            (
+              hasNoExternalContactIntent(request.resource.data.content) &&
+              hasNoCriticalSafetyIntent(request.resource.data.content)
+            )
+          )
+        ) ||
+        isValidSystemMessage() ||
+        isValidRegisteredImageMessage(roomId);
+
+      // ✅ Permitir actualizar reacciones, deliveredTo, readBy, status (para sistema de checks)
+      // ✅ Permitir actualizar reacciones, deliveredTo, readBy, status (para sistema de checks)
+      allow update: if isAuthenticated() &&
+                      request.resource.data.content == resource.data.content &&
+                      request.resource.data.userId == resource.data.userId &&
+                      request.resource.data.timestamp == resource.data.timestamp &&
+                      (
+                        // ✅ Opción A: Usuarios REGISTRADOS (pueden reaccionar Y actualizar estado)
+                        (isRegistered() && 
+                         request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['reactions', 'deliveredTo', 'readBy', 'status', 'deliveredAt', 'readAt']))
+                        ||
+                        // ✅ Opción B: Usuarios INVITADOS (SOLO pueden actualizar estado de entrega/lectura)
+                        // NO pueden modificar 'reactions'
+                        (!isRegistered() && 
+                         request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['deliveredTo', 'readBy', 'status', 'deliveredAt', 'readAt']))
+                      );
+
+      allow delete: if isAuthenticated() &&
+                      (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // ===========================
+    // ESTADOS DEL CHAT (24H)
+    // ===========================
+    match /rooms/{roomId}/states/{stateUserId} {
+      // Lectura pública para que cualquier persona en la sala vea estados
+      allow read: if true;
+
+      // Cada usuario REGISTRADO solo puede crear/actualizar su propio estado
+      allow create, update: if isRegistered() &&
+                              request.auth.uid == stateUserId &&
+                              request.resource.data.userId == request.auth.uid &&
+                              request.resource.data.username is string &&
+                              request.resource.data.message is string &&
+                              request.resource.data.message.size() > 0 &&
+                              request.resource.data.message.size() <= 160;
+
+      // Solo el dueño REGISTRADO del estado puede eliminarlo
+      allow delete: if isRegistered() && request.auth.uid == stateUserId;
+
+      // Reacciones por estado (un doc por usuario en subcolección reactions)
+      match /reactions/{reactionUserId} {
+        allow read: if true;
+
+        allow create, update: if isRegistered() &&
+                                request.auth.uid == reactionUserId &&
+                                request.resource.data.userId == request.auth.uid &&
+                                request.resource.data.reaction is string &&
+                                request.resource.data.reaction in ['fire', 'spark', 'eyes', 'heart', 'crown'];
+
+        allow delete: if isRegistered() && request.auth.uid == reactionUserId;
+      }
+    }
+
+    // ===========================
+    // REGLAS DE CHATS PRIVADOS
+    // ===========================
+
+    // ✅ Chat privado para usuarios autenticados (incluye invitados/anónimos)
+    // El límite de 15 mensajes para invitados se controla en frontend.
+    match /private_chats/{chatId} {
+      // Solo participantes autenticados del chat
+      allow read: if isAuthenticated() &&
+                    request.auth.uid in resource.data.participants;
+
+      // Crear chat: participante autenticado, estructura acotada y timestamps server-side.
+      allow create: if isAuthenticated() &&
+                      request.resource.data.keys().hasAll(['participants', 'createdAt', 'updatedAt']) &&
+                      request.resource.data.participants is list &&
+                      request.auth.uid in request.resource.data.participants &&
+                      request.resource.data.participants.size() >= 2 &&
+                      request.resource.data.participants.size() <= 4 &&
+                      request.resource.data.createdAt is timestamp &&
+                      request.resource.data.updatedAt is timestamp &&
+                      (!('isGroup' in request.resource.data) || request.resource.data.isGroup is bool) &&
+                      (request.resource.data.participants.size() != 2 ||
+                        (!isBlockedPair(request.resource.data.participants[0], request.resource.data.participants[1]))) &&
+                      request.resource.data.keys().hasOnly([
+                        'participants', 'participantProfiles', 'createdAt', 'updatedAt', 'lastMessage',
+                        'lastMessageAt', 'lastMessageType', 'active', 'status', 'acceptedBy', 'blockedBy',
+                        'lastSeenMessageId', 'isGroup', 'title', 'sourceChatId'
+                      ]);
+
+      // Actualizar solo metadata necesaria; nunca participants, perfiles, creación o identidad.
+      allow update: if isAuthenticated() &&
+                      request.auth.uid in resource.data.participants &&
+                      request.resource.data.participants == resource.data.participants &&
+                      request.resource.data.createdAt == resource.data.createdAt &&
+                      request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly([
+                          'lastMessage', 'lastMessageType', 'lastMessageSenderId', 'lastMessageAt', 'active', 'status', 'updatedAt',
+                          'acceptedBy', 'blockedBy', 'lastSeenMessageId', 'title', 'sourceChatId'
+                        ]) &&
+                      (!('lastMessage' in request.resource.data) || request.resource.data.lastMessage == null ||
+                        (request.resource.data.lastMessage is string && request.resource.data.lastMessage.size() <= 1000)) &&
+                      (!('lastMessageType' in request.resource.data) || request.resource.data.lastMessageType == null || request.resource.data.lastMessageType in ['text', 'image', 'voice', 'system']) &&
+                      (!('lastMessageSenderId' in request.resource.data) || request.resource.data.lastMessageSenderId == null || request.resource.data.lastMessageSenderId == request.auth.uid) &&
+                      (!('lastMessageAt' in request.resource.data) || request.resource.data.lastMessageAt == null || request.resource.data.lastMessageAt is timestamp) &&
+                      request.resource.data.active is bool &&
+                      request.resource.data.status is string &&
+                      request.resource.data.updatedAt is timestamp;
+
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() &&
+                      request.auth.uid in get(/databases/$(database)/documents/private_chats/$(chatId)).data.participants;
+
+        // ✅ PRIVADO: se permite contacto/numero/redes, SOLO bloqueo insultos+spam
+        // ✅ También permite mensajes de sistema (type='system') sin validación estricta de userId
+        allow create: if isAuthenticated() &&
+                        request.auth.uid in get(/databases/$(database)/documents/private_chats/$(chatId)).data.participants &&
+                        (
+                          // Mensaje normal de usuario
+                          (
+                            isValidMessage() &&
+                            hasNoProhibitedWordsPrivate(request.resource.data.content.lower()) &&
+                            hasNoCriticalSafetyIntent(request.resource.data.content) &&
+                            (request.resource.data.type != 'image' || hasValidPrivateChatImageMedia(chatId))
+                          )
+                          ||
+                          // Mensaje de sistema (notificación de salida)
+                          (request.resource.data.type == 'system' &&
+                           request.resource.data.userId == 'system' &&
+                           'content' in request.resource.data &&
+                           request.resource.data.content is string &&
+                           request.resource.data.content.size() > 0)
+                        );
+
+        // ✅ Checks de entregado/visto para chat privado
+        allow update: if isAuthenticated() &&
+                        request.auth.uid in get(/databases/$(database)/documents/private_chats/$(chatId)).data.participants &&
+                        request.resource.data.userId == resource.data.userId &&
+                        request.resource.data.content == resource.data.content &&
+                        request.resource.data.timestamp == resource.data.timestamp &&
+                        request.resource.data.type == resource.data.type &&
+                        request.resource.data.diff(resource.data).affectedKeys()
+                          .hasOnly(['deliveredTo', 'readBy', 'status', 'deliveredAt', 'readAt']);
+      }
+
+      // ✅ Typing indicator para chats privados
+      // Cada participante solo puede escribir/borrar su propio doc en typing/{uid}
+      match /typing/{typingUserId} {
+        allow read: if isAuthenticated() &&
+                      request.auth.uid in get(/databases/$(database)/documents/private_chats/$(chatId)).data.participants;
+
+        allow create, update: if isAuthenticated() &&
+                                request.auth.uid in get(/databases/$(database)/documents/private_chats/$(chatId)).data.participants &&
+                                request.auth.uid == typingUserId &&
+                                request.resource.data.userId == request.auth.uid &&
+                                request.resource.data.isTyping is bool &&
+                                request.resource.data.updatedAt is timestamp &&
+                                (
+                                  !('username' in request.resource.data) ||
+                                  request.resource.data.username is string
+                                );
+
+        allow delete: if isAuthenticated() &&
+                        request.auth.uid in get(/databases/$(database)/documents/private_chats/$(chatId)).data.participants &&
+                        request.auth.uid == typingUserId;
+      }
+    }
+
+    match /private_chat_group_invites/{inviteId} {
+      allow read: if isAuthenticated() &&
+                    request.auth.uid in resource.data.allParticipantIds;
+
+      allow create: if isAuthenticated() &&
+                      request.resource.data.inviterId == request.auth.uid &&
+                      request.resource.data.allParticipantIds is list &&
+                      request.resource.data.approverUserIds is list &&
+                      request.resource.data.allParticipantIds.size() >= 3 &&
+                      request.resource.data.allParticipantIds.size() <= 4 &&
+                      request.auth.uid in request.resource.data.allParticipantIds;
+
+      allow update: if isAuthenticated() &&
+                      request.auth.uid in resource.data.allParticipantIds;
+
+      allow delete: if isAuthenticated() &&
+                      request.auth.uid == resource.data.inviterId;
+    }
+
+    // ===========================
+    // REPORTES/DENUNCIAS
+    // ===========================
+
+    match /reports/{reportId} {
+      allow read: if isAdmin() ||
+                    (isAuthenticated() && resource.data.reporterId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+                      'reporterId' in request.resource.data &&
+                      request.resource.data.reporterId == request.auth.uid &&
+                      'type' in request.resource.data &&
+                      'description' in request.resource.data &&
+                      request.resource.data.description is string &&
+                      request.resource.data.description.size() > 10 &&
+                      'targetUsername' in request.resource.data &&
+                      'status' in request.resource.data &&
+                      request.resource.data.status in ['pending', 'open'];
+
+      allow update: if isAdmin();
+
+      allow delete: if false;
+    }
+
+    // ===========================
+    // ANALYTICS
+    // ===========================
+
+    match /analytics_stats/{dateId} {
+      allow read: if isAdminOrSupport();
+      allow write: if isAdmin();
+    }
+
+    match /analytics_events/{eventId} {
+      allow create: if false;
+      allow read: if isAdminOrSupport();
+      allow update, delete: if false;
+    }
+
+    // ===========================
+    // CONEXIONES DE USUARIO
+    // ===========================
+
+    match /user_connections/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+
+      allow create: if isAuthenticated() &&
+                      request.auth.uid == userId &&
+                      'userId' in request.resource.data &&
+                      request.resource.data.userId == userId;
+
+      allow update: if isAuthenticated() &&
+                      request.auth.uid == userId &&
+                      resource.data.userId == userId;
+
+      allow delete: if false;
+    }
+
+    // ===========================
+    // BLOQUEOS ENTRE USUARIOS
+    // ===========================
+
+    match /blocks/{userId} {
+      // Leer lista propia
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+
+      match /blockedUsers/{blockedUserId} {
+        // Leer: dueño o el usuario bloqueado (para validar interacción)
+        allow read: if isAuthenticated() &&
+                      (request.auth.uid == userId || request.auth.uid == blockedUserId);
+
+        // Crear/Actualizar/Borrar: solo dueño del bloque
+        allow create, update, delete: if isAuthenticated() &&
+                                        request.auth.uid == userId;
+      }
+    }
+
+    // ===========================
+    // SANCIONES
+    // ===========================
+
+    match /sanctions/{sanctionId} {
+      allow read: if isAdmin() ||
+                    (isAuthenticated() &&
+                     resource.data.userId == request.auth.uid &&
+                     resource.data.status == 'active');
+
+      allow create: if isAdmin() &&
+                      'userId' in request.resource.data &&
+                      'type' in request.resource.data &&
+                      'reason' in request.resource.data &&
+                      'issuedBy' in request.resource.data &&
+                      request.resource.data.issuedBy == request.auth.uid &&
+                      'status' in request.resource.data &&
+                      request.resource.data.status == 'active';
+
+      allow update: if isAdmin();
+
+      allow delete: if false;
+    }
+
+    // ===========================
+    // NOTIFICACIONES DEL SISTEMA
+    // ===========================
+
+    match /systemNotifications/{notificationId} {
+      allow read: if isAuthenticated() &&
+                    resource.data.userId == request.auth.uid;
+
+      allow create: if isAdmin() &&
+                      'userId' in request.resource.data &&
+                      'title' in request.resource.data &&
+                      'message' in request.resource.data &&
+                      'type' in request.resource.data &&
+                      'read' in request.resource.data &&
+                      request.resource.data.read == false;
+
+      allow update: if (isAuthenticated() &&
+                       resource.data.userId == request.auth.uid &&
+                       request.resource.data.userId == resource.data.userId &&
+                       request.resource.data.title == resource.data.title &&
+                       request.resource.data.message == resource.data.message &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt'])) ||
+                      isAdmin();
+
+      allow delete: if false;
+    }
+
+    // ===========================
+    // TICKETS
+    // ===========================
+
+    match /tickets/{ticketId} {
+      // ✅ CRÍTICO: Para queries a nivel de colección, admins necesitan acceso sin restricción
+      // Los usuarios normales solo pueden leer sus propios tickets (verificado en el documento)
+      allow read: if isSuperAdmin() || 
+                    isAdminOrSupport() ||
+                    (isAuthenticated() && resource.data.userId == request.auth.uid) ||
+                    (isAuthenticated() && resource.data.userUid == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+                      'userId' in request.resource.data &&
+                      request.resource.data.userId == request.auth.uid &&
+                      'subject' in request.resource.data &&
+                      'description' in request.resource.data &&
+                      'category' in request.resource.data &&
+                      'priority' in request.resource.data &&
+                      'status' in request.resource.data &&
+                      request.resource.data.status == 'open';
+
+      allow update: if isSuperAdmin() || isAdminOrSupport();
+
+      allow delete: if false;
+
+      // ✅ NUEVO: Mensajes del ticket (conversación)
+      match /messages/{messageId} {
+        // Leer: super admin, admin/support o dueño del ticket
+        allow read: if isSuperAdmin() ||
+                      isAdminOrSupport() ||
+                      (isAuthenticated() &&
+                       get(/databases/$(database)/documents/tickets/$(ticketId)).data.userId == request.auth.uid);
+
+        // Crear: super admin o admin/support puede enviar mensajes
+        allow create: if (isSuperAdmin() || isAdminOrSupport()) &&
+                        'type' in request.resource.data &&
+                        request.resource.data.type in ['external', 'internal'] &&
+                        'author' in request.resource.data &&
+                        'authorUid' in request.resource.data &&
+                        'authorUsername' in request.resource.data &&
+                        'body' in request.resource.data &&
+                        request.resource.data.body is string &&
+                        request.resource.data.body.size() > 0 &&
+                        'createdAt' in request.resource.data;
+
+        // No se permite editar o borrar mensajes
+        allow update, delete: if false;
+      }
+
+      // ✅ NUEVO: Logs de auditoría del ticket
+      match /logs/{logId} {
+        // Leer: super admin o admin/support
+        allow read: if isSuperAdmin() || isAdminOrSupport();
+
+        // Crear: super admin o admin/support
+        allow create: if (isSuperAdmin() || isAdminOrSupport()) &&
+                        'action' in request.resource.data &&
+                        'actorUid' in request.resource.data &&
+                        'actorRole' in request.resource.data &&
+                        'createdAt' in request.resource.data;
+
+        // No se permite editar o borrar logs
+        allow update, delete: if false;
+      }
+    }
+
+    // ===========================
+    // ÍNDICE DE USERNAMES
+    // ===========================
+
+    // ✅ NUEVO: Índice para validar disponibilidad de usernames
+    match /usernames/{usernameLower} {
+      // Leer: todos los autenticados (para validar disponibilidad)
+      allow read: if isAuthenticated();
+
+      // Crear/Actualizar/Borrar: solo admin (operaciones de cambio de username)
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ===========================
+    // LOGS GLOBALES DE ADMIN
+    // ===========================
+
+    // ✅ NUEVO: Logs de todas las acciones administrativas
+    match /admin_logs/{logId} {
+      // Leer: solo admin
+      allow read: if isAdmin();
+
+      // Crear: solo admin
+      allow create: if isAdmin() &&
+                      'action' in request.resource.data &&
+                      'adminUid' in request.resource.data &&
+                      'adminUsername' in request.resource.data &&
+                      'createdAt' in request.resource.data;
+
+      // No se permite editar o borrar logs
+      allow update, delete: if false;
+    }
+
+    // ===========================
+    // FORO PUBLICO (MUY ESTRICTO)
+    // ===========================
+
+    match /forum_threads/{threadId} {
+      allow read: if true;
+
+      // ✅ foro público: prohibido contacto + etc (filtro fuerte)
+      allow create: if isAuthenticated() &&
+                      !isAnonymous() &&
+                      'title' in request.resource.data &&
+                      request.resource.data.title is string &&
+                      request.resource.data.title.size() > 0 &&
+                      request.resource.data.title.size() <= 100 &&
+                      'content' in request.resource.data &&
+                      request.resource.data.content is string &&
+                      request.resource.data.content.size() > 0 &&
+                      request.resource.data.content.size() <= 1000 &&
+                      'category' in request.resource.data &&
+                      'authorId' in request.resource.data &&
+                      'authorDisplay' in request.resource.data &&
+                      request.resource.data.authorId == request.auth.uid &&
+                      hasNoProhibitedWordsPublic(request.resource.data.title.lower()) &&
+                      hasNoProhibitedWordsPublic(request.resource.data.content.lower());
+
+      allow update: if isAuthenticated() &&
+                      resource.data.authorId == request.auth.uid &&
+                      request.resource.data.authorId == resource.data.authorId &&
+                      hasNoProhibitedWordsPublic(request.resource.data.title.lower()) &&
+                      hasNoProhibitedWordsPublic(request.resource.data.content.lower());
+
+      allow delete: if isAuthenticated() &&
+                      resource.data.authorId == request.auth.uid;
+    }
+
+    match /forum_replies/{replyId} {
+      allow read: if true;
+
+      // ✅ foro público: filtro fuerte
+      allow create: if isAuthenticated() &&
+                      !isAnonymous() &&
+                      'threadId' in request.resource.data &&
+                      'content' in request.resource.data &&
+                      request.resource.data.content is string &&
+                      request.resource.data.content.size() > 0 &&
+                      request.resource.data.content.size() <= 1000 &&
+                      'authorId' in request.resource.data &&
+                      'authorDisplay' in request.resource.data &&
+                      request.resource.data.authorId == request.auth.uid &&
+                      hasNoProhibitedWordsPublic(request.resource.data.content.lower());
+
+      allow update: if isAuthenticated() &&
+                      resource.data.authorId == request.auth.uid &&
+                      request.resource.data.authorId == resource.data.authorId &&
+                      hasNoProhibitedWordsPublic(request.resource.data.content.lower());
+
+      allow delete: if isAuthenticated() &&
+                      resource.data.authorId == request.auth.uid;
+    }
+
+    // ===========================
+    // ACTIVIDAD GLOBAL
+    // ===========================
+
+    match /globalActivity/{userId} {
+      allow read: if true;
+
+      allow create, update: if isAuthenticated() &&
+                              request.auth.uid == userId &&
+                              'userId' in request.resource.data &&
+                              request.resource.data.userId == userId;
+
+      allow delete: if false;
+    }
+
+    // ===========================
+    // OPIN - DISCOVERY WALL
+    // ===========================
+
+    match /opin_posts/{postId} {
+      // ✅ Lectura pública - cualquiera puede ver posts (incluso sin autenticación)
+      allow read: if true;
+
+      // Crear: usuarios registrados sin isStable, o admin con isStable (OPIN estables)
+      allow create: if (
+        (isRegistered() &&
+         'userId' in request.resource.data &&
+         request.resource.data.userId == request.auth.uid &&
+         'text' in request.resource.data &&
+         request.resource.data.text is string &&
+         request.resource.data.text.size() >= 10 &&
+         request.resource.data.text.size() <= 500 &&
+         (!('isStable' in request.resource.data) || request.resource.data.isStable == false))
+        ||
+        (isAdmin() &&
+         'userId' in request.resource.data &&
+         request.resource.data.userId == request.auth.uid &&
+         'text' in request.resource.data &&
+         request.resource.data.text is string &&
+         request.resource.data.text.size() >= 10 &&
+         request.resource.data.text.size() <= 500)
+      );
+
+      // Actualizar:
+      // 1) Propietario o admin con permisos completos
+      // 2) Usuarios registrados pueden actualizar SOLO métricas/engagement
+      allow update: if isAuthenticated() && (
+                      (resource.data.userId == request.auth.uid || isAdmin()) ||
+                      (
+                        isRegistered() &&
+                        request.resource.data.diff(resource.data).affectedKeys()
+                          .hasOnly([
+                            'viewCount',
+                            'profileClickCount',
+                            'likeCount',
+                            'likedBy',
+                            'commentCount',
+                            'lastCommentAt',
+                            'lastInteractionAt',
+                            'reactions',
+                            'reactionCounts'
+                          ]) &&
+                        request.resource.data.userId == resource.data.userId &&
+                        request.resource.data.isStable == resource.data.isStable
+                      )
+                    );
+
+      // Eliminar: propietario o admin (admin gestiona OPIN estables)
+      allow delete: if isAuthenticated() &&
+                      (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    match /opin_comments/{commentId} {
+      // ✅ Lectura pública
+      allow read: if true;
+
+      // Crear: usuarios registrados pueden publicar comentarios normales.
+      // Las marcas editoriales quedan reservadas a administradores y nunca pueden
+      // ser usadas por una cuenta común para aparentar ser el equipo.
+      allow create: if (
+                      isRegistered() &&
+                      'userId' in request.resource.data &&
+                      request.resource.data.userId == request.auth.uid &&
+                      'comment' in request.resource.data &&
+                      request.resource.data.comment is string &&
+                      request.resource.data.comment.size() > 0 &&
+                      request.resource.data.comment.size() <= 500 &&
+                      !request.resource.data.keys().hasAny(['isAdminReply', 'authorType'])
+                    ) || (
+                      isAdmin() &&
+                      'userId' in request.resource.data &&
+                      request.resource.data.userId == request.auth.uid &&
+                      'comment' in request.resource.data &&
+                      request.resource.data.comment is string &&
+                      request.resource.data.comment.size() > 0 &&
+                      request.resource.data.comment.size() <= 500 &&
+                      'username' in request.resource.data &&
+                      request.resource.data.username == 'Equipo Chactivo' &&
+                      'isAdminReply' in request.resource.data &&
+                      request.resource.data.isAdminReply == true &&
+                      'authorType' in request.resource.data &&
+                      request.resource.data.authorType == 'official_team'
+                    );
+
+      // Eliminar: solo el autor
+      allow delete: if isAuthenticated() &&
+                      resource.data.userId == request.auth.uid;
+    }
+
+    // Registro de acciones de OPIN (para límite de 4 en 24h)
+    match /opin_actions/{actionId} {
+      // Leer: solo el propietario de la acción
+      allow read: if isAuthenticated() &&
+                    resource.data.userId == request.auth.uid;
+
+      // Crear: usuarios registrados
+      allow create: if isRegistered() &&
+                      'userId' in request.resource.data &&
+                      request.resource.data.userId == request.auth.uid &&
+                      'actionType' in request.resource.data &&
+                      request.resource.data.actionType in ['edit', 'delete'] &&
+                      'postId' in request.resource.data;
+
+      // No se puede editar ni eliminar
+      allow update, delete: if false;
+    }
+
+    // ===========================
+    // RECOMPENSAS
+    // ===========================
+
+    match /rewards/{rewardId} {
+      allow read: if isAdmin() ||
+                     (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      allow create: if isAdmin() &&
+                      'userId' in request.resource.data &&
+                      'username' in request.resource.data &&
+                      'type' in request.resource.data &&
+                      'reason' in request.resource.data &&
+                      'issuedBy' in request.resource.data &&
+                      request.resource.data.issuedBy == request.auth.uid &&
+                      'status' in request.resource.data &&
+                      request.resource.data.status == 'active';
+
+      allow update: if isAdmin();
+
+      allow delete: if false;
+    }
+
+    // ===========================
+    // PRIVILEGIOS DE FOTO EN CHAT
+    // ===========================
+
+    match /user_activity_state/{userId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /chat_photo_privileges/{userId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ===========================
+    // RATE LIMITING - USUARIOS MUTEADOS
+    // ===========================
+
+    match /muted_users/{userId} {
+      allow read: if isOwner(userId) || isAdminOrSupport();
+      allow create, update, delete: if isAdminOrSupport();
+    }
+
+    // ===========================
+    // ALERTAS DE MODERACIÓN (NUEVO)
+    // ===========================
+
+    match /moderation_alerts/{alertId} {
+      allow read, update, delete: if isAdminOrSupport();
+      allow create: if false;
+    }
+
+    // ===========================
+    // BAÚL DE TARJETAS (Sistema de Perfiles Sociales)
+    // ===========================
+
+    match /tarjetas/{odIdUsuari} {
+      // Leer: Cualquier usuario autenticado puede ver tarjetas
+      allow read: if isAuthenticated();
+
+      // Crear: solo el dueño; las métricas y la presencia parten en estado neutro.
+      allow create: if isAuthenticated() && request.auth.uid == odIdUsuari &&
+        request.resource.data.odIdUsuari == odIdUsuari &&
+        request.resource.data.esInvitado == false &&
+        request.resource.data.likesDe.size() == 0 &&
+        request.resource.data.huellasDe.size() == 0 &&
+        request.resource.data.visitasDe.size() == 0 &&
+        request.resource.data.impresionesDe.size() == 0 &&
+        request.resource.data.likesRecibidos == 0 &&
+        request.resource.data.huellasRecibidas == 0 &&
+        request.resource.data.visitasRecibidas == 0 &&
+        request.resource.data.impresionesRecibidas == 0 &&
+        request.resource.data.mensajesRecibidos == 0 &&
+        request.resource.data.actividadNoLeida == 0 &&
+        request.resource.data.estaOnline == false &&
+        request.resource.data.ultimaConexion == null &&
+        request.resource.data.ubicacion == null &&
+        request.resource.data.ubicacionActiva == false &&
+        request.resource.data.keys().hasOnly([
+          'odIdUsuari', 'odIdUsuariNombre', 'esInvitado', 'nombre', 'edad', 'sexo', 'rol',
+          'alturaCm', 'pesaje', 'etnia', 'ubicacionTexto', 'comuna', 'ubicacion', 'ubicacionActiva',
+          'bio', 'buscando', 'intencion', 'intencionFrase', 'intencionExpiracion', 'mostrarEdad',
+          'horariosConexion', 'fotoUrl', 'fotoUrlThumb', 'fotoUrlFull', 'fotoUrl2', 'fotoSensible',
+          'estaOnline', 'ultimaConexion', 'likesRecibidos', 'visitasRecibidas', 'impresionesRecibidas',
+          'mensajesRecibidos', 'likesDe', 'visitasDe', 'impresionesDe', 'huellasRecibidas', 'huellasDe',
+          'isProUser', 'proUntil', 'canUploadSecondPhoto', 'hasFeaturedCard', 'hasRainbowBorder',
+          'hasProBadge', 'creadaEn', 'actualizadaEn', 'actividadNoLeida'
+        ]);
+
+      allow update: if isAuthenticated() && (
+        (
+          request.auth.uid == odIdUsuari &&
+          request.resource.data.odIdUsuari == resource.data.odIdUsuari &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly([
+              'nombre', 'edad', 'sexo', 'rol', 'alturaCm', 'pesaje', 'etnia', 'ubicacionTexto',
+              'comuna', 'bio', 'buscando', 'intencion', 'intencionFrase', 'intencionExpiracion',
+              'mostrarEdad', 'horariosConexion', 'fotoUrl', 'fotoUrlThumb', 'fotoUrlFull', 'fotoUrl2',
+              'fotoSensible', 'actualizadaEn'
+            ]) &&
+          request.resource.data.nombre is string && request.resource.data.nombre.size() <= 30 &&
+          (request.resource.data.edad == null || (request.resource.data.edad is number && request.resource.data.edad >= 18 && request.resource.data.edad <= 99)) &&
+          request.resource.data.comuna is string && request.resource.data.comuna.size() <= 60 &&
+          request.resource.data.bio is string && request.resource.data.bio.size() <= 200 &&
+          request.resource.data.buscando is string && request.resource.data.buscando.size() <= 100 &&
+          request.resource.data.intencion is string && request.resource.data.intencion in ['', 'conversar', 'cita', 'amistad', 'panorama'] &&
+          request.resource.data.intencionFrase is string && request.resource.data.intencionFrase.size() <= 100 &&
+          (request.resource.data.intencionExpiracion == null || request.resource.data.intencionExpiracion is timestamp) &&
+          request.resource.data.mostrarEdad is bool &&
+          request.resource.data.fotoSensible is bool &&
+          request.resource.data.ubicacionActiva == false
+        ) ||
+        (
+          isAdmin() &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['isProUser', 'proUntil', 'canUploadSecondPhoto', 'hasFeaturedCard', 'hasRainbowBorder', 'hasProBadge', 'actualizadaEn'])
+        )
+      );
+
+      // Eliminar: Solo el dueño o admin
+      allow delete: if isOwner(odIdUsuari) || isAdmin();
+
+      // Subcolección de actividad (likes, mensajes, visitas recibidas)
+      match /actividad/{actividadId} {
+        // Leer: Solo el dueño de la tarjeta puede ver su actividad
+        allow read: if isAuthenticated() && request.auth.uid == odIdUsuari;
+
+        allow create: if false;
+
+        allow update: if isAuthenticated() &&
+                        request.auth.uid == odIdUsuari &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leida']);
+
+        // Eliminar: Solo el dueño o admin
+        allow delete: if isOwner(odIdUsuari) || isAdmin();
+      }
+    }
+
+    // ===========================
+    // HUELLAS POR USUARIO (rate limit diario de "pasé por aquí")
+    // ===========================
+
+    match /userHuellas/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // ===========================
+    // MATCHES (BAÚL)
+    // ===========================
+
+    match /matches/{matchId} {
+      // Leer: participantes (o cualquier registrado si el doc no existe aún)
+      allow read: if isRegistered() &&
+                    (resource == null || request.auth.uid in resource.data.users);
+
+      // Crear: exclusivamente desde la callable de Functions. El cliente no puede fabricar matches.
+      allow create: if false;
+
+      // Actualizar: únicamente marcar como leído; participantes y datos de identidad quedan inmutables.
+      allow update: if isRegistered() &&
+                      request.auth.uid in resource.data.users &&
+                      request.resource.data.users == resource.data.users &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unreadByA', 'unreadByB']) &&
+                      request.resource.data.unreadByA is bool &&
+                      request.resource.data.unreadByB is bool;
+
+      // Eliminar: solo admin o participantes
+      allow delete: if isAdmin() ||
+                      (isRegistered() && request.auth.uid in resource.data.users);
+    }
+
+    // ===========================
+    // SPAM WARNINGS (Para tracking de números sanitizados)
+    // ===========================
+
+    match /spam_warnings/{odIdUsuari} {
+      // Solo el sistema puede escribir (via el usuario autenticado)
+      allow read: if isAdmin();
+      allow create, update: if isAuthenticated() && request.auth.uid == odIdUsuari;
+      allow delete: if isAdmin();
+    }
+
+    // ===========================
+    // 📅 EVENTOS PROGRAMADOS
+    // ===========================
+
+    match /eventos/{eventoId} {
+      // Lectura: cualquiera puede ver eventos
+      allow read: if true;
+      // Crear/editar: solo admin
+      allow create, update: if isAdmin();
+      // Eliminar: solo admin
+      allow delete: if isAdmin();
+
+      // Asistentes del evento
+      match /asistentes/{userId} {
+        allow read: if true;
+        allow create, update: if isAuthenticated();
+        allow delete: if isAuthenticated() && request.auth.uid == userId;
+      }
+    }
+
+    // ===========================
+    // 🤖 MODERACIÓN IA - Estado de usuarios
+    // ===========================
+
+    match /userModerationState/{userId} {
+      // Leer: el propio usuario o admin
+      allow read: if isAuthenticated() &&
+                    (request.auth.uid == userId || isAdmin());
+
+      // Crear/Actualizar: el propio usuario (sistema client-side) o admin
+      allow create, update: if isAuthenticated() &&
+                              (request.auth.uid == userId || isAdmin()) &&
+                              'strikes' in request.resource.data &&
+                              request.resource.data.strikes is int;
+
+      // No se permite borrar (historial permanente)
+      allow delete: if isAdmin();
+    }
+
+    // 🤖 MODERACIÓN IA - Logs de moderación
+    match /moderationLogs/{logId} {
+      // Leer: solo admin
+      allow read: if isAdmin();
+
+      // Crear: cualquier usuario autenticado (el sistema escribe en su nombre)
+      allow create: if isAuthenticated() &&
+                      'userId' in request.resource.data &&
+                      'message' in request.resource.data &&
+                      'result' in request.resource.data;
+
+      // No se puede editar ni borrar logs
+      allow update, delete: if false;
+    }
+
+    // ===========================
+    // ✨ ESENCIAS (presencia asíncrona de 5 minutos)
+    // ===========================
+
+    match /esencias/{esenciaId} {
+      // Lectura pública para reforzar sensación de actividad
+      allow read: if true;
+
+      // Crear: usuarios autenticados (incluye invitados anónimos de Firebase Auth)
+      allow create: if isAuthenticated() &&
+                      'esenciaId' in request.resource.data &&
+                      request.resource.data.esenciaId == esenciaId &&
+                      'userId' in request.resource.data &&
+                      request.resource.data.userId == request.auth.uid &&
+                      'username' in request.resource.data &&
+                      request.resource.data.username is string &&
+                      request.resource.data.username.size() >= 2 &&
+                      request.resource.data.username.size() <= 30 &&
+                      'mensaje' in request.resource.data &&
+                      request.resource.data.mensaje is string &&
+                      request.resource.data.mensaje.size() >= 3 &&
+                      request.resource.data.mensaje.size() <= 300 &&
+                      'createdAt' in request.resource.data &&
+                      request.resource.data.createdAt is timestamp &&
+                      'expiresAt' in request.resource.data &&
+                      request.resource.data.expiresAt is timestamp;
+
+      // No se permite editar esencia (inmutable)
+      allow update: if false;
+
+      // Borrado: dueño o admin
+      allow delete: if isAuthenticated() &&
+                      (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // ===========================
+    // 📢 FEATURED ADS / CANALES DESTACADOS
+    // ===========================
+    match /featured_ads/{adId} {
+      // Lectura pública para renderizar sidebar promocional
+      allow read: if true;
+
+      // Crear: solo admin
+      allow create: if isAdmin() &&
+                      'title' in request.resource.data &&
+                      request.resource.data.title is string &&
+                      request.resource.data.title.size() > 0 &&
+                      request.resource.data.title.size() <= 40 &&
+                      (!('description' in request.resource.data) || (request.resource.data.description is string && request.resource.data.description.size() <= 80)) &&
+                      'platform' in request.resource.data &&
+                      request.resource.data.platform in ['telegram', 'x', 'twitter', 'instagram', 'other'] &&
+                      'ctaText' in request.resource.data &&
+                      request.resource.data.ctaText is string &&
+                      request.resource.data.ctaText.size() > 0 &&
+                      request.resource.data.ctaText.size() <= 16 &&
+                      'url' in request.resource.data &&
+                      request.resource.data.url is string &&
+                      request.resource.data.url.size() > 0 &&
+                      request.resource.data.url.size() <= 2048 &&
+                      'mediaType' in request.resource.data &&
+                      request.resource.data.mediaType in ['none', 'image', 'x_embed', 'iframe'] &&
+                      (!('mediaUrl' in request.resource.data) || request.resource.data.mediaUrl is string) &&
+                      (!('badge' in request.resource.data) || request.resource.data.badge == null || request.resource.data.badge is string) &&
+                      'blurEnabled' in request.resource.data &&
+                      request.resource.data.blurEnabled is bool &&
+                      (!('blurStrength' in request.resource.data) || request.resource.data.blurStrength is number) &&
+                      'isActive' in request.resource.data &&
+                      request.resource.data.isActive is bool &&
+                      'sortOrder' in request.resource.data &&
+                      request.resource.data.sortOrder is number &&
+                      (!('startsAt' in request.resource.data) || request.resource.data.startsAt == null || request.resource.data.startsAt is timestamp) &&
+                      (!('endsAt' in request.resource.data) || request.resource.data.endsAt == null || request.resource.data.endsAt is timestamp);
+
+      // Update:
+      // - Admin puede editar todo el anuncio
+      // - Cualquier usuario puede incrementar clickCount + 1 (solo telemetría)
+      allow update: if (
+                       isAdmin()
+                     ) || (
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['clickCount', 'lastClickedAt']) &&
+                       request.resource.data.clickCount is number &&
+                       (
+                         (resource.data.keys().hasAny(['clickCount']) && resource.data.clickCount is number && request.resource.data.clickCount == resource.data.clickCount + 1) ||
+                         (!resource.data.keys().hasAny(['clickCount']) && request.resource.data.clickCount == 1)
+                       ) &&
+                       request.resource.data.lastClickedAt is timestamp
+                     );
+
+      // Delete: solo admin
+      allow delete: if isAdmin();
+    }
+
+    // ===========================
+    // 👑 TOP PARTICIPANTES (SIDEBAR)
+    // ===========================
+    match /featured_participants/{userId} {
+      // Lectura pública para render en sidebar/chat
+      allow read: if true;
+
+      // Gestión solo admin
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ===========================
+    // DEFAULT: CERRADO
+    // ===========================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

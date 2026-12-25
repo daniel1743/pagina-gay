@@ -1,0 +1,174 @@
+{
+  "gate": "V2_PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFICATION_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "run_id": "20261103170638",
+  "target": "lbabocnkvdxjuddbaarn",
+  "target_url": "https://lbabocnkvdxjuddbaarn.supabase.co",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "production_contacted": "NO",
+  "production_changed": "NO",
+  "deploy": "NO",
+  "push": "NO",
+  "qa_changed": "YES_SYNTHETIC_ONLY_FULLY_REVERTED",
+  "phase_1_contract_recon": "DONE",
+  "phase_2_executable_gate": "DONE",
+  "checks": { "total": 41, "passed": 41, "failed": 0 },
+  "contract": {
+    "PHOTO_VERSION_STATES": ["pending_upload", "processing", "ready", "failed", "retired"],
+    "ACTIVE_STATE": "ready",
+    "ACTIVE_INVARIANT": "profile_photo_one_ready (unique partial index on profile_id where state='ready')",
+    "RETIRED_STATE": "retired",
+    "RETIRED_TIMESTAMP_FIELD": "retired_at",
+    "EXPIRY_FIELD_IF_ANY": "NONE (profile_photo_versions has no expiry column/TTL)",
+    "CLEANUP_TRIGGER": "NONE_AUTOMATIC (operator-invoked sweep only; no daemon, no RPC)",
+    "WORKER_SWEEP_ENTRYPOINT": "bun worker.ts --sweep [--apply --profile <uuid> --older-than-minutes <n>] [--purge-retired]",
+    "PHYSICAL_CLEANUP_CONTRACT": "RETIRED_ORIGINAL_PURGE_OPT_IN_ONLY; BLURRED_DERIVATIVE_ALWAYS_RETAINED; DB_ROW_NEVER_DELETED",
+    "REVEAL_GRANT_EXPIRY": "CERTIFIED_LAZY_7D_DEFAULT",
+    "REVEAL_GRANT_TTL_SECONDS": 604800,
+    "REVEAL_GRANT_EXPIRY_TRIGGER": "LAZY_READ_TIME",
+    "REVEAL_EXPIRED_STATE_SWEPT_BY": "NONE"
+  },
+  "fixture": {
+    "file": "synthetic_input.jpg",
+    "bytes": 458386,
+    "width": 960,
+    "height": 720,
+    "mime": "image/jpeg",
+    "sha256": "c272c01b17a2bca1582a3d8b2a7e05a58323c20c189476f6bf7644b0f92c58b6"
+  },
+  "actors": {
+    "OWNER_A": "8e18f79e-b2d7-460d-ac83-bdbc5c514228",
+    "VIEWER_B": "ca216473-e826-4187-a8f5-8fe611bed93b",
+    "both_synthetic": true,
+    "both_eligible": true
+  },
+  "versions": {
+    "V1": {
+      "id": "ef3d564c-baf7-4a6f-926b-d4cad9080f62",
+      "version_no": 1,
+      "state_after_replacement": "retired",
+      "ready_at": "2026-11-03T17:06:57.559886Z",
+      "retired_at": "2026-11-03T17:07:09.166166Z",
+      "classification": "LOGICALLY_RETIRED"
+    },
+    "V2": {
+      "id": "c0851f7b-e8e7-4575-8e26-0d8a7224f1e9",
+      "version_no": 2,
+      "state_after_replacement": "ready",
+      "ready_at": "2026-11-03T17:07:09.166166Z",
+      "retired_at": null
+    },
+    "exactly_one_ready_for_owner": true
+  },
+  "grants": {
+    "V1_request": {
+      "id": "a086b258-72f5-4a73-bc14-4b986d8a5f2f",
+      "final_state": "invalidated",
+      "invalidated_reason": "photo_replaced",
+      "revision": 3,
+      "decided_at": "2026-11-03T17:07:09.166166Z",
+      "expires_at": "2026-11-10T17:07:03.292123Z",
+      "classification": "ACCESS_INVALIDATED"
+    },
+    "V2_request": {
+      "id": "f1d89fb9-e09c-4830-b681-590eb6baf814",
+      "final_state": "granted",
+      "revision": 2,
+      "ttl_seconds": 604800
+    },
+    "new_photo_grant_inherited": "NO"
+  },
+  "cases": {
+    "1_REPLACEMENT_STATE": "PASS",
+    "2_OLD_ORIGINAL_ACCESS": "PASS",
+    "3_OLD_BLURRED_PRESENTATION": "PASS",
+    "4_REPLACEMENT_GRANTS": "PASS",
+    "5_EXPIRY_CONTRACT": "PASS",
+    "6_CLEANUP_SWEEP": "PASS",
+    "7_IDEMPOTENCY": "PASS",
+    "8_UNRELATED_DATA": "PASS"
+  },
+  "flags": {
+    "V1_AFTER_REPLACEMENT_STATE": "retired",
+    "V2_STATE": "ready",
+    "EXACTLY_ONE_ACTIVE": "YES",
+    "OLD_ORIGINAL_AUTHORIZATION": "DENIED",
+    "OLD_BLURRED_CURRENT": "NO (V2 is presented; V1 operation VM presentation.kind=none)",
+    "OLD_GRANT_INVALIDATED": "YES",
+    "NEW_PHOTO_GRANT_INHERITED": "NO",
+    "PHOTO_VERSION_EXPIRY_CONTRACT": "NO_CERTIFIED_EXPIRY_CONTRACT",
+    "REVEAL_GRANT_EXPIRY_CONTRACT": "CERTIFIED_LAZY_7D_DEFAULT",
+    "PHYSICAL_CLEANUP_CONTRACT": "RETIRED_ORIGINAL_PURGE_OPT_IN_ONLY",
+    "SWEEP_EXECUTED": "YES (profile-scoped, no queue drain)",
+    "IDEMPOTENCY": "PASS",
+    "UNRELATED_DATA_CHANGED": "NO",
+    "CLEANUP": "PASS",
+    "SYNTHETIC_DB_ROWS": 0,
+    "SYNTHETIC_STORAGE_OBJECTS": 0,
+    "SYNTHETIC_USERS": 0,
+    "REAL_USERS_CHANGED": 0,
+    "UNRELATED_PHOTO_VERSIONS_CHANGED": 0,
+    "UNRELATED_STORAGE_OBJECTS_CHANGED": 0,
+    "UNRELATED_GRANTS_CHANGED": 0
+  },
+  "old_access": {
+    "authorize_original": { "status": 400, "error": "NOT_AUTHORIZED" },
+    "new_request_for_retired_version": { "status": 400, "error": "PHOTO_VERSION_CHANGED" },
+    "real_handler_original": { "status": 403, "sign_calls": 0 },
+    "viewer_direct_storage": { "status": 400, "image_bytes": 0 },
+    "pre_issued_signed_url": {
+      "sign_ttl_seconds": 30,
+      "immediate_after_replacement": { "status": 200, "bytes": 458386, "elapsed_ms": 6506 },
+      "after_ttl": { "status": 400 },
+      "classification": "STATELESS_STORAGE_CAPABILITY_BOUNDED_BY_ITS_OWN_TTL"
+    }
+  },
+  "cleanup_sweep": {
+    "default": { "plan_actions": 0, "applied": [], "objects_unchanged": true, "rows_unchanged": true },
+    "purge_retired_opt_in": {
+      "plan_actions": 1,
+      "applied_ok": true,
+      "deleted": ["profile-original/<OWNER_A>/<V1 folder>/original.jpg"],
+      "retained": [
+        "profile-blurred/<OWNER_A>/<V1 folder>/blurred.webp",
+        "profile-original/<OWNER_A>/<V2 folder>/original.jpg",
+        "profile-blurred/<OWNER_A>/<V2 folder>/blurred.webp"
+      ],
+      "rows_unchanged": true
+    },
+    "storage_delete_visibility": "ASYNCHRONOUS (observed ~37 s until GET returns 400; DB retirement immediate)"
+  },
+  "baseline_and_final_counts": {
+    "profiles": 36,
+    "profile_photo_versions": 66,
+    "photo_reveal_requests": 28,
+    "photo_reveal_events": 125,
+    "blocks": 0,
+    "onboarding_policy_receipts": 32,
+    "onboarding_completions": 30,
+    "notifications": 23,
+    "storage_original_objects": 9,
+    "storage_blurred_objects": 1,
+    "all_hashes_identical_before_after": true
+  },
+  "limitations": [
+    "No photo-version expiry/TTL/purge contract exists; this gate certifies the absence instead of inventing one.",
+    "Retired originals are retained by default; only the explicit operator flag --purge-retired deletes the original, and it always retains the blurred derivative.",
+    "After --purge-retired the retired DB row remains and its original_path points at a missing object; the orphan scan reports this (db_row_without_object) and never auto-repairs.",
+    "Supabase Storage object deletion is eventually consistent: direct GETs kept returning the object for ~37 s after a successful DELETE. DB authorization is denied immediately.",
+    "Grant expiry is lazy: expired rows keep state='granted' until a future implementation sweeps them; the declared 'expired' state has no writer.",
+    "A signed URL issued before retirement remains valid until its own 30 s TTL; it is a Storage capability, not a revocable grant.",
+    "Failed/pending_upload/processing sweep branches were not exercised (no such synthetic rows were created)."
+  ],
+  "evidence": [
+    "RETIREMENT_RUN.json",
+    "PRECHECK_RAW.json",
+    "RUN_CONSOLE.log",
+    "qa_retirement_lifecycle.ts",
+    "qa_preflight_readonly.mjs",
+    "photo_job_runner.ts",
+    "synthetic_input.jpg"
+  ],
+  "final_verdict": "PHOTO_RETIREMENT_EXPIRY_CLEANUP_QA_CERTIFIED"
+}

@@ -1,0 +1,54 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+  "probe": "PUBLICATION_JOIN",
+  "url_ref": "lbabocnkvdxjuddbaarn",
+  "started_at": "2026-11-03T16:19:29.293Z",
+  "transcript": [
+    {
+      "t": 2355,
+      "dir": "open"
+    },
+    {
+      "t": 2358,
+      "dir": "send",
+      "event": "phx_join"
+    },
+    {
+      "t": 2852,
+      "dir": "recv",
+      "event": "phx_reply",
+      "status": "ok",
+      "response_keys": [
+        "postgres_changes"
+      ],
+      "error": [
+        null,
+        null
+      ]
+    }
+  ],
+  "join_reply": {
+    "status": "ok",
+    "response": {
+      "postgres_changes": [
+        {
+          "id": 63258140,
+          "event": "INSERT",
+          "filter": "room_id=eq.principal",
+          "schema": "public",
+          "table": "messages"
+        },
+        {
+          "id": 133108483,
+          "event": "UPDATE",
+          "filter": "room_id=eq.principal",
+          "schema": "public",
+          "table": "messages"
+        }
+      ]
+    }
+  },
+  "outcome": "JOIN_OK",
+  "finished_at": "2026-11-03T16:19:31.751Z",
+  "elapsed_ms": 2853
+}

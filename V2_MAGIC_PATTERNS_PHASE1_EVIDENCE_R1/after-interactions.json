@@ -1,0 +1,528 @@
+{
+ "notifications": {
+  "390": {
+   "initial": {
+    "todosPressed": "true",
+    "unreadPressed": "false",
+    "markAllPresent": true,
+    "detailLinks": 3,
+    "rows": 7,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\n1\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nOPIN\n\nComentaron tu OPIN\n\nDiego interactuó contigo.\n\nVer detalle\nFOTO Y REVELADOS\n\nTe pidieron ver tu foto\n\nValentina interactuó contigo.\n\nVer detalle\nAhora\nChat\nPersonas\nPerfil",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": null,
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "unread": {
+    "todosPressed": "false",
+    "unreadPressed": "true",
+    "markAllPresent": true,
+    "detailLinks": 1,
+    "rows": 5,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\n1\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nAhora\nChat\nPersonas\nPerfil",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": null,
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "clickedMark": true,
+   "afterMark": {
+    "todosPressed": "false",
+    "unreadPressed": "true",
+    "markAllPresent": true,
+    "detailLinks": 1,
+    "rows": 5,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\n1\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\n\nFunción pendiente de habilitación.\n\nAhora\nChat\nPersonas\nPerfil",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": "Función pendiente de habilitación.",
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "modal": {
+    "todosPressed": "true",
+    "unreadPressed": "false",
+    "markAllPresent": true,
+    "detailLinks": 3,
+    "rows": 7,
+    "hasTimestamp": true,
+    "bodyText": "Saltar al contenido\nChactivo\n1\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nOPIN\n\nComentaron tu OPIN\n\nDiego interactuó contigo.\n\nVer detalle\nFOTO Y REVELADOS\n\nTe pidieron ver tu foto\n\nValentina interactuó contigo.\n\nVer detalle\n\nFunción pendiente de habilitación.\n\nAhora\nChat\nPersonas\nPerfil\nNueva solicitud de chat\n\n22 de octubre de 2026 a las 10:58 a. m.\n\nCamila interactuó contigo.\n\nCe",
+    "dialog": {
+     "ariaLabel": null,
+     "title": "Nueva solicitud de chat",
+     "text": "Nueva solicitud de chat\n\n22 de octubre de 2026 a las 10:58 a. m.\n\nCamila interactuó contigo.\n\nCerrar",
+     "focusedInside": true,
+     "active": "BUTTON:Cerrar"
+    },
+    "inert": [
+     "DIV[]"
+    ],
+    "inertCount": 1,
+    "tabbableOutsideDialog": 0,
+    "alert": "Función pendiente de habilitación.",
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "afterEsc": {
+    "todosPressed": "true",
+    "unreadPressed": "false",
+    "markAllPresent": true,
+    "detailLinks": 3,
+    "rows": 7,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\n1\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nOPIN\n\nComentaron tu OPIN\n\nDiego interactuó contigo.\n\nVer detalle\nFOTO Y REVELADOS\n\nTe pidieron ver tu foto\n\nValentina interactuó contigo.\n\nVer detalle\n\nFunción pendiente de habilitación.\n\nAhora\nChat\nPersonas\nPerfil",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": "Función pendiente de habilitación.",
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   }
+  },
+  "1280": {
+   "initial": {
+    "todosPressed": "true",
+    "unreadPressed": "false",
+    "markAllPresent": true,
+    "detailLinks": 3,
+    "rows": 7,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nOPIN\n\nComentaron tu OPIN\n\nDiego interactuó contigo.\n\nVer detalle\nFOTO Y REVELADOS\n\nTe pidieron ver tu foto\n\nValentina interactuó contigo.\n\nVer detalle",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": null,
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "unread": {
+    "todosPressed": "false",
+    "unreadPressed": "true",
+    "markAllPresent": true,
+    "detailLinks": 1,
+    "rows": 5,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": null,
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "clickedMark": true,
+   "afterMark": {
+    "todosPressed": "false",
+    "unreadPressed": "true",
+    "markAllPresent": true,
+    "detailLinks": 1,
+    "rows": 5,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\n\nFunción pendiente de habilitación.",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": "Función pendiente de habilitación.",
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "modal": {
+    "todosPressed": "true",
+    "unreadPressed": "false",
+    "markAllPresent": true,
+    "detailLinks": 3,
+    "rows": 7,
+    "hasTimestamp": true,
+    "bodyText": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nOPIN\n\nComentaron tu OPIN\n\nDiego interactuó contigo.\n\nVer detalle\nFOTO Y REVELADOS\n\nTe pidieron ver tu foto\n\nValentina interactuó contigo.\n\nVer detalle\n\nFunción pendiente de habilitación.\n\nNueva solicitud de chat\n\n22 de octubre de 2026 a las 10:58 a. m.\n\n",
+    "dialog": {
+     "ariaLabel": null,
+     "title": "Nueva solicitud de chat",
+     "text": "Nueva solicitud de chat\n\n22 de octubre de 2026 a las 10:58 a. m.\n\nCamila interactuó contigo.\n\nCerrar",
+     "focusedInside": true,
+     "active": "BUTTON:Cerrar"
+    },
+    "inert": [
+     "DIV[]"
+    ],
+    "inertCount": 1,
+    "tabbableOutsideDialog": 0,
+    "alert": "Función pendiente de habilitación.",
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   },
+   "afterEsc": {
+    "todosPressed": "true",
+    "unreadPressed": "false",
+    "markAllPresent": true,
+    "detailLinks": 3,
+    "rows": 7,
+    "hasTimestamp": false,
+    "bodyText": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nNotificaciones\n\nPermiso del navegador activo\n\nEl envío de notificaciones push se activará cuando el servicio esté certificado. Mientras tanto, toda tu actividad aparece aquí, en tu centro de notificaciones.\n\nTodas\nNo leídas\nMarcar todas como leídas\nSOLICITUDES DE CHAT\nSin leer.\n\nNueva solicitud de chat\n\nCamila interactuó contigo.\n\nVer detalle\nMarcar leída\nOPIN\n\nComentaron tu OPIN\n\nDiego interactuó contigo.\n\nVer detalle\nFOTO Y REVELADOS\n\nTe pidieron ver tu foto\n\nValentina interactuó contigo.\n\nVer detalle\n\nFunción pendiente de habilitación.",
+    "dialog": null,
+    "inert": [],
+    "inertCount": 0,
+    "tabbableOutsideDialog": null,
+    "alert": "Función pendiente de habilitación.",
+    "favoritesWord": false,
+    "tabs": [
+     "ChactivoChactivoConecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "Chactivo",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil"
+    ]
+   }
+  }
+ },
+ "personas": {
+  "390": {
+   "grid0": {
+    "cards": 12,
+    "cols": 2,
+    "names": [
+     "Saltar al contenido",
+     "Chactivo",
+     "1",
+     "Personas",
+     "",
+     "Gente real con la que podrías tener una buena conversación.",
+     "",
+     "Todos",
+     "En línea",
+     "Interés mutuo",
+     "Favoritos",
+     "Siguiendo",
+     "Buscar personas",
+     "",
+     "Sólo mostramos la comuna que cada persona decide compartir. Nunca distancias ni ubicación exacta.",
+     "",
+     "Foto desenfocada",
+     "",
+     "Matías",
+     "",
+     "Santiago",
+     "",
+     "En línea",
+     "",
+     "Foto desenfocada",
+     "",
+     "Camila",
+     "",
+     "Valparaíso",
+     "",
+     "Foto desenfocada",
+     "",
+     "Diego",
+     "",
+     "Concepción",
+     "",
+     "Foto desenfocada",
+     "",
+     "Valentina",
+     ""
+    ]
+   },
+   "typed": true,
+   "searched": {
+    "cards": 1,
+    "text": "Saltar al contenido\nChactivo\n1\nPersonas\n\nGente real con la que podrías tener una buena conversación.\n\nTodos\nEn línea\nInterés mutuo\nFavoritos\nSiguiendo\nBuscar personas\n\nSólo mostramos la comuna que cada persona decide compartir. Nunca distancias ni ubicación exacta.\n\nFoto desenfocada\n\nCamila\n\nValparaíso\n\nHas visto a todas las personas disponibles.\n\nAhora\nChat\nPersonas\nPerfil"
+   },
+   "opened": true,
+   "quick": {
+    "dialog": {
+     "ariaLabel": null,
+     "title": "Vista rápida",
+     "text": "Vista rápida\nFoto desenfocada\n\nMatías\n\nSantiago\n· En línea\n\nMe gusta el cine, el café y conversar sin apuro.\n\nInterés\nFavorito\nSeguir\nVer perfil\nAbrir chat",
+     "focusedInside": false,
+     "active": "BODY:Saltar al contenidoChactivoCha"
+    },
+    "inert": 1
+   },
+   "quickClosed": true
+  },
+  "1440": {
+   "grid0": {
+    "cards": 12,
+    "cols": 4,
+    "names": [
+     "Saltar al contenido",
+     "Chactivo",
+     "Conecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "1",
+     "Mi cuenta",
+     "Personas",
+     "",
+     "Gente real con la que podrías tener una buena conversación.",
+     "",
+     "Todos",
+     "En línea",
+     "Interés mutuo",
+     "Favoritos",
+     "Siguiendo",
+     "Buscar personas",
+     "",
+     "Sólo mostramos la comuna que cada persona decide compartir. Nunca distancias ni ubicación exacta.",
+     "",
+     "Foto desenfocada",
+     "",
+     "Matías",
+     "",
+     "Santiago",
+     "",
+     "En línea",
+     "",
+     "Foto desenfocada",
+     "",
+     "Camila",
+     "",
+     "Valparaíso",
+     "",
+     "Foto desenfocada",
+     "",
+     "Diego",
+     ""
+    ]
+   },
+   "typed": true,
+   "searched": {
+    "cards": 1,
+    "text": "Saltar al contenido\nChactivo\nConecta a tu manera\nAhora\nChat\nPersonas\nPerfil\n1\nMi cuenta\nPersonas\n\nGente real con la que podrías tener una buena conversación.\n\nTodos\nEn línea\nInterés mutuo\nFavoritos\nSiguiendo\nBuscar personas\n\nSólo mostramos la comuna que cada persona decide compartir. Nunca distancias ni ubicación exacta.\n\nFoto desenfocada\n\nCamila\n\nValparaíso\n\nHas visto a todas las personas disponibles."
+   },
+   "opened": true,
+   "quick": {
+    "dialog": {
+     "ariaLabel": null,
+     "title": "Vista rápida",
+     "text": "Vista rápida\nFoto desenfocada\n\nMatías\n\nSantiago\n· En línea\n\nMe gusta el cine, el café y conversar sin apuro.\n\nInterés\nFavorito\nSeguir\nVer perfil\nAbrir chat",
+     "focusedInside": false,
+     "active": "BODY:Saltar al contenidoChactivoCha"
+    },
+    "inert": 1
+   },
+   "quickClosed": true
+  }
+ },
+ "privados": {
+  "390": {
+   "list": {
+    "tabs": [
+     "Salas"
+    ],
+    "favoritesWord": false,
+    "favoritesTab": false,
+    "unreadBadge": [
+     "1 notificaciones sin leer",
+     "1 notificaciones sin leer"
+    ],
+    "rows": 7,
+    "previews": [
+     "Saltar al contenido",
+     "Chactivo",
+     "1",
+     "Privados",
+     "Chat",
+     "Salas",
+     "Privados",
+     "1",
+     "Solicitudes",
+     "2",
+     "Todos",
+     "No leídos",
+     "1",
+     "C",
+     "Camila",
+     "Hola, ¿cómo va tu día?",
+     "22 oct",
+     "2",
+     "mensajes sin leer",
+     "D",
+     "Diego",
+     "Leído.",
+     "Tú: ¡Bien! Recién salgo del trabajo.",
+     "22 oct"
+    ],
+    "scrollH": 844
+   },
+   "opened": true,
+   "thread": {
+    "path": "/__review",
+    "h1": "Camila",
+    "textLen": 393,
+    "favoritesWord": false,
+    "composer": true
+   }
+  },
+  "1280": {
+   "list": {
+    "tabs": [
+     "Salas"
+    ],
+    "favoritesWord": false,
+    "favoritesTab": false,
+    "unreadBadge": [
+     "1 notificaciones sin leer",
+     "1 notificaciones sin leer"
+    ],
+    "rows": 7,
+    "previews": [
+     "Saltar al contenido",
+     "Chactivo",
+     "Conecta a tu manera",
+     "Ahora",
+     "Chat",
+     "Personas",
+     "Perfil",
+     "1",
+     "Mi cuenta",
+     "Privados",
+     "Chat",
+     "Salas",
+     "Privados",
+     "1",
+     "Solicitudes",
+     "2",
+     "Todos",
+     "No leídos",
+     "1",
+     "C",
+     "Camila",
+     "Hola, ¿cómo va tu día?",
+     "22 oct",
+     "2"
+    ],
+    "scrollH": 800
+   },
+   "opened": true,
+   "thread": {
+    "path": "/__review",
+    "h1": "Camila",
+    "textLen": 700,
+    "favoritesWord": false,
+    "composer": true
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "NOT_CERTIFIED",
+  "command": "npm run build",
+  "secret_guard": "PASS",
+  "vite_build": "STOPPED_DURING_TRANSFORM",
+  "typecheck": "NOT_AVAILABLE_ROOT_SCRIPT",
+  "candidate_source_build": "NOT_APPLICABLE_NO_FULL_MIGRATION"
+}

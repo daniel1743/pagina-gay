@@ -1,0 +1,90 @@
+{
+  "artifact": "R2_5_STAGE_B2A_FREEZE_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "frozen_at": "2026-10-24T21:48:54.938Z",
+  "supersedes": "e285dc26e3270bd3a07a78c572ddf2111ac6a73d7e15b47f9d573f840640e000",
+  "scope": "V2 technical candidate set: executable, rollback, guard manifest, fingerprints, capture evidence, differential, exact boundary proof, QA, negative controls, rehearsal, compatibility",
+  "excluded_from_freeze": "narrative report and baseline JSON; V1 artifacts, which are superseded and must not be applied",
+  "hash_method": "sha256 over \"path\\0sha256\\n\" records, list sorted bytewise by path",
+  "aggregate_sha256": "ec7acb003be0be7d007115df71254e378d3092472210a0642d89ae4ffc626df5",
+  "files": [
+    {
+      "path": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE.sql",
+      "bytes": 11217,
+      "sha256": "ca31506c1ac0968205579f58d9c55c38f884a09862d2eb12b2403b52dd00b8c4"
+    },
+    {
+      "path": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE_OUTPUT.json",
+      "bytes": 648058,
+      "sha256": "7f73edd677f52b163e028ffb5d5bb7a06d9523228d1880f626d29289a79c6a76"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_BACKEND_GUARD_MANIFEST_V2.json",
+      "bytes": 8463,
+      "sha256": "5cd4a31780832435fba7fa5eff4c065762697a87d71aadd7848da34b0fe60c8a"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_BOUNDARY_PROOF_V2.json",
+      "bytes": 1996,
+      "sha256": "def13361f96addb8e2c285b43cb371bc388395e2800e748bf06b4fc63cf5eea1"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_CAPTURE_INVARIANT_DIFF.json",
+      "bytes": 26549,
+      "sha256": "293b5fb77be575699f2aa859b17852dc591369b11bdb1b3838f02ea480514ef6"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_CAPTURE_VERIFICATION.json",
+      "bytes": 5619,
+      "sha256": "8c6589b7d1bbf66536bcb0234ecc020ee125805a62844fede49c4a3136a9fa6f"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_COMPATIBILITY_V2.json",
+      "bytes": 3092,
+      "sha256": "6ff3fa73aeb64bcc18832778b47c117eb62de1482b774d4431a39e95a6a7bed6"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_DIFFERENTIAL_V2.json",
+      "bytes": 1999,
+      "sha256": "4aa861ede33204d838602b298ab3fcde94caab3d5b9cdfb55916011cf29c0b77"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_FINGERPRINTS_V2.json",
+      "bytes": 3674,
+      "sha256": "54c2bab980ef09a675ba80d2fe9145eb07069d8142cd48cedcf361e80c63edc4"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_ISOLATED_REHEARSAL_V2.json",
+      "bytes": 2683,
+      "sha256": "ec1da4697a15e60cca1f40e44c2c2c8ab370d1b6ad546594a102bff191697ee6"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_NEGATIVE_CONTROLS_V2.json",
+      "bytes": 3043,
+      "sha256": "92d32e91a862402ee41496d716d3a74eb3eb05cd0ff36196d5116811d05162af"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_QA_RESULTS_V2.json",
+      "bytes": 5557,
+      "sha256": "d469cc903f48faa1079e1946345e914ca9ab0ee6e4771f031daef55227b267f1"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_EXECUTABLE_V2.sql",
+      "bytes": 17267,
+      "sha256": "4300051bb365d9a5815251f508416527a73b1842cce2949bb4322f5e3a8c6a5f"
+    },
+    {
+      "path": "R2_5_STAGE_B2A_SAFE_BACKEND_SURFACES_ROLLBACK_V2.sql",
+      "bytes": 4503,
+      "sha256": "bcc14fcbaf708b813427642f131c980ec77bfc8a2f615a225cffc26459608f70"
+    }
+  ],
+  "backend_state": {
+    "production_applied": false,
+    "deploy": false,
+    "raw_reads_retired": false,
+    "stage_c": false
+  },
+  "verdict": "CANDIDATE_FROZEN"
+}

@@ -1,0 +1,1 @@
+const fs=require('fs');const a=process.argv;const NL=String.fromCharCode(10);const CR=String.fromCharCode(13);const raw=fs.readFileSync(a[2],'utf8').split(NL);const L=raw.map(function(x){return x.endsWith(CR)?x.slice(0,-1):x;});const s=+a[3];let e=Math.min(+a[4],L.length);for(let i=s-1;i!=e;i++){console.log(String(i+1).padStart(4)+'~ '+L[i]);}  

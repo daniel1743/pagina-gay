@@ -1,0 +1,100 @@
+{
+  "mode": "remote-precheck-readonly",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "production_ref_rejected": true,
+  "batch_id": "principal500-qa-retry-r1-20261103-1210",
+  "executor_sha256": "8c2773a6220d3349c88a75ea58359be7907d8d8e1a58fb702490a6dea6d8ec3f",
+  "source_hashes": {
+    "adapterSha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "inputChatSha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "inputOpinSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "planSha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2"
+  },
+  "plan": {
+    "rows": 500,
+    "replies": 33,
+    "authors_null": 500,
+    "authors_mapped": 0
+  },
+  "plan_contract": {
+    "operations": 500,
+    "quarantined": 0,
+    "duplicates": 0,
+    "chat_replies": 33,
+    "opin_posts": 0,
+    "opin_comments": 0
+  },
+  "remote": {
+    "rooms": [
+      "qa-room-off-20261028222314",
+      "qa-room-off-20261028222649",
+      "principal",
+      "qa-room-1-20261028222314",
+      "qa-room-2-20261028222314",
+      "qa-room-1-20261028222649",
+      "qa-room-2-20261028222649"
+    ],
+    "room_counts": {
+      "qa-room-off-20261028222314": 0,
+      "qa-room-off-20261028222649": 0,
+      "principal": 0,
+      "qa-room-1-20261028222314": 0,
+      "qa-room-2-20261028222314": 0,
+      "qa-room-1-20261028222649": 0,
+      "qa-room-2-20261028222649": 0
+    },
+    "messages_total": 0,
+    "batch_existing_rows": 0,
+    "legacy_ids_returned": 0,
+    "legacy_ids_same_batch": 0,
+    "legacy_ids_other_batch": 0,
+    "legacy_ids_other_room": 0,
+    "remote_duplicate_legacy_rows": 0,
+    "profiles": 36,
+    "ledger_total": 0,
+    "ledger_batch": 0,
+    "opin": {
+      "posts": 0,
+      "comments": 0,
+      "postsTotal": 0,
+      "commentsTotal": 0
+    }
+  },
+  "column_probe": {
+    "client_id": "PRESENT",
+    "historical_author": "PRESENT",
+    "legacy_source": "PRESENT",
+    "legacy_message_id": "PRESENT",
+    "import_batch": "PRESENT",
+    "imported_at": "PRESENT",
+    "reply_to_id": "PRESENT",
+    "author_id": "PRESENT",
+    "is_historical": "HTTP_400",
+    "message_type": "PRESENT",
+    "content": "PRESENT"
+  },
+  "checks": {
+    "TARGET_IS_QA": true,
+    "PRODUCTION_REF_REJECTED": true,
+    "PLAN_ROWS_500": true,
+    "PLAN_REPLIES_33": true,
+    "BATCH_PREEXISTING_ROWS_ZERO": true,
+    "LEGACY_IDS_PREEXISTING_ZERO": true,
+    "LEGACY_ID_SAME_BATCH_ZERO": true,
+    "LEGACY_ID_OTHER_BATCH_ZERO": true,
+    "LEGACY_ID_OTHER_ROOM_ZERO": true,
+    "REMOTE_DUPLICATE_LEGACY_ZERO": true,
+    "OPIN_BATCH_ZERO": true,
+    "REQUIRED_COLUMNS_PRESENT": true,
+    "ZERO_WRITE_METHODS": true,
+    "NO_NON_READ_METHODS": true
+  },
+  "http_method_counts": {
+    "GET": 24,
+    "HEAD": 11
+  },
+  "http_calls": 24,
+  "writes": 0,
+  "snapshot_written": true,
+  "verdict": "PASS"
+}

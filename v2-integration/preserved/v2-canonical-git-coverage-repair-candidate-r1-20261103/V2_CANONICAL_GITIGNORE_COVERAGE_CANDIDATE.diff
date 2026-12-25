@@ -1,0 +1,25 @@
+diff --git a/v2-integration/.gitignore b/v2-integration/.gitignore
+index 7a99e21..645bc21 100644
+--- a/v2-integration/.gitignore
++++ b/v2-integration/.gitignore
+@@ -12,16 +12,15 @@ approved/*
+ !approved/src/
+ !approved/public/
+ !approved/scripts/
++!approved/tools/
+ !approved/docs/
+ !approved/delivery/
+ !approved/package.json
+-!approved/bun.lock
++!approved/bun.lock*
+ !approved/bunfig.toml
+ !approved/components.json
+-!approved/eslint.config.js
+-!approved/tsconfig.json
+-!approved/vite.config.ts
+-!approved/vitest.config.ts
++!approved/tsconfig*.json
++!approved/*.config.*
+ !approved/.prettierrc
+ !approved/.prettierignore
+ !approved/.gitignore

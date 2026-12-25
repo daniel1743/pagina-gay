@@ -1,0 +1,87 @@
+{
+  "gate": "V2_PHOTO_BLOCK_GRANT_INVALIDATION_QA_CERTIFICATION_R1",
+  "mode": "READ_ONLY_PRECHECK",
+  "target": "lbabocnkvdxjuddbaarn",
+  "production": "uvggszuvxdrdbaaedqyr",
+  "at": "2026-11-03T16:11:27.514Z",
+  "urlHost": "lbabocnkvdxjuddbaarn.supabase.co",
+  "keys": {
+    "serviceRole": "service_role",
+    "serviceRef": "lbabocnkvdxjuddbaarn",
+    "anonRole": "anon",
+    "anonRef": "lbabocnkvdxjuddbaarn"
+  },
+  "checks": {
+    "OPENAPI": true,
+    "BUCKETS_PRIVATE": true,
+    "PHOTO_PIPELINE_READY": true,
+    "BLOCK_CONTRACT": true,
+    "GRANT_CONTRACT": true
+  },
+  "openapi": {
+    "status": 200,
+    "rpcCount": 53,
+    "required": {
+      "photo_begin_upload": true,
+      "photo_activate": true,
+      "photo_get_operation": true,
+      "photo_set_derivative": true,
+      "photo_request_reveal": true,
+      "photo_respond_reveal": true,
+      "photo_cancel_reveal": true,
+      "photo_revoke_reveal": true,
+      "photo_list_reveal_requests": true,
+      "photo_authorize_original": true,
+      "safety_block": true,
+      "safety_unblock": true,
+      "is_eligible": true,
+      "onboarding_accept_policy_age": true,
+      "onboarding_complete": true,
+      "current_policy_version": true,
+      "current_age_rule_version": true
+    }
+  },
+  "counts": {
+    "readyPhotos": 32,
+    "profiles": 36,
+    "profile_photo_versions": 66,
+    "blocks": 0,
+    "photo_reveal_requests": 28,
+    "photo_reveal_events": 125,
+    "private_requests": 36,
+    "conversations": 6,
+    "private_messages": 11,
+    "private_message_receipts": 2,
+    "notifications": 23,
+    "reports": 2,
+    "onboarding_policy_receipts": 32,
+    "onboarding_completions": 30
+  },
+  "buckets": {
+    "original": {
+      "status": 200,
+      "public": false
+    },
+    "blurred": {
+      "status": 200,
+      "public": false
+    }
+  },
+  "rules": {
+    "status": 200,
+    "mimeTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "maxBytes": 10485760,
+    "maxPixels": 40000000
+  },
+  "legal": {
+    "policyStatus": 200,
+    "policyVersion": "2026-10-28",
+    "ageRuleStatus": 200,
+    "ageRuleVersion": "18_PLUS_V1"
+  },
+  "verdict": "PRECHECK_PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "environment": "isolated PostgreSQL 17.11",
+  "candidate_r2_4a": "0655fece18b0f050fdd16649040d83110633bb3d7cec64e1bf543056d3384112",
+  "containment_local_sql": "REVOKE INSERT, UPDATE, DELETE ON private_requests FROM anon,authenticated; REVOKE INSERT ON private_messages FROM anon,authenticated;",
+  "rpc_positive": {
+    "send_request": true,
+    "accept": true,
+    "decline": true,
+    "message": true,
+    "duplicate_message_idempotent": true,
+    "notification_profiles_fk": true
+  },
+  "direct_dml_denials": {
+    "private_requests_insert": "42501",
+    "private_requests_update": "42501",
+    "private_requests_delete": "42501",
+    "private_messages_insert": "42501"
+  },
+  "fixtures_committed": 0,
+  "rollback_containment_and_rpc": true,
+  "production_mutations": 0
+}

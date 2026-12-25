@@ -1,0 +1,99 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_PUBLICATION_REPAIR_AND_RECERTIFICATION_R1",
+  "agent": "MORADO / AGENTE 2",
+  "date": "2026-11-03",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "target_environment": "QA",
+  "production_ref": "uvggszuvxdrdbaaedqyr",
+  "production_contacted": false,
+  "production_modified": false,
+  "verdict": "MESSAGES_REALTIME_QA_DELIVERY_CERTIFIED",
+  "repair": {
+    "executed_by": "OWNER (QA SQL Editor, role postgres)",
+    "statement": "alter publication supabase_realtime add table public.messages",
+    "result": "SUCCESS",
+    "publication_exists": true,
+    "publication_for_all_tables": false,
+    "messages_already_member": false,
+    "members_pre": ["public.notifications"],
+    "member_count_pre": 1,
+    "members_post": ["public.messages", "public.notifications"],
+    "member_count_post": 2,
+    "messages_is_member_after": true,
+    "other_members_changed": false,
+    "messages_has_primary_key": true,
+    "messages_replica_identity": "DEFAULT",
+    "post_verified": true,
+    "rollback_executed": false
+  },
+  "certification": {
+    "product_contract": "postgres_changes with filter room_id=eq.principal, channel supabase:room:<roomId>:messages (INSERT + UPDATE), authenticated subscriber",
+    "subscriber_role": "authenticated",
+    "insert_subscription": "PASS",
+    "insert_event_received": "YES",
+    "insert_latency_ms": 633,
+    "update_subscription": "PASS",
+    "update_event_received": "YES",
+    "combined_insert_update": "PASS",
+    "combined_events_received": ["UPDATE", "INSERT"],
+    "async_system_errors": 0,
+    "reconnect": "PASS",
+    "event_after_reconnect": "YES",
+    "event_after_reconnect_kind": "UPDATE_ON_MSG2",
+    "event_after_reconnect_latency_ms": 897,
+    "duplicates": 0,
+    "anon_write_denied": true,
+    "anon_write_status": 401,
+    "certified_run_id": "rtrecert-20261103-fdbc94",
+    "unfiltered_support_run_id": "rtrecert-20261103-5926a5"
+  },
+  "informational_findings": [
+    {
+      "id": "ANON_FILTERED_SUBSCRIPTION_REJECTED",
+      "blocking": false,
+      "detail": "Filtered postgres_changes subscriptions made without a JWT (role anon) are rejected with ERROR P0001 invalid column for filter. authenticated subscriptions with the same filters are accepted. This is consistent with anon lacking table grants; messages RLS is authenticated-only, so the anonymous path is outside the product contract. Root cause not separately verified (diagnostic SQL not executed).",
+      "evidence": ["FILTER_CONTROL_PROBE.json", "FILTER_VARIANT_PROBE.json", "FILTER_AUTH_PROBE.json"]
+    }
+  ],
+  "principal500": {
+    "batch": "principal500-qa-retry-r1-20261103-1210",
+    "rows_before": 500,
+    "rows_after": 500,
+    "replies_before": 33,
+    "replies_after": 33,
+    "duplicates_before": 0,
+    "duplicates_after": 0,
+    "ids_identical_before_after": true,
+    "fixture_marked_rows_after": 0,
+    "protection": "PASS"
+  },
+  "cleanup": {
+    "certified_run_synthetic_messages": 2,
+    "certified_run_synthetic_messages_remaining": 0,
+    "certified_run_synthetic_users": 2,
+    "certified_run_synthetic_users_remaining": 0,
+    "certified_run_support_rows_remaining": 0,
+    "diagnostic_probe_users_remaining": 0,
+    "result": "PASS"
+  },
+  "snapshot_delta": {
+    "tables_observed": 11,
+    "tables_with_nonzero_delta": 0
+  },
+  "scope_guard": {
+    "rls_changed": false,
+    "grants_changed": false,
+    "messages_schema_changed": false,
+    "principal500_rows_touched": false,
+    "opin_changed": false,
+    "photo_storage_changed": false,
+    "norms_changed": false,
+    "profiles_rooms_changed": false,
+    "frontend_changed": false,
+    "other_publication_members_changed": false,
+    "production_candidate_modified": false,
+    "deploy": false,
+    "push": false
+  },
+  "next_authorized_action": "Open a separately authorized Production gate. Apply the unchanged publication candidate, then certify the filtered contract with an AUTHENTICATED subscriber (INSERT, UPDATE, combined, reconnect). Do not use an anonymous filtered probe as an acceptance criterion: it yields a false negative due to missing anon grants."
+}

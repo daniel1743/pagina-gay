@@ -1,0 +1,262 @@
+{
+  "gate": "V2_PRINCIPAL500_QA_IMPORT_FINAL_RUNBOOK_R2",
+  "date": "2026-11-03",
+  "mode": "OFFLINE_LOCAL_ONLY_FROZEN_EXPORTS_NO_EXECUTION",
+  "scope": "PRINCIPAL500_ONLY",
+  "final_verdict": "PRINCIPAL500_QA_IMPORT_RUNBOOK_READY",
+  "required_fields": {
+    "GATE": "V2_PRINCIPAL500_QA_IMPORT_FINAL_RUNBOOK_R2",
+    "AUTHORITATIVE_ADAPTER_SHA": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "PRINCIPAL_ROWS_READY": 500,
+    "PRINCIPAL_QUARANTINE": 0,
+    "AUTHOR_MAP_REQUIRED": "NO",
+    "UNMAPPED_POLICY": "HISTORICAL_SNAPSHOT_NONCLICKABLE",
+    "QA_FOUNDATION_STATUS": "LOCAL_REPAIRED_CLEAN / REMOTE_QA_REPAIR_PENDING",
+    "QA_IMPORT_COMMAND_READY": "YES_SPEC_GUARDED / NO_REMOTE_EXECUTOR",
+    "POST_IMPORT_VERIFIER_READY": "YES",
+    "IDEMPOTENCY_RUN2_READY": "YES",
+    "ROLLBACK_READY": "YES",
+    "OPIN_DEFERRED": "YES",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "SQL_EXECUTED": "NO",
+    "DEPLOY": "NO",
+    "BLOCKED_BY": "REMOTE_QA_FOUNDATION_NOT_CERTIFIED"
+  },
+  "adapter": {
+    "required": "CANONICAL_TO_RUNNER_ADAPTER.mjs",
+    "immutable_copy": "CANONICAL_TO_RUNNER_ADAPTER_CANDIDATE_R1.mjs",
+    "sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "bytes": 13484,
+    "modified_this_gate": false,
+    "tests_sha256": "204859f65ba2560f2b94814bc42a07dbf0746b99d4daee6a8c6eda53a741466d",
+    "network_access": "NO",
+    "remote_mutation": "NO",
+    "skip_sha_check_used": false,
+    "strict_status_used": false
+  },
+  "prohibited_artifacts_untouched": [
+    {
+      "path": "chactivo_legacy_exports_R1/canonical_to_runner_adapter.mjs",
+      "sha256": "b7bf00d5441e6be78e9164c05c3024795c10e7f0514cc0b8d33facd4b45dd828",
+      "used": false,
+      "deleted": false
+    },
+    {
+      "path": "EXTERNAL_ADAPTER_SNAPSHOT.mjs",
+      "sha256": "d39d3c8a473c3534553491bfc7841eb9edb71b4658e431f65547f3aa1d3500b2",
+      "used": false,
+      "deleted": false
+    },
+    {
+      "path": "EXTERNAL_ADAPTER_TESTS_SNAPSHOT.mjs",
+      "sha256": "3e141a0b60d6dc56a794b754268d8bfc57813a4c235bcb3084833393b60f2068",
+      "used": false,
+      "deleted": false
+    },
+    {
+      "path": "EXTERNAL_ADAPTER_TESTS_SNAPSHOT_R2.mjs",
+      "sha256": "eaa340baa34aab90ff27a4248254db6ac89cdc62aea6274979c20cacc92ad84d",
+      "used": false,
+      "deleted": false
+    }
+  ],
+  "canonical_exports": {
+    "frozen": true,
+    "changed": false,
+    "reextracted": false,
+    "chat": {
+      "path": "chactivo_legacy_exports_R1/principal500_export.json",
+      "bytes": 321721,
+      "sha256": "4e00e755b61e81ddef07037e719553f7586cff4edc9674e3d0478c6c52771853",
+      "rows": 500
+    },
+    "opin": {
+      "path": "chactivo_legacy_exports_R1/opin_historical_export_sanitized.json",
+      "bytes": 462535,
+      "sha256": "2c3de2a80fcf74582852b1e5a8620c224440d72d9d51466131c72cf50270019a",
+      "posts": 256,
+      "comments": 427,
+      "imported": false
+    }
+  },
+  "runner_inputs": {
+    "chat": {
+      "path": "chactivo_legacy_exports_R1/principal_only_runbook_r2/final/runner-input.chat.principal500.json",
+      "bytes": 302256,
+      "sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+      "rows": 500,
+      "identical_to_r1_certified_output": true
+    },
+    "opin_empty": {
+      "path": "chactivo_legacy_exports_R1/principal_only_runbook_r2/final/runner-input.opin.empty.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "content": "[]",
+      "rows": 0,
+      "rationale": "root JSON array avoids the runner collectRows object fallback that turns {} into one phantom row (501/1)"
+    },
+    "opin_full_not_used": {
+      "path": "chactivo_legacy_exports_R1/principal_only_runbook_r2/final/runner-input.opin.sanitized.json",
+      "bytes": 375839,
+      "sha256": "0ceb234bbc80ad28b0ca338c2fb676f834740ac51f053b2e2b709ee898ccbfc0",
+      "used": false,
+      "reason": "would import OPIN; deferred to V2.1 post-launch"
+    },
+    "adapter_transform_report": {
+      "path": "chactivo_legacy_exports_R1/principal_only_runbook_r2/final/adapter-transform-report.json",
+      "bytes": 1801,
+      "sha256": "69958bcd1f4e3e9eb8183bd5a9c81313b3cdae30d6c1724980328b29072d625e"
+    }
+  },
+  "runner": {
+    "version": "V2_CHAT_OPIN_LEGACY_CONTENT_MIGRATION_RUNNER_R2",
+    "path": "scripts/v2-chat-opin-migration-runner.mjs",
+    "bytes": 30280,
+    "sha256": "c9fc8a3ec102fb0461a2f122c12e695ed7eac18ad5c350f158e856a212729ac2",
+    "modified": false
+  },
+  "runs": {
+    "validate": {
+      "result": "PASS",
+      "source_rows": 500,
+      "rows_to_insert": 500,
+      "quarantined": 0,
+      "duplicates": 0,
+      "replies": 33,
+      "unresolved_replies": 0,
+      "pii_findings": 0,
+      "principal_only": true,
+      "artifact_sha256": "abeddb4cf96bc3a7f1443a66ee2bbbe919a936b67e075664635a590790625bf4"
+    },
+    "dry_run": {
+      "result": "PASS",
+      "source_rows": 500,
+      "rows_to_insert": 500,
+      "quarantined": 0,
+      "duplicates": 0,
+      "pii_passed": true,
+      "artifact_sha256": "35cc092388e859d5290e27fa34bfcbbc73c4db1c6a518df626e31522fd2a8245"
+    },
+    "plan_run1": {
+      "result": "PASS",
+      "path": "chactivo_legacy_exports_R1/principal_only_runbook_r2/run1/migration-plan.json",
+      "bytes": 637372,
+      "sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+      "report_sha256": "4242cf5dcadb6e948ce22bd257cce3f60eb3ba1fe48a885b565d24318345eded",
+      "insert": 500,
+      "update": 0,
+      "quarantine": 0,
+      "duplicates": 0,
+      "operations": {"chat:insert": 500},
+      "room_principal": 500,
+      "author_id_null": 500,
+      "identity_legacy_unowned": 500,
+      "reply_operations": 33,
+      "reply_resolution_resolved": 33,
+      "order_preserved_in_plan": true,
+      "created_at_nondecreasing": true,
+      "created_at_strictly_increasing": true,
+      "created_at_min": "2026-10-15T13:14:42.548Z",
+      "created_at_max": "2026-11-02T18:01:19.220Z",
+      "deterministic_rerun_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2"
+    },
+    "plan_run2": {
+      "result": "PASS",
+      "path": "chactivo_legacy_exports_R1/principal_only_runbook_r2/run2/migration-plan.json",
+      "bytes": 637374,
+      "sha256": "b08feb8282819780eff0ab43c98477b0a2c490a340606b92e4a099e215d621c3",
+      "report_sha256": "c40d850e9b36c1e0b8d40199c224057a1c6db5ee7427c47aa8edc4fe4a2a9ea5",
+      "new_inserts": 0,
+      "updates": 500,
+      "quarantine": 0,
+      "duplicates": 0,
+      "operations": {"chat:update": 500},
+      "deterministic_rerun_sha256": "b08feb8282819780eff0ab43c98477b0a2c490a340606b92e4a099e215d621c3"
+    }
+  },
+  "counts": {
+    "SOURCE_ROWS": 500,
+    "IMPORTABLE_ROWS": 500,
+    "QUARANTINED_ROWS": 0,
+    "REPLIES": 33,
+    "REPLIES_RESOLVED": 33,
+    "REPLIES_UNRESOLVED": 0,
+    "DUPLICATES": 0,
+    "ROOM": "principal",
+    "LEGACY_AUTHORS_DISTINCT": 201,
+    "MAPPED_REGISTERED_AUTHORS": 0,
+    "LEGACY_UNOWNED_ROWS": 500,
+    "PII_FINDINGS": 0,
+    "MEDIA_REFERENCES": 0,
+    "NEW_INSERTS_RUN2": 0,
+    "DUPLICATES_RUN2": 0
+  },
+  "identity": {
+    "author_map_required": "NO",
+    "author_map_supplied": false,
+    "authoritative_mapping_available": false,
+    "author_id_for_all_rows": null,
+    "historical_author_snapshot": true,
+    "profile_clickable_when_unmapped": false,
+    "fake_accounts_created": 0,
+    "fabricated_uuids": 0,
+    "identity_status": "LEGACY_UNOWNED"
+  },
+  "opin": {
+    "imported": false,
+    "deferred": true,
+    "classification": "V2.1 / POST-LAUNCH / NOT_LAUNCH_BLOCKER",
+    "posts_in_source": 256,
+    "comments_in_source": 427,
+    "rows_sent_to_runner": 0,
+    "pausado_resolved": false,
+    "no_expiry_resolved": false
+  },
+  "remote_qa": {
+    "project_allowed": "lbabocnkvdxjuddbaarn",
+    "project_forbidden": "uvggszuvxdrdbaaedqyr",
+    "foundation": "LOCAL_REPAIRED_CLEAN / REMOTE_QA_REPAIR_PENDING",
+    "certified_clean": false,
+    "repair_sql_owner": "MORADO / AGENTE 2",
+    "repair_sql_executed_by_cian": false,
+    "repair_one_paste_sha256": "e9f42067f4897679b959837e9f91c5630f639f63547a3e052893c18e9c11ac22",
+    "import_executed": false,
+    "sql_executed": false,
+    "qa_changed": false,
+    "production_changed": false
+  },
+  "deliverables": {
+    "qa_import_command_ready": "YES_SPEC_GUARDED / NO_REMOTE_EXECUTOR",
+    "post_import_verifier_ready": true,
+    "idempotency_run2_ready": true,
+    "rollback_ready": true,
+    "rollback_executor": "owner / MORADO",
+    "target_ref_guard": {
+      "abort_if_not": "lbabocnkvdxjuddbaarn",
+      "reject": "uvggszuvxdrdbaaedqyr"
+    }
+  },
+  "safety": {
+    "network": false,
+    "firebase_reads": false,
+    "new_export": false,
+    "adapter_modified": false,
+    "exports_modified": false,
+    "runner_modified": false,
+    "sql_executed": false,
+    "qa_mutation": false,
+    "production_mutation": false,
+    "deploy": false,
+    "fake_accounts": false,
+    "fabricated_uuids": false,
+    "content_printed": false,
+    "pii_printed": false,
+    "execute_run": false,
+    "opin_imported": false
+  },
+  "blocked_by": [
+    "REMOTE_QA_FOUNDATION_NOT_CERTIFIED"
+  ],
+  "next_exact_action": "MORADO / Agente 2 ejecuta y certifica QA_CHAT_OPIN_MIGRATION_FOUNDATION_R1_REPAIR_ONEPASTE.sql en QA (ref lbabocnkvdxjuddbaarn) y devuelve RESULTADO_REPARACION; luego el owner autoriza el gate de ejecutor remoto para Principal500 con este runbook."
+}

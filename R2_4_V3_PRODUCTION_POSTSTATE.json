@@ -1,0 +1,52 @@
+{
+  "status": "R2_4_V3_POSTSTATE_PASS",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "catalog_sha256_before": "01971c420fd848c8b1081e66566b517582736361ad50d7839d4efef9a303b197",
+  "catalog_sha256_after": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+  "independent_capture": "2026-10-23T15:55:14.400771+00:00",
+  "stable_fingerprints_after": {
+    "respond_private_request": "39e22f9dba685833f0bd5e6e9100c837d8d945e3e76707f967fa969d76b884d6",
+    "send_private_message": "87ac9fde3b110f505e71a1781a864a931e88eadfb1f173234d0576bc91fb7f02",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "effective_privileges_after": {
+    "anon": {
+      "private_requests": {
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": false
+      },
+      "private_messages": {
+        "INSERT": false
+      }
+    },
+    "authenticated": {
+      "private_requests": {
+        "INSERT": false,
+        "UPDATE": false,
+        "DELETE": false
+      },
+      "private_messages": {
+        "INSERT": false,
+        "UPDATE": true,
+        "DELETE": true
+      }
+    },
+    "postgres": {
+      "private_requests_INSERT": true
+    },
+    "service_role": {
+      "private_requests_INSERT": true
+    }
+  },
+  "preserved_gates": [
+    "R2_1",
+    "PUBLIC_USERS_P0",
+    "R2_2",
+    "R2_3",
+    "B01",
+    "PROFILES_F1"
+  ],
+  "unrelated_catalog_delta": "none within candidate invariants",
+  "rollback_executed": false
+}

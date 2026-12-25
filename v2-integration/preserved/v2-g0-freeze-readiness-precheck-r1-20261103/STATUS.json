@@ -1,0 +1,167 @@
+{
+  "gate": "V2_G0_FREEZE_READINESS_PRECHECK_R1",
+  "role": "RELEASE / PRE_FREEZE PREPARATION",
+  "mode": "READ_ONLY_PRE_FREEZE",
+  "date_local": "2026-11-03T10:08:22-03:00",
+  "date_utc": "2026-11-03T13:08:22Z",
+  "canonical_root": "v2-integration/approved",
+  "git_head": "f2d9d7d1",
+  "previous_gates": {
+    "g1": "G1_PREVIEW_PACKAGE_READY",
+    "hg03": "HG03_HEADERS_PACKAGE_READY",
+    "reopened": false
+  },
+  "marker": "PRE_FREEZE_NON_AUTHORITATIVE",
+
+  "canonical_tree": {
+    "found": true,
+    "total_files": 1130,
+    "tracked_files": 0,
+    "untracked_files": 402,
+    "ignored_files": 728,
+    "modified_tracked": 0,
+    "product_files": 365,
+    "node_modules_excluded": true,
+    "composition": {
+      "src": 343,
+      "evidence": 344,
+      ".output": 246,
+      "delivery": 144,
+      "public": 10,
+      "scripts": 6,
+      "docs": 4,
+      "tools": 6,
+      "root_files": 25,
+      ".lovable": 1,
+      ".wrangler": 1
+    },
+    "versioning_plan_found": "v2-integration/.gitignore · V2_CANONICAL_FRONTEND_GIT_VERSIONING_PLAN_R1",
+    "versioning_plan_executed": false,
+    "not_covered_by_git_plan": ["approved/tools/**", "approved/evidence/**", "approved/delivery/evidence/**"]
+  },
+
+  "writers": {
+    "snapshot_at_utc": "2026-11-03T13:08:22Z",
+    "last_write_in_tree_utc": "2026-11-02T22:22:00Z",
+    "quiet_window_hours": 14.77,
+    "files_within_24h": 123,
+    "product_files_within_24h": 72,
+    "files_within_7d": 631,
+    "surfaces_touched_24h": ["PRINCIPAL", "TESTS", "PROFILE_PEOPLE_SAFETY", "PHOTO", "RELEASE", "LEGAL", "NORMS", "AUTH", "OTHER"],
+    "possible_active_writers": ["CIAN", "MORADO", "SCOTTX", "ANTI_GRAVITY (sin huella propia)"],
+    "attribution_basis": "mtime_only",
+    "cian_writer_closed": "UNKNOWN",
+    "morado_writer_closed": "UNKNOWN",
+    "scottx_writer_closed": "UNKNOWN",
+    "anti_gravity_writer_closed": "UNKNOWN",
+    "active_product_writers": "UNKNOWN",
+    "tree_quiet": true,
+    "tree_quiet_confirmed": false
+  },
+
+  "g0_entry_conditions": {
+    "CIAN_WRITER_CLOSED": "UNKNOWN",
+    "MORADO_WRITER_CLOSED": "UNKNOWN",
+    "SCOTTX_WRITER_CLOSED": "UNKNOWN",
+    "ANTI_GRAVITY_WRITER_CLOSED": "UNKNOWN",
+    "CANONICAL_TREE_QUIET": "YES",
+    "PRODUCT_TESTS_GREEN": "NOT_MEASURED",
+    "CAPABILITY_MANIFEST_STABLE": "NO",
+    "QA_GATES_CLOSED": "NO",
+    "PRODUCTION_NOT_TOUCHED": "YES",
+    "BACKUP_PROTECTION_CONFIRMED": "NO",
+    "ACTIVE_PRODUCT_WRITERS": "UNKNOWN"
+  },
+
+  "capability_manifest": {
+    "path": "src/contracts/capabilities.json",
+    "mtime_utc": "2026-11-02T21:33:00Z",
+    "contract_version": "2.0.0-design.2",
+    "capabilities_revision": "r11-rooms-20261102.1",
+    "scope_revision": "unbound",
+    "remote_certification": false,
+    "stable": false
+  },
+
+  "freeze_hash_plan": {
+    "ready": true,
+    "script": "GENERATE_G0_TREE_MANIFEST (embebido en FREEZE_HASH_PLAN.md seccion 4)",
+    "validated_today": true,
+    "validation_mode": "non_freeze",
+    "validated_total_files": 873,
+    "validated_categories": { "PRODUCT": 359, "EVIDENCE": 335, "DELIVERY": 144, "CONFIG": 24, "TOOLING": 6, "DOCS": 4, "OTHER": 1 },
+    "pre_freeze_tree_hash": "2f05a3beae536cdf4d0fbdc14bdcaadfbb684da70e3d7a8d57560e513ff95cb0",
+    "pre_freeze_tree_hash_authoritative": false,
+    "deterministic_verified": true,
+    "freeze_requires_reason": true,
+    "exclusions": ["node_modules", ".output", ".wrangler", ".tanstack", ".vercel", "dist", ".git", ".env*", "*.local", "*.log", ".dev.vars", ".DS_Store"],
+    "excluded_count_reconciled": true,
+    "excluded_from_1130_to_873": [".output (246)", ".wrangler (1)", "evidence *.log (9)", ".dev-server-5173.log (1)"]
+  },
+
+  "backup_protection": {
+    "plan_ready": true,
+    "confirmed": false,
+    "copies_outside_primary_disk": 0,
+    "files_not_in_git": 728,
+    "what_must_be_protected": ["P-1 src", "P-2 public", "P-3 scripts", "P-4 config raiz", "P-5 tools/photo-worker", "P-6 evidence", "P-7 delivery", "P-8 docs+md", "P-9 preserved", "P-10 env locales (no copiar)"],
+    "executed": false
+  },
+
+  "pre_freeze_test_matrix": {
+    "ready": true,
+    "executed": false,
+    "reason": "ACTIVE_PRODUCT_WRITERS != 0",
+    "steps": 8,
+    "critical_tests": 14,
+    "toolchain_gap": "bun no esta en PATH (B-04)"
+  },
+
+  "release_inputs": {
+    "g1_package": { "state": "READY", "path": "preserved/v2-g1-vercel-preview-preparation-r1-20261102", "files": 10, "sums_verified": true },
+    "hg03_package": { "state": "READY", "path": "preserved/v2-hg03-security-headers-routerules-prep-r1-20261102", "files": 11, "sums_verified": true },
+    "e2e_runner": { "state": "PARTIAL", "evidence": "tools/photo-worker/e2e.ts + scripts/qa-v2-*.ts; sin runner transversal" },
+    "principal_certification": { "state": "PARTIAL", "newest_document": "v2-principal500-opin-canonical-adapter-certification-r1-20261102", "newest_verdict": "PARTIAL / NAMED_CONTRACT_GAPS", "conflict": "CERTIFIED (22:26) superseded by PARTIAL (22:56)" },
+    "photo_certification": { "state": "PARTIAL", "detail": "PHOTO_QA = CERTIFIED; promocion a produccion = BLOCKED/PENDING" },
+    "profile_people_safety_certification": { "state": "READY", "verdict": "CERTIFIED" },
+    "auth_certification": { "state": "READY", "verdict": "PASS" },
+    "promotion_ledger": { "state": "READY_AS_INPUT", "production_applied": 0, "production_pending_items": 13 },
+    "norms_legal": { "state": "BLOCKED_PUBLIC_SWITCH", "detail": "NORMS_RECORDABLE = NO; NORMS_STATUS = P0 / NOT CLOSED" }
+  },
+
+  "real_g0_blockers": [
+    { "id": "G0-B1", "code": "ACTIVE_WRITER", "summary": "4 escritores sin declaracion de cierre; ACTIVE_PRODUCT_WRITERS = UNKNOWN" },
+    { "id": "G0-B2", "code": "UNPROTECTED_CANONICAL_TREE", "summary": "1130 archivos, 0 en Git, 0 copias fuera del disco" },
+    { "id": "G0-B3", "code": "STALE_CAPABILITIES", "summary": "capabilities.json movido 21:33; remoteCertification=false; scopeRevision unbound" },
+    { "id": "G0-B4", "code": "UNRESOLVED_P0_SOURCE_CHANGE", "summary": "Principal PARTIAL con 5 bloqueadores propios; la fuente puede moverse" },
+    { "id": "G0-B5", "code": "FAILED_TEST_NOT_MEASURED", "summary": "suite no ejecutada a proposito; no se sabe si esta verde" },
+    { "id": "G0-B6", "code": "TOOLCHAIN_GAP", "summary": "bun ausente en PATH; el pipeline lo invoca" }
+  ],
+
+  "dependencies_not_blocking_freeze": [
+    { "id": "DEP-1", "item": "Norms / legal", "blocks": "PUBLIC_SWITCH" },
+    { "id": "DEP-2", "item": "email/signup produccion", "blocks": "alta real" },
+    { "id": "DEP-3", "item": "profile trigger produccion", "blocks": "primer alta real" },
+    { "id": "DEP-4", "item": "promocion SQL (13 pendientes)", "blocks": "produccion funcional" },
+    { "id": "DEP-5", "item": "E2E transversal", "blocks": "certificacion end-to-end" },
+    { "id": "DEP-6", "item": "Principal PARTIAL", "blocks": "cierre de superficie" }
+  ],
+
+  "freeze": {
+    "g0_executed": false,
+    "freeze_declared": false,
+    "build_executed": false,
+    "tests_executed": false,
+    "preview_deployed": false,
+    "production_changed": false,
+    "push": false,
+    "commit": false,
+    "git_add": false,
+    "files_deleted": false,
+    "backup_created": false,
+    "packages_modified": false
+  },
+
+  "next_exact_action": "WAIT_FOR_ACTIVE_WRITERS_TO_CLOSE",
+  "verdict": "G0_FREEZE_ENTRY_PACKAGE_READY"
+}

@@ -1,0 +1,103 @@
+{
+  "profile_table": "public.profiles",
+  "fields": [
+    {
+      "name": "id",
+      "classification": "IDENTITY_ANCHOR"
+    },
+    {
+      "name": "username",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "display_name",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "avatar_url",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "pronouns",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "age_range",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "profile_role",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "city",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "comuna",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "intention",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "availability",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "bio",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "interests",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "is_guest",
+      "classification": "SECURITY_SENSITIVE_CLIENT_WRITABLE"
+    },
+    {
+      "name": "verified_state",
+      "classification": "SECURITY_SENSITIVE_CLIENT_WRITABLE"
+    },
+    {
+      "name": "is_active",
+      "classification": "SERVER_MANAGED"
+    },
+    {
+      "name": "last_seen_at",
+      "classification": "PUBLIC_READABLE_UNRESTRICTED_BY_COLUMN"
+    },
+    {
+      "name": "created_at",
+      "classification": "SERVER_MANAGED"
+    },
+    {
+      "name": "updated_at",
+      "classification": "SERVER_MANAGED"
+    },
+    {
+      "name": "is_premium",
+      "classification": "SERVER_MANAGED"
+    },
+    {
+      "name": "verified",
+      "classification": "SERVER_MANAGED"
+    },
+    {
+      "name": "role",
+      "classification": "SERVER_MANAGED"
+    },
+    {
+      "name": "profile_visible",
+      "classification": "SECURITY_SENSITIVE_CLIENT_WRITABLE"
+    }
+  ],
+  "observed_policies": [
+    "profiles_public_read: anon/authenticated SELECT USING is_active=true",
+    "profiles_insert_own: authenticated INSERT id=auth.uid()",
+    "profiles_update_own: authenticated UPDATE id=auth.uid()"
+  ],
+  "finding": "profile_visible is present but absent from SELECT policy; last_seen_at/city/comuna/intention/availability/bio are exposed by table-level SELECT"
+}

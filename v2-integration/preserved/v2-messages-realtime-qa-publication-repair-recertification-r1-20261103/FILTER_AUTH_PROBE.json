@@ -1,0 +1,107 @@
+{
+  "probe": "FILTER_AUTH_PROBE",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "captured_at": "2026-11-03T17:18:30.841Z",
+  "attempt_reason": "settled",
+  "subscriber": {
+    "user_id": "e7bb9572-da28-4491-a486-511130d8242b",
+    "role": "authenticated",
+    "has_jwt": true
+  },
+  "results": [
+    {
+      "name": "auth-messages-insert-filter-room",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "topic": "realtime:rt-filter-auth:auth-messages-insert-filter-room",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "auth-messages-update-filter-room",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "topic": "realtime:rt-filter-auth:auth-messages-update-filter-room",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "auth-messages-insert-nofilter",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages"
+      },
+      "topic": "realtime:rt-filter-auth:auth-messages-insert-nofilter",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "auth-messages-combined-filter-room",
+      "cfg": {
+        "event": "*",
+        "schema": "public",
+        "table": "messages",
+        "filter": "room_id=eq.principal"
+      },
+      "topic": "realtime:rt-filter-auth:auth-messages-combined-filter-room",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "auth-notifications-insert-nofilter",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications"
+      },
+      "topic": "realtime:rt-filter-auth:auth-notifications-insert-nofilter",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "auth-notifications-insert-filter-user",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications",
+        "filter": "user_id=eq.e7bb9572-da28-4491-a486-511130d8242b"
+      },
+      "topic": "realtime:rt-filter-auth:auth-notifications-insert-filter-user",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "name": "auth-notifications-update-filter-user",
+      "cfg": {
+        "event": "UPDATE",
+        "schema": "public",
+        "table": "notifications",
+        "filter": "user_id=eq.e7bb9572-da28-4491-a486-511130d8242b"
+      },
+      "topic": "realtime:rt-filter-auth:auth-notifications-update-filter-user",
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    }
+  ],
+  "cleanup": {
+    "user_id": "e7bb9572-da28-4491-a486-511130d8242b",
+    "delete_status": 200,
+    "get_after": 404
+  }
+}

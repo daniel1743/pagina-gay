@@ -1,0 +1,729 @@
+{
+  "generated_at": "2026-10-24T18:19:08.196Z",
+  "old_capture": {
+    "file": "R2_4_FRESH_CATALOG.json (certified post-Stage-A capture, r24-catalog.sql shape)",
+    "captured_at": "2026-10-24T02:07:16.999085+00:00",
+    "stored_catalog_sha256": "02cc0e28fd816054c1386e9baca4e65acb0ce917827ddd2af8c97eecb3e184a1"
+  },
+  "new_capture": {
+    "file": "CHACTIVO_R2_5_STAGE_B2A_FULL_CATALOG_CAPTURE_OUTPUT.json",
+    "captured_at": "2026-10-24T17:58:25.166885+00:00",
+    "shape_note": "B2A capture emits a narrower catalog (tables/functions/policies/triggers/default_acl/role_memberships/effective privileges) than r24-catalog.sql; byte-wise catalog_sha256 digests are therefore not comparable across the two shapes."
+  },
+  "scope": {
+    "functions_compared": 6,
+    "tables_compared": 10,
+    "policies_new": 83,
+    "policies_reference": 60,
+    "policies_in_both": 60,
+    "policies_new_only": [
+      "public.auth_identity_links.auth_identity_links_no_client_access",
+      "public.message_reactions.message_reactions_member_all",
+      "public.message_reactions.message_reactions_owner",
+      "public.message_reactions.message_reactions_select_public",
+      "public.message_receipts.message_receipts_own_all",
+      "public.opin_actions.opin_actions_own_insert",
+      "public.opin_actions.opin_actions_own_read",
+      "public.opin_comments.opin_comments_auth_insert",
+      "public.opin_comments.opin_comments_own_delete",
+      "public.opin_comments.opin_comments_own_update",
+      "public.opin_comments.opin_comments_public_read",
+      "public.opin_follows.opin_follows_own_read",
+      "public.opin_follows.opin_follows_own_write",
+      "public.opin_likes.opin_likes_own_write",
+      "public.opin_likes.opin_likes_public_read",
+      "public.opin_posts.opin_posts_own_delete",
+      "public.opin_posts.opin_posts_own_insert",
+      "public.opin_posts.opin_posts_own_update",
+      "public.opin_posts.opin_posts_public_read",
+      "public.opin_reactions.opin_reactions_own_write",
+      "public.opin_reactions.opin_reactions_public_read",
+      "public.opin_saves.opin_saves_own_all",
+      "public.tarot_cards.tarot public read published"
+    ],
+    "policies_reference_only_count": 0,
+    "triggers_new": 7,
+    "triggers_reference": 265,
+    "triggers_new_only": [],
+    "triggers_reference_only_count": 258,
+    "column_privilege_keys_new": 399,
+    "column_privilege_differences": 0
+  },
+  "functions": [
+    {
+      "key": "public.is_conversation_member(target_conversation_id uuid, target_user_id uuid)",
+      "foundInReference": true,
+      "fieldsCompared": 9,
+      "differences": [],
+      "oldDefinitionSha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+      "newDefinitionSha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+      "oldProsrcSha256": "5fef916d3975694a092bfd2335833fb3164562213c31c7142e487d55d938e5f6",
+      "newProsrcSha256": "5fef916d3975694a092bfd2335833fb3164562213c31c7142e487d55d938e5f6"
+    },
+    {
+      "key": "public.r25_safe_presence_read(viewer_id uuid)",
+      "foundInReference": true,
+      "fieldsCompared": 9,
+      "differences": [],
+      "oldDefinitionSha256": "65721ac5efe0c2e9c7854f219c67dcec68cc3c579dc86e1ba5a8e41b23191d44",
+      "newDefinitionSha256": "65721ac5efe0c2e9c7854f219c67dcec68cc3c579dc86e1ba5a8e41b23191d44",
+      "oldProsrcSha256": "3eeef1cc6622a003db1a5291380a1819a3193a3e0b975688b205826fb99c32c2",
+      "newProsrcSha256": "3eeef1cc6622a003db1a5291380a1819a3193a3e0b975688b205826fb99c32c2"
+    },
+    {
+      "key": "public.r25_safe_profile_read(viewer_id uuid, target_id uuid)",
+      "foundInReference": true,
+      "fieldsCompared": 9,
+      "differences": [],
+      "oldDefinitionSha256": "c3c337c9f17c021142cceac189514011b0fba34f641fb376e8fa85379259732a",
+      "newDefinitionSha256": "c3c337c9f17c021142cceac189514011b0fba34f641fb376e8fa85379259732a",
+      "oldProsrcSha256": "7f3e5cb493209668770bce9d6f670f55334563d3e27a65f1903ca2ad51268f11",
+      "newProsrcSha256": "7f3e5cb493209668770bce9d6f670f55334563d3e27a65f1903ca2ad51268f11"
+    },
+    {
+      "key": "public.respond_private_request(target_request_id uuid, accept_request boolean)",
+      "foundInReference": true,
+      "fieldsCompared": 9,
+      "differences": [],
+      "oldDefinitionSha256": "0ca7b6fb27952f97d7a9eb25d151e25aa32f4aa6da4525e3e06c969278db3a3a",
+      "newDefinitionSha256": "0ca7b6fb27952f97d7a9eb25d151e25aa32f4aa6da4525e3e06c969278db3a3a",
+      "oldProsrcSha256": "3a29aa8fe3ed83ca053167e98ae31efa983adfbe7ec6f89b41d78508d7ca0b25",
+      "newProsrcSha256": "3a29aa8fe3ed83ca053167e98ae31efa983adfbe7ec6f89b41d78508d7ca0b25"
+    },
+    {
+      "key": "public.send_private_message(target_conversation_id uuid, target_client_id text, target_content text, target_message_type text, target_media_path text, target_media_bucket text, target_media_mime text, target_media_size integer, target_reply_to jsonb)",
+      "foundInReference": true,
+      "fieldsCompared": 9,
+      "differences": [],
+      "oldDefinitionSha256": "59eeaf452362d5a731edf30072208c1b7ba7cbcd7bca64c80f273eab71031206",
+      "newDefinitionSha256": "59eeaf452362d5a731edf30072208c1b7ba7cbcd7bca64c80f273eab71031206",
+      "oldProsrcSha256": "132f920a59ccf3e7e4a80c85d48640ecb419546f9e3f9b6f01a358d40ab0167f",
+      "newProsrcSha256": "132f920a59ccf3e7e4a80c85d48640ecb419546f9e3f9b6f01a358d40ab0167f"
+    },
+    {
+      "key": "public.send_private_request(target_user_id uuid, request_message text)",
+      "foundInReference": true,
+      "fieldsCompared": 9,
+      "differences": [],
+      "oldDefinitionSha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30",
+      "newDefinitionSha256": "1b2764b3e31a87b722c63df73770c490e6ccf09f2e75ed813dfb01633f86ba30",
+      "oldProsrcSha256": "1f2833fccb5747988116637252f1067b13e3e098d3b2e5f90a02c616a4775679",
+      "newProsrcSha256": "1f2833fccb5747988116637252f1067b13e3e098d3b2e5f90a02c616a4775679"
+    }
+  ],
+  "tables": [
+    {
+      "name": "profiles",
+      "differences": []
+    },
+    {
+      "name": "room_presence",
+      "differences": []
+    },
+    {
+      "name": "blocks",
+      "differences": []
+    },
+    {
+      "name": "messages",
+      "differences": []
+    },
+    {
+      "name": "conversations",
+      "differences": []
+    },
+    {
+      "name": "conversation_members",
+      "differences": []
+    },
+    {
+      "name": "private_requests",
+      "differences": []
+    },
+    {
+      "name": "private_messages",
+      "differences": []
+    },
+    {
+      "name": "private_message_receipts",
+      "differences": []
+    },
+    {
+      "name": "notifications",
+      "differences": []
+    }
+  ],
+  "policies": [
+    {
+      "key": "public.auth_identity_links.auth_identity_links_no_client_access",
+      "inReference": false
+    },
+    {
+      "key": "public.blocks.blocks_involved_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.blocks.blocks_own_write",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversation_members.conversation_members_member_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversation_members.conversation_members_member_select",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversation_members.conversation_members_self_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversation_members.conversation_members_self_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversations.conversations_create_self",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversations.conversations_member_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversations.conversations_member_select",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversations.conversations_owner_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.conversations.conversations_owner_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.media_objects.media_objects_own_delete",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.media_objects.media_objects_own_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.media_objects.media_objects_own_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.media_objects.media_objects_own_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.message_reactions.message_reactions_member_all",
+      "inReference": false
+    },
+    {
+      "key": "public.message_reactions.message_reactions_owner",
+      "inReference": false
+    },
+    {
+      "key": "public.message_reactions.message_reactions_select_public",
+      "inReference": false
+    },
+    {
+      "key": "public.message_receipts.message_receipts_own_all",
+      "inReference": false
+    },
+    {
+      "key": "public.messages.Anyone can read messages",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.Authenticated and anonymous can create messages",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.Users can delete own messages",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.Users can update own messages",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_auth_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_delete_self",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_insert_self",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_own_delete",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_own_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_public_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_select_public",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_update_self",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.Users can read own notifications",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.Users can update own notifications",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.notifications_own_delete",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.notifications_own_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.notifications_own_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.notifications_owner_select",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.notifications.notifications_owner_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.opin_actions.opin_actions_own_insert",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_actions.opin_actions_own_read",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_comments.opin_comments_auth_insert",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_comments.opin_comments_own_delete",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_comments.opin_comments_own_update",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_comments.opin_comments_public_read",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_follows.opin_follows_own_read",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_follows.opin_follows_own_write",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_likes.opin_likes_own_write",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_likes.opin_likes_public_read",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_posts.opin_posts_own_delete",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_posts.opin_posts_own_insert",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_posts.opin_posts_own_update",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_posts.opin_posts_public_read",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_reactions.opin_reactions_own_write",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_reactions.opin_reactions_public_read",
+      "inReference": false
+    },
+    {
+      "key": "public.opin_saves.opin_saves_own_all",
+      "inReference": false
+    },
+    {
+      "key": "public.private_message_receipts.private_message_receipts_member_select",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_member_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_member_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_member_select",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_own_delete",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_own_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_sender_delete",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_sender_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_requests.private_requests_participant_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_requests.private_requests_participant_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_requests.private_requests_sender_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profile_private_settings.profile_private_settings_own_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profile_private_settings.profile_private_settings_own_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profile_private_settings.profile_private_settings_own_update",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profiles.profiles_insert_own",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profiles.profiles_public_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profiles.profiles_update_own",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.reports.reports_auth_insert",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.reports.reports_own_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.room_presence.room_presence_own_write",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.room_presence.room_presence_owner",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.room_presence.room_presence_public_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.room_presence.room_presence_select_public",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.rooms.Anyone can read rooms",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.rooms.rooms_public_read",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.tarot_cards.tarot public read published",
+      "inReference": false
+    },
+    {
+      "key": "public.user_preferences.user_preferences_own_all",
+      "inReference": true,
+      "differences": []
+    }
+  ],
+  "triggers": [
+    {
+      "key": "public.conversations.conversations_set_updated_at",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.messages.messages_set_updated_at",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_messages.private_messages_set_updated_at",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.private_requests.private_requests_set_updated_at",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profiles.profiles_protect_system_fields",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.profiles.profiles_set_updated_at",
+      "inReference": true,
+      "differences": []
+    },
+    {
+      "key": "public.room_presence.room_presence_set_updated_at",
+      "inReference": true,
+      "differences": []
+    }
+  ],
+  "relation_privilege_differences": [],
+  "column_privilege_differences": [],
+  "default_acl_intersection_differences": [],
+  "role_memberships": {
+    "new_only": [],
+    "reference_only_count": 9
+  },
+  "invariants": {
+    "profiles_public_read": {
+      "key": "public.profiles.profiles_public_read",
+      "cmd": "SELECT",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "permissive": true,
+      "qual": "(is_active = true)",
+      "check": null
+    },
+    "room_presence_select_public": {
+      "key": "public.room_presence.room_presence_select_public",
+      "cmd": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "permissive": true,
+      "qual": "(auth.uid() IS NOT NULL)",
+      "check": null
+    },
+    "room_presence_public_read": {
+      "key": "public.room_presence.room_presence_public_read",
+      "cmd": "SELECT",
+      "roles": [
+        "authenticated"
+      ],
+      "permissive": true,
+      "qual": "((is_online = true) AND (last_seen_at > (timezone('utc'::text, now()) - '00:15:00'::interval)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = room_presence.user_id) AND (p.is_active = true) AND (COALESCE(( SELECT up.show_online_status\n           FROM user_preferences up\n          WHERE (up.user_id = p.id)), true) = true)))))",
+      "check": null
+    },
+    "profiles_has_lower_username_index": true,
+    "profiles_f1_trigger": true,
+    "stage_a_profile_read": {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "oid": "25838",
+      "name": "r25_safe_profile_read",
+      "owner": "postgres",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "prosrc": "\r\n  SELECT p.id,p.username,p.display_name,p.avatar_url,p.pronouns,p.age_range,p.city,p.bio,p.interests\r\n  FROM public.profiles p\r\n  WHERE viewer_id = auth.uid()\r\n    AND p.id = COALESCE(target_id,p.id)\r\n    AND p.is_active = true\r\n    AND (p.id = viewer_id OR p.profile_visible = true)\r\n    AND NOT EXISTS (\r\n      SELECT 1 FROM public.blocks b\r\n      WHERE (b.blocker_id = viewer_id AND b.blocked_id = p.id)\r\n         OR (b.blocker_id = p.id AND b.blocked_id = viewer_id)\r\n    );\r\n",
+      "result": "TABLE(id uuid, username text, display_name text, avatar_url text, pronouns text, age_range text, city text, bio text, interests text[])",
+      "schema": "public",
+      "parallel": "u",
+      "definition": "CREATE OR REPLACE FUNCTION public.r25_safe_profile_read(viewer_id uuid, target_id uuid DEFAULT NULL::uuid)\n RETURNS TABLE(id uuid, username text, display_name text, avatar_url text, pronouns text, age_range text, city text, bio text, interests text[])\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\r\n  SELECT p.id,p.username,p.display_name,p.avatar_url,p.pronouns,p.age_range,p.city,p.bio,p.interests\r\n  FROM public.profiles p\r\n  WHERE viewer_id = auth.uid()\r\n    AND p.id = COALESCE(target_id,p.id)\r\n    AND p.is_active = true\r\n    AND (p.id = viewer_id OR p.profile_visible = true)\r\n    AND NOT EXISTS (\r\n      SELECT 1 FROM public.blocks b\r\n      WHERE (b.blocker_id = viewer_id AND b.blocked_id = p.id)\r\n         OR (b.blocker_id = p.id AND b.blocked_id = viewer_id)\r\n    );\r\n$function$\n",
+      "volatility": "s",
+      "identity_args": "viewer_id uuid, target_id uuid",
+      "security_definer": true,
+      "effective_execute": {
+        "anon": false,
+        "service_role": true,
+        "authenticated": true
+      }
+    },
+    "stage_a_presence_read": {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "oid": "25839",
+      "name": "r25_safe_presence_read",
+      "owner": "postgres",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "prosrc": "\r\n  SELECT rp.user_id,\r\n    CASE WHEN rp.last_seen_at >= now()-interval '5 minutes' THEN 'ACTIVE_NOW'\r\n         WHEN rp.last_seen_at >= now()-interval '15 minutes' THEN 'ACTIVE_RECENTLY'\r\n         ELSE 'NO_STATUS' END\r\n  FROM public.room_presence rp\r\n  JOIN public.profiles p ON p.id = rp.user_id\r\n  WHERE viewer_id = auth.uid()\r\n    AND rp.user_id <> viewer_id\r\n    AND p.is_active = true\r\n    AND p.profile_visible = true\r\n    AND NOT EXISTS (\r\n      SELECT 1 FROM public.blocks b\r\n      WHERE (b.blocker_id = viewer_id AND b.blocked_id = rp.user_id)\r\n         OR (b.blocker_id = rp.user_id AND b.blocked_id = viewer_id)\r\n    );\r\n",
+      "result": "TABLE(user_id uuid, presence_state text)",
+      "schema": "public",
+      "parallel": "u",
+      "definition": "CREATE OR REPLACE FUNCTION public.r25_safe_presence_read(viewer_id uuid)\n RETURNS TABLE(user_id uuid, presence_state text)\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\r\n  SELECT rp.user_id,\r\n    CASE WHEN rp.last_seen_at >= now()-interval '5 minutes' THEN 'ACTIVE_NOW'\r\n         WHEN rp.last_seen_at >= now()-interval '15 minutes' THEN 'ACTIVE_RECENTLY'\r\n         ELSE 'NO_STATUS' END\r\n  FROM public.room_presence rp\r\n  JOIN public.profiles p ON p.id = rp.user_id\r\n  WHERE viewer_id = auth.uid()\r\n    AND rp.user_id <> viewer_id\r\n    AND p.is_active = true\r\n    AND p.profile_visible = true\r\n    AND NOT EXISTS (\r\n      SELECT 1 FROM public.blocks b\r\n      WHERE (b.blocker_id = viewer_id AND b.blocked_id = rp.user_id)\r\n         OR (b.blocker_id = rp.user_id AND b.blocked_id = viewer_id)\r\n    );\r\n$function$\n",
+      "volatility": "s",
+      "identity_args": "viewer_id uuid",
+      "security_definer": true,
+      "effective_execute": {
+        "anon": false,
+        "service_role": true,
+        "authenticated": true
+      }
+    },
+    "b01_two_uuid": {
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "oid": "25784",
+      "name": "is_conversation_member",
+      "owner": "postgres",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "prosrc": "\n  select exists (\n    select 1\n    from public.conversation_members cm\n    where cm.conversation_id = target_conversation_id\n      and cm.user_id = coalesce(target_user_id, auth.uid())\n      and cm.left_at is null\n  )\n  and (\n    target_user_id is null\n    or target_user_id = auth.uid()\n    or exists (\n      select 1\n      from public.conversation_members self_m\n      where self_m.conversation_id = target_conversation_id\n        and self_m.user_id = auth.uid()\n        and self_m.left_at is null\n    )\n  );\n",
+      "result": "boolean",
+      "schema": "public",
+      "parallel": "u",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_conversation_member(target_conversation_id uuid, target_user_id uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'pg_temp'\nAS $function$\n  select exists (\n    select 1\n    from public.conversation_members cm\n    where cm.conversation_id = target_conversation_id\n      and cm.user_id = coalesce(target_user_id, auth.uid())\n      and cm.left_at is null\n  )\n  and (\n    target_user_id is null\n    or target_user_id = auth.uid()\n    or exists (\n      select 1\n      from public.conversation_members self_m\n      where self_m.conversation_id = target_conversation_id\n        and self_m.user_id = auth.uid()\n        and self_m.left_at is null\n    )\n  );\n$function$\n",
+      "volatility": "s",
+      "identity_args": "target_conversation_id uuid, target_user_id uuid",
+      "security_definer": true,
+      "effective_execute": {
+        "anon": false,
+        "service_role": true,
+        "authenticated": true
+      }
+    },
+    "b2a_profile_list_present": false,
+    "b2a_top_participants_present": false,
+    "b2a_absence_block": {
+      "r25_safe_profile_list_count": 0,
+      "r25_safe_top_participants_count": 0
+    },
+    "stage_a_profile_read_definition_sha256": "5cc812f07c7dbf5d3dc13988d6d39f9b83e26dee772318405dfc2a48227d7992",
+    "stage_a_presence_read_definition_sha256": "3d399fde6849e5675b863e0e1ffd858586c7f61fd43cc88d776bc006601e51e8",
+    "b01_two_uuid_definition_sha256": "10ef68ad693dd50670b5c05adc00d6dce6ecf5d73409f0a7138607530d8f48bc",
+    "b01_two_uuid_prosrc_sha256": "5fef916d3975694a092bfd2335833fb3164562213c31c7142e487d55d938e5f6",
+    "privileges": {
+      "profiles_insert_anon": true,
+      "profiles_insert_authenticated": true,
+      "notifications_insert_anon": false,
+      "notifications_insert_authenticated": false,
+      "private_messages_update_authenticated": true,
+      "private_messages_delete_authenticated": true,
+      "private_requests_insert_authenticated": false,
+      "room_presence_select_authenticated": true,
+      "room_presence_select_anon": true
+    }
+  },
+  "total_field_differences": 0
+}

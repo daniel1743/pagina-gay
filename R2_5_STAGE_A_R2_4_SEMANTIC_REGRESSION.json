@@ -1,0 +1,25 @@
+{
+  "status": "R2_4_PRODUCTION_STATE_RECERTIFIED_FOR_STAGE_A",
+  "classification": "GUARD_REFERENCE_ERROR",
+  "stable_fingerprints_certified": {
+    "respond_private_request": "7368c225bb0ead5a5c8b6ca079fd91afa19d40c8243849bf23d5bde0c66e15cc",
+    "send_private_message": "7e073354a47c1af5277f03ae6da56ce76866d269d311d838f34e068fc920cbba",
+    "send_private_request": "955e1e7186fbb55078c042392821f01b9334acde8dab0d583f0ac572ac9011ad"
+  },
+  "semantics": {
+    "respond_no_ambiguous_field_regression": true,
+    "declined_status_preserved": true,
+    "conversation_creation_preserved": true,
+    "membership_semantics_preserved": true,
+    "message_author_bound_to_auth_uid": true,
+    "message_sender_bound_to_auth_uid": true,
+    "idempotency_preserved": true,
+    "bilateral_block_preserved": true,
+    "direct_dml_containment_preserved": true
+  },
+  "evidence": [
+    "R2_4_V3_PRODUCTION_POSTSTATE.json",
+    "R2_4_V3_FUNCTION_FINGERPRINT_FORENSICS.md",
+    "local V3/R2_4 regression reruns"
+  ]
+}

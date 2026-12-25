@@ -1,0 +1,147 @@
+{
+  "gate": "V2_PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_ACCEPTANCE_CONTRACT_R1",
+  "owner": "CIAN / AGENTE 1",
+  "date": "2026-11-03",
+  "mode": "STRICT_READ_ONLY_OFFLINE_CONTRACT_PREPARATION",
+  "target_ref": "uvggszuvxdrdbaaedqyr",
+  "qa_ref": "lbabocnkvdxjuddbaarn",
+  "gaps": [
+    "MESSAGES_SCHEMA_COMPAT_INCOMPLETE",
+    "PRODUCTION_IMPORT_LEDGER_SUBSTRATE_MISSING"
+  ],
+  "messages": {
+    "required_columns": 14,
+    "required_column_list": [
+      "id", "room_id", "content", "message_type", "created_at", "author_id",
+      "historical_author", "legacy_source", "legacy_message_id", "import_batch",
+      "imported_at", "reply_to_id", "client_id", "edited_at"
+    ],
+    "present_in_production_inventory": 9,
+    "missing_columns": [
+      "historical_author", "legacy_source", "legacy_message_id",
+      "import_batch", "imported_at"
+    ],
+    "missing_count": 5,
+    "compatibility_repairs": [
+      "author_id must be nullable (dry run: 500 null authors)",
+      "username must be NULL-compatible; M02 trigger raises M02_USERNAME_UNAVAILABLE when author_id has no profile"
+    ],
+    "required_integrity_objects": [
+      "messages_legacy_identity_uidx partial unique (legacy_source, legacy_message_id)",
+      "reply_to_id FK to messages(id) — UNKNOWN_REQUIRES_CATALOG",
+      "same-room reply trigger — UNKNOWN_REQUIRES_CATALOG"
+    ],
+    "forbidden_column": "is_historical",
+    "existing_candidate": "M02_MESSAGES_COMPAT_CANDIDATE.sql",
+    "existing_candidate_covers_missing": "2/5",
+    "existing_candidate_status": "STALE_AND_INSUFFICIENT"
+  },
+  "import_ledger": {
+    "required": true,
+    "contract_defined": true,
+    "candidate_exists": false,
+    "table": "public.import_ledger",
+    "columns": 11,
+    "primary_key": "id bigint generated always as identity",
+    "idempotency_unique": ["source_system", "entity_type", "legacy_id"],
+    "on_conflict": "source_system,entity_type,legacy_id",
+    "status_default": "imported",
+    "payload_hash": "sha256(content) lowercase 64-hex",
+    "timestamps": ["imported_at timestamptz not null default now()"],
+    "classification": {
+      "already_covered": [],
+      "partially_covered": ["payload_hash check", "status value check"],
+      "missing_candidate": [
+        "table", "id", "source_system", "source_project", "entity_type",
+        "legacy_id", "target_table", "target_id", "import_batch", "primary key",
+        "unique (source_system, entity_type, legacy_id)"
+      ],
+      "unknown_requires_catalog": [
+        "RLS enabled", "service_role grants", "PostgREST exposure/schema cache"
+      ]
+    }
+  },
+  "repair_boundary": {
+    "defined": true,
+    "must_exist_before_import": 20,
+    "not_needed_for_import": 11,
+    "v2_1_or_postlaunch": 9,
+    "mixed_scope_items": 0,
+    "untraced_items": 0
+  },
+  "handoff": {
+    "ready": true,
+    "recipient": "MORADO",
+    "what_must_be_created_or_repaired": true,
+    "what_must_not_change": true,
+    "prechecks": true,
+    "postchecks": true,
+    "rollback_expectation": true,
+    "hard_stops": 12
+  },
+  "acceptance_contract": {
+    "ready": true,
+    "executed": false,
+    "criteria": 11,
+    "run1_expectations_valid": true,
+    "run2_idempotence_valid": true
+  },
+  "catalog_unknowns": [
+    "author_id nullability",
+    "username nullability/default",
+    "reply_to_id FK and same-room trigger",
+    "import_ledger RLS/grants after creation",
+    "PostgREST schema cache exposure after DDL"
+  ],
+  "closed_gates": {
+    "principal_application_consumption": "PRINCIPAL_CANONICAL_RUNTIME_QA_CONSUMPTION_CERTIFIED",
+    "realtime_qa": "MESSAGES_REALTIME_QA_DELIVERY_CERTIFIED",
+    "reopened": false
+  },
+  "safety": {
+    "source_changed": false,
+    "qa_contacted": false,
+    "qa_changed": false,
+    "production_contacted": false,
+    "production_changed": false,
+    "sql_executed": false,
+    "sql_candidate_created": false,
+    "network_calls": 0,
+    "logs_generated": false,
+    "artifacts_duplicated": false,
+    "build": false,
+    "full_suite": false
+  },
+  "package_files": [
+    "README.md",
+    "MESSAGES_COLUMN_MATRIX.md",
+    "IMPORT_LEDGER_CONTRACT.md",
+    "MINIMUM_REPAIR_BOUNDARY.md",
+    "MORADO_HANDOFF.md",
+    "ACCEPTANCE_CONTRACT.md",
+    "SOURCE_EVIDENCE.md",
+    "STATUS.json",
+    "SHA256SUMS.txt"
+  ],
+  "required_output": {
+    "GATE": "V2_PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_ACCEPTANCE_CONTRACT_R1",
+    "MESSAGES_REQUIRED_COLUMNS": 14,
+    "MESSAGES_MISSING_COLUMNS": 5,
+    "EXISTING_MESSAGES_CANDIDATE_COVERAGE": "2/5 columns (M02); ledger 0/1",
+    "IMPORT_LEDGER_REQUIRED": "YES",
+    "IMPORT_LEDGER_CONTRACT_DEFINED": "YES",
+    "IMPORT_LEDGER_CANDIDATE_EXISTS": "NO",
+    "MINIMUM_REPAIR_BOUNDARY_DEFINED": "YES",
+    "ACCEPTANCE_CONTRACT_READY": "YES",
+    "MORADO_HANDOFF_READY": "YES",
+    "PRINCIPAL_APPLICATION_CONSUMPTION": "CERTIFIED / CLOSED",
+    "REALTIME_QA": "CERTIFIED / CLOSED",
+    "SOURCE_CHANGED": "NO",
+    "QA_CONTACTED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CONTACTED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "SQL_EXECUTED": "NO",
+    "FINAL_VERDICT": "PRINCIPAL500_PRODUCTION_SCHEMA_LEDGER_ACCEPTANCE_CONTRACT_READY"
+  }
+}

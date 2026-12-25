@@ -1,0 +1,151 @@
+{
+  "gate": "V2_HG03_SECURITY_HEADERS_ROUTERULES_PREP_R1",
+  "role": "RELEASE / VERCEL / SECURITY HEADERS PREPARATION",
+  "mode": "READ_ONLY / CANDIDATE_DIFF_ONLY",
+  "date": "2026-11-02",
+  "canonical_root": "v2-integration/approved",
+  "previous_gate": {
+    "gate": "V2_G1_VERCEL_PREVIEW_PREPARATION_R1",
+    "verdict": "G1_PREVIEW_PACKAGE_READY",
+    "state": "CHECKPOINTED / FROZEN"
+  },
+  "package_dir": "v2-integration/preserved/v2-hg03-security-headers-routerules-prep-r1-20261102",
+
+  "objective": {
+    "closes_documentally": "B-02 SECURITY_HEADERS_0_of_7",
+    "header_groups_required": 7,
+    "header_groups_prepared": 7,
+    "route_rules_in_candidate": 8
+  },
+
+  "mechanism": {
+    "supported_api": "nitro routeRules.headers",
+    "config_file": "nitro.config.ts",
+    "define_helper": "defineConfig from 'nitro/config'",
+    "nitro_version": "3.0.260603-beta",
+    "config_loader": "c12 via jiti",
+    "root_dir_source": "vite.config.root (dist/vite.mjs:398)",
+    "vercel_emission": ".vercel/output/config.json routes[].headers (_presets.mjs:1423-1445)",
+    "types_verified": [
+      "dist/types/index.d.mts:824 RouteRules.headers",
+      "dist/types/index.d.mts:423-433 VercelBuildConfigV3.routes (src, dest, headers, continue, status)",
+      "dist/types/index.d.mts:524 NitroConfig.vercel.config"
+    ],
+    "preset_separation": "el candidato NO declara preset/defaultPreset/cloudflare/output; el destino sigue siendo NITRO_PRESET=vercel de G1"
+  },
+
+  "headers": {
+    "groups": [
+      { "id": "G1", "routes": "/**", "headers": ["X-Content-Type-Options", "X-Frame-Options", "X-XSS-Protection", "Referrer-Policy"], "status": "PREPARED" },
+      { "id": "G1b", "routes": "/api/**", "headers": ["Access-Control-Allow-Origin", "Access-Control-Allow-Methods", "Access-Control-Allow-Headers"], "status": "PREPARED" },
+      { "id": "G2", "routes": "/anonymous-chat", "headers": ["X-Robots-Tag"], "status": "PREPARED_FORMAL" },
+      { "id": "G3", "routes": "/anonymous-chat/", "headers": ["X-Robots-Tag"], "status": "PREPARED_FORMAL" },
+      { "id": "G4", "routes": "/static/**", "headers": ["Access-Control-Allow-Origin", "Cache-Control"], "status": "PREPARED_FORMAL" },
+      { "id": "G5", "routes": "/assets/**", "headers": ["Access-Control-Allow-Origin", "Cache-Control"], "status": "PREPARED" },
+      { "id": "G6", "routes": "/sitemap.xml", "headers": ["Content-Type", "Cache-Control"], "status": "PREPARED" },
+      { "id": "G7", "routes": "/robots.txt", "headers": ["Content-Type", "Cache-Control"], "status": "PREPARED" }
+    ],
+    "deviation": {
+      "id": "D-01",
+      "summary": "Access-Control-Allow-Origin se mueve de /** a /api/** para eliminar la colision de precedencia (nitro emite /(.*) al final; V1 lo ponia primero)",
+      "collision_free": true,
+      "parity_variant_documented": "VARIANT_PARITY_EXACT (3 lineas; exige que C-04b certifique ACAO=* en assets)"
+    },
+    "csp": {
+      "status": "BLOCKED",
+      "blocker": "CSP-01: TanStack Start emite scripts inline sin nonce",
+      "location": "bloque comentado en NITRO_CONFIG_CANDIDATE.ts",
+      "enabled": false
+    }
+  },
+
+  "verifier": {
+    "file": "P3_HEADER_VERIFIER.mjs",
+    "checks": 31,
+    "modes": ["--base", "--fixture", "--selftest"],
+    "production_guard": "rechaza chactivo.com / www.chactivo.com (exit 2)",
+    "https_guard": "exige https salvo localhost/127.0.0.1",
+    "validated_offline": true,
+    "validation": {
+      "selftest": "PASS (fixture buena 0 FAIL, fixture rota 5 FAIL)",
+      "live_local_mock": "PASS (exit 0, evidencia JSON escrita)",
+      "production_guard": "exit 2",
+      "http_non_local_guard": "exit 2"
+    }
+  },
+
+  "candidate_validation": {
+    "ts_parse_diagnostics": 0,
+    "declares_preset": false,
+    "diff_applies": true,
+    "diff_reproduces_exact_file": true,
+    "typecheck_executed": false,
+    "typecheck_note": "se ejecuta en apply-time (APPLY_AFTER_G0 seccion 3)"
+  },
+
+  "open_unknowns": [
+    {
+      "id": "U-01",
+      "summary": "las rutas de solo cabeceras que emite nitro no llevan continue:true (_presets.mjs:1433-1440), aunque su generador EdgeOne si lo pone (_presets.mjs:891)",
+      "resolved_by": "P3 C-01 / C-05 (status 200 en / y /api/health)",
+      "contingency": "vercel.config.routes explicitas con continue:true (tipado en index.d.mts:429)"
+    },
+    {
+      "id": "U-02",
+      "summary": "precedencia entre reglas que coinciden",
+      "resolved_by": "P3 C-03 (ACAO ausente en /) y C-04b (ACAO * en asset)",
+      "contingency": "innecesario: D-01 elimina la colision"
+    }
+  ],
+
+  "compatibility": {
+    "supabase": "SAFE",
+    "photo": "SAFE (flujo) / REQUIRES_PREVIEW_PROOF (cabeceras de respuesta)",
+    "principal": "SAFE",
+    "vercel": "REQUIRES_PREVIEW_PROOF",
+    "csp": "BLOCKED"
+  },
+
+  "freeze": {
+    "approved_source_changed": false,
+    "code_changed": false,
+    "nitro_config_applied": false,
+    "build_executed": false,
+    "typecheck_executed": false,
+    "preview_deployed": false,
+    "production_changed": false,
+    "vercel_changed": false,
+    "push": false,
+    "sql_changed": false,
+    "supabase_changed": false,
+    "g0_executed": false
+  },
+
+  "blockers": [
+    { "id": "B-02", "state": "PREPARED_NOT_APPLIED", "summary": "security headers 0/7: candidato listo, aplicacion pendiente de G0" },
+    { "id": "CSP-01", "state": "BLOCKED", "summary": "CSP requiere nonce o decision del owner sobre 'unsafe-inline' en script-src" },
+    { "id": "B-04", "state": "OPEN", "summary": "bun ausente en PATH: sin bun no se reproduce el build local (heredado de G1)" },
+    { "id": "B-05", "state": "OPEN", "summary": "sin proyecto Vercel V2 ni .vercel/ (heredado de G1)" }
+  ],
+
+  "resume_points": [
+    {
+      "front": "HG03_APPLY",
+      "state": "READY_NOT_EXECUTED",
+      "blocked_by": ["G0_FREEZE"],
+      "resume_when": "G0_FREEZE",
+      "next_exact_action": "APPLY_AFTER_G0 seccion 1 (verificar arbol congelado) y seccion 2 (git apply del diff)"
+    },
+    {
+      "front": "HG03_PROOF",
+      "state": "READY_NOT_EXECUTED",
+      "blocked_by": ["HG03_APPLY", "PREVIEW_DEPLOY"],
+      "resume_when": "exista URL de preview",
+      "next_exact_action": "node P3_HEADER_VERIFIER.mjs --base <preview> --json <evidencia>/p3.json"
+    }
+  ],
+
+  "headers_prepared": "7/7",
+  "headers_effective": "0/7 (requiere preset vercel + aplicacion)",
+  "verdict": "HG03_HEADERS_PACKAGE_READY"
+}

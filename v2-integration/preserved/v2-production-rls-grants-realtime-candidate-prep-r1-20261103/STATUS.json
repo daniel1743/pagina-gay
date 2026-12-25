@@ -1,0 +1,173 @@
+{
+  "gate": "V2_PRODUCTION_RLS_GRANTS_REALTIME_CANDIDATE_PREP_R1",
+  "date": "2026-11-03",
+  "agent": "MORADO / AGENTE 2",
+  "mode": "LOCAL / READ_ONLY DISCOVERY + CANDIDATE_SQL_ONLY",
+  "target": {
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_contacted": false,
+    "production_changed": false,
+    "qa_ref": "lbabocnkvdxjuddbaarn",
+    "qa_contacted": false,
+    "qa_changed": false,
+    "legacy_qa_ref": "tjigzcyoogmvdkivypym",
+    "legacy_qa_status": "DO_NOT_USE"
+  },
+  "flags": {
+    "sql_executed": false,
+    "deploy": false,
+    "push": false,
+    "canonical_sources_modified": false,
+    "historical_bundle_modified": false,
+    "fixtures_added": false,
+    "secrets_added": false
+  },
+  "gaps_addressed": {
+    "PRODUCTION_RLS_GRANTS_CANDIDATE_MISSING": "RESOLVED_BY_THIS_GATE",
+    "REALTIME_PUBLICATION_CANDIDATE_MISSING": "RESOLVED_BY_THIS_GATE",
+    "WORKER_TYPE_SAFETY_GAP": "RESOLVED_BY_LATER_GATE"
+  },
+  "worker_type_safety": {
+    "superseding_gate": "V2_PHOTO_WORKER_TYPE_SAFETY_CANONICAL_APPLY_R1",
+    "status": "PHOTO_WORKER_TYPE_SAFETY_CANONICAL_CERTIFIED",
+    "historical_bundle_edited": false
+  },
+  "deliverables": {
+    "README.md": "CREATED",
+    "RLS_GRANTS_OBJECT_MATRIX.md": "CREATED",
+    "PRODUCTION_RLS_GRANTS_CANDIDATE.sql": "CREATED_NOT_EXECUTED",
+    "PRODUCTION_RLS_GRANTS_VERIFIER_READONLY.sql": "CREATED_NOT_EXECUTED",
+    "PRODUCTION_RLS_GRANTS_ROLLBACK.sql": "CREATED_NOT_EXECUTED",
+    "REALTIME_REQUIREMENTS_MATRIX.md": "CREATED",
+    "PRODUCTION_REALTIME_PUBLICATION_CANDIDATE.sql": "CREATED_NOT_EXECUTED",
+    "PRODUCTION_REALTIME_PUBLICATION_VERIFIER_READONLY.sql": "CREATED_NOT_EXECUTED",
+    "PRODUCTION_REALTIME_PUBLICATION_ROLLBACK.sql": "CREATED_NOT_EXECUTED",
+    "MASTER_BUNDLE_RLS_REALTIME_DELTA.md": "CREATED",
+    "NAMED_GAPS.md": "CREATED",
+    "STATUS.json": "CREATED",
+    "SHA256SUMS.txt": "CREATED"
+  },
+  "rls_grants": {
+    "candidate": "PRODUCTION_RLS_GRANTS_CANDIDATE.sql",
+    "verifier": "PRODUCTION_RLS_GRANTS_VERIFIER_READONLY.sql",
+    "rollback": "PRODUCTION_RLS_GRANTS_ROLLBACK.sql",
+    "phase": "P04",
+    "execution_status": "READY_NOT_EXECUTED",
+    "objects_in_matrix": 29,
+    "policies_created": [
+      "profiles_select_self_or_visible",
+      "profiles_update_self",
+      "rooms_select_active",
+      "messages_select_public",
+      "messages_insert_author"
+    ],
+    "tables_with_grant_changes": [
+      "public.rooms",
+      "public.messages"
+    ],
+    "grants_applied_to_other_objects": false,
+    "fail_closed": true,
+    "transactional": true,
+    "rollback_classification": {
+      "policies": "MANUAL_REVIEW_REQUIRED",
+      "grants": "NO_AUTOMATIC_ROLLBACK",
+      "rls_enabled_state": "UNCHANGED_BY_ROLLBACK"
+    }
+  },
+  "realtime": {
+    "requirements_matrix": "REALTIME_REQUIREMENTS_MATRIX.md",
+    "candidate": "PRODUCTION_REALTIME_PUBLICATION_CANDIDATE.sql",
+    "verifier": "PRODUCTION_REALTIME_PUBLICATION_VERIFIER_READONLY.sql",
+    "rollback": "PRODUCTION_REALTIME_PUBLICATION_ROLLBACK.sql",
+    "phase": "P05",
+    "publication": "supabase_realtime",
+    "execution_status": "READY_NOT_EXECUTED",
+    "mvp_realtime_tables": ["public.messages"],
+    "deferred_realtime_tables": [
+      "public.message_reactions",
+      "public.blocks",
+      "public.notifications",
+      "public.room_presence",
+      "public.private_messages",
+      "public.private_message_receipts",
+      "public.conversations",
+      "public.private_typing"
+    ],
+    "tables_added": 1,
+    "tables_removed": 0,
+    "presence_tables_added": false,
+    "v2_1_tables_touched": false,
+    "rollback_classification": "MANUAL_REVIEW_REQUIRED",
+    "rollback_requires_owner_confirmation": true
+  },
+  "evidence_decisions": {
+    "profiles_policy_name": "profiles_select_self_or_visible",
+    "profiles_old_policy_name_aborts": "profiles_select_visible",
+    "rooms_predicate": "is_active = true AND is_public = true (canonical S4 + M01)",
+    "messages_insert": "QA foundation 38/38 + Principal500 reconciliation",
+    "legacy_message_id": "CONDITIONAL_DDL (only if column exists)",
+    "duplicated_artifacts": [
+      "blocks",
+      "reports",
+      "onboarding",
+      "profile_privacy",
+      "product_rules",
+      "platform_settings",
+      "photo_p1_tables",
+      "storage_objects_policy"
+    ],
+    "photo_ownership": "SCOTTX owns Photo Storage, worker host/runtime and Storage-specific policies; MORADO does not modify or reinvent them"
+  },
+  "open_in_scope_gaps": [
+    "PRODUCTION_CATALOG_CAPTURE_PENDING",
+    "PRODUCTION_AUTHORIZATION_PENDING",
+    "P0_SUBSTRATES_DESIGN_ONLY",
+    "REALTIME_QA_NOT_CERTIFIED",
+    "MESSAGE_REACTIONS_RLS_NOT_CERTIFIED",
+    "BLOCKS_REALTIME_DEFERRED_REPLICA_IDENTITY",
+    "MESSAGES_REPLICA_IDENTITY_UNVERIFIED",
+    "PROFILE_RLS_POLICY_WINDOW",
+    "LEGACY_POLICY_CLEANUP_REQUIRED_IF_PRESENT",
+    "PROFILES_POLICY_NAME_EVIDENCE_DRIFT",
+    "BUNDLE_PHASE_NUMBERING_DRIFT"
+  ],
+  "open_out_of_scope_gaps": [
+    "PHOTO_WORKER_HOST_NOT_ASSIGNED",
+    "NORMS_OWNER_DECISION_PENDING",
+    "EMAIL_CONFIRMATION_CONFIG_PENDING",
+    "PHOTO_BLOCK_INVALIDATION_NOT_CERTIFIED",
+    "AUTH_PROFILE_TRIGGER_QA_EVIDENCE_MISSING",
+    "MASTER_LEDGER_STALE",
+    "R2_VERIFIER_CONTRACT_DRIFT"
+  ],
+  "counts": {
+    "open_in_scope": 11,
+    "open_out_of_scope_herited": 7,
+    "resolved_by_this_gate": 2,
+    "resolved_as_decision": 2,
+    "resolved_by_later_gate": 1
+  },
+  "untouched": [
+    "Principal500 import",
+    "CIAN verifier",
+    "Anti Gravity frontend",
+    "Norms",
+    "Legal",
+    "Photo worker runtime",
+    "Storage objects owned by Scottx",
+    "Production",
+    "QA data",
+    "historical master bundle"
+  ],
+  "next_phase": {
+    "phase": "P06",
+    "status": "BLOCKED",
+    "blocked_by": [
+      "PRODUCTION_AUTHORIZATION_PENDING",
+      "PRODUCTION_CATALOG_CAPTURE_PENDING",
+      "P04_EXECUTION",
+      "P05_EXECUTION"
+    ]
+  },
+  "final_verdict": "PARTIAL / NAMED_RLS_REALTIME_GAPS"
+}

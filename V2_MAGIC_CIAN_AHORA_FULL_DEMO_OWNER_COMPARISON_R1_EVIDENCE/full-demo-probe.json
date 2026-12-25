@@ -1,0 +1,792 @@
+{
+ "gate": "V2_MAGIC_CIAN_AHORA_FULL_DEMO_OWNER_COMPARISON_R1",
+ "capturedAt": "2026-10-30T20:59:26.095Z",
+ "urls": {
+  "magic": "http://127.0.0.1:4410/ahora",
+  "v2": "http://127.0.0.1:4390/__review?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&notif=granted&stage=complete&audit=full"
+ },
+ "shots": {
+  "magicMobile": "magic-ahora-full-390x844.png",
+  "magicDesktop": "magic-ahora-full-1440x900.png",
+  "v2Mobile": "v2-ahora-full-390x844.png",
+  "v2Desktop": "v2-ahora-full-1440x900.png"
+ },
+ "probes": {
+  "magicMobile": {
+   "path": "/ahora",
+   "search": "",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 4 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "key": "continuar",
+     "head": "Continuar donde ibas",
+     "li": 4,
+     "art": 0,
+     "h": 374,
+     "w": 484
+    },
+    {
+     "key": "Personas disponibles",
+     "head": "Disponibles ahora",
+     "li": 3,
+     "art": 0,
+     "h": 169,
+     "w": 484
+    },
+    {
+     "key": "Esencias activas",
+     "head": "Esencias",
+     "li": 0,
+     "art": 0,
+     "h": 197,
+     "w": 358
+    },
+    {
+     "key": "OPIN relevantes",
+     "head": "OPIN para ti",
+     "li": 0,
+     "art": 5,
+     "h": 1698,
+     "w": 358
+    },
+    {
+     "key": "Salas",
+     "head": "Salas con conversación",
+     "li": 3,
+     "art": 0,
+     "h": 222,
+     "w": 440
+    },
+    {
+     "key": "Notificaciones relevantes",
+     "head": "Novedades",
+     "li": 0,
+     "art": 0,
+     "h": 290,
+     "w": 440
+    }
+   ],
+   "docH": 3394,
+   "docW": 390,
+   "bodySW": 500,
+   "innerW": 390,
+   "innerH": 844,
+   "overflowX": false,
+   "container": {
+    "w": 390,
+    "maxW": "1280px"
+   },
+   "imgs": 26,
+   "blocks": {
+    "continue": {
+     "w": 484,
+     "li": 4,
+     "art": 0,
+     "imgs": 5
+    },
+    "available": {
+     "w": 484,
+     "li": 3,
+     "art": 0,
+     "imgs": 6
+    },
+    "essences": {
+     "w": 358,
+     "li": 0,
+     "art": 0,
+     "imgs": 5
+    },
+    "opin": {
+     "w": 358,
+     "li": 0,
+     "art": 5,
+     "imgs": 7
+    },
+    "rooms": {
+     "w": 440,
+     "li": 3,
+     "art": 0,
+     "imgs": 0
+    },
+    "news": {
+     "w": 440,
+     "li": 0,
+     "art": 0,
+     "imgs": 3
+    }
+   },
+   "detail": {
+    "persons": [
+     {
+      "w": 80,
+      "text": "En líneaEn líneaAndrésSantiago Centro · Libre es"
+     },
+     {
+      "w": 80,
+      "text": "En líneaEn líneaMatíasÑuñoa · Fines de semana"
+     },
+     {
+      "w": 80,
+      "text": "En líneaEn líneaTomásSantiago Centro · Mañanas"
+     }
+    ],
+    "contItems": [
+     "Diego quiere conversar«Vi tu OPIN del San Cristóbal. ¿Conversamos?»Solicitud",
+     "Nico quiere conversar«Hola, me gustó tu perfil.»Solicitud",
+     "En líneaAndrés¿Te tinca el sábado? ¿Qué te parece a las 17:00?2",
+     "En líneaMatíasSí, salimos a las 8. Te envío las fotos de la última vez.1"
+    ],
+    "essCards": [
+     {
+      "w": 148,
+      "text": "Tu esenciaCuenta cómo estás ahora"
+     },
+     {
+      "w": 200,
+      "text": "Felipehace 30 minDía largo. Me vendría bien una bu"
+     },
+     {
+      "w": 200,
+      "text": "Nicohace 2 hAtardecer en Viña. Vuelvo a Santiago m"
+     },
+     {
+      "w": 200,
+      "text": "Lucashace 4 hTerminé \"Los detectives salvajes\". Ne"
+     },
+     {
+      "w": 200,
+      "text": "Matíashace 6 hMañana cerro Manquehue. ¿Quién se su"
+     }
+    ],
+    "opinionCards": [
+     {
+      "w": 358,
+      "h": 425,
+      "imgs": 2
+     },
+     {
+      "w": 358,
+      "h": 425,
+      "imgs": 2
+     },
+     {
+      "w": 358,
+      "h": 250,
+      "imgs": 1
+     },
+     {
+      "w": 358,
+      "h": 249,
+      "imgs": 1
+     },
+     {
+      "w": 358,
+      "h": 249,
+      "imgs": 1
+     }
+    ]
+   }
+  },
+  "magicDesktop": {
+   "path": "/ahora",
+   "search": "",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 4 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "key": "continuar",
+     "head": "Continuar donde ibas",
+     "li": 4,
+     "art": 0,
+     "h": 252,
+     "w": 836
+    },
+    {
+     "key": "Personas disponibles",
+     "head": "Disponibles ahora",
+     "li": 3,
+     "art": 0,
+     "h": 252,
+     "w": 360
+    },
+    {
+     "key": "Esencias activas",
+     "head": "Esencias",
+     "li": 0,
+     "art": 0,
+     "h": 197,
+     "w": 1216
+    },
+    {
+     "key": "OPIN relevantes",
+     "head": "OPIN para ti",
+     "li": 0,
+     "art": 5,
+     "h": 727,
+     "w": 1216
+    },
+    {
+     "key": "Salas",
+     "head": "Salas con conversación",
+     "li": 3,
+     "art": 0,
+     "h": 290,
+     "w": 592
+    },
+    {
+     "key": "Notificaciones relevantes",
+     "head": "Novedades",
+     "li": 0,
+     "art": 0,
+     "h": 290,
+     "w": 592
+    }
+   ],
+   "docH": 1812,
+   "docW": 1440,
+   "bodySW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "overflowX": false,
+   "container": {
+    "w": 0,
+    "maxW": "none"
+   },
+   "imgs": 27,
+   "blocks": {
+    "continue": {
+     "w": 836,
+     "li": 4,
+     "art": 0,
+     "imgs": 5
+    },
+    "available": {
+     "w": 360,
+     "li": 3,
+     "art": 0,
+     "imgs": 6
+    },
+    "essences": {
+     "w": 1216,
+     "li": 0,
+     "art": 0,
+     "imgs": 5
+    },
+    "opin": {
+     "w": 1216,
+     "li": 0,
+     "art": 5,
+     "imgs": 7
+    },
+    "rooms": {
+     "w": 592,
+     "li": 3,
+     "art": 0,
+     "imgs": 0
+    },
+    "news": {
+     "w": 592,
+     "li": 0,
+     "art": 0,
+     "imgs": 3
+    }
+   },
+   "detail": {
+    "persons": [
+     {
+      "w": 318,
+      "text": "En líneaEn líneaAndrésSantiago Centro · Libre es"
+     },
+     {
+      "w": 318,
+      "text": "En líneaEn líneaMatíasÑuñoa · Fines de semana"
+     },
+     {
+      "w": 318,
+      "text": "En líneaEn líneaTomásSantiago Centro · Mañanas"
+     }
+    ],
+    "contItems": [
+     "Diego quiere conversar«Vi tu OPIN del San Cristóbal. ¿Conversamos?»Solicitud",
+     "Nico quiere conversar«Hola, me gustó tu perfil.»Solicitud",
+     "En líneaAndrés¿Te tinca el sábado? ¿Qué te parece a las 17:00?2",
+     "En líneaMatíasSí, salimos a las 8. Te envío las fotos de la última vez.1"
+    ],
+    "essCards": [
+     {
+      "w": 148,
+      "text": "Tu esenciaCuenta cómo estás ahora"
+     },
+     {
+      "w": 200,
+      "text": "Felipehace 30 minDía largo. Me vendría bien una bu"
+     },
+     {
+      "w": 200,
+      "text": "Nicohace 2 hAtardecer en Viña. Vuelvo a Santiago m"
+     },
+     {
+      "w": 200,
+      "text": "Lucashace 4 hTerminé \"Los detectives salvajes\". Ne"
+     },
+     {
+      "w": 200,
+      "text": "Matíashace 6 hMañana cerro Manquehue. ¿Quién se su"
+     }
+    ],
+    "opinionCards": [
+     {
+      "w": 395,
+      "h": 425,
+      "imgs": 2
+     },
+     {
+      "w": 395,
+      "h": 425,
+      "imgs": 2
+     },
+     {
+      "w": 395,
+      "h": 425,
+      "imgs": 1
+     },
+     {
+      "w": 395,
+      "h": 249,
+      "imgs": 1
+     },
+     {
+      "w": 395,
+      "h": 249,
+      "imgs": 1
+     }
+    ]
+   }
+  },
+  "v2Mobile": {
+   "path": "/__review",
+   "search": "?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&notif=granted&stage=complete&audit=full",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 3 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "key": null,
+     "head": "Continuar donde ibas",
+     "li": 4,
+     "art": 0,
+     "h": 393,
+     "w": 358
+    },
+    {
+     "key": null,
+     "head": "Disponibles ahora",
+     "li": 4,
+     "art": 0,
+     "h": 216,
+     "w": 358
+    },
+    {
+     "key": null,
+     "head": "Esencias",
+     "li": 0,
+     "art": 5,
+     "h": 262,
+     "w": 358
+    },
+    {
+     "key": "ahora-opin",
+     "head": "OPIN para ti",
+     "li": 0,
+     "art": 5,
+     "h": 900,
+     "w": 358
+    },
+    {
+     "key": "ahora-review-rooms",
+     "head": "Salas con conversación",
+     "li": 5,
+     "art": 0,
+     "h": 374,
+     "w": 358
+    },
+    {
+     "key": null,
+     "head": "Novedades",
+     "li": 3,
+     "art": 0,
+     "h": 243,
+     "w": 358
+    }
+   ],
+   "docH": 2780,
+   "docW": 976,
+   "bodySW": 413,
+   "innerW": 390,
+   "innerH": 844,
+   "overflowX": true,
+   "container": {
+    "w": 390,
+    "maxW": "1152px"
+   },
+   "imgs": 1,
+   "blocks": {
+    "continue": {
+     "w": 358,
+     "li": 4,
+     "art": 0,
+     "imgs": 1
+    },
+    "available": {
+     "w": 358,
+     "li": 4,
+     "art": 0,
+     "imgs": 0
+    },
+    "essences": {
+     "w": 358,
+     "li": 0,
+     "art": 5,
+     "imgs": 0
+    },
+    "opin": {
+     "w": 358,
+     "li": 0,
+     "art": 5,
+     "imgs": 0
+    },
+    "rooms": {
+     "w": 358,
+     "li": 5,
+     "art": 0,
+     "imgs": 0
+    },
+    "news": {
+     "w": 358,
+     "li": 3,
+     "art": 0,
+     "imgs": 0
+    }
+   },
+   "detail": {
+    "persons": [
+     {
+      "w": 112,
+      "text": "Contenido no disponibleEn líneaMatíasLibre este ",
+      "truncated": [
+       false,
+       true
+      ]
+     },
+     {
+      "w": 112,
+      "text": "Contenido no disponibleEn líneaCamilaFines de se",
+      "truncated": [
+       false,
+       true
+      ]
+     },
+     {
+      "w": 112,
+      "text": "Contenido no disponibleEn líneaDiegoMañanas",
+      "truncated": [
+       false,
+       false
+      ]
+     },
+     {
+      "w": 112,
+      "text": "Contenido no disponibleEn líneaValentinaDespués ",
+      "truncated": [
+       false,
+       true
+      ]
+     }
+    ],
+    "contItems": [
+     "Contenido no disponibleDiego¿Conversamos después del trabajo?hace 8 minSolicitud",
+     "Contenido no disponibleJoaquínTe vi en Santiago Centro.hace 32 minSolicitud",
+     "Contenido no disponibleCamila¿Te tinca el café que dijiste en OPIN?08:352",
+     "Contenido no disponibleEn líneaValentinaNos juntamos el sábado.Ayer"
+    ],
+    "essCards": [
+     {
+      "w": 220,
+      "text": "Contenido no disponibleTu esenciahace 4 minUn café"
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleCamilahace 18 minBusco pano"
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleDiegohace 42 minLa mejor pl"
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleValentinahace 1 h¿Quién se "
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleJoaquínhace 2 hDomingo de c"
+     }
+    ],
+    "opinionCards": [
+     {
+      "w": 358,
+      "h": 173,
+      "imgs": 0
+     },
+     {
+      "w": 358,
+      "h": 149,
+      "imgs": 0
+     },
+     {
+      "w": 358,
+      "h": 149,
+      "imgs": 0
+     },
+     {
+      "w": 358,
+      "h": 173,
+      "imgs": 0
+     },
+     {
+      "w": 358,
+      "h": 173,
+      "imgs": 0
+     }
+    ]
+   }
+  },
+  "v2Desktop": {
+   "path": "/__review",
+   "search": "?embed=1&path=%2Fahora&theme=light&plan=free&res=normal&notif=granted&stage=complete&audit=full",
+   "h1": "Hola, Daniel",
+   "sub": "Tienes 3 conversaciones esperándote.",
+   "heads": [
+    "Continuar donde ibas",
+    "Disponibles ahora",
+    "Esencias",
+    "OPIN para ti",
+    "Salas con conversación",
+    "Novedades"
+   ],
+   "sections": [
+    {
+     "key": null,
+     "head": "Continuar donde ibas",
+     "li": 4,
+     "art": 0,
+     "h": 241,
+     "w": 732
+    },
+    {
+     "key": null,
+     "head": "Disponibles ahora",
+     "li": 4,
+     "art": 0,
+     "h": 241,
+     "w": 340
+    },
+    {
+     "key": null,
+     "head": "Esencias",
+     "li": 0,
+     "art": 5,
+     "h": 270,
+     "w": 1088
+    },
+    {
+     "key": "ahora-opin",
+     "head": "OPIN para ti",
+     "li": 0,
+     "art": 5,
+     "h": 507,
+     "w": 1088
+    },
+    {
+     "key": "ahora-review-rooms",
+     "head": "Salas con conversación",
+     "li": 5,
+     "art": 0,
+     "h": 374,
+     "w": 1088
+    },
+    {
+     "key": null,
+     "head": "Novedades",
+     "li": 3,
+     "art": 0,
+     "h": 251,
+     "w": 1088
+    }
+   ],
+   "docH": 1972,
+   "docW": 1440,
+   "bodySW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "overflowX": false,
+   "container": {
+    "w": 1152,
+    "maxW": "1152px"
+   },
+   "imgs": 1,
+   "blocks": {
+    "continue": {
+     "w": 732,
+     "li": 4,
+     "art": 0,
+     "imgs": 1
+    },
+    "available": {
+     "w": 340,
+     "li": 4,
+     "art": 0,
+     "imgs": 0
+    },
+    "essences": {
+     "w": 1088,
+     "li": 0,
+     "art": 5,
+     "imgs": 0
+    },
+    "opin": {
+     "w": 1088,
+     "li": 0,
+     "art": 5,
+     "imgs": 0
+    },
+    "rooms": {
+     "w": 1088,
+     "li": 5,
+     "art": 0,
+     "imgs": 0
+    },
+    "news": {
+     "w": 1088,
+     "li": 3,
+     "art": 0,
+     "imgs": 0
+    }
+   },
+   "detail": {
+    "persons": [
+     {
+      "w": 66,
+      "text": "Contenido no disponibleEn líneaMatíasLibre este ",
+      "truncated": [
+       false,
+       true
+      ]
+     },
+     {
+      "w": 66,
+      "text": "Contenido no disponibleEn líneaCamilaFines de se",
+      "truncated": [
+       true,
+       true
+      ]
+     },
+     {
+      "w": 66,
+      "text": "Contenido no disponibleEn líneaDiegoMañanas",
+      "truncated": [
+       false,
+       true
+      ]
+     },
+     {
+      "w": 66,
+      "text": "Contenido no disponibleEn líneaValentinaDespués ",
+      "truncated": [
+       true,
+       true
+      ]
+     }
+    ],
+    "contItems": [
+     "Contenido no disponibleDiego¿Conversamos después del trabajo?hace 8 minSolicitud",
+     "Contenido no disponibleJoaquínTe vi en Santiago Centro.hace 32 minSolicitud",
+     "Contenido no disponibleCamila¿Te tinca el café que dijiste en OPIN?08:352",
+     "Contenido no disponibleEn líneaValentinaNos juntamos el sábado.Ayer"
+    ],
+    "essCards": [
+     {
+      "w": 220,
+      "text": "Contenido no disponibleTu esenciahace 4 minUn café"
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleCamilahace 18 minBusco pano"
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleDiegohace 42 minLa mejor pl"
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleValentinahace 1 h¿Quién se "
+     },
+     {
+      "w": 220,
+      "text": "Contenido no disponibleJoaquínhace 2 hDomingo de c"
+     }
+    ],
+    "opinionCards": [
+     {
+      "w": 538,
+      "h": 149,
+      "imgs": 0
+     },
+     {
+      "w": 538,
+      "h": 149,
+      "imgs": 0
+     },
+     {
+      "w": 538,
+      "h": 149,
+      "imgs": 0
+     },
+     {
+      "w": 538,
+      "h": 149,
+      "imgs": 0
+     },
+     {
+      "w": 538,
+      "h": 149,
+      "imgs": 0
+     }
+    ]
+   }
+  }
+ }
+}

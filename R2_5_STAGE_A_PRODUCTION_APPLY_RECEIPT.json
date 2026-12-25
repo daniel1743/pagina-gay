@@ -1,0 +1,59 @@
+{
+  "status": "STOP_CANDIDATE_GUARD_FAILURE_NO_COMMIT",
+  "project_ref": "uvggszuvxdrdbaaedqyr",
+  "candidate": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_EXECUTABLE_V1.sql",
+    "bytes": 6632,
+    "sha256": "058216b1035e0cef9ab10e9b8d86cc67e24e1f95d499ef8149e319f534f440b9"
+  },
+  "rollback": {
+    "filename": "R2_5_STAGE_A_SAFE_BACKEND_SURFACES_ROLLBACK_V1.sql",
+    "bytes": 1620,
+    "sha256": "06f9180100691702d93b349fdc3b670b3b4735c7f05e7820c660be1d446f3a98"
+  },
+  "preflight": {
+    "captured_at": "2026-10-23T23:14:33.723727+00:00",
+    "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+    "mode": "REPEATABLE_READ_READ_ONLY"
+  },
+  "execution": {
+    "started_at_UTC": "2026-10-23T23:14:34.576925+00:00",
+    "ended_at_UTC": "2026-10-23T23:14:36.437119+00:00",
+    "exit_code": 3,
+    "input_file_sha256": "058216b1035e0cef9ab10e9b8d86cc67e24e1f95d499ef8149e319f534f440b9",
+    "input_file_bytes": 6632,
+    "read_only_process": false,
+    "connection": {
+      "project_ref": "uvggszuvxdrdbaaedqyr",
+      "host": "aws-0-us-east-2.pooler.supabase.com",
+      "port": 5432,
+      "database": "postgres",
+      "connection_mode": "pooler",
+      "sslmode": "verify-full",
+      "credential_source": "exact preflight-named a52_prod_db_url.txt, read only in memory; value not exported to files/logs",
+      "credentials_in_command_line": false
+    },
+    "stdout_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "stderr_sha256": "b2171045495b9ad202e6d41971ef8c7679b561ca4be4ac0ad3be99431af371ef",
+    "automatic_retry": false,
+    "invocation_count": 1
+  },
+  "postcheck": {
+    "captured_at": "2026-10-23T23:14:47.133021+00:00",
+    "catalog_sha256": "3153d2dae12f3ff613efbb66d130c1b232f40ca8002ba15463ab05991c9f5da4",
+    "mode": "REPEATABLE_READ_READ_ONLY",
+    "production_mutations": 0,
+    "rows_read": 0,
+    "catalog_same_as_preflight": true
+  },
+  "guard_failure": {
+    "guard": "R2_5_STAGE_A_R24_RESPOND_DRIFT",
+    "expected_source_sha256": "d58fa2aab615c38e18c763478f1db7627e65db6133eb9487e50e85c697de75a7",
+    "observed_source_sha256": "3a29aa8fe3ed83ca053167e98ae31efa983adfbe7ec6f89b41d78508d7ca0b25",
+    "send_private_message_observed": "132f920a59ccf3e7e4a80c85d48640ecb419546f9e3f9b6f01a358d40ab0167f",
+    "mutation_reached": false
+  },
+  "rollback_executed": false,
+  "retry_count": 0,
+  "authorization_consumed": true
+}

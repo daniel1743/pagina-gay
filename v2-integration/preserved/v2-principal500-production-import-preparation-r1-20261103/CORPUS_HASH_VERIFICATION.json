@@ -1,0 +1,14 @@
+{
+  "gate": "V2_PRINCIPAL500_PRODUCTION_IMPORT_PREPARATION_R1",
+  "adapter_sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+  "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+  "opin_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "plan_sha256": "8a8a384576fa3eafbd44988e637f59a8e1f96aadbe017366ed45c9f43d295aa2",
+  "all_match": true,
+  "source_rows": 500,
+  "importable": 500,
+  "replies": 33,
+  "opin_rows": 0,
+  "quarantine": 0,
+  "verified_at": "2026-11-03T16:04:54.573Z"
+}

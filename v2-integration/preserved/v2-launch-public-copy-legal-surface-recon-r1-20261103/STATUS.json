@@ -1,0 +1,29 @@
+{
+  "gate": "V2_LAUNCH_PUBLIC_COPY_LEGAL_SURFACE_RECON_R1",
+  "timestamp": "2026-11-03T10:35:00-03:00",
+  "verdict": "PUBLIC_COPY_LEGAL_RECON_READY",
+  "mode": "READ_ONLY + CANDIDATE_DIFF_ONLY",
+  "source_changed": false,
+  "sql_changed": false,
+  "qa_changed": false,
+  "production_changed": false,
+  "deploy": false,
+  "reconciliations": {
+    "landing_recon": "COMPLETED_WITH_CANDIDATE_FIXES",
+    "auth_copy_recon": "COMPLETED_WITH_CANDIDATE_FIXES",
+    "profile_people_recon": "COMPLIANT_CLEANED_IN_PRIOR_GATE",
+    "principal_copy_recon": "COMPLETED_WITH_CANDIDATE_FIXES",
+    "photo_copy_recon": "COMPLIANT_WITH_CANDIDATE_FIXES",
+    "legal_surfaces_recon": "COMPLIANT_HONEST_PENDING_NO_INVENTED_VERSIONS",
+    "settings_links_recon": "COMPLIANT_ZERO_BROKEN_LINKS"
+  },
+  "metrics": {
+    "unsupported_claims_found": 15,
+    "v2_1_claims_found": 13,
+    "legal_owner_decisions_required": 5,
+    "candidate_diff_ready": true,
+    "candidate_diff_file": "PUBLIC_COPY_CANDIDATE.diff"
+  },
+  "blocked_by": "OWNER_LEGAL_DECISIONS (OD-L1 a OD-L3) previas a apertura formal de producción",
+  "next_exact_action": "Presentar paquete al Owner y aguardar validación de PUBLIC_COPY_CANDIDATE.diff y formalización de decisiones OD-L1..OD-L5"
+}

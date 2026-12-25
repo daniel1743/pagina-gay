@@ -1,0 +1,500 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_PUBLICATION_REPAIR_AND_RECERTIFICATION_R1",
+  "probe": "PUBLICATION_CENSUS",
+  "method": "FUNCTIONAL_REALTIME_ORACLE_READ_ONLY",
+  "target_ref": "lbabocnkvdxjuddbaarn",
+  "captured_at": "2026-11-03T16:44:44.793Z",
+  "tables_probed": 27,
+  "accepted_members_functional": [
+    "notifications"
+  ],
+  "rejected_non_members_functional": [
+    "baul_cards",
+    "blocks",
+    "conversation_members",
+    "conversations",
+    "import_ledger",
+    "messages",
+    "onboarding_completions",
+    "onboarding_policy_receipts",
+    "opin_comments",
+    "opin_posts",
+    "photo_reveal_events",
+    "photo_reveal_requests",
+    "platform_settings",
+    "presence_leases",
+    "private_message_receipts",
+    "private_messages",
+    "private_requests",
+    "product_rules",
+    "profile_photo_versions",
+    "profile_privacy",
+    "profiles",
+    "qa_r1_policy_backup",
+    "qa_r1_room_state",
+    "reports",
+    "rooms",
+    "user_preferences"
+  ],
+  "undetermined": [],
+  "messages_accepted": false,
+  "notifications_control_accepted": true,
+  "results": [
+    {
+      "table": "baul_cards",
+      "topic": "rt-census:baul_cards",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "baul_cards"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: baul_cards, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "blocks",
+      "topic": "rt-census:blocks",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "blocks"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: blocks, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "conversation_members",
+      "topic": "rt-census:conversation_members",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "conversation_members"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: conversation_members, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "conversations",
+      "topic": "rt-census:conversations",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "conversations"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: conversations, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "import_ledger",
+      "topic": "rt-census:import_ledger",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "import_ledger"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: import_ledger, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "messages",
+      "topic": "rt-census:messages",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "messages"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "notifications",
+      "topic": "rt-census:notifications",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "notifications"
+      },
+      "join_status": "ok",
+      "system_error": null,
+      "accepted": true
+    },
+    {
+      "table": "onboarding_completions",
+      "topic": "rt-census:onboarding_completions",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "onboarding_completions"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: onboarding_completions, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "onboarding_policy_receipts",
+      "topic": "rt-census:onboarding_policy_receipts",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "onboarding_policy_receipts"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: onboarding_policy_receipts, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "opin_comments",
+      "topic": "rt-census:opin_comments",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "opin_comments"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: opin_comments, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "opin_posts",
+      "topic": "rt-census:opin_posts",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "opin_posts"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: opin_posts, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "photo_reveal_events",
+      "topic": "rt-census:photo_reveal_events",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "photo_reveal_events"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: photo_reveal_events, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "photo_reveal_requests",
+      "topic": "rt-census:photo_reveal_requests",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "photo_reveal_requests"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: photo_reveal_requests, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "platform_settings",
+      "topic": "rt-census:platform_settings",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "platform_settings"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: platform_settings, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "presence_leases",
+      "topic": "rt-census:presence_leases",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "presence_leases"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: presence_leases, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "private_message_receipts",
+      "topic": "rt-census:private_message_receipts",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "private_message_receipts"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: private_message_receipts, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "private_messages",
+      "topic": "rt-census:private_messages",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "private_messages"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: private_messages, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "private_requests",
+      "topic": "rt-census:private_requests",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "private_requests"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: private_requests, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "product_rules",
+      "topic": "rt-census:product_rules",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "product_rules"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: product_rules, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "profile_photo_versions",
+      "topic": "rt-census:profile_photo_versions",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "profile_photo_versions"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profile_photo_versions, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "profile_privacy",
+      "topic": "rt-census:profile_privacy",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "profile_privacy"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profile_privacy, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "profiles",
+      "topic": "rt-census:profiles",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "profiles"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profiles, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "qa_r1_policy_backup",
+      "topic": "rt-census:qa_r1_policy_backup",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "qa_r1_policy_backup"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: qa_r1_policy_backup, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "qa_r1_room_state",
+      "topic": "rt-census:qa_r1_room_state",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "qa_r1_room_state"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: qa_r1_room_state, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "reports",
+      "topic": "rt-census:reports",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "reports"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: reports, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "rooms",
+      "topic": "rt-census:rooms",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "rooms"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: rooms, filters: [], select: nil]",
+      "accepted": false
+    },
+    {
+      "table": "user_preferences",
+      "topic": "rt-census:user_preferences",
+      "cfg": {
+        "event": "INSERT",
+        "schema": "public",
+        "table": "user_preferences"
+      },
+      "join_status": "ok",
+      "system_error": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: user_preferences, filters: [], select: nil]",
+      "accepted": false
+    }
+  ],
+  "system_errors": [
+    {
+      "table": "private_message_receipts",
+      "topic": "realtime:rt-census:private_message_receipts",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: private_message_receipts, filters: [], select: nil]"
+    },
+    {
+      "table": "platform_settings",
+      "topic": "realtime:rt-census:platform_settings",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: platform_settings, filters: [], select: nil]"
+    },
+    {
+      "table": "qa_r1_policy_backup",
+      "topic": "realtime:rt-census:qa_r1_policy_backup",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: qa_r1_policy_backup, filters: [], select: nil]"
+    },
+    {
+      "table": "photo_reveal_requests",
+      "topic": "realtime:rt-census:photo_reveal_requests",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: photo_reveal_requests, filters: [], select: nil]"
+    },
+    {
+      "table": "import_ledger",
+      "topic": "realtime:rt-census:import_ledger",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: import_ledger, filters: [], select: nil]"
+    },
+    {
+      "table": "onboarding_policy_receipts",
+      "topic": "realtime:rt-census:onboarding_policy_receipts",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: onboarding_policy_receipts, filters: [], select: nil]"
+    },
+    {
+      "table": "profile_privacy",
+      "topic": "realtime:rt-census:profile_privacy",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profile_privacy, filters: [], select: nil]"
+    },
+    {
+      "table": "user_preferences",
+      "topic": "realtime:rt-census:user_preferences",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: user_preferences, filters: [], select: nil]"
+    },
+    {
+      "table": "private_requests",
+      "topic": "realtime:rt-census:private_requests",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: private_requests, filters: [], select: nil]"
+    },
+    {
+      "table": "conversations",
+      "topic": "realtime:rt-census:conversations",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: conversations, filters: [], select: nil]"
+    },
+    {
+      "table": "reports",
+      "topic": "realtime:rt-census:reports",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: reports, filters: [], select: nil]"
+    },
+    {
+      "table": "profiles",
+      "topic": "realtime:rt-census:profiles",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profiles, filters: [], select: nil]"
+    },
+    {
+      "table": "blocks",
+      "topic": "realtime:rt-census:blocks",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: blocks, filters: [], select: nil]"
+    },
+    {
+      "table": "opin_comments",
+      "topic": "realtime:rt-census:opin_comments",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: opin_comments, filters: [], select: nil]"
+    },
+    {
+      "table": "conversation_members",
+      "topic": "realtime:rt-census:conversation_members",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: conversation_members, filters: [], select: nil]"
+    },
+    {
+      "table": "baul_cards",
+      "topic": "realtime:rt-census:baul_cards",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: baul_cards, filters: [], select: nil]"
+    },
+    {
+      "table": "opin_posts",
+      "topic": "realtime:rt-census:opin_posts",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: opin_posts, filters: [], select: nil]"
+    },
+    {
+      "table": "rooms",
+      "topic": "realtime:rt-census:rooms",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: rooms, filters: [], select: nil]"
+    },
+    {
+      "table": "qa_r1_room_state",
+      "topic": "realtime:rt-census:qa_r1_room_state",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: qa_r1_room_state, filters: [], select: nil]"
+    },
+    {
+      "table": "presence_leases",
+      "topic": "realtime:rt-census:presence_leases",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: presence_leases, filters: [], select: nil]"
+    },
+    {
+      "table": "profile_photo_versions",
+      "topic": "realtime:rt-census:profile_photo_versions",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: profile_photo_versions, filters: [], select: nil]"
+    },
+    {
+      "table": "messages",
+      "topic": "realtime:rt-census:messages",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: messages, filters: [], select: nil]"
+    },
+    {
+      "table": "photo_reveal_events",
+      "topic": "realtime:rt-census:photo_reveal_events",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: photo_reveal_events, filters: [], select: nil]"
+    },
+    {
+      "table": "onboarding_completions",
+      "topic": "realtime:rt-census:onboarding_completions",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: onboarding_completions, filters: [], select: nil]"
+    },
+    {
+      "table": "private_messages",
+      "topic": "realtime:rt-census:private_messages",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: private_messages, filters: [], select: nil]"
+    },
+    {
+      "table": "product_rules",
+      "topic": "realtime:rt-census:product_rules",
+      "message": "Unable to subscribe to changes with given parameters. Please check Realtime is enabled for the given connect parameters: [event: INSERT, schema: public, table: product_rules, filters: [], select: nil]"
+    }
+  ]
+}

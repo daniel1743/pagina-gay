@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "npm_test": {
+    "exit_code": 0,
+    "test_files": 7,
+    "tests_passed": 70
+  },
+  "npm_typecheck": {
+    "status": "NOT_AVAILABLE",
+    "reason": "root package has no typecheck script"
+  },
+  "npm_build": {
+    "status": "NOT_CERTIFIED",
+    "reason": "vite build was stopped after transform phase; no candidate source changes were made"
+  },
+  "safe_adapter_e2e": "NOT_EXECUTED",
+  "raw_fallback_negative_controls": "NOT_EXECUTED",
+  "production_mutations": 0
+}

@@ -1,0 +1,20 @@
+RUN1_EXECUTED=NO
+REASON=PRECHECK_FAILED_BEFORE_WRITE
+PRECHECK_VERDICT=FAIL
+PRECHECK_FAILURE=REQUIRED_COLUMNS_PRESENT
+NAMED_FAILURE=QA_MESSAGES_SCHEMA_MISSING_CLIENT_ID
+SECOND_NAMED_FAILURE=QA_MESSAGES_SCHEMA_MISSING_IS_HISTORICAL
+
+The executor was not invoked in --execute mode.
+
+The precheck proved that the frozen executor's insert payload contains the
+key `client_id`, while the QA `messages` table has no such column. PostgREST
+would reject the first insert chunk with PGRST204 (column not found).
+
+No HTTP write method was issued.
+No message, ledger, profile, OPIN or auth row was written.
+PARTIAL_IMPORT_STATE=NO
+ROLLBACK_REQUIRED=NO
+
+RUN2_EXECUTED=NO
+RUN2_NOT_APPLICABLE=BECAUSE_RUN1_NOT_EXECUTED

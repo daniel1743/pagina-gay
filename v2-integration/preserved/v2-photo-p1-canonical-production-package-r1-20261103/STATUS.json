@@ -1,0 +1,198 @@
+{
+  "gate": "V2_PHOTO_P1_CANONICAL_PRODUCTION_PACKAGE_R1",
+  "agent": "SCOTTX / AGENTE 3",
+  "date": "2026-11-03",
+  "target": "uvggszuvxdrdbaaedqyr",
+  "class": "CANONICAL_CANDIDATE / PREPARED_NOT_EXECUTED",
+  "verdict": "PHOTO_P1_CANONICAL_PACKAGE_READY",
+  "previousGate": {
+    "gate": "V2_PHOTO_PRODUCTION_SUBSTRATE_PREFLIGHT_R1",
+    "verdict": "PARTIAL / NAMED_PHOTO_PRODUCTION_DEPENDENCIES"
+  },
+  "scope": {
+    "included": [
+      "upload",
+      "private original",
+      "processing",
+      "blurred derivative",
+      "ready",
+      "replacement invalidation",
+      "worker lifecycle"
+    ],
+    "excludedOwner": "MORADO",
+    "excluded": [
+      "is_eligible",
+      "person_card",
+      "current_policy_version",
+      "app_get_rules",
+      "photo_authorize_original",
+      "photo_request_reveal",
+      "photo_respond_reveal",
+      "photo_cancel_reveal",
+      "photo_revoke_reveal",
+      "photo_list_reveal_requests",
+      "product_rules",
+      "profile_privacy",
+      "presence_leases",
+      "onboarding_tables",
+      "profiles_columns"
+    ]
+  },
+  "p1Tables": [
+    "public.platform_settings",
+    "public.profile_photo_versions",
+    "public.photo_reveal_requests",
+    "public.photo_reveal_events"
+  ],
+  "artifacts": {
+    "migration": {
+      "file": "PHOTO_P1_CANONICAL_CANDIDATE.sql",
+      "sha256": "6542b7aae12ffdc835fdd0479cae0a10848a65179497d57dbfa01c82701b3972",
+      "bytes": 34232,
+      "creates": {
+        "buckets": 2,
+        "tables": 4,
+        "rpc": 9,
+        "triggers": 3,
+        "storagePolicies": 1
+      },
+      "p2References": 0,
+      "destructiveVerbs": 0
+    },
+    "verifier": {
+      "file": "PHOTO_P1_VERIFIER_READONLY.sql",
+      "sha256": "cd0f04568ab40c398b15b9e1531b3f676c73e434b174a10325b3d2237034d021",
+      "readOnly": "YES",
+      "checks": 29,
+      "localResult": "PASS 29/29"
+    },
+    "rollback": {
+      "file": "PHOTO_P1_ROLLBACK.sql",
+      "sha256": "2fbab03bce8ac8d1ada16ee3fd39d2282cdb08d8ca2879b9998489ba0a2bf008",
+      "forceFlag": "NONE",
+      "dropsWithRows": "ABORT_AND_REQUIRE_OWNER_DECISION",
+      "deletesUserObjects": "NO"
+    },
+    "workerPatch": {
+      "file": "PHOTO_WORKER_PRODUCTION_PATCH_CANDIDATE.diff",
+      "sha256": "212de2d61e95f4d0213c9bb81fac34143a9f9adeaf10beab989a69f9f30d2678",
+      "baseWorkerSha256": "94b62c64b544c2879ded3a1d7b1133cdcbca5f29cebc1e273b3584a1e0874992",
+      "gitApplyCheck": "PASS",
+      "newTypeErrors": 0,
+      "applied": "NO"
+    }
+  },
+  "storage": {
+    "profile-original": {
+      "public": false,
+      "fileSizeLimit": 10485760,
+      "allowedMimeTypes": ["image/jpeg", "image/png", "image/webp"],
+      "createdBy": "P1A canonical migration"
+    },
+    "profile-blurred": {
+      "public": false,
+      "fileSizeLimit": 4194304,
+      "allowedMimeTypes": ["image/webp", "image/jpeg"],
+      "createdBy": "P1A canonical migration"
+    },
+    "user-media": "DO_NOT_TOUCH",
+    "failClosed": "YES"
+  },
+  "lifecycle": {
+    "states": ["pending_upload", "processing", "ready", "failed", "retired"],
+    "readyRequiresDerivative": "ENFORCED",
+    "oneReadyPerProfile": "ENFORCED",
+    "oneInflightPerProfile": "ENFORCED",
+    "replacementInvalidatesOldGrant": "CERTIFIED_IN_QA"
+  },
+  "certifications": {
+    "REPLACEMENT_INVALIDATION_CERTIFIED": "YES",
+    "BLOCK_INVALIDATION_CERTIFIED": "NO",
+    "BLOCK_INVALIDATION_LOCAL_SIGNAL": "PASS (mock; not certification)",
+    "RLS_PRODUCTION_VERIFICATION_REQUIRED": "YES"
+  },
+  "worker": {
+    "hostStatus": "NOT_ASSIGNED",
+    "patchApplied": "NO",
+    "installed": "NO",
+    "started": "NO",
+    "envContract": "READY",
+    "systemdContract": "READY",
+    "envVerificationCorrection": "ENV_MATRIX.md bare grep superseded by apply-patch.sh specific checks"
+  },
+  "secretBoundary": {
+    "serviceRoleValueInClientBundle": 0,
+    "jwtTokensInClientBundle": 0,
+    "jwtServiceRole": 0,
+    "serviceRoleTextHits": 1,
+    "qaRefTextHits": 12,
+    "classification": "NONSECRET_BUILD_TEXT_FINDING",
+    "realSecretLeak": 0,
+    "recommendation": "REGENERATE_PRODUCTION_BUILD_FROM_CLEAN_RELEASE_TREE"
+  },
+  "localValidation": {
+    "engine": "PostgreSQL 17.11 disposable cluster",
+    "apply": "PASS",
+    "reapply": "ABORTS_CLEANLY",
+    "verifier": "PASS 29/29",
+    "rollbackNoData": "PASS",
+    "rollbackWithRows": "ABORT_AND_REQUIRE_OWNER_DECISION",
+    "rollbackWithObjects": "ABORT_AND_REQUIRE_OWNER_DECISION",
+    "rollbackNotApplied": "NOOP",
+    "replacementInvalidation": "PASS",
+    "readyWithoutDerivative": "BLOCKED",
+    "workerPatchApply": "PASS",
+    "workerTypecheck": "NO_NEW_ERRORS (2 pre-existing in tools/)",
+    "productionEvidence": "NOT_RUN",
+    "tempArtifactsRemoved": "YES"
+  },
+  "constraints": {
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "SQL_REMOTE_EXECUTED": "NO",
+    "WORKER_STARTED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "SECRETS_PRINTED": "NO",
+    "SECRETS_COPIED": "NO",
+    "LOCAL_TEMP_SERVER_STOPPED": "YES"
+  },
+  "blockers": [
+    "PRODUCTION_AUTHORIZATION",
+    "HOST_NOT_ASSIGNED"
+  ],
+  "namedLimitations": [
+    "SQL validated against a local mock only; not against Supabase Storage/auth",
+    "Production RLS and grants unreadable until the verifier runs",
+    "Block invalidation not certified",
+    "Two pre-existing type errors in tools/photo-worker/worker.ts",
+    "Client build contains QA evidence text (non-exploitable)"
+  ],
+  "nextExactAction": "Owner approves the package and opens the authorized window; apply P1A, run P1B checks and P1C verifier; apply P1D; P1E/P1F require a persistent host.",
+  "outputBlock": {
+    "GATE": "V2_PHOTO_P1_CANONICAL_PRODUCTION_PACKAGE_R1",
+    "PHOTO_P1_MIGRATION_READY": "YES",
+    "STORAGE_CONFIG_READY": "YES",
+    "VERIFIER_READY": "YES",
+    "ROLLBACK_READY": "YES",
+    "WORKER_PATCH_READY": "YES",
+    "WORKER_ENV_READY": "YES",
+    "SYSTEMD_CONTRACT_READY": "YES",
+    "BLOCK_INVALIDATION_CERTIFIED": "NO",
+    "REPLACEMENT_INVALIDATION_CERTIFIED": "YES",
+    "LOCAL_VALIDATION": "PASS (local mock PostgreSQL 17)",
+    "PRODUCTION_EVIDENCE": "NOT_RUN",
+    "HOST_STATUS": "NOT_ASSIGNED",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "STORAGE_CHANGED": "NO",
+    "SQL_REMOTE_EXECUTED": "NO",
+    "WORKER_STARTED": "NO",
+    "DEPLOY": "NO",
+    "PUSH": "NO",
+    "BLOCKED_BY": "PRODUCTION_AUTHORIZATION; HOST_NOT_ASSIGNED",
+    "NEXT_EXACT_ACTION": "Owner approves and opens the window; P1A -> P1B -> P1C -> P1D; P1E/P1F need a host",
+    "FINAL_VERDICT": "PHOTO_P1_CANONICAL_PACKAGE_READY"
+  }
+}

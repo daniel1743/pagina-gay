@@ -1,0 +1,2305 @@
+{
+  "capturedAt": "2026-11-02T19:18:10.254Z",
+  "projectRef": "uvggszuvxdrdbaaedqyr",
+  "url": "https://uvggszuvxdrdbaaedqyr.supabase.co",
+  "openapi": {
+    "status": 200,
+    "pathCount": 57,
+    "definitionCount": 31
+  },
+  "fingerprint": {
+    "sha256": "b47e720008d6acc82774278af48e744ff3761afae2dda15ee958cab77c7ec794",
+    "method": "sha256(JSON.stringify({paths: sorted openapi path keys, columns: {definition: sorted [{column,format,type,required}]}}))"
+  },
+  "tables": [
+    "advisor_sessions",
+    "audit_events",
+    "auth_identity_links",
+    "blocks",
+    "conversation_members",
+    "conversations",
+    "media_objects",
+    "message_reactions",
+    "message_receipts",
+    "messages",
+    "moderation_actions",
+    "notifications",
+    "opin_actions",
+    "opin_comments",
+    "opin_follows",
+    "opin_likes",
+    "opin_posts",
+    "opin_reactions",
+    "opin_saves",
+    "private_message_receipts",
+    "private_messages",
+    "private_requests",
+    "profile_private_settings",
+    "profiles",
+    "reports",
+    "room_presence",
+    "rooms",
+    "tarot_cards",
+    "user_migration_map",
+    "user_preferences",
+    "users"
+  ],
+  "rpcs": [
+    "advisor_session_count",
+    "advisor_session_create",
+    "advisor_session_delete",
+    "advisor_session_read",
+    "advisor_session_sweep",
+    "advisor_session_write",
+    "get_or_create_direct_conversation",
+    "is_conversation_member",
+    "mark_private_conversation_read",
+    "mark_private_message_receipts",
+    "notification_emit",
+    "notification_preferences_get",
+    "notification_preferences_update",
+    "notifications_mark_all_read",
+    "notifications_mark_read",
+    "notifications_unread_count",
+    "r25_safe_presence_read",
+    "r25_safe_profile_list",
+    "r25_safe_profile_read",
+    "r25_safe_top_participants",
+    "record_opin_profile_click",
+    "record_opin_view",
+    "respond_private_request",
+    "send_private_message",
+    "send_private_request"
+  ],
+  "counts": {
+    "advisor_sessions": {
+      "status": 200,
+      "count": 0
+    },
+    "audit_events": {
+      "status": 200,
+      "count": 0
+    },
+    "auth_identity_links": {
+      "status": 206,
+      "count": 2
+    },
+    "blocks": {
+      "status": 200,
+      "count": 0
+    },
+    "conversation_members": {
+      "status": 200,
+      "count": 0
+    },
+    "conversations": {
+      "status": 200,
+      "count": 0
+    },
+    "media_objects": {
+      "status": 200,
+      "count": 0
+    },
+    "message_reactions": {
+      "status": 200,
+      "count": 0
+    },
+    "message_receipts": {
+      "status": 200,
+      "count": 0
+    },
+    "messages": {
+      "status": 200,
+      "count": 0
+    },
+    "moderation_actions": {
+      "status": 200,
+      "count": 0
+    },
+    "notifications": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_actions": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_comments": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_follows": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_likes": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_posts": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_reactions": {
+      "status": 200,
+      "count": 0
+    },
+    "opin_saves": {
+      "status": 200,
+      "count": 0
+    },
+    "private_message_receipts": {
+      "status": 200,
+      "count": 0
+    },
+    "private_messages": {
+      "status": 200,
+      "count": 0
+    },
+    "private_requests": {
+      "status": 200,
+      "count": 0
+    },
+    "profile_private_settings": {
+      "status": 200,
+      "count": 0
+    },
+    "profiles": {
+      "status": 206,
+      "count": 4
+    },
+    "reports": {
+      "status": 200,
+      "count": 0
+    },
+    "room_presence": {
+      "status": 200,
+      "count": 0
+    },
+    "rooms": {
+      "status": 206,
+      "count": 10
+    },
+    "tarot_cards": {
+      "status": 200,
+      "count": 0
+    },
+    "user_migration_map": {
+      "status": 200,
+      "count": 0
+    },
+    "user_preferences": {
+      "status": 200,
+      "count": 0
+    },
+    "users": {
+      "status": 200,
+      "count": 0
+    }
+  },
+  "buckets": [
+    {
+      "id": "user-media",
+      "name": "user-media",
+      "public": false,
+      "file_size_limit": null,
+      "allowed_mime_types": null
+    }
+  ],
+  "columns": {
+    "advisor_sessions": [
+      {
+        "column": "context",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "bigint",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "expires_at",
+        "format": "bigint",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "last_seen_at",
+        "format": "bigint",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "turns_total",
+        "format": "integer",
+        "type": "integer",
+        "required": true
+      }
+    ],
+    "audit_events": [
+      {
+        "column": "actor_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "event_name",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "bigint",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "metadata",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "resource_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "resource_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "auth_identity_links": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "email_normalized",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "firebase_uid",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "mapping_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "supabase_user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "blocks": [
+      {
+        "column": "blocked_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "blocker_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "reason",
+        "format": "text",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "conversation_members": [
+      {
+        "column": "conversation_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "joined_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "last_read_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "left_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "member_role",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "muted",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "conversations": [
+      {
+        "column": "conversation_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_by",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "direct_key",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "is_active",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "kind",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "last_message_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "last_message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "last_message_preview",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "last_message_sender_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "last_message_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "title",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "media_objects": [
+      {
+        "column": "bucket_id",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "byte_size",
+        "format": "bigint",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "media_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "mime_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "moderation_status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "object_path",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "owner_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "visibility",
+        "format": "text",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "message_reactions": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "reaction",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "message_receipts": [
+      {
+        "column": "delivered_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "read_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "messages": [
+      {
+        "column": "_unauthenticated",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "author_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "avatar_url_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "city_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "client_id",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "content",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "deleted_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "edited_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "is_guest",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "media",
+        "format": "jsonb",
+        "type": null,
+        "required": false
+      },
+      {
+        "column": "media_bucket",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "media_mime",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "media_path",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "media_size",
+        "format": "integer",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "column": "message_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "reply_to_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "room_id",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "sender_uid",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "timestamp",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "username",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "username_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "moderation_actions": [
+      {
+        "column": "action_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "metadata",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "moderator_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "reason",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_opin_comment_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_opin_post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_private_message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "notifications": [
+      {
+        "column": "actor_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "body",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "category",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "dedupe_key",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "entity_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "entity_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "event",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "intent",
+        "format": "jsonb",
+        "type": null,
+        "required": false
+      },
+      {
+        "column": "is_read",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "message",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "notification_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "read",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "read_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "resource_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "resource_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "title",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "opin_actions": [
+      {
+        "column": "action_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "opin_comments": [
+      {
+        "column": "author_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "avatar_url_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "body",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "username_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "opin_follows": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "follower_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "opin_likes": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "opin_posts": [
+      {
+        "column": "author_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "availability",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "avatar_url_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "body",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "city",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "color",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "comment_count",
+        "format": "integer",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "contact_method",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "contact_value",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "content",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "deleted_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "expires_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "image_url",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "intent_expires_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "intent_type",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "intention",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "is_active",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "is_guest",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "is_seeded",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "is_stable",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "last_comment_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "last_interaction_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "like_count",
+        "format": "integer",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "profile_click_count",
+        "format": "integer",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "reaction_counts",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "title",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "username_snapshot",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "view_count",
+        "format": "integer",
+        "type": "integer",
+        "required": true
+      }
+    ],
+    "opin_reactions": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "reaction",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "opin_saves": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "private_message_receipts": [
+      {
+        "column": "delivered_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "private_message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "read_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "private_messages": [
+      {
+        "column": "author_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "client_id",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "content",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "conversation_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "deleted_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "edited_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "media",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "media_bucket",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "media_mime",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "media_path",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "media_size",
+        "format": "integer",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "column": "message_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "reply_to",
+        "format": "jsonb",
+        "type": null,
+        "required": false
+      },
+      {
+        "column": "sender_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "private_requests": [
+      {
+        "column": "conversation_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "from_user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "message",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "source_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "source_type",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "to_user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "profile_private_settings": [
+      {
+        "column": "age_gate_accepted",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "age_gate_accepted_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "birth_year",
+        "format": "integer",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "column": "community_policy_accepted",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "community_policy_version",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "email_notifications",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "location_enabled",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "push_notifications",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "profiles": [
+      {
+        "column": "age_range",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "availability",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "avatar_url",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "bio",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "city",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "comuna",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "display_name",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "intention",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "interests",
+        "format": "text[]",
+        "type": "array",
+        "required": true
+      },
+      {
+        "column": "is_active",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "is_guest",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "is_premium",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "last_seen_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "profile_role",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "profile_visible",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "pronouns",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "role",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "username",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "verified",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "verified_state",
+        "format": "text",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "reports": [
+      {
+        "column": "category",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "details",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "moderator_notes",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "reporter_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "target_message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_opin_comment_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_opin_post_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_private_message_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "target_user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "room_presence": [
+      {
+        "column": "available_for_chat",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "available_for_chat_expires_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "chat_seeking_badge_key",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "chat_seeking_badge_label",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "comuna",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "connection_status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "in_private_with",
+        "format": "uuid",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "is_online",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "last_seen_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "room_id",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "rooms": [
+      {
+        "column": "category",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "description",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "is_active",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "is_indexable",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "name",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "rules",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "slug",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "tarot_cards": [
+      {
+        "column": "arcana",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "card_key",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "display_order",
+        "format": "integer",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "image_key",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "is_demo",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "keywords",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "name",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "number",
+        "format": "integer",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "column": "published_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "rank",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "reflection_question",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "reversed_meaning",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "seo_description",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "seo_title",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "slug",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "suit",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "summary",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "upright_meaning",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "yes_no_tendency",
+        "format": "text",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "user_migration_map": [
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "imported_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "last_error",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "legacy_provider",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "legacy_uid",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "migration_status",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "source_collection",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "supabase_user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "verified_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "user_preferences": [
+      {
+        "column": "allow_private_requests",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "hidden_from_discovery",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "language",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "preferences",
+        "format": "jsonb",
+        "type": null,
+        "required": true
+      },
+      {
+        "column": "show_online_status",
+        "format": "boolean",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "column": "theme",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "user_id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "users": [
+      {
+        "column": "avatar",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "created_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "email",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "id",
+        "format": "uuid",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "is_premium",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "column": "role",
+        "format": "text",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "updated_at",
+        "format": "timestamp with time zone",
+        "type": "string",
+        "required": false
+      },
+      {
+        "column": "username",
+        "format": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "column": "verified",
+        "format": "boolean",
+        "type": "boolean",
+        "required": false
+      }
+    ]
+  },
+  "presence": {
+    "platform_settings": false,
+    "product_rules": false,
+    "profile_photo_versions": false,
+    "photo_reveal_requests": false,
+    "photo_reveal_events": false,
+    "onboarding_policy_receipts": false,
+    "onboarding_completions": false,
+    "profile_privacy": false,
+    "presence_leases": false,
+    "photo_get_rules": false,
+    "photo_begin_upload": false,
+    "photo_activate": false,
+    "photo_cancel": false,
+    "photo_get_operation": false,
+    "photo_set_derivative": false,
+    "photo_fail": false,
+    "photo_operation_vm": false,
+    "photo_authorize_original": false,
+    "photo_request_reveal": false,
+    "photo_respond_reveal": false,
+    "photo_cancel_reveal": false,
+    "photo_revoke_reveal": false,
+    "photo_list_reveal_requests": false,
+    "is_eligible": false,
+    "person_card": false,
+    "current_policy_version": false
+  }
+}

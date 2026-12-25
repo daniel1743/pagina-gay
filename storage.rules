@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isPrivateChatParticipant(chatId) {
+      return request.auth != null &&
+        firestore.get(/databases/(default)/documents/private_chats/$(chatId)).data.participants.hasAny([request.auth.uid]);
+    }
+    // ⚠️ IMPORTANTE: Este archivo contiene SOLO las reglas para profile_photos
+    // Si ya tienes reglas de Storage desplegadas, NO uses este archivo directamente.
+    // En su lugar, usa el archivo storage.rules.to-add.txt y añade esas reglas
+    // a tus reglas existentes en Firebase Console.
+    
+    // Reglas para fotos de perfil
+    match /profile_photos/{userId}/{allPaths=**} {
+      // Cualquiera puede leer las fotos de perfil (públicas)
+      allow read: if true;
+
+      // Solo el usuario autenticado puede escribir en su propia carpeta
+      allow write: if request.auth != null && request.auth.uid == userId
+        && request.resource.size < 100 * 1024  // Máximo 100 KB (después de compresión)
+        && request.resource.contentType.matches('image/.*');
+
+      // Permitir eliminación solo del propio usuario
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Reglas para fotos del Baúl de Tarjetas
+    match /tarjeta_photos/{userId}/{allPaths=**} {
+      // Cualquiera puede leer las fotos (públicas para el baúl)
+      allow read: if true;
+
+      // Solo el usuario autenticado puede escribir en su propia carpeta
+      // Límites: 150KB máximo (para foto completa 800x800)
+      allow write: if request.auth != null && request.auth.uid == userId
+        && request.resource.size < 150 * 1024  // Máximo 150 KB
+        && request.resource.contentType.matches('image/.*');
+
+      // Permitir eliminación solo del propio usuario
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Media efímera del chat público
+    // Ruta esperada: chat_media/rooms/{ownerUid}/{roomId}/{messageId}/{assetId}
+    match /chat_media/rooms/{ownerUid}/{roomId}/{messageId}/{assetPath=**} {
+      allow read: if true;
+
+      // Solo el dueño autenticado puede escribir en su propia ruta.
+      allow create, update: if request.auth != null
+        && request.auth.uid == ownerUid
+        && request.resource != null
+        && request.resource.size <= 140 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      allow delete: if request.auth != null && request.auth.uid == ownerUid;
+    }
+
+    // Media efímera del chat privado
+    // Ruta esperada: chat_media/private/{ownerUid}/{chatId}/{messageId}/{assetId}
+    match /chat_media/private/{ownerUid}/{chatId}/{messageId}/{assetPath=**} {
+      allow read: if isPrivateChatParticipant(chatId);
+
+      allow create, update: if isPrivateChatParticipant(chatId)
+        && request.auth.uid == ownerUid
+        && request.resource != null
+        && request.resource.size <= 140 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+
+      allow delete: if isPrivateChatParticipant(chatId) && request.auth.uid == ownerUid;
+    }
+    
+    // ⚠️ NOTA: Si tienes reglas existentes, NO incluyas esta regla por defecto
+    // porque podría estar en conflicto con tus reglas actuales.
+    // Esta regla solo es para proyectos nuevos sin reglas previas.
+    // match /{allPaths=**} {
+    //   allow read, write: if false;
+    // }
+  }
+}

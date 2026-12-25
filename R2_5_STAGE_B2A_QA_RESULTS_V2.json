@@ -1,0 +1,208 @@
+{
+  "artifact": "R2_5_STAGE_B2A_QA_RESULTS_V2",
+  "stage": "STAGE_B2A_BACKEND_SAFE_SURFACES",
+  "authorization": "B2A_D1_INACTIVE_PROFILE_EXCLUSION",
+  "environment": "fresh isolated PostgreSQL 17.11, database r25b2a rebuilt from initdb, local binding of the frozen V2 executable",
+  "fixtures": {
+    "viewer": "00000000-0000-4000-8000-00000000ffff",
+    "profiles": 11,
+    "blocks": 2,
+    "presence_rows": 11,
+    "messages": 26,
+    "inactive_with_fresh_presence": [
+      "golf (0 messages)",
+      "juliet (4 recent messages, freshest presence at 2 s)"
+    ],
+    "notes": [
+      "now() is fixed for fixtures and assertions by running them in one transaction, so the 2-minute presence window and 30-minute message window are exact.",
+      "juliet is the strongest form of the B2A_D1 case: inactive, freshest presence and the largest message count. Under V1 she ranked first; under V2 she is absent.",
+      "city_filter is a case-insensitive exact match in the candidate, not a prefix match. Documented explicitly."
+    ]
+  },
+  "checks": [
+    {
+      "name": "exposure_anon_denied",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exposure_authenticated_granted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_city_exact_match_case_insensitive",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_city_partial_is_not_a_prefix_match",
+      "ok": true,
+      "detail": "documented behaviour of the frozen candidate"
+    },
+    {
+      "name": "pl_cursor_after_bravo",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_cursor_after_hotel_id_tiebreak",
+      "ok": true,
+      "detail": "two rows with identical lower(username) ordered by id"
+    },
+    {
+      "name": "pl_cursor_username_only_is_strict_lower_bound",
+      "ok": true,
+      "detail": "documented behaviour: half cursor advances past the username, still bounded by page_size"
+    },
+    {
+      "name": "pl_default_order_allowed_only",
+      "ok": true,
+      "detail": "visible+active, bilateral blocks excluded, guest included in listing"
+    },
+    {
+      "name": "pl_default_rowcount",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_excludes_blocked_hidden_inactive",
+      "ok": true,
+      "detail": "delta blocked-by-viewer, echo blocks-viewer, foxtrot profile_visible=false, golf is_active=false"
+    },
+    {
+      "name": "pl_field_values_preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_null_viewer_zero_rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_high_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_low_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_null_default",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_page_size_two",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_bio",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_display_name",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_long_text_bounded",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_quote_injection_is_inert",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_username_case_insensitive",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "pl_search_wildcard_cannot_escape_filters",
+      "ok": true,
+      "detail": "LIKE wildcard widens text match only; visibility/block/active filters still apply"
+    },
+    {
+      "name": "pl_viewer_mismatch_zero_rows",
+      "ok": true,
+      "detail": "viewer_id must equal auth.uid()"
+    },
+    {
+      "name": "tp_active_twin_included",
+      "ok": true,
+      "detail": "charlie differs from golf only by is_active and remains included"
+    },
+    {
+      "name": "tp_default_order_counts",
+      "ok": true,
+      "detail": "deleted and >30min messages excluded; guest, hidden, blocked, inactive and stale-presence rows excluded"
+    },
+    {
+      "name": "tp_excludes_inactive_with_fresh_presence_and_messages",
+      "ok": true,
+      "detail": "golf: inactive, fresh presence, 0 messages; juliet: inactive, freshest presence (2 s), 4 recent messages — the strongest form of the B2A_D1 hardening"
+    },
+    {
+      "name": "tp_limit_high_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_limit_low_clamped",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_limit_null_default",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_null_viewer_zero_rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_output_shape_no_presence_leak",
+      "ok": true,
+      "detail": "activity_score == messages_count, presence_state is a fixed label"
+    },
+    {
+      "name": "tp_presence_recency_boundary",
+      "ok": true,
+      "detail": "119s present, 121s absent (2-minute window, single fixed now())"
+    },
+    {
+      "name": "tp_room_id_long_bounded",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_room_id_null_defaults",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tp_room_scoping",
+      "ok": true,
+      "detail": "off-room messages never leak into the principal count"
+    },
+    {
+      "name": "tp_viewer_mismatch_zero_rows",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "verdict": "QA_PASS"
+}

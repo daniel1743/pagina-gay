@@ -1,0 +1,271 @@
+{
+  "gate": "V2_PRINCIPAL500_OPIN_CANONICAL_ADAPTER_CERTIFICATION_R1",
+  "date": "2026-11-02",
+  "generated_at": "2026-11-02T22:55:02Z",
+  "mode": "OFFLINE_LOCAL_ONLY_FROZEN_EXPORTS",
+  "adapter": {
+    "audited": true,
+    "version": "CANONICAL_TO_RUNNER_ADAPTER_R1",
+    "path": "CANONICAL_TO_RUNNER_ADAPTER.mjs",
+    "sha256": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "bytes": 13484,
+    "immutable_copy": "CANONICAL_TO_RUNNER_ADAPTER_CANDIDATE_R1.mjs",
+    "network_access": "NO",
+    "remote_mutation": "NO",
+    "imports": ["node:fs", "node:path", "node:crypto"],
+    "tests": {
+      "path": "ADAPTER_TESTS.mjs",
+      "sha256": "204859f65ba2560f2b94814bc42a07dbf0746b99d4daee6a8c6eda53a741466d",
+      "total": 26,
+      "passed": 26,
+      "failed": 0
+    }
+  },
+  "external_adapter": {
+    "outside_git_original": {
+      "path": "chactivo_legacy_exports_R1/canonical_to_runner_adapter.mjs",
+      "sha256": "b7bf00d5441e6be78e9164c05c3024795c10e7f0514cc0b8d33facd4b45dd828",
+      "modified": false
+    },
+    "concurrent_snapshot": {
+      "path": "EXTERNAL_ADAPTER_SNAPSHOT.mjs",
+      "sha256": "d39d3c8a473c3534553491bfc7841eb9edb71b4658e431f65547f3aa1d3500b2",
+      "bytes": 11528,
+      "verdict": "EXTERNAL_ADAPTER_REJECTED_FOR_CERTIFICATION",
+      "reasons": [
+        "state_promoted_to_status",
+        "NoExpiry_default_quarantine",
+        "media_reference_not_emitted",
+        "contact_method_dropped",
+        "reply_usable_ignored",
+        "incomplete_opin_author_provenance",
+        "cannot_reproduce_1182_1_baseline"
+      ]
+    },
+    "tests_snapshots": [
+      {
+        "path": "EXTERNAL_ADAPTER_TESTS_SNAPSHOT.mjs",
+        "sha256": "3e141a0b60d6dc56a794b754268d8bfc57813a4c235bcb3084833393b60f2068"
+      },
+      {
+        "path": "EXTERNAL_ADAPTER_TESTS_SNAPSHOT_R2.mjs",
+        "sha256": "eaa340baa34aab90ff27a4248254db6ac89cdc62aea6274979c20cacc92ad84d"
+      }
+    ]
+  },
+  "runner": {
+    "version": "V2_CHAT_OPIN_LEGACY_CONTENT_MIGRATION_RUNNER_R2",
+    "path": "scripts/v2-chat-opin-migration-runner.mjs",
+    "sha256": "c9fc8a3ec102fb0461a2f122c12e695ed7eac18ad5c350f158e856a212729ac2",
+    "bytes": 30280,
+    "modified": false
+  },
+  "runner_runs": {
+    "validate": "MECHANICAL_PASS",
+    "dry_run": "MECHANICAL_PASS",
+    "plan": "MECHANICAL_PASS",
+    "execute": "NOT_RUN"
+  },
+  "semantic": {
+    "result": "PASS_WITH_NAMED_GAPS",
+    "status_mapping_explicit": true,
+    "state_promoted_to_status": false,
+    "contact_value_emitted": false,
+    "pii_findings": 0,
+    "comment_id_equals_parent_id": 0,
+    "fake_accounts": 0,
+    "fabricated_uuids": 0
+  },
+  "canonical_exports": {
+    "frozen": true,
+    "changed": false,
+    "reextracted": false,
+    "chat": {
+      "path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\chactivo_legacy_exports_R1\\principal500_export.json",
+      "bytes": 321721,
+      "sha256": "4e00e755b61e81ddef07037e719553f7586cff4edc9674e3d0478c6c52771853",
+      "rows": 500
+    },
+    "opin": {
+      "path": "C:\\Users\\Lenovo\\Desktop\\proyectos desplegados importante\\chactivo_legacy_exports_R1\\opin_historical_export_sanitized.json",
+      "bytes": 462535,
+      "sha256": "2c3de2a80fcf74582852b1e5a8620c224440d72d9d51466131c72cf50270019a",
+      "posts": 256,
+      "comments": 427
+    }
+  },
+  "adapted_outputs": {
+    "chat_sha256": "1ef47991b786e91f5388d9ebf904a3a639caf619f965f3f050aa90c7ae832368",
+    "chat_bytes": 302256,
+    "opin_sha256": "0ceb234bbc80ad28b0ca338c2fb676f834740ac51f053b2e2b709ee898ccbfc0",
+    "opin_bytes": 375839,
+    "deterministic": true
+  },
+  "counts": {
+    "source_rows": 1183,
+    "importable_rows": 1182,
+    "quarantined_rows": 1,
+    "duplicates_run1": 0,
+    "new_inserts_run2": 0,
+    "duplicates_run2": 0,
+    "chat_rows": 500,
+    "opin_posts": 256,
+    "opin_comments": 427,
+    "updates_run2": 1182
+  },
+  "quarantine": [
+    {
+      "dataset": "opin_post",
+      "legacy_id_sha256_16": "f66b8720e796b243",
+      "idempotency_key_sha256_16": "9cba87dc353abafa",
+      "reason": "UNSUPPORTED_STATUS",
+      "runner_error": "INVALID_STATUS",
+      "content_printed": false
+    }
+  ],
+  "plans": {
+    "run1": {
+      "path": "chactivo_legacy_exports_R1/adapter_certification_r1/run1/migration-plan.json",
+      "sha256": "c29018b515e94fd7decd10d5ac98c725aa39275ff6f17537377fd6a8af069a4e",
+      "insert": 1182,
+      "update": 0,
+      "quarantine": 1,
+      "duplicates": 0
+    },
+    "run2": {
+      "path": "chactivo_legacy_exports_R1/adapter_certification_r1/run2/migration-plan.json",
+      "sha256": "b06ea1c679b9368d87b370d5d3dd02e895af28a7b3de674c4b98d5d5f1744041",
+      "insert": 0,
+      "update": 1182,
+      "quarantine": 1,
+      "duplicates": 0
+    }
+  },
+  "identity": {
+    "author_map_status": "NOT_SUPPLIED / NO_AUTHORITATIVE_MAPPING / ALL_LEGACY_UNOWNED",
+    "legacy_unowned_rows": 1183,
+    "mapped_registered_rows": 0,
+    "fake_accounts_created": 0,
+    "fabricated_uuids": 0,
+    "historical_author_snapshot": true,
+    "profile_clickable_when_unmapped": false
+  },
+  "named_contract_gaps": [
+    {
+      "id": "G1",
+      "owner": "RUNNER",
+      "what": "runner enum rejects pausado although target schema migration 038 allows it",
+      "effect": "1 opinion post quarantined"
+    },
+    {
+      "id": "G2",
+      "owner": "RUNNER_OR_OWNER",
+      "what": "absent status (107 posts) falls back to runner/destination default buscando",
+      "effect": "107 posts imported with default intent"
+    },
+    {
+      "id": "G3",
+      "owner": "RUNNER_OR_OWNER",
+      "what": "absent type (244 posts) falls back to destination default crush",
+      "effect": "244 posts imported with default type"
+    },
+    {
+      "id": "G4",
+      "owner": "RUNNER",
+      "what": "runner plan does not emit expires_at, state, is_active, is_stable, contact_method, media type/size, tombstone, avatar snapshot",
+      "effect": "future executor must read them from adapter output"
+    },
+    {
+      "id": "G5",
+      "owner": "EXECUTOR",
+      "what": "author_id null for all 1183 rows; no authoritative map",
+      "effect": "executor must write historical_author + legacy_source + is_historical"
+    },
+    {
+      "id": "G6",
+      "owner": "EXECUTOR",
+      "what": "legacy reply targets (33) and comment parents (427) need legacy to UUID resolution",
+      "effect": "no FK can be written from the plan alone"
+    }
+  ],
+  "remote_qa": {
+    "foundation": "LOCAL_REPAIRED_CLEAN / REMOTE_QA_REPAIR_PENDING",
+    "project": "lbabocnkvdxjuddbaarn",
+    "fixtures_uncleaned": true,
+    "repair_one_paste_executed": false,
+    "repair_one_paste_sha256": "e9f42067f4897679b959837e9f91c5630f639f63547a3e052893c18e9c11ac22",
+    "import_executed": false
+  },
+  "required_fields": {
+    "ADAPTER_AUDITED": true,
+    "ADAPTER_NETWORK_ACCESS": "NO",
+    "ADAPTER_REMOTE_MUTATION": "NO",
+    "RUNNER_VALIDATE": "PASS",
+    "RUNNER_DRY_RUN": "PASS",
+    "RUNNER_PLAN": "PASS",
+    "RUNNER_EXECUTE": "NOT_RUN",
+    "IMPORTABLE_ROWS": 1182,
+    "QUARANTINED_ROWS": 1,
+    "DUPLICATES_RUN1": 0,
+    "NEW_INSERTS_RUN2": 0,
+    "DUPLICATES_RUN2": 0,
+    "PRINCIPAL500_READY_FOR_QA_IMPORT": "LOCAL_CORPUS_READY / REMOTE_QA_REPAIR_PENDING",
+    "OPIN_READY_FOR_QA_IMPORT": "LOCAL_CORPUS_READY / REMOTE_QA_REPAIR_PENDING",
+    "AUTHOR_MAP_STATUS": "NOT_SUPPLIED / NO_AUTHORITATIVE_MAPPING / ALL_LEGACY_UNOWNED",
+    "REMOTE_QA_FOUNDATION": "LOCAL_REPAIRED_CLEAN / REMOTE_QA_REPAIR_PENDING",
+    "CANONICAL_EXPORTS_CHANGED": "NO",
+    "FIREBASE_READS_EXECUTED": "NO",
+    "SQL_CHANGED": "NO",
+    "QA_CHANGED": "NO",
+    "PRODUCTION_CHANGED": "NO",
+    "DEPLOY": "NO"
+  },
+  "safety": {
+    "network": false,
+    "firebase_reads": false,
+    "new_export": false,
+    "sql_executed": false,
+    "qa_mutation": false,
+    "production_mutation": false,
+    "deploy": false,
+    "fake_accounts": false,
+    "fabricated_uuids": false,
+    "content_printed": false,
+    "pii_printed": false,
+    "canonical_corpus_modified": false,
+    "execute_run": false
+  },
+  "concurrent_writer": {
+    "detected": true,
+    "external_artifact_modified_outside_package": false,
+    "snapshots_taken": true,
+    "certified_sha_verified": true
+  },
+  "files": {
+    "README.md": "f8291b36e5135dab79ebbed02f79ccb86b54f0a01ede3808eed66906d904d52f",
+    "SOURCE_CONTRACT.md": "30d55ab42dc6a3268a8539af61a3899560050a92e65c30112b25055a70520919",
+    "TARGET_RUNNER_CONTRACT.md": "86b1a0ea4dc640b2cae6df49f64acb1212e957b07ccac9067eb5e4a5c356af57",
+    "FIELD_MAPPING_MATRIX.md": "f7146e0233832697fb49a30fcfc25a5e24483ac366b12687a1055353a28d828b",
+    "STATUS_MAPPING.md": "42dc4a07a35700dfe5ec79843bbef8f006b859367d86a81d7000e467a776e361",
+    "ADAPTER_AUDIT.md": "6e3ae6d07393a30d81406fc8e7f889520ede06e8acefc654311e951b0f11bc15",
+    "CANONICAL_TO_RUNNER_ADAPTER.mjs": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "ADAPTER_TESTS.mjs": "204859f65ba2560f2b94814bc42a07dbf0746b99d4daee6a8c6eda53a741466d",
+    "IDEMPOTENCY_EVIDENCE.md": "996290a589e3a0bb92b68ca58ce4ea521ef4779834f5656b6f2082cf288e57f4",
+    "MIGRATION_SOURCE_MANIFEST_CANDIDATE.json": "f39be37ec500f1075b64530fe190f7e6fe8c4928404aa0ccef0b88935ad91587",
+    "QA_IMPORT_PREREQUISITES.md": "658605b22e41f6a436c6bd2f9d2c190fa0d5b2828e65b873bd48f9eed8f8dd68",
+    "CANONICAL_TO_RUNNER_ADAPTER_CANDIDATE_R1.mjs": "f536bf9c47e92d2c0987c5665a2588420b69aeeab8e3c2a3a1a0cc803384918d",
+    "EXTERNAL_ADAPTER_SNAPSHOT.mjs": "d39d3c8a473c3534553491bfc7841eb9edb71b4658e431f65547f3aa1d3500b2",
+    "EXTERNAL_ADAPTER_TESTS_SNAPSHOT.mjs": "3e141a0b60d6dc56a794b754268d8bfc57813a4c235bcb3084833393b60f2068",
+    "EXTERNAL_ADAPTER_TESTS_SNAPSHOT_R2.mjs": "eaa340baa34aab90ff27a4248254db6ac89cdc62aea6274979c20cacc92ad84d"
+  },
+  "next_exact_action": "owner ejecuta QA_CHAT_OPIN_MIGRATION_FOUNDATION_R1_REPAIR_ONEPASTE.sql en el SQL Editor de QA (ref lbabocnkvdxjuddbaarn) y devuelve RESULTADO_REPARACION; luego abrir gate de ejecutor remoto con las decisiones de G1-G3",
+  "blocked_by": [
+    "REMOTE_QA_FIXTURES_UNCLEANED",
+    "REMOTE_QA_REPAIR_NOT_EXECUTED",
+    "NO_EXPLICIT_IMPORT_AUTHORIZATION",
+    "NO_REMOTE_EXECUTOR_APPROVED",
+    "ABSENT_STATUS_POLICY_UNDECIDED",
+    "PAUSADO_POLICY_UNDECIDED"
+  ],
+  "final_verdict": "PARTIAL / NAMED_CONTRACT_GAPS"
+}

@@ -1,0 +1,103 @@
+{
+  "gate": "V2_MESSAGES_REALTIME_QA_DELIVERY_CERTIFICATION_R1",
+  "agent": "MORADO / AGENTE 2",
+  "date": "2026-11-03",
+  "status": "STOPPED_BY_GATE_CONDITION",
+  "verdict": "PARTIAL / NAMED_REALTIME_QA_FAILURES",
+  "target": {
+    "ref": "lbabocnkvdxjuddbaarn",
+    "env_file": ".env.qa-temp.local",
+    "production_ref": "uvggszuvxdrdbaaedqyr",
+    "production_contacted": false,
+    "production_changed": false
+  },
+  "publication": {
+    "table": "public.messages",
+    "member_of_supabase_realtime": false,
+    "method": "FUNCTIONAL_REALTIME_PROBE",
+    "positive_control": "notifications (accepted)",
+    "catalog_sql_available": false,
+    "write_performed": false,
+    "tables_added": 0
+  },
+  "subscription_contract": {
+    "insert": "REJECTED",
+    "update": "REJECTED",
+    "star": "REJECTED",
+    "joined_and_rejected": true,
+    "rejection_latency_ms_after_join": 140
+  },
+  "tests": {
+    "TEST1_SUBSCRIPTION_READY": "NO (JOIN_REPLY_OK_THEN_SERVER_REJECTED)",
+    "TEST2_SEND_CANONICAL": "PASS (201)",
+    "TEST3_DELIVERY": "FAIL (0 events)",
+    "TEST4_ROOM_FILTER_NEGATIVE": "ROOM_FILTER_NEGATIVE_NOT_EXECUTED / NO_SAFE_SYNTHETIC_ROOM",
+    "TEST5_UPDATE_CONTRACT": "REJECTED (BLOCKING_FOR_CURRENT_CLIENT_CONTRACT)",
+    "TEST6_RECONNECT": "NO (JOIN_REPLY_OK_THEN_SERVER_REJECTED)",
+    "TEST6_EVENT2_RECEIVED": "NO",
+    "TEST7_ANON_WRITE": "DENIED (401)"
+  },
+  "historical_batch": {
+    "name": "Principal500",
+    "import_batch": "principal500-qa-retry-r1-20261103-1210",
+    "rows_before": 500,
+    "rows_after": 500,
+    "ids_identical": true,
+    "duplicates": 0,
+    "replies_before": 33,
+    "replies_after": 33,
+    "historical_rows_mutated": 0
+  },
+  "fixtures": {
+    "users_created": 10,
+    "messages_created_total": 6,
+    "messages_created_certification_run": 2,
+    "messages_created_prior_attempts": 4,
+    "photo_versions_created": 4,
+    "remaining_messages": 0,
+    "remaining_users": 0,
+    "remaining_profiles": 0,
+    "remaining_receipts": 0,
+    "cleanup": "PASS",
+    "deviation": "SYNTHETIC_MESSAGES_EXCEEDED_PER_RUN_LIMIT_ACROSS_ATTEMPTS (all synthetic, all deleted by exact id, net zero)"
+  },
+  "named_failures": [
+    "MESSAGES_NOT_MEMBER_OF_SUPABASE_REALTIME",
+    "REALTIME_INSERT_SUBSCRIPTION_REJECTED",
+    "REALTIME_UPDATE_SUBSCRIPTION_REJECTED",
+    "REALTIME_DELIVERY_NOT_OBSERVED",
+    "ROOM_FILTER_NEGATIVE_NOT_EXECUTED",
+    "CATALOG_SQL_CHANNEL_UNAVAILABLE"
+  ],
+  "production_candidate": {
+    "file": "PRODUCTION_REALTIME_PUBLICATION_CANDIDATE.sql",
+    "executed": false,
+    "evidence_gained": false,
+    "requirement_status": "UNVERIFIED_IN_QA"
+  },
+  "actions_not_performed": [
+    "PUBLICATION_WRITE",
+    "ADD_TABLE_TO_PUBLICATION",
+    "HISTORICAL_MUTATION",
+    "PRODUCTION_CONTACT",
+    "DEPLOY",
+    "PUSH",
+    "LEGACY_ROOM_ACTIVATION"
+  ],
+  "blocked_by": "MESSAGES_NOT_MEMBER_OF_SUPABASE_REALTIME",
+  "next_gate_required": "QA-only publication candidate for public.messages (INSERT+UPDATE)",
+  "evidence": [
+    "PRECHECK.md",
+    "PUBLICATION_STATE.md",
+    "SUBSCRIPTION_CONTRACT.md",
+    "REALTIME_DELIVERY_RESULTS.md",
+    "RECONNECT_RESULTS.md",
+    "HISTORICAL_BATCH_PROTECTION.md",
+    "CLEANUP_PROOF.md",
+    "PUBLICATION_MATRIX.json",
+    "REALTIME_RUN_RESULT.json",
+    "CLEANUP_PROOF.json",
+    "SNAPSHOT_BEFORE.json",
+    "SNAPSHOT_AFTER.json"
+  ]
+}
