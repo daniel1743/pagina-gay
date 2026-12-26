@@ -11,8 +11,8 @@ const values = [
 
 export function AuthLayout({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   return (
-    <div className="grid min-h-screen w-full bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,620px)]">
-      <aside className="relative isolate hidden overflow-hidden bg-chrome lg:flex lg:flex-col lg:justify-between lg:p-10">
+    <div className="grid min-h-dvh w-full bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,620px)]">
+      <aside className="relative isolate hidden overflow-hidden bg-chrome lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:p-10">
         <img src="/hero.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center]" />
         <div className="absolute inset-0 -z-10 bg-scrim" aria-hidden />
         <Link to="/" aria-label="Chactivo, inicio" className="self-start">
@@ -58,7 +58,7 @@ export function AuthLayout({ children, compact = false }: { children: ReactNode;
           </Link>
         </div>
         <main className={`flex flex-1 items-start justify-center px-4 sm:px-8 lg:items-center ${compact ? 'py-4 lg:py-2' : 'py-8 lg:py-4'}`}>
-          <div className="w-full max-w-[420px]">{children}</div>
+          <div className="w-full max-w-[420px] xl:max-w-[460px]">{children}</div>
         </main>
       </div>
     </div>
