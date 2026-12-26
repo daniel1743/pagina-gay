@@ -168,19 +168,21 @@ export function RegisterForm() {
         </div>
       ) : (
         <>
-          <div className="mb-3 rounded-xl border border-line bg-surface-muted/60 px-3.5 py-2.5 text-[13px] leading-snug text-fg-muted">
+          <div className="mb-2 rounded-xl border border-line bg-surface-muted/60 px-3 py-2 text-xs leading-tight text-fg-muted">
             <p className="font-semibold text-fg">Esta es una cuenta nueva.</p>
             <p className="mt-0.5">No recuperamos cuentas anteriores: empiezas de cero, con tu nombre y tu foto.</p>
           </div>
-          <form onSubmit={submit} noValidate className="space-y-3">
+          <form onSubmit={submit} noValidate className="space-y-3 xl:space-y-2.5">
             {fail && (fail.code === 'BACKEND_NOT_READY' || fail.code === 'NOT_CONFIRMED' || fail.code === 'RATE_LIMITED' || fail.code === 'SERVICE_ERROR' ? <AuthFailureAlert f={fail} register /> : (
               <div className="space-y-2">
                 <AuthFailureAlert f={fail} register />
                 <button type="button" onClick={() => void submit()} className="inline-flex h-9 items-center rounded-xl border border-line bg-surface px-3.5 text-sm font-semibold text-fg hover:bg-surface-muted">Reintentar</button>
               </div>
             ))}
+            <div className="grid gap-3 xl:grid-cols-2 xl:gap-2.5">
             <Input label="Nombre visible" hint="Así te verán los demás." autoComplete="nickname" value={name} onChange={(e) => setName(e.target.value)} error={touched && name.trim().length < 2 ? 'Escribe al menos 2 caracteres.' : undefined} leftIcon={<UserRoundIcon className="h-4 w-4" />} />
             <Input label="Correo" hint="Lo usaremos para confirmar tu cuenta." type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={touched && !EMAIL_RE.test(email) ? 'Escribe un correo válido.' : undefined} leftIcon={<MailIcon className="h-4 w-4" />} />
+            </div>
             <PasswordField label="Contraseña" hint="Al menos 8 caracteres." autoComplete="new-password" value={password} onChange={setPassword} error={touched && password.length < 8 ? 'La contraseña necesita al menos 8 caracteres.' : undefined} />
             {/* La casilla es una autodeclaración de edad, no un recibo: `auth.signUp`
                 sólo recibe correo, contraseña y nombre, así que nada de esto queda
@@ -189,7 +191,7 @@ export function RegisterForm() {
             <Checkbox checked={adult} onChange={setAdult} error={touched && !adult}>
               Tengo 18 años o más.
             </Checkbox>
-            <fieldset className="space-y-2 rounded-xl border border-line bg-surface-muted/50 p-3.5" aria-describedby="legal-acceptance-status">
+            <fieldset className="space-y-1.5 rounded-xl border border-line bg-surface-muted/50 p-3" aria-describedby="legal-acceptance-status">
               <legend className="px-1 text-sm font-semibold text-fg">Aceptaciones legales</legend>
               <Checkbox checked={termsAccepted} onChange={setTermsAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED}>
                 Acepto los <Link to="/legal/$slug" params={{ slug: 'terminos' }} className="font-semibold text-brand hover:underline">Términos y condiciones</Link>.
@@ -200,15 +202,11 @@ export function RegisterForm() {
               <Checkbox checked={normsAccepted} onChange={setNormsAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED}>
                 Acepto las <Link to="/legal/$slug" params={{ slug: 'normas' }} className="font-semibold text-brand hover:underline">Normas de la comunidad</Link>.
               </Checkbox>
-              <p id="legal-acceptance-status" className="text-[12.5px] leading-snug text-fg-muted">
-                Puedes leer cada documento. La aceptación se habilitará cuando las versiones definitivas estén aprobadas
-                y el servidor pueda guardar el recibo correspondiente.
+              <p id="legal-acceptance-status" className="text-xs leading-tight text-fg-muted">
+                Puedes leer cada documento. Las versiones definitivas aún requieren aprobación y no guardamos
+                aceptaciones hasta que existan recibos server-side.
               </p>
             </fieldset>
-            <p className="-mt-1 text-[12.5px] leading-snug text-fg-muted">
-              El registro sólo solicita los datos indispensables. No se guarda ninguna aceptación mientras los
-              documentos sigan pendientes de aprobación.
-            </p>
             <OperationalButton operation="auth.signUp" type="submit" fullWidth size="lg" loading={busy}>{busy ? 'Creando tu cuenta…' : 'Crear cuenta'}</OperationalButton>
           </form>
         </>
