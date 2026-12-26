@@ -226,16 +226,6 @@ function Pipeline({
     };
   }, [canInspect, id, inspect, operation?.state, processingTimedOut]);
 
-  const syncedReadyOperationId = useRef<string | null>(null);
-  useEffect(() => {
-    if (operation?.state !== 'ready') return;
-    if (syncedReadyOperationId.current === operation.operationId) return;
-    syncedReadyOperationId.current = operation.operationId;
-    // DEC-04: sincronizar perfil, navbar y listados tan pronto la nueva foto
-    // queda confirmada en `ready`, sin depender del CTA que elija el usuario.
-    bumpScope();
-  }, [bumpScope, operation?.operationId, operation?.state]);
-
   const setResult = (r: Awaited<ReturnType<typeof begin.run>>) => {
     if (r.ok) { setOperation(r.data); setProcessingTimedOut(false); setFail(null); } else setFail(r);
   };
@@ -294,6 +284,9 @@ function Pipeline({
   const finishToPrincipal = () => {
     if (!operation || operation.state !== 'ready') return;
     setFile(null);
+    // Mantener `ready` visible hasta que la persona pulse el CTA. El cambio de
+    // scope puede remontar la pantalla y ocultar la confirmación demasiado
+    // pronto si se hace al recibir el estado del servidor.
     bumpScope();
     void navigate({ to: '/chat/salas' });
   };
@@ -327,7 +320,7 @@ function Pipeline({
       : step === 'processing'
         ? canInspect ? null : 'Actualizar se habilitará cuando el servicio de fotos esté disponible.'
         : step === 'ready'
-          ? canActivate ? null : 'Continuar a Principal se habilitará cuando el servicio de fotos esté disponible.'
+          ? canActivate ? null : 'Continuar se habilitará cuando el servicio de fotos esté disponible.'
           : null;
   const describedBy = unavailableNote ? unavailableId : undefined;
   const pick = () => input.current?.click();
@@ -535,13 +528,13 @@ function Pipeline({
                   aria-describedby={describedBy}
                   onClick={finishToPrincipal}
                 >
-                  Continuar a Principal
+                  Continuar
                   <ArrowRightIcon className="ml-1.5 h-4 w-4" aria-hidden />
                 </OperationalButton>
               )}
               {changing && (
                 <Link to="/perfil" className="block w-full py-1 text-center text-[13px] font-semibold text-brand hover:underline">
-                  Volver a mi perfil
+                  Volver
                 </Link>
               )}
             </>

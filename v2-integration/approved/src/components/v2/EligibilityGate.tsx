@@ -61,10 +61,17 @@ export function EligibilityGate({ children, onboarding = false }: { children: Re
   // completar el alta, la copia embebida en `auth.getState` puede ser anterior.
   // Si esa lectura no está disponible, se usa la del estado de sesión.
   const onboardingState = onboardingRead.data ?? session.data?.onboarding;
+  // En una recarga dura auth.getState y onboarding_get_state pueden notificar
+  // en renders distintos. Sólo usamos el segundo como recuperación de
+  // presentación cuando auth ya entregó una identidad propia.
+  const restoredBootstrap = onboardingRead.status === 'populated'
+    && onboardingRead.data !== null
+    && session.data?.ownProfileId !== null
+    && session.data?.ownProfileId !== undefined;
   const authenticated = session.data?.status === 'bootstrap' || session.data?.status === 'eligible'
     || session.data?.status === 'read_only' || session.data?.status === 'blocked';
-  const status = authenticated
-    ? effectiveSessionStatus(session.data!.status, onboardingState)
+  const status = authenticated || restoredBootstrap
+    ? effectiveSessionStatus(session.data?.status ?? 'bootstrap', onboardingState)
     : session.data?.status ?? 'loading';
   const stage = onboardingState?.stage ?? session.data?.onboarding?.stage;
   const code = session.error?.code;
@@ -81,7 +88,8 @@ export function EligibilityGate({ children, onboarding = false }: { children: Re
 
   // `read_only` is a first-class authenticated state: it may enter and read,
   // and on `/incorporacion` it must reach the photo step to restore full access.
-  if (session.status === 'populated' && (status === 'eligible' || status === 'read_only' || (onboarding && status === 'bootstrap'))) {
+  if ((session.status === 'populated' || restoredBootstrap)
+    && (status === 'eligible' || status === 'read_only' || (onboarding && status === 'bootstrap'))) {
     return <div key={scopeRevision}>{children}</div>;
   }
 

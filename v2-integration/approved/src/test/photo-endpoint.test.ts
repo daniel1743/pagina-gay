@@ -116,6 +116,13 @@ describe('runtime de foto — contrato de superficie', () => {
 });
 
 describe('blur', () => {
+  it('sirve el derivado propio durante onboarding sin exigir elegibilidad', async () => {
+    const { handle, calls } = endpoint({ actor: UID_OWNER, eligible: false });
+    const response = await handle(request('blur', ok));
+    expect(response?.status).toBe(200);
+    expect(calls.some((call) => call.url.endsWith('/rpc/is_eligible'))).toBe(false);
+  });
+
   it('no firma si el actor no es elegible', async () => {
     const { handle, calls } = endpoint({ actor: UID_VIEWER, eligible: false });
     const response = await handle(request('blur', ok));

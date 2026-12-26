@@ -105,7 +105,9 @@ export function createPhotoEndpoint(deps: PhotoEndpointDeps) {
     if (route === 'blur') {
       if (row.state !== 'ready' || !row.blurred_path) return fail('NOT_FOUND', 404);
       // Storage no comprueba elegibilidad: si el endpoint no lo hace, nadie lo hace.
-      if (!(await isEligible(uid))) return fail('ONBOARDING_REQUIRED', 403);
+      // El dueño puede leer su propio derivado durante la incorporación; un
+      // tercero sigue necesitando una elegibilidad server-side positiva.
+      if (uid !== row.profile_id && !(await isEligible(uid))) return fail('ONBOARDING_REQUIRED', 403);
       return serve({ bucket: 'profile-blurred', path: row.blurred_path, range, uid, route, versionId });
     }
 

@@ -12,7 +12,7 @@ import { TemporaryAvatarChoicePanel, TemporaryAvatarVisual } from '@/components/
 import { OperationalButton } from '@/components/v2/ui/OperationalButton';
 import { Checkbox } from '@/components/v2/ui/FormControls';
 import { FormAlert } from '@/components/v2/layout/FormAlert';
-import { HelpExit } from '@/components/v2/HelpExit';
+import { HelpExit, OnboardingSessionControls } from '@/components/v2/HelpExit';
 import { privateHead } from '@/v2/seo';
 import { PhotoAvatar } from '@/components/v2/views';
 
@@ -50,6 +50,7 @@ function Onboarding() {
           {(s) => <Requirements state={s} refresh={state.retry} />}
         </ResourceView>
       </div>
+      <OnboardingSessionControls />
       <HelpExit />
     </AuthLayout>
   );

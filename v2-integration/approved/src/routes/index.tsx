@@ -5,6 +5,7 @@ import { Logo } from '@/components/v2/brand/Logo';
 import { Assistant } from '@/components/v2/Assistant';
 import { useApp } from '@/v2/runtime';
 import { publicLandingHead } from '@/v2/seo';
+import { sessionDestination } from '@/v2/presentation-rules';
 
 export const Route = createFileRoute('/')({
   // Título, descripción, canonical, robots y clúster hreflang vienen de
@@ -57,7 +58,11 @@ function Landing() {
  * se monta condicionalmente. Conversar o fallar no desmonta el landing.
  */
 export function LandingShell({ conversation, children }: { conversation: boolean; children: ReactNode }) {
-  const { theme, toggleTheme } = useApp();
+  const { theme, toggleTheme, session } = useApp();
+  const activeSession = session.data?.status === 'bootstrap'
+    || session.data?.status === 'eligible'
+    || session.data?.status === 'read_only';
+  const sessionLink = activeSession ? sessionDestination(session.data!.status) : null;
 
   return (
     <div className="relative isolate flex min-h-[100dvh] w-full flex-col bg-chrome transition-colors duration-500" data-landing-mode={conversation ? 'conversation' : 'landing'}>
@@ -75,12 +80,20 @@ export function LandingShell({ conversation, children }: { conversation: boolean
           <button type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'} className="hidden h-11 w-11 items-center justify-center rounded-xl text-white hover:bg-white/10 sm:inline-flex">
             {theme === 'dark' ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
           </button>
-          <Link to="/entrar" className="inline-flex h-11 items-center whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold text-white hover:bg-white/10 sm:px-4 sm:text-base">
-            Entrar
-          </Link>
-          <Link to="/crear-cuenta" className="inline-flex h-11 items-center whitespace-nowrap rounded-xl bg-accent-strong px-3 text-[13px] font-semibold text-white hover:brightness-95 sm:px-5 sm:text-base">
-            Crear cuenta
-          </Link>
+          {sessionLink ? (
+            <Link to={sessionLink} className="inline-flex h-11 items-center whitespace-nowrap rounded-xl bg-accent-strong px-3 text-[13px] font-semibold text-white hover:brightness-95 sm:px-5 sm:text-base">
+              {session.data?.status === 'bootstrap' ? 'Continuar incorporación' : 'Entrar a Chactivo'}
+            </Link>
+          ) : (
+            <>
+              <Link to="/entrar" className="inline-flex h-11 items-center whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold text-white hover:bg-white/10 sm:px-4 sm:text-base">
+                Entrar
+              </Link>
+              <Link to="/crear-cuenta" className="inline-flex h-11 items-center whitespace-nowrap rounded-xl bg-accent-strong px-3 text-[13px] font-semibold text-white hover:brightness-95 sm:px-5 sm:text-base">
+                Crear cuenta
+              </Link>
+            </>
+          )}
         </nav>
       </header>
 

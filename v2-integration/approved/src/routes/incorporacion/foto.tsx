@@ -3,7 +3,7 @@ import { ShieldCheckIcon } from 'lucide-react';
 import { AuthLayout, AuthTitle } from '@/components/v2/layout/AuthLayout';
 import { PhotoPipeline } from '@/components/v2/PhotoPipeline';
 import { EligibilityGate } from '@/components/v2/EligibilityGate';
-import { HelpExit } from '@/components/v2/HelpExit';
+import { HelpExit, OnboardingSessionControls } from '@/components/v2/HelpExit';
 import { useOp } from '@/v2/runtime';
 import { privateHead } from '@/v2/seo';
 
@@ -49,6 +49,7 @@ function PhotoStep() {
         <Link to="/incorporacion" search={{ motivo: undefined }} className="block text-center text-sm font-semibold text-brand hover:underline">
           Volver
         </Link>
+        <OnboardingSessionControls />
         <HelpExit />
       </div>
     </AuthLayout>

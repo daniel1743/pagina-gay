@@ -18,7 +18,12 @@ const navigate = vi.fn();
  */
 const capability = vi.hoisted(() => ({ allowed: true, denied: new Set<string>() }));
 vi.mock('@/v2/capability', () => ({ useCapability: (op: string, entity = true) => ({ allowed: capability.allowed && entity && !capability.denied.has(op) }) }));
-vi.mock('@tanstack/react-router', () => ({ useNavigate: () => navigate, Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
+vi.mock('@tanstack/react-router', () => ({
+  useNavigate: () => navigate,
+  Link: ({ children, to }: { children: React.ReactNode; to?: string }) => (
+    <button type="button" onClick={() => navigate({ to })}>{children}</button>
+  ),
+}));
 afterEach(async () => { await act(async () => {}); capability.allowed = true; capability.denied.clear(); cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); navigate.mockClear(); });
 const eligible: AuthSession = { status: 'eligible', ownProfileId: 'test-only', scopeRevision: 'server-1', onboarding: null };
 describe('Auth gate flows (test-only adapter)', () => {
@@ -65,22 +70,22 @@ describe('Photo pipeline (test-only certified-shaped responses)', () => {
     }) as Ports['invoke']);
     vi.stubGlobal('createImageBitmap', async () => ({ width: 2, height: 2, close: () => {} }));
     await renderSettled(<AppProvider><PhotoPipeline /></AppProvider>);
-    const input = await screen.findByLabelText('Elegir foto');
+    const input = await screen.findByLabelText('Subir mi fotografía', { selector: 'input[type="file"]' });
     fireEvent.change(input, { target: { files: [new File(['test-bytes'], 'test.png', { type: 'image/png' })] } });
     await screen.findByText('test.png');
     expect(invoke.mock.calls.some(([op]) => op === 'photo.activate')).toBe(false);
 
-    fireEvent.click(screen.getByText('Subir foto'));
-    await screen.findByText('Estamos preparando tu foto.');
+    fireEvent.click(screen.getByText('Confirmar y subir fotografía'));
+    await screen.findByText('Preparando versión desenfocada…');
     expect(screen.queryByText('Continuar')).not.toBeInTheDocument();
     expect(invoke.mock.calls.find(([op]) => op === 'photo.upload')?.[1]).toEqual(expect.objectContaining({ operationId: 'server-operation', bytes: expect.any(Blob) }));
     const order = invoke.mock.calls.map(([op]) => op).filter((op) => op === 'photo.upload' || op === 'photo.activate');
     expect(order).toEqual(['photo.upload', 'photo.activate']);
     expect(invoke.mock.calls.find(([op]) => op === 'photo.activate')?.[1]).toEqual(expect.objectContaining({ operationId: 'server-operation', expectedPhotoVersion: 'previous-server-photo' }));
 
-    fireEvent.click(screen.getByText('Actualizar'));
+    fireEvent.click(screen.getByText('Verificar estado'));
     fireEvent.click(await screen.findByText('Continuar'));
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith({ to: '/incorporacion', search: { motivo: undefined } }));
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith({ to: '/chat/salas' }));
     // «Continuar» sólo confirma el `ready` ya obtenido: no reactiva con una
     // versión esperada que ya dejó de ser la vigente.
     expect(invoke.mock.calls.filter(([op]) => op === 'photo.activate')).toHaveLength(1);
@@ -97,11 +102,11 @@ describe('Photo pipeline (test-only certified-shaped responses)', () => {
     }) as Ports['invoke']);
     await renderSettled(<AppProvider><PhotoPipeline /></AppProvider>);
     const notice = await screen.findByText('Esta opción se habilitará cuando el servicio de fotos esté disponible.');
-    const picker = screen.getByRole('button', { name: 'Elegir foto' });
+    const picker = screen.getByRole('button', { name: 'Subir mi fotografía' });
     expect(picker).toBeDisabled();
     expect(picker).toHaveAttribute('aria-describedby', notice.id);
     // el control real (el input) describe igual: el lector de pantalla no depende del botón apagado
-    expect(screen.getByLabelText('Elegir foto')).toHaveAttribute('aria-describedby', notice.id);
+    expect(screen.getByLabelText('Subir mi fotografía', { selector: 'input[type="file"]' })).toHaveAttribute('aria-describedby', notice.id);
   });
 });
 
@@ -116,7 +121,7 @@ describe('Cambio de foto (alguien que ya está dentro)', () => {
       return failure('BACKEND_NOT_READY');
     }) as Ports['invoke']);
     await renderSettled(<AppProvider><PhotoPipeline /></AppProvider>);
-    expect(await screen.findByText('Vas a cambiar tu foto.')).toBeInTheDocument();
+    expect(await screen.findByText('Cambiar mi fotografía')).toBeInTheDocument();
     expect(screen.queryByText('Aún no tienes foto.')).not.toBeInTheDocument();
     expect(screen.queryByText('Sin foto no puedes entrar en Chactivo.')).not.toBeInTheDocument();
   });
@@ -131,9 +136,9 @@ describe('Cambio de foto (alguien que ya está dentro)', () => {
       return failure('BACKEND_NOT_READY');
     }) as Ports['invoke']);
     await renderSettled(<AppProvider><PhotoPipeline /></AppProvider>);
-    expect(await screen.findByText('Tu nueva foto está lista.')).toBeInTheDocument();
+    expect(await screen.findByText('¡Tu nueva fotografía quedó guardada!')).toBeInTheDocument();
     expect(screen.queryByText('Tu foto está lista.')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByText('Guardar'));
+    fireEvent.click(screen.getByText('Volver'));
     await waitFor(() => expect(navigate).toHaveBeenCalledWith({ to: '/perfil' }));
     expect(navigate).not.toHaveBeenCalledWith(expect.objectContaining({ to: '/incorporacion' }));
   });
