@@ -506,8 +506,12 @@ export function attachRoomsPorts(base: Ports, options: RoomsPortsOptions): Ports
       return message === null ? failure('NOT_CONFIRMED') : { ok: true, data: message };
     }
 
-    if (!Array.isArray(inserted.data) || inserted.data.length !== 1) return failure('NOT_CONFIRMED');
-    const row = recordOf(inserted.data[0]);
+    const rawRow = Array.isArray(inserted.data)
+      ? inserted.data.length === 1
+        ? inserted.data[0]
+        : null
+      : inserted.data;
+    const row = recordOf(rawRow);
     if (row === null) return failure('NOT_CONFIRMED');
     const message = await mapMessage(token, viewer, row, new Map(), signal);
     return message === null ? failure('NOT_CONFIRMED') : { ok: true, data: message };
