@@ -60,7 +60,7 @@ export function LandingShell({ conversation, children }: { conversation: boolean
   const { theme, toggleTheme } = useApp();
 
   return (
-    <div className="relative isolate flex h-viewport w-full flex-col overflow-hidden bg-chrome transition-colors duration-500" data-landing-mode={conversation ? 'conversation' : 'landing'}>
+    <div className="relative isolate flex min-h-[100dvh] w-full flex-col bg-chrome transition-colors duration-500" data-landing-mode={conversation ? 'conversation' : 'landing'}>
       <div className="absolute inset-0 -z-10" data-hero-visual>
         <img src="/hero.jpg" alt="" className="h-full w-full object-cover object-[65%_center]" />
         <div className="absolute inset-0 bg-chrome/60" aria-hidden />
@@ -84,7 +84,7 @@ export function LandingShell({ conversation, children }: { conversation: boolean
         </nav>
       </header>
 
-      <main className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-4 sm:px-6">
+      <main className="flex flex-1 flex-col items-center px-4 py-4 sm:px-6">
         <div className="my-auto flex w-full max-w-3xl flex-col items-center text-center">
           <h1 className="text-[30px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl">
             Chat gay Chile para <span className="text-accent">conversar en vivo.</span>
