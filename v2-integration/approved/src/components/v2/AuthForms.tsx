@@ -4,7 +4,7 @@ import { sessionDestination } from '@/v2/presentation-rules';
 import { EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserRoundIcon } from 'lucide-react';
 import type { Failure } from '@/contracts/models';
 import { ports, useApp } from '@/v2/runtime';
-import { parseRecoveryRedirectParams, type RecoveryLinkError } from '@/v2/auth/supabase-auth-session';
+import { consumePendingRecoveryLinkError, parseRecoveryRedirectParams, type RecoveryLinkError } from '@/v2/auth/supabase-auth-session';
 import { Input } from './ui/Input';
 import { OperationalButton } from './ui/OperationalButton';
 import { IconButton } from './ui/IconButton';
@@ -295,8 +295,10 @@ export function ResetForm() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const parsed = parseRecoveryRedirectParams(window.location.hash, window.location.search);
-    if (parsed.linkError !== null) {
-      setLinkError(parsed.linkError);
+    const pending = consumePendingRecoveryLinkError();
+    const error = parsed.linkError ?? pending;
+    if (error !== null) {
+      setLinkError(error);
       try {
         window.history.replaceState({}, document.title, window.location.pathname);
       } catch {

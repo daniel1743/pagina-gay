@@ -104,6 +104,17 @@ export type RecoveryRedirectState = Readonly<{
   linkError: RecoveryLinkError | null;
 }>;
 
+// AppProvider puede consumir y limpiar el fragmento antes de que ResetForm
+// monte su efecto. Este valor vive sólo en memoria del módulo y se consume una
+// vez; nunca persiste tokens ni datos del enlace en almacenamiento del cliente.
+let pendingRecoveryLinkError: RecoveryLinkError | null = null;
+
+export function consumePendingRecoveryLinkError(): RecoveryLinkError | null {
+  const error = pendingRecoveryLinkError;
+  pendingRecoveryLinkError = null;
+  return error;
+}
+
 /**
  * Inspecciona el hash o query de retorno de GoTrue para detectar si corresponde
  * a una recuperación de contraseña o a un enlace vencido/inválido (`otp_expired`,
@@ -215,6 +226,8 @@ export function decodeSessionTokens(payload: unknown): TokenSet | null {
  */
 function redirectTokens(): TokenSet | null {
   if (typeof window === 'undefined' || !window.location.hash) return null;
+  const recovery = parseRecoveryRedirectParams(window.location.hash, window.location.search);
+  if (recovery.linkError !== null) pendingRecoveryLinkError = recovery.linkError;
   const params = new URLSearchParams(window.location.hash.slice(1));
   const accessToken = params.get('access_token');
   const refreshToken = params.get('refresh_token');
