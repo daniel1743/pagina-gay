@@ -1,19 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { BookmarkIcon, FlagIcon, HeartIcon, MessageCircleIcon, PlusIcon, Repeat2Icon, Share2Icon, Trash2Icon, XIcon } from 'lucide-react';
+import { FlagIcon, PlusIcon, XIcon } from 'lucide-react';
 import { essencesPorts, type EssenceDTO, type EssenceFilter, type EssenceReplyDTO, type EssenceType, type EssencesPorts } from '@/proposals/essences';
 import { useProposalMutation, useProposalResource } from '@/v2/proposal';
 import { ResourceView } from './ResourceView';
 import { Avatar } from './ui/Avatar';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
-import { Menu } from './ui/Menu';
 import { Modal } from './ui/Modal';
 import { SegmentedTabs } from './ui/SegmentedTabs';
 import { Textarea } from './ui/Textarea';
 import { FormAlert } from './layout/FormAlert';
 import { Card } from './views';
-import { cn } from '@/lib/utils';
+
+const ESSENCE_MAX_LENGTH = 280;
 
 /**
  * Esencias — superficie de PRESENTACIÓN. La composición de producción usa
@@ -21,11 +21,7 @@ import { cn } from '@/lib/utils';
  * Los `adapter` inyectables existen sólo para pruebas aisladas.
  */
 
-const FILTER_ITEMS: { id: EssenceFilter; label: string }[] = [
-  { id: 'all', label: 'Todas' },
-  { id: 'essences', label: 'Esencias' },
-  { id: 'topics', label: 'Temas' },
-];
+const FILTER_ITEMS: { id: EssenceFilter; label: string }[] = [{ id: 'all', label: 'Todas' }];
 
 /**
  * `onCancel` sólo añade los controles de cierre (X y Cancelar) cuando el
@@ -45,12 +41,7 @@ export function EssenceComposer({ adapter = essencesPorts, onPublished, onCancel
   return (
     <div className="space-y-3 p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
-        <SegmentedTabs
-          ariaLabel="Tipo de publicación"
-          items={[{ id: 'essence', label: 'Esencia' }, { id: 'topic', label: 'Tema Esencia' }]}
-          value={type}
-          onChange={(v) => setType(v as EssenceType)}
-        />
+        <SegmentedTabs ariaLabel="Tipo de publicación" items={[{ id: 'essence', label: 'Esencia' }]} value={type} onChange={(v) => setType(v as EssenceType)} />
         {onCancel && (
           <button
             type="button"
@@ -65,6 +56,9 @@ export function EssenceComposer({ adapter = essencesPorts, onPublished, onCancel
       <Textarea
         label={type === 'topic' ? 'Abre un tema para la comunidad' : 'Comparte una Esencia'}
         value={text}
+        maxLength={ESSENCE_MAX_LENGTH}
+        showCount
+        hint={`Máximo ${ESSENCE_MAX_LENGTH} caracteres`}
         onChange={(e) => setText(e.target.value)}
         placeholder={type === 'topic' ? '¿Qué tema quieres abrir a conversación?' : '¿Qué estás pensando?'}
       />
@@ -134,21 +128,11 @@ export function EssenceComposerSection({ adapter = essencesPorts, onPublished }:
   );
 }
 
-export function EssenceCard({ essence: e, adapter = essencesPorts, refresh }: { essence: EssenceDTO; adapter?: EssencesPorts; refresh?: () => void }) {
-  const like = useProposalMutation(adapter.setEssenceLike);
-  const repost = useProposalMutation(adapter.repostEssence);
-  const removeRepost = useProposalMutation(adapter.removeRepost);
-  const save = useProposalMutation(adapter.saveEssence);
-  const unsave = useProposalMutation(adapter.unsaveEssence);
+export function EssenceCard({ essence: e, adapter = essencesPorts }: { essence: EssenceDTO; adapter?: EssencesPorts }) {
   const report = useProposalMutation(adapter.reportEssence);
-  const remove = useProposalMutation(adapter.deleteOwnEssence);
   const [reporting, setReporting] = useState(false);
-  const [removing, setRemoving] = useState(false);
   const [reportText, setReportText] = useState('');
-  const [share, setShare] = useState(false);
   const date = new Date(e.createdAt).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
-  const error = like.error ?? repost.error ?? removeRepost.error ?? save.error ?? unsave.error ?? remove.error;
-  const internalRoute = `/esencias/${encodeURIComponent(e.id)}`;
   return (
     <Card className="p-4 sm:p-5">
       <div className="flex items-center gap-3">
@@ -162,63 +146,13 @@ export function EssenceCard({ essence: e, adapter = essencesPorts, refresh }: { 
             )}
             {e.type === 'topic' && <Badge tone="brand">Tema Esencia</Badge>}
           </div>
-          <p className="text-[13px] text-fg-muted">{date}{e.type === 'topic' && ' · Abierto a respuestas'}</p>
+          <p className="text-[13px] text-fg-muted">{date}</p>
         </div>
-        {e.canRemove && (
-          <Menu
-            label="Más opciones"
-            align="end"
-            items={[{ label: 'Eliminar', icon: Trash2Icon, tone: 'danger', onSelect: () => setRemoving(true) }]}
-          />
-        )}
       </div>
-      {e.repostOf && (
-        <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-surface-muted px-3 py-2 text-[13px] text-fg-muted">
-          <Repeat2Icon className="h-3.5 w-3.5" aria-hidden />
-          Republicado de <span className="font-semibold text-fg">{e.repostOf.authorName}</span>
-          <span className="truncate">· {e.repostOf.preview}</span>
-        </p>
-      )}
       <Link to="/esencias/$essenceId" params={{ essenceId: e.id }} className="mt-3 block whitespace-pre-line text-[15px] leading-relaxed text-fg hover:text-fg-muted">
         {e.content}
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-1 text-[13px] text-fg-muted">
-        {e.canReply && (
-          <Link to="/esencias/$essenceId" params={{ essenceId: e.id }} className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 hover:bg-surface-muted hover:text-fg">
-            <MessageCircleIcon className="h-4 w-4" aria-hidden />{e.replyCount}<span className="sr-only"> respuestas</span>
-          </Link>
-        )}
-        {e.canLike && (
-          <Button size="sm" variant="ghost" aria-pressed={e.myLike} loading={like.pending} leftIcon={<HeartIcon className={cn('h-4 w-4', e.myLike && 'fill-accent text-accent')} />}
-            onClick={async () => { const r = await like.run({ essenceId: e.id, desired: !e.myLike }); if (r.ok) refresh?.(); }}>
-            {e.likeCount}
-          </Button>
-        )}
-        {e.canRepost && (
-          <Button size="sm" variant="ghost" aria-pressed={e.myRepost} loading={repost.pending || removeRepost.pending} leftIcon={<Repeat2Icon className={cn('h-4 w-4', e.myRepost && 'text-brand')} />}
-            onClick={async () => { const r = e.myRepost ? await removeRepost.run({ essenceId: e.id }) : await repost.run({ essenceId: e.id }); if (r.ok) refresh?.(); }}>
-            {e.repostCount}
-          </Button>
-        )}
-        {e.canSave && (
-          <Button size="sm" variant="ghost" aria-pressed={e.mySave} loading={save.pending || unsave.pending} leftIcon={<BookmarkIcon className={cn('h-4 w-4', e.mySave && 'fill-brand text-brand')} />}
-            onClick={async () => { const r = e.mySave ? await unsave.run({ essenceId: e.id }) : await save.run({ essenceId: e.id }); if (r.ok) refresh?.(); }}>
-            <span>{e.mySave ? 'Guardada' : 'Guardar'}<span className="sr-only"> (sólo visible para ti)</span></span>
-          </Button>
-        )}
-        {e.canShare && (
-          <Button size="sm" variant="ghost" aria-expanded={share} leftIcon={<Share2Icon className="h-4 w-4" />} onClick={() => setShare((v) => !v)}>Compartir</Button>
-        )}
-        {e.canReport && (
-          <Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-4 w-4" />} onClick={() => setReporting(true)}>Reportar</Button>
-        )}
-      </div>
-      {share && (
-        <p className="mt-2 break-all rounded-lg bg-surface-muted px-3 py-2 text-[13px] text-fg-muted">
-          Enlace interno: <Link to="/esencias/$essenceId" params={{ essenceId: e.id }} className="text-brand underline">{internalRoute}</Link>
-        </p>
-      )}
-      {error && <FormAlert tone="error" title={error.message} />}
+      {e.canReport && <div className="mt-3 flex items-center"><Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-4 w-4" />} onClick={() => setReporting(true)}>Reportar</Button></div>}
       <Modal open={reporting} onClose={() => setReporting(false)} title="Reportar Esencia">
         <div className="space-y-3">
           <Textarea label="Describe el motivo" value={reportText} onChange={(ev) => setReportText(ev.target.value)} />
@@ -228,13 +162,6 @@ export function EssenceCard({ essence: e, adapter = essencesPorts, refresh }: { 
             Enviar reporte
           </Button>
         </div>
-      </Modal>
-      <Modal open={removing} onClose={() => setRemoving(false)} title="Eliminar Esencia">
-        {remove.error && <FormAlert tone="error" title={remove.error.message} />}
-        <Button variant="danger" loading={remove.pending}
-          onClick={async () => { const r = await remove.run({ essenceId: e.id }); if (r.ok) { setRemoving(false); refresh?.(); } }}>
-          Confirmar eliminación
-        </Button>
       </Modal>
     </Card>
   );
@@ -250,7 +177,7 @@ export function EssenceFeed({ adapter = essencesPorts, limit, revision = 0 }: { 
       <ResourceView resource={feed} empty={{ title: 'Aún no hay Esencias', description: 'Cuando el servicio esté disponible, aquí verás las publicaciones de la comunidad.' }}>
         {(page) => (
           <ul className="space-y-4">
-            {page.items.map((e) => <li key={e.id}><EssenceCard essence={e} adapter={adapter} refresh={feed.retry} /></li>)}
+            {page.items.map((e) => <li key={e.id}><EssenceCard essence={e} adapter={adapter} /></li>)}
           </ul>
         )}
       </ResourceView>

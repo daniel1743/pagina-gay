@@ -1,6 +1,5 @@
 import type { Failure, Page } from '@/contracts/models';
 import { failure } from '@/contracts/runtime';
-import { attachLocalVisualQaEssences } from '@/qa/overlay';
 import type { ProposalResult } from '@/v2/proposal';
 
 /**
@@ -72,7 +71,7 @@ export interface EssencesPorts {
   removeRepost(input: { clientMutationId: string; essenceId: string }): Promise<ProposalResult<EssenceDTO>>;
   saveEssence(input: { clientMutationId: string; essenceId: string }): Promise<ProposalResult<EssenceDTO>>;
   unsaveEssence(input: { clientMutationId: string; essenceId: string }): Promise<ProposalResult<EssenceDTO>>;
-  reportEssence(input: { clientMutationId: string; essenceId: string; category: string; details: string }): Promise<ProposalResult<{ id: string; status: 'received' }>>;
+  reportEssence(input: { clientMutationId: string; essenceId: string; category: string; details: string }): Promise<ProposalResult<{ id: string; status: 'open' | 'reviewing' | 'closed' }>>;
   deleteOwnEssence(input: { clientMutationId: string; essenceId: string }): Promise<ProposalResult<{ confirmed: true }>>;
   subscribeEssences(callbacks: { onEvent(): void; onError(error: Failure): void }): ProposalResult<{ unsubscribe(): void }>;
 }
@@ -101,9 +100,5 @@ export function createUnavailableEssencesPorts(): EssencesPorts {
   };
 }
 
-/**
- * Dev-only seam: `LOCAL VISUAL QA` may answer reads on localhost when the owner
- * turns the mode on. With the mode unavailable this is the SAME unavailable
- * adapter, and every mutation keeps failing closed in all cases.
- */
-export const essencesPorts: EssencesPorts = attachLocalVisualQaEssences(createUnavailableEssencesPorts());
+/** Production remains closed until the capability gate is explicitly enabled. */
+export const essencesPorts: EssencesPorts = createUnavailableEssencesPorts();

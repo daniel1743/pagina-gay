@@ -1,24 +1,28 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { HiddenSurface } from '@/components/v2/HiddenSurface';
+import { EssenceComposerSection, EssenceFeed } from '@/components/v2/Essences';
+import { PageContainer, WithRules } from '@/components/v2/views';
 import { privateHead } from '@/v2/seo';
-import { devReviewActive, ReviewEssencesFeed } from 'virtual:chactivo-review';
-
-const reviewFull = devReviewActive();
 
 export const Route = createFileRoute('/_app/esencias/')({
   head: () => privateHead('Esencias'),
-  component: EssencesHidden,
+  component: EssencesPage,
 });
 
-/** `ESENCIAS = HIDE_UNTIL_READY`: no hay composer ni feed, sólo la salida. */
-function EssencesHidden() {
-  if (reviewFull && ReviewEssencesFeed) return <ReviewEssencesFeed />;
+function EssencesPage() {
   return (
-    <HiddenSurface
-      title="Esencias todavía no está abierta."
-      description="Estamos terminando de prepararla."
-      primary={{ label: 'Ir a Personas', href: '/personas' }}
-      secondary={{ label: 'Volver al inicio', href: '/' }}
-    />
+    <PageContainer className="max-w-4xl">
+      <header className="mb-6">
+        <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-fg sm:text-[32px]">Esencias</h1>
+        <p className="mt-1 text-[15px] text-fg-muted">Publicaciones breves para contar qué estás pensando ahora.</p>
+      </header>
+      <WithRules>
+        {(rules) => (
+          <>
+            <EssenceComposerSection />
+            <EssenceFeed limit={rules.pageLimitMax} />
+          </>
+        )}
+      </WithRules>
+    </PageContainer>
   );
 }

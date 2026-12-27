@@ -31,23 +31,17 @@ describe('Esencias presentation (isolated harness adapter)', () => {
     await renderSettled(<AppProvider><EssenceCard essence={{ ...base, type: 'topic' }} /></AppProvider>);
     expect(screen.getByText('Tema Esencia')).toBeInTheDocument();
   });
-  it('reply_action_is_gated by entity capability', async () => {
-    await renderSettled(<AppProvider><EssenceCard essence={{ ...base, canReply: false }} /></AppProvider>);
+  it('advanced_actions_remain_closed_in_the_mvp', async () => {
+    await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
+    expect(screen.queryByRole('button', { name: '3' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /guardar/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /compartir/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/respuestas/)).not.toBeInTheDocument();
   });
-  it('like_action_is_gated by entity capability', async () => {
-    await renderSettled(<AppProvider><EssenceCard essence={{ ...base, canLike: false }} /></AppProvider>);
-    expect(screen.queryByRole('button', { name: '3' })).not.toBeInTheDocument();
-  });
-  it('repost_preserves_original_reference', async () => {
-    const repost: EssenceDTO = { ...base, id: 'e2', author: { id: 'u2', displayName: 'Reposteador', canOpenProfile: false }, repostOf: { essenceId: 'e1', authorName: 'Autora Test', preview: 'Texto de prueba' } };
-    await renderSettled(<AppProvider><EssenceCard essence={repost} /></AppProvider>);
-    expect(screen.getByText(/Republicado de/)).toBeInTheDocument();
-    expect(screen.getByText('Autora Test')).toBeInTheDocument();
-  });
-  it('save_is_private_presentation', async () => {
-    await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
-    expect(screen.getByRole('button', { name: /Guardar \(sólo visible para ti\)/ })).toBeInTheDocument();
+  it('short_text_composer_is_bounded', async () => {
+    await renderSettled(<AppProvider><EssenceComposer adapter={harnessPorts()} /></AppProvider>);
+    expect(screen.getByLabelText('Comparte una Esencia')).toHaveAttribute('maxlength', '280');
+    expect(screen.getByText('Máximo 280 caracteres')).toBeInTheDocument();
   });
   it('production_has_no_fixture_feed', async () => {
     await renderSettled(<AppProvider><EssenceFeed limit={10} /></AppProvider>);
