@@ -94,7 +94,7 @@ const exploreLinks = [
   { to: '/mas-30', label: 'Mayores de 30' },
   { to: '/sobre-chactivo', label: 'Sobre Chactivo' },
   { to: '/como-funciona', label: 'Cómo funciona' },
-  { to: '/normas-comunidad', label: 'Normas' },
+  { to: '/legal/normas', label: 'Normas' },
   { to: '/faq', label: 'Preguntas frecuentes' },
 ];
 
@@ -419,7 +419,7 @@ export function LandingShell({ conversation, children }: { conversation: boolean
 
             <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
               <Link to="/sobre-chactivo" className="text-brand hover:underline">Sobre Chactivo</Link>
-              <Link to="/normas-comunidad" className="text-brand hover:underline">Normas de la comunidad</Link>
+              <Link to="/legal/$slug" params={{ slug: 'normas' }} className="text-brand hover:underline">Normas de la comunidad</Link>
             </div>
           </div>
         </section>
