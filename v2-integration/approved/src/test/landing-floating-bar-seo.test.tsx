@@ -144,4 +144,46 @@ describe('CHACTIVO_V2_LANDING_BARRA_FLOTANTE_Y_SEO', () => {
     const footer = document.querySelector('footer');
     expect(footer?.className).toContain('pb-32');
   });
+
+  it('reproduce las fases visuales Living Border (idle, focus, typing, sending/stop, complete y error)', async () => {
+    let resolveAsk: ((v: { ok: true; data: { answer: string; topic: null } } | { ok: false; code: 'SERVICE_ERROR'; message: string; retryable: true }) => void) | null = null;
+    const controlledAdapter: AssistantPorts = {
+      ask: () => new Promise((resolve) => { resolveAsk = resolve; }),
+    };
+    await mountWithRouter(<Assistant adapter={controlledAdapter} />);
+
+    const border = () => document.querySelector('.living-border');
+    expect(border()?.getAttribute('data-state')).toBe('idle');
+
+    const input = screen.getByLabelText('Pregúntale a Chactivo');
+    fireEvent.focus(input);
+    expect(border()?.getAttribute('data-state')).toBe('focus');
+
+    fireEvent.change(input, { target: { value: 'Hola' } });
+    expect(border()?.getAttribute('data-state')).toBe('typing');
+
+    await act(async () => {
+      fireEvent.submit(input.closest('form')!);
+    });
+    expect(border()?.getAttribute('data-state')).toBe('sending');
+    const stopBtn = screen.getByRole('button', { name: 'Detener respuesta' });
+    expect(stopBtn.getAttribute('data-send-state')).toBe('stop');
+
+    // Probar Stop local
+    await act(async () => {
+      fireEvent.click(stopBtn);
+    });
+    expect(document.querySelector('[data-assistant-mode="landing"]')).not.toBeNull();
+
+    // Probar fase error
+    const input2 = screen.getByLabelText('Pregúntale a Chactivo');
+    fireEvent.change(input2, { target: { value: 'Otra pregunta' } });
+    await act(async () => {
+      fireEvent.submit(input2.closest('form')!);
+    });
+    await act(async () => {
+      resolveAsk?.({ ok: false, code: 'SERVICE_ERROR', message: 'Error', retryable: true });
+    });
+    expect(border()?.getAttribute('data-state')).toBe('error');
+  });
 });

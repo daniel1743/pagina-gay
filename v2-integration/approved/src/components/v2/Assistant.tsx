@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from '@tanstack/react-router';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeftIcon, ArrowUpIcon, RotateCwIcon } from 'lucide-react';
+import { ArrowLeftIcon, ArrowUpIcon, RotateCwIcon, SquareIcon } from 'lucide-react';
 import { assistantPorts, type AssistantAnswer, type AssistantPorts } from '@/proposals/assistant';
 import {
   createAssistantAskInput,
@@ -17,6 +17,16 @@ import { cn } from '@/lib/utils';
 
 /** Configurable soft limit for the public assistant (Magic reference: 4). */
 export const ASSISTANT_SOFT_TURN_LIMIT = 4;
+
+type LivingBorderState =
+  | 'idle'
+  | 'focus'
+  | 'typing'
+  | 'sending'
+  | 'thinking'
+  | 'responding'
+  | 'complete'
+  | 'error';
 
 type Turn = {
   id: number;
@@ -49,17 +59,56 @@ export function Assistant({
   // Límite que decide el SERVIDOR (si lo envía). Sobrevive al cierre visual.
   const [serverLimit, setServerLimit] = useState<AssistantTurnLimit | null>(null);
   const [conversionStopped, setConversionStopped] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [sendingFlash, setSendingFlash] = useState(false);
+  const [finishing, setFinishing] = useState(false);
+  const [abortedPending, setAbortedPending] = useState(false);
   const ask = useProposalMutation<AssistantAskRequest, AssistantAnswer>(adapter.ask);
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const conversationIdRef = useRef<string | null>(null);
   const pushedHistoryRef = useRef(false);
+  const requestSeqRef = useRef(0);
+  const wasWorkingRef = useRef(false);
   const ASSISTANT_HASH = '#asistente';
 
+  const isWorking = ask.pending && !abortedPending;
   // `ask.error` NO forma parte de la conversación: un fallo no fabrica un turno.
-  const conversation = turns.length > 0 || pendingQuestion !== null;
+  const conversation = turns.length > 0 || (pendingQuestion !== null && !abortedPending);
   const userTurns = turns.filter((t) => t.role === 'user').length;
   const limitReached = userTurns >= softTurnLimit || (serverLimit?.remaining ?? Number.POSITIVE_INFINITY) <= 0;
+
+  // Fase `complete` de asentamiento (2.7s) al terminar una respuesta, igual que Cripqer.
+  useEffect(() => {
+    if (wasWorkingRef.current && !isWorking) {
+      wasWorkingRef.current = false;
+      setSendingFlash(false);
+      if (!ask.error) {
+        setFinishing(true);
+        const timer = window.setTimeout(() => setFinishing(false), 2700);
+        return () => window.clearTimeout(timer);
+      }
+    }
+    wasWorkingRef.current = isWorking;
+    return undefined;
+  }, [isWorking, ask.error]);
+
+  const isTyping = focus && question.trim().length > 0;
+  const livingBorderState: LivingBorderState =
+    ask.error && !isWorking
+      ? 'error'
+      : isWorking
+        ? sendingFlash
+          ? 'sending'
+          : 'thinking'
+        : isTyping
+          ? 'typing'
+          : finishing
+            ? 'complete'
+            : focus || hover
+              ? 'focus'
+              : 'idle';
 
   /** Cierre visual local de la conversación. No toca `serverLimit` ni llama al servidor. */
   const closeConversationLocal = useCallback(() => {
@@ -113,10 +162,26 @@ export function Assistant({
     inputRef.current?.focus();
   };
 
+  const stopWorking = () => {
+    requestSeqRef.current += 1;
+    setAbortedPending(true);
+    setPendingQuestion(null);
+    setSendingFlash(false);
+    inputRef.current?.focus();
+  };
+
   const submit = async (e?: FormEvent, override?: string) => {
     e?.preventDefault();
     const q = (override ?? question).trim();
-    if (!q || ask.pending || limitReached) return;
+    if (!q || isWorking || limitReached) return;
+    const reqId = ++requestSeqRef.current;
+    setAbortedPending(false);
+    setFinishing(false);
+    setSendingFlash(true);
+    window.setTimeout(() => {
+      if (requestSeqRef.current === reqId) setSendingFlash(false);
+    }, 450);
+
     if (!conversation && typeof window !== 'undefined' && window.location.hash !== ASSISTANT_HASH) {
       try {
         window.history.pushState(
@@ -132,6 +197,7 @@ export function Assistant({
     const conversationId = (conversationIdRef.current ??= createConversationId());
     setPendingQuestion(q);
     const r = await ask.run(createAssistantAskInput({ conversationId, question: q, turns }));
+    if (requestSeqRef.current !== reqId) return;
     setPendingQuestion(null);
     if (r.ok) {
       const isStopped =
@@ -157,29 +223,64 @@ export function Assistant({
     inputRef.current?.focus();
   };
 
+  const canSend = question.trim().length > 0 && !isWorking && !limitReached;
+
   const composer = (
     <form onSubmit={submit} className="w-full">
       <label htmlFor="assistant-question" className="sr-only">Pregúntale a Chactivo</label>
-      <div className="relative flex w-full items-center rounded-full bg-chrome/95 p-1.5 shadow-e3 ring-1 ring-white/15 backdrop-blur-md">
-        <input
-          ref={inputRef}
-          id="assistant-question"
-          type="text"
-          value={question}
-          disabled={limitReached}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder={limitReached ? 'Continúa dentro de Chactivo' : 'Pregunta sobre Chactivo…'}
-          className="h-12 w-full min-w-0 rounded-full bg-white pl-4 pr-14 text-[15px] text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60 dark:bg-surface dark:text-fg dark:placeholder:text-fg-muted sm:h-13 sm:pl-5 sm:pr-16 sm:text-base"
+      <div
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        className="relative isolate w-full rounded-[28px] shadow-[0_0_0_1px_rgba(15,26,46,0.08),0_1px_2px_rgba(15,26,46,0.04),0_24px_50px_-28px_rgba(15,26,46,0.28)]"
+      >
+        <div
+          data-sig={livingBorderState}
+          data-state={livingBorderState}
+          className="living-border pointer-events-none absolute inset-0"
+          style={{ borderRadius: 28, ['--lb-radius' as string]: '28px' }}
+          aria-hidden
         />
-        <button
-          type="submit"
-          aria-label="Preguntar"
-          aria-busy={ask.pending || undefined}
-          disabled={question.trim().length === 0 || ask.pending || limitReached}
-          className="absolute right-2.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white transition-[background-color,opacity,transform] hover:brightness-95 active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-chrome sm:right-3 sm:h-11 sm:w-11"
-        >
-          <ArrowUpIcon className="h-5 w-5" aria-hidden />
-        </button>
+        <div className="relative z-10 flex w-full items-center rounded-[28px] bg-white p-1.5 dark:bg-surface">
+          <input
+            ref={inputRef}
+            id="assistant-question"
+            type="text"
+            value={question}
+            disabled={limitReached}
+            onFocus={() => setFocus(true)}
+            onBlur={() => setFocus(false)}
+            onChange={(e) => setQuestion(e.target.value)}
+            placeholder={limitReached ? 'Continúa dentro de Chactivo' : 'Pregunta sobre Chactivo…'}
+            className="h-12 w-full min-w-0 rounded-full bg-transparent pl-4 pr-14 text-[15px] text-slate-900 placeholder:text-slate-600 focus:outline-none disabled:opacity-60 dark:text-fg dark:placeholder:text-fg-muted sm:h-13 sm:pl-5 sm:pr-16 sm:text-base"
+          />
+          {isWorking ? (
+            <button
+              type="button"
+              onClick={stopWorking}
+              aria-label="Detener respuesta"
+              aria-busy="true"
+              data-send-state="stop"
+              className="absolute right-2.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-chrome text-white transition-[background-color,transform] duration-150 ease-out hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:right-3 sm:h-11 sm:w-11"
+            >
+              <SquareIcon className="h-4 w-4 fill-current" aria-hidden />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              aria-label="Preguntar"
+              disabled={!canSend}
+              data-send-state={canSend ? 'enabled' : 'disabled'}
+              className={cn(
+                'absolute right-2.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[background-color,transform,color,border-color] duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:right-3 sm:h-11 sm:w-11',
+                canSend
+                  ? 'border border-transparent bg-[#0D4AA1] text-white hover:bg-[#0A3A80]'
+                  : 'cursor-not-allowed border border-[#0D4AA1]/20 bg-[#EAF0F9] text-[#0D4AA1]/70 shadow-[0_1px_3px_rgba(15,26,46,0.08)]',
+              )}
+            >
+              <ArrowUpIcon className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
+            </button>
+          )}
+        </div>
       </div>
     </form>
   );
@@ -292,7 +393,7 @@ export function Assistant({
               {pendingQuestion}
             </p>
           )}
-          {ask.pending && <TypingIndicator />}
+          {isWorking && <TypingIndicator />}
           {errorBlock}
           {limitNotice}
           <div ref={bottomRef} aria-hidden />

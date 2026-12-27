@@ -253,7 +253,151 @@ html[data-notif-prompt] [data-chat-messages] {
   padding-bottom: calc(0.75rem + var(--notif-prompt-h, 0px) + 1.75rem);
 }
 
+/* ---------- Living Border (portado de Cripqer V2 — solo animaciones y fases) ---------- */
+@property --angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.living-border {
+  --angle: 0deg;
+  --glow: 0.26;
+  --lb-radius: 9999px;
+  --ring: conic-gradient(
+    from var(--angle),
+    #0D4AA1 0%,
+    #2b65af 36%,
+    #D4AF37 48%,
+    #f6e2a4 51%,
+    #0D4AA1 68%,
+    #0D4AA1 100%
+  );
+  border-radius: var(--lb-radius);
+}
+
+.living-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: 0;
+  border-radius: calc(var(--lb-radius) + 3px);
+  background: var(--ring);
+  filter: blur(11px);
+  opacity: var(--glow);
+  pointer-events: none;
+}
+
+.living-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: var(--lb-radius);
+  padding: 2px;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.living-border[data-state='idle']::before {
+  animation: clbreathe 6s ease-in-out infinite;
+}
+
+.living-border[data-state='focus'] {
+  --glow: 0.52;
+  animation: clfocus 3.5s ease-out both;
+}
+
+.living-border[data-state='typing'] {
+  --glow: 0.4;
+  animation: clspin 7s linear infinite;
+}
+
+.living-border[data-state='sending'] {
+  --glow: 0.85;
+  animation: clflash 0.85s ease-out both;
+}
+
+.living-border[data-state='thinking'] {
+  --glow: 0.66;
+  animation: clspin 1.8s linear infinite;
+}
+
+.living-border[data-state='responding'] {
+  --glow: 0.5;
+  --ring: conic-gradient(
+    from var(--angle),
+    #0D4AA1 0%,
+    #78a9ed 14%,
+    #D4AF37 24%,
+    #0D4AA1 38%,
+    #0D4AA1 50%,
+    #78a9ed 64%,
+    #D4AF37 74%,
+    #0D4AA1 88%,
+    #0D4AA1 100%
+  );
+  animation: clwave 3.3s linear infinite;
+}
+
+.living-border[data-state='complete'] {
+  --glow: 0.25;
+  animation: clsettle 2.7s cubic-bezier(0.12, 0.72, 0.18, 1) both;
+}
+
+.living-border[data-state='error'] {
+  --glow: 0.7;
+  --ring: conic-gradient(from 0deg, #ae6129, #e6ad58, #f3d29b, #ae6129);
+}
+
+.living-border[data-state='error']::before {
+  animation: clerror 2.8s ease-in-out both;
+}
+
+@keyframes clbreathe {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.48; }
+}
+
+@keyframes clfocus {
+  from { --angle: 0deg; --glow: 0.15; }
+  to { --angle: 90deg; --glow: 0.52; }
+}
+
+@keyframes clspin {
+  to { --angle: 360deg; }
+}
+
+@keyframes clflash {
+  0% { --angle: 0deg; filter: brightness(1); }
+  35% { filter: brightness(1.23); }
+  100% { --angle: 360deg; filter: brightness(1); }
+}
+
+@keyframes clwave {
+  to { --angle: 360deg; }
+}
+
+@keyframes clsettle {
+  from { --angle: 0deg; }
+  to { --angle: 270deg; }
+}
+
+@keyframes clerror {
+  0%, 100% { opacity: 0.22; }
+  20%, 65% { opacity: 0.78; }
+  42%, 82% { opacity: 0.16; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .living-border,
+  .living-border::before,
+  .living-border::after {
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
