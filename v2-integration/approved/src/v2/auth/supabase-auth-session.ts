@@ -36,7 +36,7 @@
  * `capabilities.json` las mantiene fail-closed hasta certificar SMTP y la
  * allowlist de retorno en Supabase.
  */
-import type { AuthSession, Confirmed, Failure, OnboardingState, Result } from '@/contracts/models';
+import type { AuthSession, Confirmed, Failure, OnboardingState, RegistrationLegalIntent, Result } from '@/contracts/models';
 import { failure } from '@/contracts/runtime';
 import {
   decodeJwtPayload,
@@ -93,6 +93,11 @@ export type SupabaseAuthSessionOptions = Readonly<{
    * `AUTH_REQUIRED` sí se propaga.
    */
   bootstrapProfile?: (accessToken: string) => Promise<Result<Confirmed>>;
+  /**
+   * Reconciliación server-side de la intención legal que viajó en Auth metadata
+   * cuando el alta no tenía todavía sesión. Nunca recibe una versión del cliente.
+   */
+  reconcileRegistrationLegal?: (accessToken: string, pending: RegistrationLegalPending) => Promise<Result<Confirmed>>;
   /** URL de retorno opcional para `POST /auth/v1/recover` (por defecto `<origin>/restablecer`). */
   recoveryRedirectTo?: string | undefined;
 }>;
@@ -148,7 +153,7 @@ export type SupabaseAuthSession = Readonly<{
   getAccessToken(): string | null;
   getState(): Promise<Result<AuthSession>>;
   signIn(email: string, password: string): Promise<Result<AuthSession>>;
-  signUp(email: string, password: string, displayName: string): Promise<Result<{ confirmationRequired: boolean }>>;
+  signUp(email: string, password: string, displayName: string, registrationLegal?: RegistrationLegalIntent): Promise<Result<{ confirmationRequired: boolean }>>;
   signOut(): Promise<Result<Confirmed>>;
   requestRecovery(email: string): Promise<Result<Confirmed>>;
   completeRecovery(password: string): Promise<Result<Confirmed>>;
@@ -160,6 +165,42 @@ type Phase = 'idle' | 'loading' | 'signed_out' | 'signed_in' | 'error';
 type TokenSet = Readonly<{ accessToken: string; refreshToken: string; expiresIn: number; userId: string }>;
 
 type HttpOutcome = Readonly<{ ok: boolean; status: number; body: unknown }> | null;
+
+export type RegistrationLegalPending = Readonly<{
+  schema: 1;
+  nonce: string;
+  adult: true;
+  documents: readonly ['terms', 'privacy', 'community_policy'];
+}>;
+
+const REGISTRATION_LEGAL_METADATA_KEY = 'chactivo_registration_legal';
+
+function recordOf(value: unknown): Record<string, unknown> | null {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : null;
+}
+
+export function parseRegistrationLegalPending(value: unknown): RegistrationLegalPending | null {
+  const record = recordOf(value);
+  if (record === null || record.schema !== 1 || record.adult !== true) return null;
+  if (typeof record.nonce !== 'string' || record.nonce.trim().length < 16 || record.nonce.length > 200) return null;
+  if (!Array.isArray(record.documents)) return null;
+  const docs = [...record.documents].sort().join(',');
+  if (docs !== 'community_policy,privacy,terms' || new Set(record.documents).size !== 3) return null;
+  return {
+    schema: 1,
+    nonce: record.nonce,
+    adult: true,
+    documents: ['terms', 'privacy', 'community_policy'],
+  };
+}
+
+function registrationNonce(): string {
+  const randomUUID = globalThis.crypto?.randomUUID;
+  if (typeof randomUUID === 'function') return randomUUID.call(globalThis.crypto);
+  return `registration-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
 
 /** Se renueva antes de caducar, no cuando ya caducó. */
 const REFRESH_MARGIN_MS = 60_000;
@@ -292,6 +333,8 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
   let hydrationGeneration = -1;
   let bootstrapGeneration = -1;
   let bootstrapInFlight: Promise<Result<Confirmed> | null> | null = null;
+  let registrationLegalGeneration = -1;
+  let registrationLegalInFlight: Promise<Result<Confirmed> | null> | null = null;
   const listeners = new Set<AuthListener>();
 
   function emit(kind: AuthEventKind, who: string | null): void {
@@ -348,6 +391,7 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
       generation += 1;
       hydrated = null;
       bootstrapGeneration = -1;
+      registrationLegalGeneration = -1;
     }
     scope = `session-${tokens.userId}-${generation}`;
     vault().write({ v: 1, userId: tokens.userId, refreshToken: tokens.refreshToken });
@@ -370,6 +414,7 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     generation += 1;
     hydrated = null;
     bootstrapGeneration = -1;
+    registrationLegalGeneration = -1;
     scope = `session-anon-${generation}`;
     vault().clear();
     setPhotoRuntimeAccessToken(null);
@@ -522,6 +567,61 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     }
   }
 
+  async function readPendingRegistrationLegal(token: string): Promise<Result<RegistrationLegalPending | null>> {
+    const outcome = await request('/auth/v1/user', { method: 'GET', bearer: token });
+    if (outcome === null) return failure('SERVICE_ERROR', true);
+    if (!outcome.ok) return mapAuthFailure(outcome.status, outcome.body);
+    const user = recordOf(outcome.body);
+    if (!user || !Object.prototype.hasOwnProperty.call(user, 'user_metadata')) return { ok: true, data: null };
+    const raw = user.user_metadata;
+    if (raw === null || raw === undefined || typeof raw !== 'object') return { ok: true, data: null };
+    const metadata = recordOf(raw);
+    if (metadata === null || !Object.prototype.hasOwnProperty.call(metadata, REGISTRATION_LEGAL_METADATA_KEY)) {
+      return { ok: true, data: null };
+    }
+    const pending = parseRegistrationLegalPending(metadata[REGISTRATION_LEGAL_METADATA_KEY]);
+    return pending === null ? failure('NOT_CONFIRMED') : { ok: true, data: pending };
+  }
+
+  /**
+   * Completa la intención legal sólo con identidad autenticada. El marcador en
+   * Auth metadata no concede acceso ni sustituye los recibos canónicos.
+   */
+  async function ensureRegistrationLegal(gen: number): Promise<Failure | null> {
+    if (!options.reconcileRegistrationLegal) {
+      registrationLegalGeneration = gen;
+      return null;
+    }
+    if (registrationLegalGeneration === gen) return null;
+    if (registrationLegalInFlight !== null) {
+      const shared = await registrationLegalInFlight;
+      if (gen !== generation) return failure('SESSION_CHANGED');
+      return shared !== null && !shared.ok ? shared : null;
+    }
+    const token = accessToken;
+    if (token === null) return failure('AUTH_REQUIRED');
+    const run = (async (): Promise<Result<Confirmed> | null> => {
+      const pendingResult = await readPendingRegistrationLegal(token);
+      if (gen !== generation) return failure('SESSION_CHANGED');
+      if (!pendingResult.ok) return pendingResult;
+      if (pendingResult.data === null) {
+        registrationLegalGeneration = gen;
+        return null;
+      }
+      const result = await options.reconcileRegistrationLegal!(token, pendingResult.data);
+      if (gen !== generation) return failure('SESSION_CHANGED');
+      if (result.ok) registrationLegalGeneration = gen;
+      return result;
+    })();
+    registrationLegalInFlight = run;
+    try {
+      const result = await run;
+      return result !== null && !result.ok ? result : null;
+    } finally {
+      registrationLegalInFlight = null;
+    }
+  }
+
   async function hydrateSession(gen: number, force: boolean): Promise<Result<AuthSession>> {
     if (!options.hydrate) return { ok: true, data: snapshot() };
     if (!force && hydrated !== null) return { ok: true, data: snapshot() };
@@ -566,6 +666,8 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     }
     if (phase === 'signed_in') {
       const gen = generation;
+      const legal = await ensureRegistrationLegal(gen);
+      if (legal !== null) return legal;
       const boot = await ensureProfileBootstrap(gen);
       if (boot !== null) return boot;
       // Cada `getState` vuelve a medir: la incorporación cambia por acciones
@@ -591,6 +693,8 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     if (tokens === null) return failure('NOT_CONFIRMED');
     install(tokens, 'SIGNED_IN');
     const nextGen = generation;
+    const legal = await ensureRegistrationLegal(nextGen);
+    if (legal !== null) return legal;
     const boot = await ensureProfileBootstrap(nextGen);
     if (boot !== null) return boot;
     return hydrate(nextGen, true);
@@ -600,15 +704,28 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     email: string,
     password: string,
     displayName: string,
+    registrationLegal?: RegistrationLegalIntent,
   ): Promise<Result<{ confirmationRequired: boolean }>> {
     if (!configured) return failure('BACKEND_NOT_READY');
     if (phase === 'idle' || phase === 'loading') await ensureRestored();
+    const pending = registrationLegal?.adult === true && Array.isArray(registrationLegal.documents)
+      ? parseRegistrationLegalPending({
+          schema: 1,
+          nonce: registrationNonce(),
+          adult: true,
+          documents: registrationLegal.documents,
+        })
+      : null;
+    if (registrationLegal !== undefined && pending === null) return failure('INVALID_INPUT');
+    const data = pending === null
+      ? { display_name: displayName }
+      : { display_name: displayName, [REGISTRATION_LEGAL_METADATA_KEY]: pending };
     const outcome = await request('/auth/v1/signup', {
       method: 'POST',
       // El nombre visible sólo puede viajar como metadato de usuario: GoTrue no
       // tiene otro campo. No otorga autoridad — el nombre del perfil lo manda
       // `profile.*`, que sigue sin certificar.
-      body: { email, password, data: { display_name: displayName } },
+      body: { email, password, data },
     });
     if (outcome === null) return failure('SERVICE_ERROR', true);
     if (!outcome.ok) return mapAuthFailure(outcome.status, outcome.body);
@@ -619,6 +736,8 @@ export function createSupabaseAuthSession(options: SupabaseAuthSessionOptions): 
     if (tokens === null) return failure('NOT_CONFIRMED');
     install(tokens, 'SIGNED_IN');
     const nextGen = generation;
+    const legal = await ensureRegistrationLegal(nextGen);
+    if (legal !== null) return legal;
     const boot = await ensureProfileBootstrap(nextGen);
     if (boot !== null) return boot;
     // La hidratación no cambia la respuesta de alta; deja el estado listo para

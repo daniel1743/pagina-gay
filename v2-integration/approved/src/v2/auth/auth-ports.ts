@@ -18,6 +18,16 @@ import type { Operation, Ports, RequestContext } from '@/contracts/ports';
 import { failure } from '@/contracts/runtime';
 import type { SupabaseAuthSession } from './supabase-auth-session';
 
+function validRegistrationLegal(value: unknown): value is { adult: true; documents: Array<'terms' | 'privacy' | 'community_policy'> } {
+  if (!value || typeof value !== 'object') return false;
+  const record = value as Record<string, unknown>;
+  return record.adult === true
+    && Array.isArray(record.documents)
+    && record.documents.length === 3
+    && new Set(record.documents).size === 3
+    && record.documents.every((item) => item === 'terms' || item === 'privacy' || item === 'community_policy');
+}
+
 export const AUTH_SESSION_OPERATIONS: ReadonlySet<Operation> = new Set<Operation>([
   'auth.getState',
   'auth.signIn',
@@ -48,11 +58,12 @@ export function attachAuthSessionPorts(base: Ports, session: SupabaseAuthSession
           return (await session.signIn(values.email, values.password)) as Result<never>;
         }
         case 'auth.signUp': {
-          const values = input as { email?: unknown; password?: unknown; displayName?: unknown } | undefined;
+          const values = input as { email?: unknown; password?: unknown; displayName?: unknown; registrationLegal?: unknown } | undefined;
           if (typeof values?.email !== 'string' || typeof values.password !== 'string' || typeof values.displayName !== 'string') {
             return failure('INVALID_INPUT');
           }
-          return (await session.signUp(values.email, values.password, values.displayName)) as Result<never>;
+          if (values.registrationLegal !== undefined && !validRegistrationLegal(values.registrationLegal)) return failure('INVALID_INPUT');
+          return (await session.signUp(values.email, values.password, values.displayName, values.registrationLegal as never)) as Result<never>;
         }
         case 'auth.signOut':
           return (await session.signOut()) as Result<never>;

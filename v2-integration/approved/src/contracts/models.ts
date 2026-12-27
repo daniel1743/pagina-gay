@@ -15,6 +15,11 @@ export type Confirmed = { confirmed: true };
 export type LegalDocumentType = 'community_policy' | 'terms' | 'privacy';
 export const LEGAL_DOCUMENT_VERSION = '1.0' as const;
 export type LegalAcceptanceSource = 'onboarding' | 'registration';
+/** Declaración que acompaña al alta; no es un recibo ni una prueba de aceptación. */
+export type RegistrationLegalIntent = {
+  adult: true;
+  documents: LegalDocumentType[];
+};
 export type LegalAcceptanceReceipt = {
   acceptanceId: ID;
   documentType: LegalDocumentType;

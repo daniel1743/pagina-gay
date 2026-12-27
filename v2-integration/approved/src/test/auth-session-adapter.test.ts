@@ -34,6 +34,7 @@ import {
   photoRuntimeAccessToken,
   setPhotoRuntimeAccessToken,
 } from '@/v2/photo-ports';
+import type { RegistrationLegalIntent } from '@/contracts/models';
 
 const ROOT = join(__dirname, '..', '..');
 const PROD_URL = RUNTIME_ENVIRONMENTS.production.supabaseUrl;
@@ -755,6 +756,61 @@ describe('signUp', () => {
     expect(photoRuntimeAccessToken()).toBeNull();
     const body = JSON.parse(String(h.calls[0]!.init.body));
     expect(body).toEqual({ email: 'persona@ejemplo.test', password: 'contraseña-larga', data: { display_name: 'Daniel' } });
+  });
+
+  it('transporta una intención legal server-side, no recibos ni versiones, mientras espera confirmación', async () => {
+    const h = harness(PROD_ENV, route({ signup: () => json({ id: 'user-a' }) }));
+    const intent: RegistrationLegalIntent = { adult: true, documents: ['terms', 'privacy', 'community_policy'] };
+    const result = await h.session.signUp('persona@ejemplo.test', 'contraseña-larga', 'Daniel', intent);
+    expect(result).toEqual({ ok: true, data: { confirmationRequired: true } });
+    const body = JSON.parse(String(h.calls[0]!.init.body)) as { data: Record<string, unknown> };
+    expect(body.data.display_name).toBe('Daniel');
+    expect(body.data).not.toHaveProperty('terms');
+    expect(body.data).not.toHaveProperty('privacy');
+    expect(body.data).not.toHaveProperty('community_policy');
+    expect(body.data.chactivo_registration_legal).toMatchObject({
+      schema: 1,
+      adult: true,
+      documents: ['terms', 'privacy', 'community_policy'],
+    });
+    expect(body.data.chactivo_registration_legal).not.toHaveProperty('documentVersion');
+    expect(body.data.chactivo_registration_legal).not.toHaveProperty('acceptanceId');
+  });
+
+  it('reconcilia la intención una sola vez al entrar con la cuenta ya confirmada', async () => {
+    const pending = {
+      schema: 1,
+      nonce: 'nonce-confirmed-123456',
+      adult: true,
+      documents: ['terms', 'privacy', 'community_policy'],
+    } as const;
+    const calls: Call[] = [];
+    const fetchImpl = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+      const call: Call = { url: String(input), init: init ?? {} };
+      calls.push(call);
+      if (call.url.endsWith('/auth/v1/token?grant_type=password')) return json(sessionBody());
+      if (call.url.endsWith('/auth/v1/user')) return json({ user_metadata: { chactivo_registration_legal: pending } });
+      return json({ msg: `ruta no declarada: ${call.url}` }, 500);
+    };
+    const reconciled: unknown[] = [];
+    const session = createSupabaseAuthSession({
+      env: PROD_ENV,
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      vault: createMemorySessionVault(),
+      reconcileRegistrationLegal: async (token, value) => {
+        reconciled.push({ token, value });
+        return { ok: true, data: { confirmed: true } };
+      },
+    });
+    const result = await session.signIn('persona@ejemplo.test', 'contraseña-larga');
+    expect(result.ok).toBe(true);
+    expect(reconciled).toEqual([{ token: expect.any(String), value: pending }]);
+    expect(calls.map((call) => call.url)).toEqual([
+      expect.stringContaining('/auth/v1/token?grant_type=password'),
+      expect.stringContaining('/auth/v1/user'),
+    ]);
+    await session.getState();
+    expect(calls.filter((call) => call.url.endsWith('/auth/v1/user'))).toHaveLength(1);
   });
 
   it('con sesión devuelta, entra directamente y pone el bearer', async () => {

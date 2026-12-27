@@ -11,7 +11,7 @@ import { attachPhotoRuntimePorts, photoRuntimeAccessToken } from './photo-ports'
 import { attachAuthSessionPorts } from './auth/auth-ports';
 import { createSupabaseAuthSession } from './auth/supabase-auth-session';
 import { createSupabaseRest } from './supabase-rest';
-import { attachOnboardingPorts, loadOnboardingSession } from './onboarding-ports';
+import { attachOnboardingPorts, loadOnboardingSession, reconcileRegistrationLegal } from './onboarding-ports';
 import { attachProfilePeopleSafetyPorts } from './profile-people-safety-ports';
 import { attachRoomsPorts } from './rooms-ports';
 import { attachOpinPorts } from './opin-ports';
@@ -43,6 +43,7 @@ const authSession = createSupabaseAuthSession({
   env: authEnv,
   hydrate: (accessToken) => loadOnboardingSession(rest, accessToken),
   bootstrapProfile: (accessToken) => bootstrapOwnProfile({ accessToken }),
+  reconcileRegistrationLegal: (accessToken, pending) => reconcileRegistrationLegal(rest, accessToken, pending),
 });
 
 /**

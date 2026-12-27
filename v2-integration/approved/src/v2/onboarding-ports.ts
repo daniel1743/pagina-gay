@@ -14,6 +14,7 @@
  */
 import type {
   AuthSession,
+  Confirmed,
   LegalAcceptanceDocumentState,
   LegalAcceptanceState,
   LegalDocumentType,
@@ -30,6 +31,8 @@ import { failure } from '@/contracts/runtime';
 import { decodeJwtPayload } from '@/shared/runtime-environment';
 import { asTemporaryAvatar } from '@/v2/temporary-avatar';
 import type { SupabaseRest } from '@/v2/supabase-rest';
+import { policyVersions } from '@/v2/presentation-rules';
+import type { RegistrationLegalPending } from '@/v2/auth/supabase-auth-session';
 
 export type SessionHydration = Readonly<{
   onboarding: OnboardingState;
@@ -270,6 +273,69 @@ export async function loadOnboardingSession(
           : 'BOOTSTRAP';
 
   return { ok: true, data: { onboarding: { ...state, sessionState }, status } };
+}
+
+/**
+ * Promueve una intención de registro transportada por Auth metadata a recibos
+ * canónicos. El bearer identifica al sujeto; las versiones vienen de
+ * `onboarding_get_state`; los mutation ids son deterministas por sujeto,
+ * nonce y documento. El marcador nunca se interpreta como recibo.
+ */
+export async function reconcileRegistrationLegal(
+  rest: SupabaseRest,
+  accessToken: string,
+  pending: RegistrationLegalPending,
+  signal?: AbortSignal,
+): Promise<Result<Confirmed>> {
+  const claims = decodeJwtPayload(accessToken);
+  const uid = typeof claims?.sub === 'string' && claims.sub.length > 0 ? claims.sub : null;
+  if (uid === null) return failure('AUTH_REQUIRED');
+
+  const stateResult = await rest.rpc<unknown>('onboarding_get_state', {}, accessToken, signal);
+  if (!stateResult.ok) return stateResult;
+  const state = mapOnboardingState(stateResult.data);
+  if (state === null) return failure('NOT_CONFIRMED');
+  const versions = policyVersions(state);
+  if (versions === null) return failure('NOT_CONFIRMED');
+
+  const mutation = (suffix: string) => `registration:${uid}:${pending.nonce}:${suffix}`;
+  const age = await rest.rpc<unknown>('onboarding_accept_policy_age', {
+    p_policy_version: versions.policyVersion,
+    p_age_rule_version: versions.ageRuleVersion,
+    p_age_attestation: true,
+    p_client_mutation_id: mutation('age'),
+  }, accessToken, signal);
+  if (!age.ok) return age;
+  const ageState = mapOnboardingState(age.data);
+  if (ageState === null || !ageState.requirements.some((item) => item.key === 'age' && item.satisfied)) {
+    return failure('NOT_CONFIRMED');
+  }
+
+  for (const documentType of pending.documents) {
+    const receipt = await rest.rpc<unknown>('legal_accept_document', {
+      p_document_type: documentType,
+      p_acceptance_source: 'registration',
+      p_client_mutation_id: mutation(documentType),
+    }, accessToken, signal);
+    if (!receipt.ok) return receipt;
+    const record = recordOf(receipt.data);
+    if (stringOrNull(record?.['acceptance_id']) === null
+      || legalDocumentType(record?.['document_type']) !== documentType
+      || stringOrNull(record?.['document_version']) !== LEGAL_DOCUMENT_VERSION
+      || stringOrNull(record?.['accepted_at']) === null) {
+      return failure('NOT_CONFIRMED');
+    }
+  }
+
+  const persisted = await rest.rpc<unknown>('legal_acceptance_state', {}, accessToken, signal);
+  if (!persisted.ok) return persisted;
+  const persistedState = mapLegalAcceptanceState(persisted.data);
+  if (persistedState === null || !persistedState.complete
+    || !['terms', 'privacy', 'community_policy'].every((documentType) =>
+      persistedState.documents.some((item) => item.documentType === documentType && item.accepted && item.currentVersion === LEGAL_DOCUMENT_VERSION))) {
+    return failure('NOT_CONFIRMED');
+  }
+  return { ok: true, data: { confirmed: true } };
 }
 
 export function attachOnboardingPorts(base: Ports, options: OnboardingPortsOptions): Ports {

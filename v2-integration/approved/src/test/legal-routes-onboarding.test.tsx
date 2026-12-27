@@ -169,9 +169,7 @@ describe('Registro · aceptación legal server-side sin duplicar onboarding', ()
 
   it('el_registro_concentra_las_aceptaciones_y_usa_fuente_registration', () => {
     const source = read(join(ROOT, 'src/components/v2/AuthForms.tsx'));
-    expect(source).toContain('recordRegistrationAcceptances');
-    expect(source).toContain("acceptanceSource: 'registration'");
-    expect(source).toContain("for (const documentType of ['terms', 'privacy', 'community_policy'] as const)");
+    expect(source).toContain('registrationLegal: { adult: true, documents: [\'terms\', \'privacy\', \'community_policy\'] }');
     expect(source).toContain('Tengo 18 años o más.');
   });
 
@@ -182,13 +180,14 @@ describe('Registro · aceptación legal server-side sin duplicar onboarding', ()
     }
   });
 
-  it('el_registro_no_envia_aceptaciones_que_el_backend_no_acepta', () => {
+  it('el_registro_envia_una_intencion_pendiente_y_no_recibos_ni_versiones', () => {
     const source = read(join(ROOT, 'src/components/v2/AuthForms.tsx'));
     const payload = source.match(/invoke\('auth\.signUp',\s*(\{[^}]*\})/);
     expect(payload, 'auth.signUp no encontrado').not.toBeNull();
-    expect(payload![1]).not.toMatch(/accept|terms|privacy|norm|adult|18/i);
-    // La casilla de edad es una autodeclaración visible, no un recibo.
-    expect(source).toContain('Tengo 18 años o más.');
+    expect(payload![1]).toMatch(/registrationLegal/);
+    expect(payload![1]).toMatch(/adult: true/);
+    expect(payload![1]).toMatch(/terms.*privacy.*community_policy/);
+    expect(payload![1]).not.toMatch(/clientMutationId|policyVersion|ageRuleVersion|acceptanceId/i);
   });
 
   it('las_operaciones_de_aceptacion_fallan_cerradas_en_la_composicion_de_produccion', async () => {

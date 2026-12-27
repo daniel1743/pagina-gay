@@ -16,7 +16,7 @@ export interface Operations {
   'app.getRules': Op<void, M.ProductRules>;
   'auth.getState': Op<void, M.AuthSession>;
   'auth.signIn': Op<{ email: string; password: string }, M.AuthSession>;
-  'auth.signUp': Op<{ email: string; password: string; displayName: string }, { confirmationRequired: boolean }>;
+  'auth.signUp': Op<{ email: string; password: string; displayName: string; registrationLegal?: M.RegistrationLegalIntent }, { confirmationRequired: boolean }>;
   'auth.signOut': Op<void, M.Confirmed>;
   'auth.requestRecovery': Op<{ email: string }, M.Confirmed>;
   'auth.completeRecovery': Op<{ password: string }, M.Confirmed>;

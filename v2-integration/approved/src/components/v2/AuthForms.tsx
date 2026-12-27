@@ -3,7 +3,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { sessionDestination } from '@/v2/presentation-rules';
 import { EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserRoundIcon } from 'lucide-react';
 import type { Failure } from '@/contracts/models';
-import { newMutationId, ports, useApp } from '@/v2/runtime';
+import { ports, useApp } from '@/v2/runtime';
 import { consumePendingRecoveryLinkError, parseRecoveryRedirectParams, type RecoveryLinkError } from '@/v2/auth/supabase-auth-session';
 import { Input } from './ui/Input';
 import { OperationalButton } from './ui/OperationalButton';
@@ -12,7 +12,6 @@ import { useEffect } from 'react';
 import { Checkbox } from './ui/FormControls';
 import { FormAlert } from './layout/FormAlert';
 import { AuthLayout, AuthTitle } from './layout/AuthLayout';
-import { policyVersions } from '@/v2/presentation-rules';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LEGAL_ACCEPTANCE_ENABLED = true;
@@ -141,32 +140,6 @@ export function RegisterForm() {
   const [created, setCreated] = useState(false);
   const legalReady = termsAccepted && privacyAccepted && normsAccepted;
 
-  async function recordRegistrationAcceptances(): Promise<Failure | null> {
-    const onboarding = await ports.invoke('onboarding.getState', undefined as never, { scopeRevision });
-    if (!onboarding.ok) return onboarding;
-    const versions = policyVersions(onboarding.data);
-    if (!versions) return { ok: false, code: 'NOT_CONFIRMED', message: 'No pudimos confirmar la versión legal vigente.', retryable: true };
-
-    // La edad sigue siendo un requisito de elegibilidad del servidor, pero la
-    // decisión visible ocurre una sola vez, aquí, durante el alta.
-    const age = await ports.invoke('onboarding.acceptPolicyAge', {
-      ...versions,
-      ageAttestation: true,
-      clientMutationId: newMutationId(),
-    } as never, { scopeRevision });
-    if (!age.ok) return age;
-
-    for (const documentType of ['terms', 'privacy', 'community_policy'] as const) {
-      const receipt = await ports.invoke('legal.acceptDocument', {
-        documentType,
-        acceptanceSource: 'registration',
-        clientMutationId: newMutationId(),
-      } as never, { scopeRevision });
-      if (!receipt.ok) return receipt;
-    }
-    return null;
-  }
-
   const submit = async (e?: FormEvent) => {
     e?.preventDefault();
     setTouched(true);
@@ -174,17 +147,20 @@ export function RegisterForm() {
     const cleanEmail = email.trim().toLowerCase();
     if (name.trim().length < 2 || !EMAIL_RE.test(cleanEmail) || password.length < 8 || !adult || !legalReady) return;
     setBusy(true);
-    const r = await ports.invoke('auth.signUp', { email: cleanEmail, password, displayName: name.trim() }, { scopeRevision });
+    const r = await ports.invoke('auth.signUp', {
+      email: cleanEmail,
+      password,
+      displayName: name.trim(),
+      registrationLegal: { adult: true, documents: ['terms', 'privacy', 'community_policy'] },
+    }, { scopeRevision });
     if (!r.ok) { setBusy(false); setFail(r); }
     else if (r.data.confirmationRequired) {
       setBusy(false);
       setPassword('');
       setConfirm(true);
     } else {
-      const acceptanceFailure = await recordRegistrationAcceptances();
       setBusy(false);
-      if (acceptanceFailure) { setPassword(''); setFail(acceptanceFailure); }
-      else { setPassword(''); bumpScope(); setCreated(true); }
+      setPassword(''); bumpScope(); setCreated(true);
     }
   };
 
