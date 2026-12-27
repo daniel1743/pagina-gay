@@ -73,7 +73,7 @@ describe('G1 — landing no se desmonta', () => {
       expect(screen.getByText(/Sólo para mayores de 18 años/)).toBeInTheDocument();
       expect(screen.getByRole('navigation', { name: 'Legal' })).toBeInTheDocument();
       expect(screen.getByText('tarjeta del asistente')).toBeInTheDocument();
-      const authLinks = screen.getAllByRole('link', { name: /^(Iniciar sesión|Crear cuenta)/ });
+      const authLinks = screen.getAllByRole('link', { name: /^(Entrar|Iniciar sesión|Crear cuenta)/ });
       expect(authLinks.length).toBeGreaterThanOrEqual(3);
       expect(authLinks.every((a) => ['/entrar', '/crear-cuenta'].includes(a.getAttribute('href') ?? ''))).toBe(true);
       cleanup();
@@ -101,7 +101,7 @@ describe('G1 — reset visual', () => {
     await screen.findByText('R: P1');
     expect(document.querySelector('[data-assistant-mode="conversation"]')).not.toBeNull();
 
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Nueva conversación' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Volver al landing' })); });
 
     expect(screen.queryByText('R: P1')).toBeNull();
     expect(screen.queryByText('P1')).toBeNull();
@@ -115,7 +115,7 @@ describe('G1 — reset visual', () => {
     await ask('P1');
     await screen.findByText('R: P1');
 
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Nueva conversación' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Volver al landing' })); });
 
     // No se llama al adapter: el reset es visual y no reinstaura ningún contador.
     expect(calls).toEqual(['P1']);

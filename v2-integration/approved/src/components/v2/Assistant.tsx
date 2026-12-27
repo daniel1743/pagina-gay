@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from '@tanstack/react-router';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpIcon, RotateCwIcon } from 'lucide-react';
-import { assistantPorts, ASSISTANT_TOPICS, type AssistantAnswer, type AssistantPorts } from '@/proposals/assistant';
+import { ArrowLeftIcon, ArrowUpIcon, RotateCwIcon } from 'lucide-react';
+import { assistantPorts, type AssistantAnswer, type AssistantPorts } from '@/proposals/assistant';
 import {
   createAssistantAskInput,
   createConversationId,
@@ -18,13 +18,6 @@ import { cn } from '@/lib/utils';
 /** Configurable soft limit for the public assistant (Magic reference: 4). */
 export const ASSISTANT_SOFT_TURN_LIMIT = 4;
 
-/**
- * `HIDE_UNTIL_READY`: la superficie pública no ofrece sugerencias de funciones
- * que todavía no están habilitadas. La lista completa del rulebook no cambia;
- * el filtro vive en la presentación (OPIN y Esencias quedan fuera).
- */
-const VISIBLE_TOPICS = ASSISTANT_TOPICS.filter((t) => t.id !== 'opin' && t.id !== 'esencias');
-
 type Turn = {
   id: number;
   role: 'user' | 'assistant';
@@ -33,12 +26,13 @@ type Turn = {
 };
 
 /**
- * Asistente público — PRESENTACIÓN. Una sola máquina de estado: borrador,
- * envío (Enter, botón o chip), carga, respuesta, error/no disponible, reintento,
- * reset visual y borrador preservado ante fallo. El adapter de producción usa
- * el endpoint servidor y mantiene el anclaje a la verdad de producto.
- *
- * Un ERROR nunca es un estado de conversación: no oculta ni desmonta el landing.
+ * Asistente público — PRESENTACIÓN.
+ * - En el landing: barra flotante inferior únicamente con el campo redondeado
+ *   de pregunta (sin saludo, sin botón grande separado y sin chips).
+ * - Al enviar una pregunta: abre una vista blanca de conversación con el campo
+ *   flotante abajo y únicamente 3 opciones de navegación: Volver al landing,
+ *   Crear cuenta y Entrar.
+ * - Un error nunca fabrica un turno ni desmonta el landing.
  */
 export function Assistant({
   adapter = assistantPorts,
@@ -52,27 +46,89 @@ export function Assistant({
   const [question, setQuestion] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
-  // Límite que decide el SERVIDOR (si lo envía). Sobrevive al reset visual.
+  // Límite que decide el SERVIDOR (si lo envía). Sobrevive al cierre visual.
   const [serverLimit, setServerLimit] = useState<AssistantTurnLimit | null>(null);
   const [conversionStopped, setConversionStopped] = useState(false);
   const ask = useProposalMutation<AssistantAskRequest, AssistantAnswer>(adapter.ask);
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const conversationIdRef = useRef<string | null>(null);
+  const pushedHistoryRef = useRef(false);
+  const ASSISTANT_HASH = '#asistente';
+
   // `ask.error` NO forma parte de la conversación: un fallo no fabrica un turno.
   const conversation = turns.length > 0 || pendingQuestion !== null;
   const userTurns = turns.filter((t) => t.role === 'user').length;
   const limitReached = userTurns >= softTurnLimit || (serverLimit?.remaining ?? Number.POSITIVE_INFINITY) <= 0;
 
-  useEffect(() => { onConversationChange?.(conversation); }, [conversation, onConversationChange]);
+  /** Cierre visual local de la conversación. No toca `serverLimit` ni llama al servidor. */
+  const closeConversationLocal = useCallback(() => {
+    setTurns([]);
+    setPendingQuestion(null);
+    setQuestion('');
+    conversationIdRef.current = null;
+    ask.reset();
+  }, [ask]);
+
+  useEffect(() => {
+    onConversationChange?.(conversation);
+  }, [conversation, onConversationChange]);
+
+  // Sincroniza la vista de conversación con el historial del navegador usando
+  // hash `#asistente` para que "Atrás" del navegador y "Volver al landing"
+  // regresen siempre al landing sin interferir con el router.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onNavigateBack = () => {
+      if (!conversation && !pushedHistoryRef.current) return;
+      if (window.location.hash === ASSISTANT_HASH) return;
+      pushedHistoryRef.current = false;
+      closeConversationLocal();
+    };
+    window.addEventListener('popstate', onNavigateBack);
+    window.addEventListener('hashchange', onNavigateBack);
+    return () => {
+      window.removeEventListener('popstate', onNavigateBack);
+      window.removeEventListener('hashchange', onNavigateBack);
+    };
+  }, [conversation, closeConversationLocal]);
+
   useEffect(() => {
     bottomRef.current?.scrollIntoView?.({ block: 'end' });
   }, [turns.length, pendingQuestion, ask.error]);
+
+  const handleBackToLanding = () => {
+    const hadHistoryEntry =
+      pushedHistoryRef.current ||
+      (typeof window !== 'undefined' && window.location.hash === ASSISTANT_HASH);
+    pushedHistoryRef.current = false;
+    closeConversationLocal();
+    if (hadHistoryEntry && typeof window !== 'undefined') {
+      try {
+        window.history.back();
+      } catch {
+        // Ya quedó cerrado localmente.
+      }
+    }
+    inputRef.current?.focus();
+  };
 
   const submit = async (e?: FormEvent, override?: string) => {
     e?.preventDefault();
     const q = (override ?? question).trim();
     if (!q || ask.pending || limitReached) return;
+    if (!conversation && typeof window !== 'undefined' && window.location.hash !== ASSISTANT_HASH) {
+      try {
+        window.history.pushState(
+          { chactivoAssistantConversation: true },
+          '',
+          `${window.location.pathname}${window.location.search}${ASSISTANT_HASH}`,
+        );
+        pushedHistoryRef.current = true;
+      } catch {
+        // Entornos restringidos: el cierre local sigue funcionando.
+      }
+    }
     const conversationId = (conversationIdRef.current ??= createConversationId());
     setPendingQuestion(q);
     const r = await ask.run(createAssistantAskInput({ conversationId, question: q, turns }));
@@ -101,25 +157,10 @@ export function Assistant({
     inputRef.current?.focus();
   };
 
-  /**
-   * Reset VISUAL/LOCAL. Limpia la conversación de esta pestaña y nada más: no
-   * llama al servidor ni reinicia ningún contador server-side. Por eso NO toca
-   * `serverLimit`: si el servidor dijo `remaining = 0`, sigue diciéndolo después
-   * del reset (`client reset != server reset`).
-   */
-  const reset = () => {
-    setTurns([]);
-    setPendingQuestion(null);
-    setQuestion('');
-    conversationIdRef.current = null;
-    ask.reset();
-    inputRef.current?.focus();
-  };
-
   const composer = (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} className="w-full">
       <label htmlFor="assistant-question" className="sr-only">Pregúntale a Chactivo</label>
-      <div className="flex items-center gap-2">
+      <div className="relative flex w-full items-center">
         <input
           ref={inputRef}
           id="assistant-question"
@@ -127,15 +168,15 @@ export function Assistant({
           value={question}
           disabled={limitReached}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder={limitReached ? 'Continúa dentro de Chactivo' : 'Pregunta lo que quieras sobre Chactivo…'}
-          className="h-14 min-w-0 flex-1 rounded-xl bg-surface-muted px-3.5 text-[15px] text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-60 sm:h-[60px] sm:px-4 sm:text-lg"
+          placeholder={limitReached ? 'Continúa dentro de Chactivo' : 'Pregunta sobre Chactivo…'}
+          className="h-14 w-full min-w-0 rounded-full border border-line bg-surface pl-5 pr-14 text-[15px] text-fg shadow-e3 placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-60 sm:h-[60px] sm:pl-6 sm:pr-16 sm:text-lg"
         />
         <button
           type="submit"
           aria-label="Preguntar"
           aria-busy={ask.pending || undefined}
           disabled={question.trim().length === 0 || ask.pending || limitReached}
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent-strong text-white transition-[background-color,opacity,transform] hover:brightness-95 active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:h-[60px] sm:w-[60px]"
+          className="absolute right-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-[background-color,opacity,transform] hover:bg-brand-strong active:scale-95 disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:right-2.5 sm:h-11 sm:w-11"
         >
           <ArrowUpIcon className="h-5 w-5" aria-hidden />
         </button>
@@ -143,32 +184,8 @@ export function Assistant({
     </form>
   );
 
-  const chips = (
-    <div className="relative">
-      <ul className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pr-8 sm:flex-wrap sm:overflow-visible sm:pr-0" aria-label="Temas frecuentes">
-        {VISIBLE_TOPICS.map((t) => (
-          <li key={t.id} className="shrink-0">
-            <button
-              type="button"
-              disabled={ask.pending || limitReached || conversionStopped}
-              onClick={() => void submit(undefined, t.question)}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-line bg-surface px-3.5 text-[13px] text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-40 sm:min-h-10 sm:text-sm"
-            >
-              {t.label}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div
-        aria-hidden
-        data-scroll-hint="assistant-topics"
-        className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface via-surface/85 to-transparent sm:hidden"
-      />
-    </div>
-  );
-
   const errorBlock = ask.error && !ask.pending && (
-    <div className="space-y-2" data-assistant-error>
+    <div className="space-y-2 rounded-2xl border border-line bg-surface p-3 shadow-e2" data-assistant-error>
       <FormAlert tone="info" title={ask.error.code === 'BACKEND_NOT_READY' ? 'Esto todavía no está listo.' : 'No he podido responder'} />
       <p className="text-[13px] text-fg-muted">
         {ask.error.code === 'BACKEND_NOT_READY'
@@ -176,25 +193,19 @@ export function Assistant({
           : 'Tu pregunta se conservó para que puedas reintentar o seguir explorando.'}
       </p>
       <div className="flex flex-wrap gap-2">
-        {ask.error.code === 'BACKEND_NOT_READY' && (
-          <Link to="/" className="inline-flex h-9 items-center rounded-xl bg-brand px-3.5 text-sm font-semibold text-white hover:bg-brand-strong">Volver al inicio</Link>
-        )}
         <button type="button" onClick={() => void submit()} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 text-sm font-semibold text-fg hover:bg-surface-muted">
           <RotateCwIcon className="h-4 w-4" aria-hidden /> Reintentar
         </button>
-        {turns.length > 0 && <ResetButton onClick={reset} />}
       </div>
     </div>
   );
 
-  // El límite se anuncia igual en modo landing: tras un reset el servidor puede
-  // seguir devolviendo `remaining = 0` y la tarjeta no debe quedarse muda.
   const limitNotice = limitReached && (
     <AssistantBubble>
       <p>
         {conversionStopped
-          ? 'Has llegado al final de esta conversación. Chactivo es un espacio exclusivo para mayores de 18 años.'
-          : 'Para seguir conversando y ver salas y personas, continúa dentro de Chactivo.'}
+          ? 'Chactivo es sólo para personas mayores de 18 años.'
+          : 'Por aquí ya te conté lo esencial. Si quieres ver la Sala Principal y las personas en vivo, entra con tu cuenta.'}
       </p>
       {!conversionStopped && <ConversionActions />}
     </AssistantBubble>
@@ -202,66 +213,101 @@ export function Assistant({
 
   if (!conversation) {
     return (
-      <div className="w-full rounded-2xl bg-surface p-3 text-left shadow-e3 sm:p-4" data-assistant-mode="landing">
-        <div className="mb-2.5 flex min-w-0 items-start gap-2 px-1 sm:items-center">
-          <span className="mt-0.5 shrink-0 sm:mt-0"><BrandFire size={16} label="Chactivo" /></span>
-          <p className="text-[13px] leading-snug text-fg-muted sm:text-sm"><span className="font-bold text-fg">Asistente</span> · Hola. Soy el asistente de Chactivo. Cuéntame qué buscas y te digo por dónde empezar.</p>
+      <div
+        className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3 sm:bottom-5 sm:px-6"
+        data-assistant-mode="landing"
+        data-assistant-floating-bar
+      >
+        <div className="pointer-events-auto mx-auto w-full max-w-[740px] space-y-2.5 text-left">
+          {errorBlock}
+          {limitNotice}
+          {composer}
         </div>
-        {composer}
-        {errorBlock}
-        {limitNotice && <div className="mt-2.5">{limitNotice}</div>}
-        <div className="mt-2.5">{chips}</div>
       </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="flex w-full flex-col text-left" data-assistant-mode="conversation">
-      <div className="mb-2 flex min-w-0 items-center justify-between gap-2 px-1">
-        <p className="truncate text-sm text-fg-muted"><span className="font-bold text-fg">Asistente</span> · Chactivo</p>
-        <ResetButton onClick={reset} />
-      </div>
-      <div className="space-y-4 px-1 py-2" aria-live="polite">
-        {turns.map((t) => (t.role === 'user'
-          ? <p key={t.id} className="ml-auto max-w-[85%] w-fit rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] text-white">{t.text}</p>
-          : (
-            <AssistantBubble key={t.id}>
-              <p className="whitespace-pre-line">{t.text}</p>
-              {!conversionStopped && t.suggestedAction?.kind === 'create_account' && (
-                <div className="mt-2.5">
-                  <Link
-                    to="/crear-cuenta"
-                    className="inline-flex h-9 items-center rounded-xl bg-accent-strong px-3.5 text-xs font-semibold text-white hover:brightness-95"
-                  >
-                    Crear cuenta gratis
-                  </Link>
-                </div>
-              )}
-            </AssistantBubble>
-          )))}
-        {pendingQuestion && <p className="ml-auto max-w-[85%] w-fit rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] text-white">{pendingQuestion}</p>}
-        {ask.pending && <TypingIndicator />}
-        {errorBlock}
-        {limitNotice}
-        <div ref={bottomRef} aria-hidden />
-      </div>
-      <div className="mb-2">{chips}</div>
-      <div className="shrink-0 rounded-2xl border border-line bg-surface p-2 shadow-e2">{composer}</div>
-    </motion.div>
-  );
-}
-
-/** Reset visual de la conversación. No representa ni promete estado del servidor. */
-function ResetButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-assistant-reset
-      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 text-sm font-semibold text-fg hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-50 flex flex-col bg-white text-slate-900 dark:bg-canvas dark:text-fg"
+      data-assistant-mode="conversation"
+      role="region"
+      aria-label="Conversación con el asistente de Chactivo"
     >
-      Nueva conversación
-    </button>
+      <header className="pt-safe shrink-0 border-b border-line bg-white/95 backdrop-blur dark:bg-canvas/95">
+        <nav
+          aria-label="Navegación de conversación"
+          className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between gap-2 px-3 sm:px-6"
+        >
+          <button
+            type="button"
+            onClick={handleBackToLanding}
+            data-assistant-back
+            className="inline-flex h-11 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-fg hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:px-3"
+          >
+            <ArrowLeftIcon className="h-4 w-4 shrink-0" aria-hidden />
+            <span>Volver al landing</span>
+          </button>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <Link
+              to="/entrar"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-xl px-3 text-sm font-semibold text-fg hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:px-4"
+            >
+              Entrar
+            </Link>
+            <Link
+              to="/crear-cuenta"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-xl bg-accent-strong px-3.5 text-sm font-semibold text-white hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:px-4"
+            >
+              Crear cuenta
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      <div className="flex-1 overflow-y-auto px-4 pb-32 pt-6 sm:px-6">
+        <div className="mx-auto w-full max-w-3xl space-y-4 text-left" aria-live="polite">
+          {turns.map((t) => (t.role === 'user'
+            ? <p key={t.id} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] text-white">{t.text}</p>
+            : (
+              <AssistantBubble key={t.id}>
+                <p className="whitespace-pre-line">{t.text}</p>
+                {!conversionStopped && t.suggestedAction?.kind === 'create_account' && (
+                  <div className="mt-2.5">
+                    <Link
+                      to="/crear-cuenta"
+                      className="inline-flex h-9 items-center rounded-xl bg-accent-strong px-3.5 text-xs font-semibold text-white hover:brightness-95"
+                    >
+                      Crear cuenta gratis
+                    </Link>
+                  </div>
+                )}
+              </AssistantBubble>
+            )))}
+          {pendingQuestion && (
+            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-[15px] text-white">
+              {pendingQuestion}
+            </p>
+          )}
+          {ask.pending && <TypingIndicator />}
+          {errorBlock}
+          {limitNotice}
+          <div ref={bottomRef} aria-hidden />
+        </div>
+      </div>
+
+      <div
+        className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 px-3 sm:bottom-5 sm:px-6"
+        data-assistant-floating-bar
+      >
+        <div className="pointer-events-auto mx-auto w-full max-w-[740px]">
+          {composer}
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
@@ -278,7 +324,7 @@ export function ConversionActions() {
   return (
     <div className="mt-3 flex flex-wrap gap-2">
       <Link to="/crear-cuenta" className="inline-flex h-10 items-center rounded-xl bg-accent-strong px-4 text-sm font-semibold text-white hover:brightness-95">Crear cuenta</Link>
-      <Link to="/entrar" className="inline-flex h-10 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-fg hover:bg-surface-muted">Iniciar sesión</Link>
+      <Link to="/entrar" className="inline-flex h-10 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-fg hover:bg-surface-muted">Entrar</Link>
     </div>
   );
 }

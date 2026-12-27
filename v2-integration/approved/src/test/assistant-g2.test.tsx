@@ -177,7 +177,9 @@ describe('G2 — límite y reset', () => {
     await ask('¿Es gratis?');
     await screen.findByText('R: respuesta');
     expect(screen.getByLabelText('Pregúntale a Chactivo')).toBeDisabled();
-    expect(screen.getByRole('link', { name: 'Crear cuenta' })).toHaveAttribute('href', '/crear-cuenta');
+    const createLinks = screen.getAllByRole('link', { name: 'Crear cuenta' });
+    expect(createLinks.length).toBeGreaterThanOrEqual(1);
+    expect(createLinks.every((a) => a.getAttribute('href') === '/crear-cuenta')).toBe(true);
   });
 
   it('client_reset_is_not_a_server_reset', async () => {
@@ -195,11 +197,11 @@ describe('G2 — límite y reset', () => {
     await screen.findByText('R: respuesta');
 
     // Reset visual: desaparece el hilo, pero el límite del servidor sigue vigente.
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Nueva conversación' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Volver al landing' })); });
     expect(calls).toEqual(['P1']);
     expect(screen.queryByText('R: respuesta')).toBeNull();
     expect(screen.getByLabelText('Pregúntale a Chactivo')).toBeDisabled();
-    expect(screen.getByText(/Para seguir conversando y ver salas y personas/)).toBeInTheDocument();
+    expect(screen.getByText(/Por aquí ya te conté lo esencial/)).toBeInTheDocument();
   });
 });
 

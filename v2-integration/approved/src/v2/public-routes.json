@@ -4,8 +4,8 @@
   "publicRoutes": [
     {
       "path": "/",
-      "title": "Chat gay Chile | Conversa en vivo",
-      "description": "Chat gay en Chile para conversar en vivo con personas reales. Encuentra un gay chat de chilenos desde tu navegador y revisa la actividad disponible en Chactivo.",
+      "title": "Chat gay en Chile y Santiago | Conversa en vivo · Chactivo",
+      "description": "Chat gay en Chile y Santiago de Chile para mayores de 18 años. Conversa en vivo desde tu navegador por comunas sin GPS, con foto difuminada y privacidad real.",
       "indexable": true,
       "hreflang": true,
       "lang": "es-CL",
