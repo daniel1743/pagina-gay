@@ -11,7 +11,7 @@ const values = [
 
 export function AuthLayout({ children, compact = false }: { children: ReactNode; compact?: boolean }) {
   return (
-    <div className="grid min-h-dvh w-full bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,620px)]">
+    <div className="grid min-h-dvh w-full bg-canvas lg:h-dvh lg:overflow-hidden lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,620px)]">
       <aside className="relative isolate hidden overflow-hidden bg-chrome lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:p-10">
         <img src="/hero.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center]" />
         <div className="absolute inset-0 -z-10 bg-scrim" aria-hidden />
@@ -40,7 +40,7 @@ export function AuthLayout({ children, compact = false }: { children: ReactNode;
         <p className="text-xs text-white/50">Sólo para mayores de 18 años.</p>
       </aside>
 
-      <div className="flex flex-col">
+      <div className="min-h-0 overflow-visible lg:h-dvh lg:overflow-y-auto lg:overscroll-contain">
         <div className={`relative isolate overflow-hidden bg-chrome px-4 lg:hidden ${compact ? 'py-3' : 'pb-6 pt-4'}`}>
           <img src="/hero.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
           <div className="flex items-center justify-between">
@@ -57,7 +57,7 @@ export function AuthLayout({ children, compact = false }: { children: ReactNode;
             <ArrowLeftIcon className="h-4 w-4" aria-hidden /> Volver al inicio
           </Link>
         </div>
-        <main className={`flex flex-1 items-start justify-center px-4 sm:px-8 lg:items-center ${compact ? 'py-4 lg:py-2' : 'py-8 lg:py-4'}`}>
+        <main className={`flex flex-none items-start justify-center px-4 pb-8 sm:px-8 lg:items-start ${compact ? 'py-4 lg:py-2' : 'py-8 lg:py-4'}`}>
           <div className="w-full max-w-[420px] xl:max-w-[460px]">{children}</div>
         </main>
       </div>

@@ -157,14 +157,22 @@ describe('Términos y privacidad sólo muestran datos autorizados', () => {
   });
 });
 
-describe('Onboarding · aceptación legal server-side', () => {
+describe('Registro · aceptación legal server-side sin duplicar onboarding', () => {
   const onboarding = () => read(join(ROOT, 'src/routes/incorporacion/index.tsx'));
 
-  it('el_paso_de_normas_exige_la_casilla_y_el_recibo_server_side', () => {
+  it('el_onboarding_no_vuelve_a_pedir_edad_ni_documentos_legales', () => {
     const source = onboarding();
-    expect(source).toMatch(/const NORMS_RECORDABLE = true/);
-    expect(source).toMatch(/legal\.acceptDocument/);
-    expect(source).toMatch(/documentType: 'community_policy'/);
+    expect(source).not.toMatch(/onboarding\.acceptPolicyAge|legal\.acceptDocument/);
+    expect(source).not.toMatch(/Confirmo que tengo 18 años o más|He leído y acepto las normas/);
+    expect(source).toContain('La mayoría de edad y los documentos legales se aceptan una sola vez al crear la cuenta.');
+  });
+
+  it('el_registro_concentra_las_aceptaciones_y_usa_fuente_registration', () => {
+    const source = read(join(ROOT, 'src/components/v2/AuthForms.tsx'));
+    expect(source).toContain('recordRegistrationAcceptances');
+    expect(source).toContain("acceptanceSource: 'registration'");
+    expect(source).toContain("for (const documentType of ['terms', 'privacy', 'community_policy'] as const)");
+    expect(source).toContain('Tengo 18 años o más.');
   });
 
   it('ni_el_registro_ni_la_incorporacion_guardan_una_aceptacion_en_el_navegador', () => {

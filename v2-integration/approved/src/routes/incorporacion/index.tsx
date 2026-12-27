@@ -1,16 +1,14 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { ArrowRightIcon, CameraIcon, CheckCircle2Icon, LockIcon } from 'lucide-react';
+import { ArrowRightIcon, CameraIcon, CheckCircle2Icon } from 'lucide-react';
 import { AuthLayout, AuthTitle } from '@/components/v2/layout/AuthLayout';
 import { ResourceView } from '@/components/v2/ResourceView';
 import { useApp, useMutation, useOp } from '@/v2/runtime';
 import { useState } from 'react';
 import type { OnboardingState, OwnProfileVM } from '@/contracts/models';
-import { agePolicyComplete, policyVersions } from '@/v2/presentation-rules';
 import { temporaryAvatarOf } from '@/v2/temporary-avatar';
 import { EligibilityGate } from '@/components/v2/EligibilityGate';
 import { TemporaryAvatarChoicePanel, TemporaryAvatarVisual } from '@/components/v2/TemporaryAvatar';
 import { OperationalButton } from '@/components/v2/ui/OperationalButton';
-import { Checkbox } from '@/components/v2/ui/FormControls';
 import { FormAlert } from '@/components/v2/layout/FormAlert';
 import { HelpExit, OnboardingSessionControls } from '@/components/v2/HelpExit';
 import { privateHead } from '@/v2/seo';
@@ -21,12 +19,6 @@ export const Route = createFileRoute('/incorporacion/')({
   head: () => privateHead('Incorporación'),
   component: () => <EligibilityGate onboarding><Onboarding /></EligibilityGate>,
 });
-
-/**
- * La aceptación de normas se registra como recibo independiente mediante el RPC
- * legal canónico después de la atestación de edad. La casilla no se premarca.
- */
-const NORMS_RECORDABLE = true;
 
 function Onboarding() {
   const state = useOp('onboarding.getState', undefined as never);
@@ -90,20 +82,13 @@ function CurrentPhotoSummary({ state, profile }: { state: OnboardingState | null
 }
 
 function Requirements({ state, refresh }: { state: OnboardingState; refresh: () => void }) {
-  const [attested, setAttested] = useState(false);
-  const [normsAccepted, setNormsAccepted] = useState(false);
-  const accept = useMutation('onboarding.acceptPolicyAge');
-  const acceptLegal = useMutation('legal.acceptDocument');
   const complete = useMutation('onboarding.complete');
   const { bumpScope } = useApp();
   const navigate = useNavigate();
-  const versions = policyVersions(state);
   const temporary = temporaryAvatarOf(state);
   const canEnterWithTemporary = state.canParticipate === true &&
     temporary?.photoRequirementState === 'TEMPORARY_AVATAR_ACTIVE' && temporary.canParticipatePublic === true;
   const canEnterWithRealPhoto = state.canParticipate === true && temporary?.photoRequirementState === 'REAL_PHOTO';
-  const policy = state.requirements.find((requirement) => requirement.key === 'policy');
-  const policySatisfied = Boolean(policy?.satisfied && policy.requiredVersion);
   const [variant, setVariant] = useState<number | null>(temporary?.variant ?? null);
   const showChoice =
     temporary?.photoRequirementState === 'TEMPORARY_AVATAR_AVAILABLE' ||
@@ -118,43 +103,12 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
     )}
     {state.stage === 'auth_confirmation' && <p className="text-sm text-fg-muted">Confirma tu correo para continuar.</p>}
     {state.stage === 'blocked' && <FormAlert tone="error" title="Incorporación bloqueada" />}
-    {state.stage === 'age_policy' && (versions ? <div className="space-y-2 rounded-xl border border-line bg-surface-muted/40 p-3">
-      <p className="text-sm font-semibold text-fg">Necesitamos confirmar tu edad.</p>
-      <p className="text-sm text-fg-muted">Chactivo es sólo para personas de 18 años o más.</p>
-      <Checkbox checked={attested} onChange={setAttested}>Confirmo que tengo 18 años o más.</Checkbox>
-      {NORMS_RECORDABLE ? (
-        <OperationalButton
-          operation="onboarding.acceptPolicyAge"
-          disabled={!attested || !normsAccepted}
-          loading={accept.pending || acceptLegal.pending}
-          onClick={async () => {
-            const r = await accept.run({ ...versions, ageAttestation: attested });
-            if (!r.ok) return;
-            const legal = await acceptLegal.run({ documentType: 'community_policy', acceptanceSource: 'onboarding' });
-            if (legal.ok) refresh();
-          }}
-        >Aceptar y continuar</OperationalButton>
-      ) : (
-        <p className="rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-[13px] leading-relaxed text-fg" role="status">
-          La edad se podrá confirmar cuando las normas definitivas estén aprobadas y su aceptación pueda quedar registrada.
-        </p>
-      )}
-    </div> : <FormAlert tone="info" title="Las condiciones vigentes aún no están disponibles" />)}
-    {state.stage === 'age_policy' && !policySatisfied && <div className="space-y-2 rounded-xl border border-warning/30 bg-warning-soft/40 p-3">
-      <p className="text-sm font-semibold text-fg">Las normas de la comunidad</p>
-      <p className="text-sm text-fg-muted">Son las reglas de convivencia vigentes en su versión 1.0.</p>
-      <Link to="/legal/$slug" params={{ slug: 'normas' }} className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm font-semibold text-brand hover:bg-surface-muted">
-        <LockIcon className="h-4 w-4" aria-hidden />
-        Leer las normas
-      </Link>
-      {/* El requisito lo satisface un recibo versionado del servidor, no una marca local. */}
-      <Checkbox checked={normsAccepted} onChange={setNormsAccepted} disabled={!NORMS_RECORDABLE}>He leído y acepto las normas de la comunidad.</Checkbox>
-      {!NORMS_RECORDABLE && (
-        <p className="rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-[13px] leading-snug text-fg">
-          La entrada se habilitará cuando exista una versión que el servidor pueda registrar.
-        </p>
-      )}
-    </div>}
+    {state.stage === 'age_policy' && (
+      <FormAlert tone="info" title="Completa la aceptación durante el registro">
+        La mayoría de edad y los documentos legales se aceptan una sola vez al crear la cuenta. Puedes consultar las normas vigentes en{' '}
+        <Link to="/legal/$slug" params={{ slug: 'normas' }} className="font-semibold text-brand hover:underline">Normas de la comunidad</Link>.
+      </FormAlert>
+    )}
     {state.stage === 'processing' && <p role="status" className="text-sm text-fg-muted">Tu foto se está procesando.</p>}
     {state.canComplete && state.photoVersion && <OperationalButton operation="onboarding.complete" loading={complete.pending} onClick={async () => { if (!state.photoVersion) return; const r = await complete.run({ expectedPhotoVersion: state.photoVersion }); if (r.ok && r.data.stage === 'complete') { bumpScope(); void navigate({ to: '/chat/salas' }); } else if (r.ok) refresh(); }}>Continuar a Principal <ArrowRightIcon className="ml-1.5 h-4 w-4" aria-hidden /></OperationalButton>}
     {state.stage === 'complete' && (
@@ -172,6 +126,6 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
         Continuar con tu fotografía <CameraIcon className="h-4 w-4" aria-hidden />
       </Link>
     )}
-    {(accept.error || acceptLegal.error || complete.error || state.error) && <FormAlert tone="error" title={(accept.error ?? acceptLegal.error ?? complete.error ?? state.error)?.message ?? 'No se pudo continuar'} />}
+    {(complete.error || state.error) && <FormAlert tone="error" title={(complete.error ?? state.error)?.message ?? 'No se pudo continuar'} />}
   </div>;
 }
