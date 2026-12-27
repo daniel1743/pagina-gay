@@ -130,8 +130,18 @@ describe('CHACTIVO_V2_LANDING_BARRA_FLOTANTE_Y_SEO', () => {
     expect(document.body.textContent).toContain('OPIN (en preparación)');
     expect(document.body.textContent).toContain('Esencias (próxima etapa)');
     expect(screen.getByRole('heading', { name: /Preguntas frecuentes sobre Chactivo/i })).toBeInTheDocument();
+    // Acordeón FAQ accesible: el primero abierto y el segundo alterna aria-expanded al clic
+    const faqBtn1 = screen.getByRole('button', { name: /¿Cómo funciona el chat gay en Chile y Santiago/i });
+    const faqBtn2 = screen.getByRole('button', { name: /¿Cómo se protege mi fotografía y mi privacidad/i });
+    expect(faqBtn1).toHaveAttribute('aria-expanded', 'true');
+    expect(faqBtn2).toHaveAttribute('aria-expanded', 'false');
+    await act(async () => {
+      fireEvent.click(faqBtn2);
+    });
+    expect(faqBtn2).toHaveAttribute('aria-expanded', 'true');
+    expect(faqBtn1).toHaveAttribute('aria-expanded', 'false');
     // Espacio inferior reservado en footer para barra flotante
     const footer = document.querySelector('footer');
-    expect(footer?.className).toContain('pb-28');
+    expect(footer?.className).toContain('pb-32');
   });
 });

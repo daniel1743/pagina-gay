@@ -160,7 +160,7 @@ export function Assistant({
   const composer = (
     <form onSubmit={submit} className="w-full">
       <label htmlFor="assistant-question" className="sr-only">Pregúntale a Chactivo</label>
-      <div className="relative flex w-full items-center">
+      <div className="relative flex w-full items-center rounded-full bg-chrome/95 p-1.5 shadow-e3 ring-1 ring-white/15 backdrop-blur-md">
         <input
           ref={inputRef}
           id="assistant-question"
@@ -169,14 +169,14 @@ export function Assistant({
           disabled={limitReached}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder={limitReached ? 'Continúa dentro de Chactivo' : 'Pregunta sobre Chactivo…'}
-          className="h-14 w-full min-w-0 rounded-full border border-line bg-surface pl-5 pr-14 text-[15px] text-fg shadow-e3 placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-60 sm:h-[60px] sm:pl-6 sm:pr-16 sm:text-lg"
+          className="h-12 w-full min-w-0 rounded-full bg-white pl-4 pr-14 text-[15px] text-slate-900 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60 dark:bg-surface dark:text-fg dark:placeholder:text-fg-muted sm:h-13 sm:pl-5 sm:pr-16 sm:text-base"
         />
         <button
           type="submit"
           aria-label="Preguntar"
           aria-busy={ask.pending || undefined}
           disabled={question.trim().length === 0 || ask.pending || limitReached}
-          className="absolute right-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-[background-color,opacity,transform] hover:bg-brand-strong active:scale-95 disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:right-2.5 sm:h-11 sm:w-11"
+          className="absolute right-2.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white transition-[background-color,opacity,transform] hover:brightness-95 active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-chrome sm:right-3 sm:h-11 sm:w-11"
         >
           <ArrowUpIcon className="h-5 w-5" aria-hidden />
         </button>
