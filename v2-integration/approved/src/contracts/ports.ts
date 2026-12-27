@@ -22,7 +22,8 @@ export interface Operations {
   'auth.completeRecovery': Op<{ password: string }, M.Confirmed>;
   'onboarding.getState': Op<void, M.OnboardingState>;
   'onboarding.acceptPolicyAge': Op<M.Mutation & { policyVersion: string; ageRuleVersion: string; ageAttestation: boolean }, M.OnboardingState>;
-  'legal.acceptDocument': Op<M.Mutation & { documentType: M.LegalDocumentType }, M.LegalAcceptanceReceipt>;
+  'legal.acceptDocument': Op<M.Mutation & { documentType: M.LegalDocumentType; acceptanceSource?: M.LegalAcceptanceSource }, M.LegalAcceptanceReceipt>;
+  'legal.getAcceptanceState': Op<void, M.LegalAcceptanceState>;
   'onboarding.complete': Op<M.Mutation & { expectedPhotoVersion: M.ID }, M.OnboardingState>;
   'profile.getOwn': Op<void, M.OwnProfileVM>;
   'profile.get': Op<Target, M.ProfileVM>;

@@ -13,11 +13,24 @@ export type PageInput = { cursor: string | null; limit: number };
 export type Mutation = { clientMutationId: string };
 export type Confirmed = { confirmed: true };
 export type LegalDocumentType = 'community_policy' | 'terms' | 'privacy';
+export const LEGAL_DOCUMENT_VERSION = '1.0' as const;
+export type LegalAcceptanceSource = 'onboarding' | 'registration';
 export type LegalAcceptanceReceipt = {
   acceptanceId: ID;
   documentType: LegalDocumentType;
   documentVersion: string;
   acceptedAt: UTC;
+};
+export type LegalAcceptanceDocumentState = {
+  documentType: LegalDocumentType;
+  required: boolean;
+  currentVersion: string | null;
+  declared: boolean;
+  accepted: boolean;
+};
+export type LegalAcceptanceState = {
+  documents: LegalAcceptanceDocumentState[];
+  complete: boolean;
 };
 export type Resource<T> = {
   status: 'idle' | 'loading' | 'populated' | 'empty' | 'error';

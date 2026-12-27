@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
-import { AlertTriangleIcon, FileTextIcon, InfoIcon } from 'lucide-react';
+import { FileTextIcon, InfoIcon } from 'lucide-react';
 import { EditorialShell, LEGAL_DOCS_NAV } from '@/components/v2/EditorialShell';
 import { LEGAL_DOCUMENTS, type LegalSlug } from '@/v2/editorial-content';
 import { publicHead } from '@/v2/seo';
@@ -8,10 +8,8 @@ import { cn } from '@/lib/utils';
 /**
  * Autoridad única de los documentos legales y de seguridad públicos.
  *
- * Ninguno de estos textos legales está aprobado todavía: se presentan como
- * borradores estructurados en preparación para revisión jurídica y aprobación
- * final de Daniel Falcón. Nunca se declara un borrador como texto vigente ni
- * se inventan datos no autorizados del responsable o plazos sin purga.
+ * Los cuerpos B-minimal aprobados por Daniel se sirven como versión 1.0.
+ * La guía de seguridad conserva su carácter informativo y no contractual.
  */
 function isLegalSlug(slug: string): slug is LegalSlug {
   return slug === 'terminos' || slug === 'privacidad' || slug === 'normas' || slug === 'seguridad';
@@ -78,22 +76,18 @@ function LegalPage() {
       metaNote={doc.metaNote}
       subnav={docSwitcher}
     >
-      {/* Aviso explícito de estado: diferencia borrador en preparación de documento aprobado */}
+      {/* Estado explícito de la versión publicada */}
       <section
         aria-labelledby="estado-documento"
-        className="rounded-2xl border border-warning/30 bg-warning-soft p-5 sm:p-6"
+        className="rounded-2xl border border-success/30 bg-success-soft/50 p-5 sm:p-6"
       >
         <div className="flex items-start gap-3">
-          <AlertTriangleIcon className="mt-0.5 h-5 w-5 shrink-0 text-warning-strong" aria-hidden />
+          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-success-strong" aria-hidden />
           <div className="space-y-1.5">
-            <h2 id="estado-documento" className="text-[16px] font-extrabold text-warning-strong">
+            <h2 id="estado-documento" className="text-[16px] font-extrabold text-success-strong">
               {doc.pendingTitle}
             </h2>
-            <p className="text-[14px] leading-6 text-fg">
-              {doc.isContract
-                ? 'Este contenido es un borrador editorial preparado para revisión jurídica y aprobación del titular. No sustituye a un documento aprobado ni genera aceptación contractual mientras no exista versión definitiva publicada.'
-                : 'Esta guía de seguridad tiene carácter informativo y está en revisión final. No es un contrato legal ni limita las obligaciones legales de Chactivo.'}
-            </p>
+            <p className="text-[14px] leading-6 text-fg">{doc.pendingBody}</p>
           </div>
         </div>
       </section>
@@ -102,7 +96,7 @@ function LegalPage() {
       <nav aria-label="Índice del documento" className="rounded-2xl border border-line bg-surface p-5 shadow-e1">
         <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-fg-subtle">
           <FileTextIcon className="h-4 w-4 text-brand" aria-hidden />
-          Contenido de este borrador
+          Contenido de la versión {doc.version}
         </p>
         <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 sm:gap-2">
           {doc.sections.map((section) => (
@@ -166,8 +160,8 @@ function LegalPage() {
         ))}
       </div>
 
-      {/* Datos pendientes de confirmación para revisión jurídica y de Daniel */}
-      <section
+      {/* Sólo se muestra si el documento declara una nota operativa adicional. */}
+      {doc.pendingItems.length > 0 && <section
         aria-labelledby="pendientes-revision"
         className="rounded-3xl border border-dashed border-line-strong bg-surface p-6 sm:p-8"
       >
@@ -193,7 +187,7 @@ function LegalPage() {
             Cómo funciona Chactivo V2
           </Link>
         </div>
-      </section>
+      </section>}
     </EditorialShell>
   );
 }

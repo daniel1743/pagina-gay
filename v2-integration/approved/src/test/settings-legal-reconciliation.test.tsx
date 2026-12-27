@@ -145,16 +145,14 @@ describe('Ajustes · notificaciones', () => {  it('las_categorias_son_texto_prep
   });
 });
 
-describe('Legal · documentos en preparación', () => {
-  it('el_documento_de_normas_no_se_presenta_como_vigente_y_no_deja_sin_salida', async () => {
+describe('Legal · documentos v1.0', () => {
+  it('el_documento_de_normas_se_presenta_como_version_1_0_y_conserva_salida', async () => {
     await renderSettled(<LegalPage />);
 
     expect(await screen.findByRole('heading', { name: 'Normas de la comunidad' })).toBeInTheDocument();
-    expect(screen.getByText('La versión definitiva está en preparación')).toBeInTheDocument();
-    expect(screen.getByText(/Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas/)).toBeInTheDocument();
-    // Un documento que no está publicado no puede anunciarse como «vigente», ni
-    // siquiera en la fórmula «vigente en preparación» de la versión anterior.
-    expect(screen.queryByText(/vigente en preparación/i)).toBeNull();
+    expect(screen.getByText('Versión 1.0 vigente')).toBeInTheDocument();
+    expect(screen.getAllByText(/Estas normas son la versión 1\.0 vigente/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/borrador no vigente|vigente en preparación/i)).toBeNull();
 
     // Navegación entre los cuatro documentos y salida al inicio.
     const nav = screen.getByRole('navigation', { name: 'Documentos legales' });

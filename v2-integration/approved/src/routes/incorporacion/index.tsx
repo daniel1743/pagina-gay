@@ -23,12 +23,10 @@ export const Route = createFileRoute('/incorporacion/')({
 });
 
 /**
- * El contrato `onboarding.acceptPolicyAge` puede registrar un recibo versionado,
- * pero la UI no lo habilita mientras los textos sean borradores y no exista una
- * versión legal aprobada y registrable. La casilla queda apagada en vez de
- * simular una aceptación.
+ * La aceptación de normas se registra como recibo independiente mediante el RPC
+ * legal canónico después de la atestación de edad. La casilla no se premarca.
  */
-const NORMS_RECORDABLE = false;
+const NORMS_RECORDABLE = true;
 
 function Onboarding() {
   const state = useOp('onboarding.getState', undefined as never);
@@ -95,6 +93,7 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
   const [attested, setAttested] = useState(false);
   const [normsAccepted, setNormsAccepted] = useState(false);
   const accept = useMutation('onboarding.acceptPolicyAge');
+  const acceptLegal = useMutation('legal.acceptDocument');
   const complete = useMutation('onboarding.complete');
   const { bumpScope } = useApp();
   const navigate = useNavigate();
@@ -124,7 +123,17 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
       <p className="text-sm text-fg-muted">Chactivo es sólo para personas de 18 años o más.</p>
       <Checkbox checked={attested} onChange={setAttested}>Confirmo que tengo 18 años o más.</Checkbox>
       {NORMS_RECORDABLE ? (
-        <OperationalButton operation="onboarding.acceptPolicyAge" disabled={!attested} loading={accept.pending} onClick={async () => { const r = await accept.run({ ...versions, ageAttestation: attested }); if (r.ok) refresh(); }}>Aceptar y continuar</OperationalButton>
+        <OperationalButton
+          operation="onboarding.acceptPolicyAge"
+          disabled={!attested || !normsAccepted}
+          loading={accept.pending || acceptLegal.pending}
+          onClick={async () => {
+            const r = await accept.run({ ...versions, ageAttestation: attested });
+            if (!r.ok) return;
+            const legal = await acceptLegal.run({ documentType: 'community_policy', acceptanceSource: 'onboarding' });
+            if (legal.ok) refresh();
+          }}
+        >Aceptar y continuar</OperationalButton>
       ) : (
         <p className="rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-[13px] leading-relaxed text-fg" role="status">
           La edad se podrá confirmar cuando las normas definitivas estén aprobadas y su aceptación pueda quedar registrada.
@@ -133,19 +142,16 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
     </div> : <FormAlert tone="info" title="Las condiciones vigentes aún no están disponibles" />)}
     {state.stage === 'age_policy' && !policySatisfied && <div className="space-y-2 rounded-xl border border-warning/30 bg-warning-soft/40 p-3">
       <p className="text-sm font-semibold text-fg">Las normas de la comunidad</p>
-      <p className="text-sm text-fg-muted">Son las reglas de convivencia. Puedes leer el borrador, pero aún no se puede registrar una aceptación legal.</p>
+      <p className="text-sm text-fg-muted">Son las reglas de convivencia vigentes en su versión 1.0.</p>
       <Link to="/legal/$slug" params={{ slug: 'normas' }} className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm font-semibold text-brand hover:bg-surface-muted">
         <LockIcon className="h-4 w-4" aria-hidden />
         Leer las normas
       </Link>
-      {/* El requisito lo satisface un recibo versionado del servidor, no una marca local.
-          El contrato `onboarding.acceptPolicyAge` existe, pero la UI permanece cerrada
-          mientras los documentos sean borradores. Nada se guarda en el navegador como
-          prueba de aceptación. */}
+      {/* El requisito lo satisface un recibo versionado del servidor, no una marca local. */}
       <Checkbox checked={normsAccepted} onChange={setNormsAccepted} disabled={!NORMS_RECORDABLE}>He leído y acepto las normas de la comunidad.</Checkbox>
       {!NORMS_RECORDABLE && (
         <p className="rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-[13px] leading-snug text-fg">
-          La entrada se habilitará cuando exista una versión definitiva que el servidor pueda registrar.
+          La entrada se habilitará cuando exista una versión que el servidor pueda registrar.
         </p>
       )}
     </div>}
@@ -166,6 +172,6 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
         Continuar con tu fotografía <CameraIcon className="h-4 w-4" aria-hidden />
       </Link>
     )}
-    {(accept.error || complete.error || state.error) && <FormAlert tone="error" title={(accept.error ?? complete.error ?? state.error)?.message ?? 'No se pudo continuar'} />}
+    {(accept.error || acceptLegal.error || complete.error || state.error) && <FormAlert tone="error" title={(accept.error ?? acceptLegal.error ?? complete.error ?? state.error)?.message ?? 'No se pudo continuar'} />}
   </div>;
 }

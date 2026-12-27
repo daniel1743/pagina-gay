@@ -2,8 +2,8 @@
  * Contenido editorial, legal y de confianza de Chactivo V2.
  *
  * Principios de gobernanza aplicados:
- * 1. Diferenciación explícita entre documentos en preparación (borradores para
- *    revisión jurídica y aprobación de Daniel Falcón) y textos vigentes.
+ * 1. Diferenciación explícita entre la versión 1.0 vigente y la guía informativa
+ *    de seguridad, que conserva su carácter no contractual.
  * 2. Cero datos inventados: se usan únicamente los datos de titular y contacto
  *    autorizados; no se inventan identificación tributaria, dirección completa
  *    ni plazos de retención sin purga real.
@@ -31,6 +31,7 @@ export type EditorialSection = {
 
 export type LegalDocumentDraft = {
   slug: LegalSlug;
+  version: '1.0';
   navLabel: string;
   title: string;
   seoTitle: string;
@@ -44,6 +45,9 @@ export type LegalDocumentDraft = {
   pendingItems: readonly string[];
 };
 
+/** Daniel's launch decision promotes the substantive B-minimal body to v1.0. */
+export const LEGAL_DOCUMENT_VERSION = '1.0' as const;
+
 const OWNER_IDENTITY =
   'Responsable declarado: Daniel Falcón, persona natural, con referencia territorial en Santiago, Región Metropolitana, Chile.';
 const OFFICIAL_CONTACT =
@@ -52,17 +56,18 @@ const OFFICIAL_CONTACT =
 export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocumentDraft> = {
   terminos: {
     slug: 'terminos',
+    version: LEGAL_DOCUMENT_VERSION,
     navLabel: 'Términos y condiciones',
     title: 'Términos y condiciones',
     seoTitle: 'Términos y condiciones',
     seoDescription:
-      'Borrador en preparación de los Términos y condiciones de Chactivo V2: acceso 18+, responsabilidades, participación y uso aceptable.',
-    statusBadge: 'En preparación · Borrador no vigente',
-    pendingTitle: 'Texto en preparación',
+      'Términos y condiciones vigentes de Chactivo V2, versión 1.0.',
+    statusBadge: 'Vigente · Versión 1.0',
+    pendingTitle: 'Versión 1.0 vigente',
     pendingBody:
-      `Este borrador estructurado está preparado para revisión jurídica y aprobación final de Daniel Falcón. No constituye todavía un texto aprobado ni en vigor. ${OWNER_IDENTITY} ${OFFICIAL_CONTACT}`,
+      `Este documento contiene la versión 1.0 vigente aprobada para el lanzamiento de Chactivo V2. ${OWNER_IDENTITY} ${OFFICIAL_CONTACT}`,
     isContract: true,
-    metaNote: 'Estado: Borrador estructurado en preparación · Pendiente de revisión jurídica y aprobación del titular.',
+    metaNote: 'Versión 1.0 · Cuerpo B-minimal aprobado para el lanzamiento.',
     sections: [
       {
         id: 'acceso-18',
@@ -127,26 +132,23 @@ export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocumentDraft> = {
         paragraphs: [OWNER_IDENTITY, OFFICIAL_CONTACT],
       },
     ],
-    pendingItems: [
-      'Cláusula definitiva de ley aplicable y jurisdicción conforme a la definición del titular en Chile y derechos obligatorios del usuario (pendiente de revisión jurídica).',
-      'Identificación tributaria y domicilio legal completo, si la revisión jurídica determina que deben publicarse.',
-      'Aprobación jurídica y aceptación versionada definitiva en onboarding.',
-    ],
+    pendingItems: [],
   },
 
   privacidad: {
     slug: 'privacidad',
+    version: LEGAL_DOCUMENT_VERSION,
     navLabel: 'Política de privacidad',
     title: 'Política de privacidad',
     seoTitle: 'Política de privacidad',
     seoDescription:
-      'Borrador en preparación de la Política de privacidad de Chactivo V2: datos recopilados, fotos originales privadas, difuminado, comuna sin GPS e información íntima.',
-    statusBadge: 'En preparación · Borrador no vigente',
-    pendingTitle: 'Texto en preparación',
+      'Política de privacidad vigente de Chactivo V2, versión 1.0.',
+    statusBadge: 'Vigente · Versión 1.0',
+    pendingTitle: 'Versión 1.0 vigente',
     pendingBody:
-      `Este borrador resume el tratamiento real de datos en Chactivo V2 para revisión jurídica y aprobación de Daniel Falcón. No es todavía una política definitiva ni en vigor. ${OWNER_IDENTITY} ${OFFICIAL_CONTACT}`,
+      `Este documento contiene la versión 1.0 vigente aprobada para el lanzamiento de Chactivo V2. ${OWNER_IDENTITY} ${OFFICIAL_CONTACT}`,
     isContract: true,
-    metaNote: 'Estado: Borrador estructurado en preparación · Pendiente de revisión jurídica, plazos de conservación y canal oficial.',
+    metaNote: 'Versión 1.0 · Cuerpo B-minimal aprobado para el lanzamiento.',
     sections: [
       {
         id: 'datos-finalidad',
@@ -201,7 +203,7 @@ export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocumentDraft> = {
         bullets: [
           'Declarar orientación, identidad de género y prácticas es opcional y puedes actualizarlo en cualquier momento.',
           'Esta información no se vende ni se utiliza para perfilado publicitario.',
-          'La base jurídica específica para datos sensibles queda sujeta a calificación en la revisión jurídica previa a publicación.',
+          'La base jurídica específica para datos sensibles se revisa en paralelo al lanzamiento y se aplica con los límites y derechos que correspondan.',
         ],
       },
       {
@@ -231,27 +233,23 @@ export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocumentDraft> = {
         paragraphs: [OWNER_IDENTITY, OFFICIAL_CONTACT],
       },
     ],
-    pendingItems: [
-      'Identificación tributaria y domicilio legal completo, si la revisión jurídica determina que deben publicarse.',
-      'Inventario definitivo de proveedores y regiones efectivas de la build productiva: la región efectiva de Supabase y la región efectiva de Vercel deben confirmarse directamente en sus paneles antes de publicar. DeepSeek no está activo en este candidato.',
-      'Plazos definitivos de conservación por clase de datos y verificación del mecanismo de baja y borrado real de archivos de foto.',
-      'Procedimiento definitivo para ejercer derechos y confirmar el monitoreo operativo del correo oficial.',
-    ],
+    pendingItems: [],
   },
 
   normas: {
     slug: 'normas',
+    version: LEGAL_DOCUMENT_VERSION,
     navLabel: 'Normas de la comunidad',
     title: 'Normas de la comunidad',
     seoTitle: 'Normas de la comunidad',
     seoDescription:
-      'Borrador en preparación de las Normas de la comunidad de Chactivo V2: respeto, consentimiento, prevención del acoso, protección de menores y denuncias.',
-    statusBadge: 'En preparación · Borrador no vigente',
-    pendingTitle: 'La versión definitiva está en preparación',
+      'Normas de la comunidad vigentes de Chactivo V2, versión 1.0.',
+    statusBadge: 'Vigente · Versión 1.0',
+    pendingTitle: 'Versión 1.0 vigente',
     pendingBody:
-      'Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas. Mientras no exista esa versión no publicamos un borrador ni damos por aceptado un texto que nadie ha aprobado.',
+      'Estas normas son la versión 1.0 vigente para participar en Chactivo V2. La aceptación se registra individualmente en el servidor.',
     isContract: true,
-    metaNote: 'Ruta canónica única (/legal/normas) · Borrador estructurado para revisión jurídica y aprobación final.',
+    metaNote: 'Ruta canónica única (/legal/normas) · Versión 1.0 vigente.',
     sections: [
       {
         id: 'respeto',
@@ -325,26 +323,23 @@ export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocumentDraft> = {
         ],
       },
     ],
-    pendingItems: [
-      'Aprobación jurídica final del texto y su entrada en vigencia formal.',
-      'Registro de aceptación independiente y versionada en el servidor durante el onboarding.',
-      'El correo oficial actual es chactivo@outlook.com; el flujo específico de consultas o apelaciones debe definirse antes de presentar este texto como definitivo.',
-    ],
+    pendingItems: [],
   },
 
   seguridad: {
     slug: 'seguridad',
+    version: LEGAL_DOCUMENT_VERSION,
     navLabel: 'Centro de seguridad',
     title: 'Centro de seguridad y confianza',
     seoTitle: 'Centro de seguridad y confianza',
     seoDescription:
       'Guía de seguridad y confianza de Chactivo V2: privacidad de perfiles, protección de fotografías, consejos prácticos, moderación disponible y canales de ayuda.',
-    statusBadge: 'En preparación · Guía informativa (no es contrato)',
-    pendingTitle: 'Contenido en preparación',
+    statusBadge: 'Vigente · Guía 1.0',
+    pendingTitle: 'Guía 1.0 vigente',
     pendingBody:
-      'Esta guía reúne recomendaciones prácticas y describe con transparencia los controles reales disponibles hoy en Chactivo V2. No constituye un contrato legal ni exime a Chactivo de sus obligaciones legales.',
+      'Esta guía 1.0 reúne recomendaciones prácticas y describe con transparencia los controles reales disponibles hoy en Chactivo V2. No constituye un contrato legal ni exime a Chactivo de sus obligaciones legales.',
     isContract: false,
-    metaNote: 'Guía informativa de confianza y seguridad · En preparación para validación final.',
+    metaNote: 'Guía informativa de confianza y seguridad · Versión 1.0 vigente.',
     sections: [
       {
         id: 'privacidad-perfiles',
@@ -414,10 +409,7 @@ export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocumentDraft> = {
         ],
       },
     ],
-    pendingItems: [
-      'El correo oficial actual es chactivo@outlook.com. No se publica teléfono personal.',
-      'Revisión final de enlaces de orientación externa y flujos de soporte en vivo cuando se certifiquen.',
-    ],
+    pendingItems: [],
   },
 };
 

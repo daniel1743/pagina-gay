@@ -14,6 +14,9 @@
  */
 import type {
   AuthSession,
+  LegalAcceptanceDocumentState,
+  LegalAcceptanceState,
+  LegalDocumentType,
   OnboardingState,
   PhotoRules,
   ProductRules,
@@ -21,6 +24,7 @@ import type {
   SessionState,
   TemporaryAvatarVM,
 } from '@/contracts/models';
+import { LEGAL_DOCUMENT_VERSION } from '@/contracts/models';
 import type { Operation, Ports, RequestContext } from '@/contracts/ports';
 import { failure } from '@/contracts/runtime';
 import { decodeJwtPayload } from '@/shared/runtime-environment';
@@ -47,6 +51,30 @@ const STAGES: ReadonlySet<string> = new Set([
 ]);
 
 const SESSION_STATES: ReadonlySet<string> = new Set(['SIGNED_OUT', 'BLOCKED', 'BOOTSTRAP', 'ELIGIBLE', 'READ_ONLY']);
+
+function legalDocumentType(value: unknown): LegalDocumentType | null {
+  if (value === 'norms') return 'community_policy';
+  return value === 'community_policy' || value === 'terms' || value === 'privacy' ? value : null;
+}
+
+function mapLegalAcceptanceState(value: unknown): LegalAcceptanceState | null {
+  const record = recordOf(value);
+  if (!record || !Array.isArray(record.documents)) return null;
+  const documents: LegalAcceptanceDocumentState[] = [];
+  for (const item of record.documents) {
+    const row = recordOf(item);
+    const documentType = legalDocumentType(row?.documentType);
+    if (documentType === null || typeof row?.required !== 'boolean' || typeof row?.declared !== 'boolean' || typeof row?.accepted !== 'boolean') return null;
+    documents.push({
+      documentType,
+      required: row.required,
+      currentVersion: typeof row.currentVersion === 'string' ? row.currentVersion : null,
+      declared: row.declared,
+      accepted: row.accepted,
+    });
+  }
+  return typeof record.complete === 'boolean' ? { documents, complete: record.complete } : null;
+}
 
 function recordOf(value: unknown): Record<string, unknown> | null {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -310,18 +338,20 @@ export function attachOnboardingPorts(base: Ports, options: OnboardingPortsOptio
           if (token === null) return failure('AUTH_REQUIRED');
           const values = input as {
             documentType?: unknown;
+            acceptanceSource?: unknown;
             clientMutationId?: unknown;
           } | undefined;
-          if (!['community_policy', 'terms', 'privacy'].includes(values?.documentType as string)) {
-            return failure('INVALID_INPUT');
-          }
+          const documentType = legalDocumentType(values?.documentType);
+          if (documentType === null) return failure('INVALID_INPUT');
+          const acceptanceSource = values?.acceptanceSource === 'registration' ? 'registration' : 'onboarding';
           if (typeof values?.clientMutationId !== 'string' || values.clientMutationId.trim().length < 8) {
             return failure('INVALID_INPUT');
           }
           const result = await rest.rpc<unknown>(
             'legal_accept_document',
             {
-              p_document_type: values.documentType,
+              p_document_type: documentType,
+              p_acceptance_source: acceptanceSource,
               p_client_mutation_id: values.clientMutationId,
             },
             token,
@@ -330,15 +360,24 @@ export function attachOnboardingPorts(base: Ports, options: OnboardingPortsOptio
           if (!result.ok) return result;
           const record = recordOf(result.data);
           const acceptanceId = stringOrNull(record?.['acceptance_id']);
-          const documentType = record?.['document_type'];
+          const responseDocumentType = record?.['document_type'];
           const documentVersion = stringOrNull(record?.['document_version']);
           const acceptedAt = stringOrNull(record?.['accepted_at']);
-          if (acceptanceId === null || !['community_policy', 'terms', 'privacy'].includes(documentType as string)
-            || documentVersion === null || acceptedAt === null) return failure('NOT_CONFIRMED');
+          if (acceptanceId === null || legalDocumentType(responseDocumentType) === null
+            || documentVersion !== LEGAL_DOCUMENT_VERSION || acceptedAt === null) return failure('NOT_CONFIRMED');
           return {
             ok: true,
-            data: { acceptanceId, documentType: documentType as never, documentVersion, acceptedAt },
+            data: { acceptanceId, documentType: responseDocumentType as LegalDocumentType, documentVersion, acceptedAt },
           } as Result<never>;
+        }
+
+        case 'legal.getAcceptanceState': {
+          const token = tokenOf();
+          if (token === null) return failure('AUTH_REQUIRED');
+          const result = await rest.rpc<unknown>('legal_acceptance_state', {}, token, context.signal);
+          if (!result.ok) return result;
+          const state = mapLegalAcceptanceState(result.data);
+          return state === null ? failure('NOT_CONFIRMED') : ({ ok: true, data: state } as Result<never>);
         }
 
         case 'onboarding.complete': {

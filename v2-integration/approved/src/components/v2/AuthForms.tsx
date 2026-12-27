@@ -14,10 +14,7 @@ import { FormAlert } from './layout/FormAlert';
 import { AuthLayout, AuthTitle } from './layout/AuthLayout';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// Las versiones legales siguen siendo borradores. Se mantienen separadas y
-// enlazadas, pero no se habilitan hasta que exista un recibo server-side para
-// cada documento aprobado.
-const LEGAL_ACCEPTANCE_ENABLED = false;
+const LEGAL_ACCEPTANCE_ENABLED = true;
 
 function FailureAlert({ f }: { f: Failure }) {
   if (f.code === 'BACKEND_NOT_READY') {
@@ -141,14 +138,14 @@ export function RegisterForm() {
   const [fail, setFail] = useState<Failure | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [created, setCreated] = useState(false);
-  const valid = name.trim().length >= 2 && EMAIL_RE.test(email) && password.length >= 8 && adult;
+  const legalReady = termsAccepted && privacyAccepted && normsAccepted;
 
   const submit = async (e?: FormEvent) => {
     e?.preventDefault();
     setTouched(true);
     setFail(null);
     const cleanEmail = email.trim().toLowerCase();
-    if (name.trim().length < 2 || !EMAIL_RE.test(cleanEmail) || password.length < 8 || !adult) return;
+    if (name.trim().length < 2 || !EMAIL_RE.test(cleanEmail) || password.length < 8 || !adult || !legalReady) return;
     setBusy(true);
     const r = await ports.invoke('auth.signUp', { email: cleanEmail, password, displayName: name.trim() }, { scopeRevision });
     setBusy(false);
@@ -184,27 +181,26 @@ export function RegisterForm() {
             <Input label="Correo" hint="Lo usaremos para confirmar tu cuenta." type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={touched && !EMAIL_RE.test(email) ? 'Escribe un correo válido.' : undefined} leftIcon={<MailIcon className="h-4 w-4" />} />
             </div>
             <PasswordField label="Contraseña" hint="Al menos 8 caracteres." autoComplete="new-password" value={password} onChange={setPassword} error={touched && password.length < 8 ? 'La contraseña necesita al menos 8 caracteres.' : undefined} />
-            {/* La casilla es una autodeclaración de edad, no un recibo: `auth.signUp`
-                sólo recibe correo, contraseña y nombre, así que nada de esto queda
-                registrado todavía. Por eso no dice «acepto» un documento que aún no
-                está publicado, y no se guarda nada en el navegador a modo de prueba. */}
+            {/* La edad es una atestación separada. Las tres aceptaciones son
+                independientes, no vienen premarcadas y nunca se guardan en el
+                navegador; el recibo versionado lo emite el RPC server-side. */}
             <Checkbox checked={adult} onChange={setAdult} error={touched && !adult}>
               Tengo 18 años o más.
             </Checkbox>
             <fieldset className="space-y-1.5 rounded-xl border border-line bg-surface-muted/50 p-3" aria-describedby="legal-acceptance-status">
               <legend className="px-1 text-sm font-semibold text-fg">Aceptaciones legales</legend>
-              <Checkbox checked={termsAccepted} onChange={setTermsAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED}>
+              <Checkbox checked={termsAccepted} onChange={setTermsAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED} error={touched && !termsAccepted}>
                 Acepto los <Link to="/legal/$slug" params={{ slug: 'terminos' }} className="font-semibold text-brand hover:underline">Términos y condiciones</Link>.
               </Checkbox>
-              <Checkbox checked={privacyAccepted} onChange={setPrivacyAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED}>
+              <Checkbox checked={privacyAccepted} onChange={setPrivacyAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED} error={touched && !privacyAccepted}>
                 Acepto la <Link to="/legal/$slug" params={{ slug: 'privacidad' }} className="font-semibold text-brand hover:underline">Política de privacidad</Link>.
               </Checkbox>
-              <Checkbox checked={normsAccepted} onChange={setNormsAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED}>
+              <Checkbox checked={normsAccepted} onChange={setNormsAccepted} disabled={!LEGAL_ACCEPTANCE_ENABLED} error={touched && !normsAccepted}>
                 Acepto las <Link to="/legal/$slug" params={{ slug: 'normas' }} className="font-semibold text-brand hover:underline">Normas de la comunidad</Link>.
               </Checkbox>
               <p id="legal-acceptance-status" className="text-xs leading-tight text-fg-muted">
-                Puedes leer cada documento. Las versiones definitivas aún requieren aprobación y no guardamos
-                aceptaciones hasta que existan recibos server-side.
+                Debes aceptar cada documento por separado. La versión 1.0 se registra mediante recibos server-side;
+                no guardamos aceptaciones en el navegador.
               </p>
             </fieldset>
             <OperationalButton operation="auth.signUp" type="submit" fullWidth size="lg" loading={busy}>{busy ? 'Creando tu cuenta…' : 'Crear cuenta'}</OperationalButton>

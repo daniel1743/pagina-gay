@@ -101,7 +101,7 @@ describe('D-02 = A · una sola autoridad de rutas', () => {
   });
 });
 
-describe('El texto V1 de las normas no se presenta como vigente', () => {
+describe('La versión legal 1.0 publicada no mezcla el material forense V1', () => {
   it('se_conserva_como_material_forense_y_no_tiene_superficie', () => {
     expect(v1Norms20260412.status).toBe('NOT_IN_FORCE');
     expect(v1Norms20260412.legacyPath).toBe('/normas-comunidad');
@@ -115,15 +115,15 @@ describe('El texto V1 de las normas no se presenta como vigente', () => {
     expect(importers.map((f) => f.replace(ROOT, ''))).toEqual([]);
   });
 
-  it('la_pagina_de_normas_no_publica_ni_el_texto_V1_ni_el_borrador', async () => {
+  it('la_pagina_de_normas_publica_la_version_1_0_sin_el_texto_forense_V1', async () => {
     const view = await mountLegal('normas');
     const text = view.container.textContent ?? '';
 
     expect(text).toContain('Normas de la comunidad');
-    expect(text).toContain('La versión definitiva está en preparación');
-    expect(text).toContain('Antes de participar tendrás acceso a las normas vigentes y deberás aceptarlas');
+    expect(text).toContain('Vigente · Versión 1.0');
+    expect(text).toContain('Estas normas son la versión 1.0 vigente');
 
-    // Ni el V1 («Blindaje de comunidad») ni el borrador V2 se filtran.
+    // Ni el V1 («Blindaje de comunidad») ni los banners históricos se filtran.
     for (const leaked of ['Blindaje', 'Cero tolerancia', 'Resumen operativo', '2026-04-12', 'Al continuar en Chactivo']) {
       expect(text, `contenido no vigente publicado: ${leaked}`).not.toContain(leaked);
     }
@@ -138,11 +138,11 @@ describe('El texto V1 de las normas no se presenta como vigente', () => {
 });
 
 describe('Términos y privacidad sólo muestran datos autorizados', () => {
-  it.each([['terminos'], ['privacidad'], ['seguridad']] as const)('%s dice que el texto está en preparación', async (slug) => {
+  it.each([['terminos'], ['privacidad'], ['seguridad']] as const)('%s declara la versión 1.0', async (slug) => {
     const view = await mountLegal(slug);
     const text = view.container.textContent ?? '';
-    expect(text).toMatch(/en preparación/i);
-    expect(text).not.toMatch(/vigente en preparación/i);
+    expect(text).toMatch(/versión 1\.0 vigente|guía 1\.0 vigente/i);
+    expect(text).not.toMatch(/borrador no vigente|en preparación/i);
   });
 
   it.each([['terminos'], ['privacidad']] as const)('%s muestra identidad y contacto autorizados sin inventar datos fiscales', async (slug) => {
@@ -157,13 +157,14 @@ describe('Términos y privacidad sólo muestran datos autorizados', () => {
   });
 });
 
-describe('Onboarding · ninguna aceptación se simula', () => {
+describe('Onboarding · aceptación legal server-side', () => {
   const onboarding = () => read(join(ROOT, 'src/routes/incorporacion/index.tsx'));
 
-  it('el_paso_de_normas_sigue_bloqueado_y_se_explica', () => {
+  it('el_paso_de_normas_exige_la_casilla_y_el_recibo_server_side', () => {
     const source = onboarding();
-    expect(source).toMatch(/const NORMS_RECORDABLE = false/);
-    expect(source).toMatch(/La entrada se habilitará cuando exista una versión definitiva que el servidor pueda registrar/);
+    expect(source).toMatch(/const NORMS_RECORDABLE = true/);
+    expect(source).toMatch(/legal\.acceptDocument/);
+    expect(source).toMatch(/documentType: 'community_policy'/);
   });
 
   it('ni_el_registro_ni_la_incorporacion_guardan_una_aceptacion_en_el_navegador', () => {
@@ -178,8 +179,7 @@ describe('Onboarding · ninguna aceptación se simula', () => {
     const payload = source.match(/invoke\('auth\.signUp',\s*(\{[^}]*\})/);
     expect(payload, 'auth.signUp no encontrado').not.toBeNull();
     expect(payload![1]).not.toMatch(/accept|terms|privacy|norm|adult|18/i);
-    // La casilla de edad es una autodeclaración visible, no un recibo: no dice
-    // «acepto» un documento que todavía no existe.
+    // La casilla de edad es una autodeclaración visible, no un recibo.
     expect(source).toContain('Tengo 18 años o más.');
   });
 
