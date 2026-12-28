@@ -124,16 +124,11 @@ describe('V2.1 Entrypoint Isolation Regression Certification', () => {
     it('no expone Continuar donde ibas ni enlaces a chat privado o solicitudes', async () => {
       vi.spyOn(ports, 'invoke').mockImplementation(async (op): Promise<any> => {
         if (op === 'app.getRules') return { ok: true, data: sampleRules };
-        if (op === 'ahora.getSummary') {
-          return {
-            ok: true,
-            data: {
-              opin: { status: 'empty', data: null, error: null, scopeRevision: 'r1' },
-              rooms: { status: 'populated', data: { items: [sampleRoom], nextCursor: null }, error: null, scopeRevision: 'r1' },
-              people: { status: 'populated', data: { items: [samplePerson], nextCursor: null }, error: null, scopeRevision: 'r1' },
-              unreadNotifications: { status: 'empty', data: 0, error: null, scopeRevision: 'r1' },
-            },
-          };
+        if (op === 'rooms.list') {
+          return { ok: true, data: { items: [sampleRoom], nextCursor: null } };
+        }
+        if (op === 'people.list') {
+          return { ok: true, data: { items: [samplePerson], nextCursor: null } };
         }
         if (op === 'profile.getOwn') {
           return {
@@ -156,7 +151,7 @@ describe('V2.1 Entrypoint Isolation Regression Certification', () => {
       expect(hrefs).not.toContain('/chat/solicitudes');
 
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hola, Martín');
-      expect(screen.getByText('Lo que está pasando en Chactivo en este momento.')).toBeInTheDocument();
+      expect(screen.getByText('Esto es lo que está pasando en Chactivo.')).toBeInTheDocument();
       expect(screen.getByText('Sala Principal')).toBeInTheDocument();
     });
   });

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { EssenceComposerSection, EssenceFeed } from '@/components/v2/Essences';
 import { PageContainer, WithRules } from '@/components/v2/views';
@@ -9,6 +10,7 @@ export const Route = createFileRoute('/_app/esencias/')({
 });
 
 function EssencesPage() {
+  const [revision, setRevision] = useState(0);
   return (
     <PageContainer className="max-w-4xl">
       <header className="mb-6">
@@ -18,8 +20,8 @@ function EssencesPage() {
       <WithRules>
         {(rules) => (
           <>
-            <EssenceComposerSection />
-            <EssenceFeed limit={rules.pageLimitMax} />
+            <EssenceComposerSection onPublished={() => setRevision((n) => n + 1)} />
+            <EssenceFeed limit={rules.pageLimitMax} revision={revision} />
           </>
         )}
       </WithRules>

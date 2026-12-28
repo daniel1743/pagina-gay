@@ -7,7 +7,7 @@ import { AppProvider, ports } from '@/v2/runtime';
 import { ResourceView } from '@/components/v2/ResourceView';
 import { useProposalResource, type ProposalResult } from '@/v2/proposal';
 import { failure } from '@/contracts/runtime';
-import type { AhoraSummary, Failure, OpinPostVM, ProductRules, ProfileVM, Resource, Result } from '@/contracts/models';
+import type { OpinPostVM, ProductRules, ProfileVM } from '@/contracts/models';
 import type { Ports } from '@/contracts/ports';
 import { Route } from '@/routes/_app/ahora';
 import { PresenceControls } from '@/components/v2/PresenceControls';
@@ -27,34 +27,26 @@ const RULES: ProductRules = {
 };
 const ELIGIBLE = { status: 'eligible', ownProfileId: 'test-only', scopeRevision: 'server-1', onboarding: null };
 
-function populated<T>(data: T): Resource<T> { return { status: 'populated', data, error: null, scopeRevision: 'test-scope' }; }
-/** Nested summary resources arrive already classified by the server. */
-function emptied<T>(data: T): Resource<T> { return { status: 'empty', data, error: null, scopeRevision: 'test-scope' }; }
-function errored<T>(code: Failure['code'], retryable = false): Resource<T> {
-  return { status: 'error', data: null, error: failure(code, retryable), scopeRevision: 'test-scope' };
-}
 function page<T>(items: T[] = []): { items: T[]; nextCursor: null } { return { items, nextCursor: null }; }
-function summary(over: Partial<AhoraSummary> = {}): AhoraSummary {
-  return { opin: emptied(page()), rooms: emptied(page()), people: emptied(page()), unreadNotifications: populated(0), ...over };
-}
 
 type Overrides = Record<string, unknown>;
 
-function stubPorts(summaryResult: Result<AhoraSummary>, over: Overrides = {}) {
+function stubPorts(over: Overrides = {}) {
   return vi.spyOn(ports, 'invoke').mockImplementation((async (op: string) => {
     if (op in over) return over[op];
     if (op === 'app.getRules') return { ok: true, data: RULES };
     if (op === 'auth.getState') return { ok: true, data: ELIGIBLE };
+    if (op === 'profile.getOwn') return { ok: true, data: { id: 'me', displayName: 'Daniel', photo: { kind: 'none' } } as unknown as ProfileVM };
+    if (op === 'people.list' || op === 'rooms.list') return { ok: true, data: page() };
     if (op === 'requests.list' || op === 'privateChat.list') return { ok: true, data: page() };
-    if (op === 'ahora.getSummary') return summaryResult;
     return failure('BACKEND_NOT_READY');
   }) as Ports['invoke']);
 }
 
-async function mountAhora(summaryResult: Result<AhoraSummary>, over: Overrides = {}) {
-  const invoke = stubPorts(summaryResult, over);
+async function mountAhora(over: Overrides = {}) {
+  const invoke = stubPorts(over);
   await renderSettled(<AppProvider><AhoraPage /></AppProvider>);
-  await screen.findByRole('heading', { name: 'Salas con conversación' });
+  await screen.findByRole('heading', { name: 'Salas de chat' });
   return invoke;
 }
 
@@ -64,10 +56,6 @@ function panel(name: string): HTMLElement {
   if (!section) throw new Error(`No section owns the heading "${name}"`);
   return section as HTMLElement;
 }
-
-// `PRESENCE_PANEL_P0 = HIDE_UNTIL_CERTIFIED` y `OPIN = HIDE_UNTIL_READY`: el
-// único panel que hoy depende de `ahora.getSummary` es el de salas.
-const PANELS = ['Salas con conversación'];
 
 function ProposalProbe({ call }: { call: (signal: AbortSignal) => Promise<ProposalResult<{ items: { id: string }[] }>> }) {
   const resource = useProposalResource(call, []);
@@ -109,29 +97,36 @@ describe('useProposalResource can represent empty', () => {
 
 describe('Ahora panels own their resource state', () => {
   it('rooms_error_stays_inside_the_rooms_panel', async () => {
-    await mountAhora({ ok: true, data: summary({ rooms: errored('RATE_LIMITED', true), people: errored('BLOCKED') }) });
+    const invoke = await mountAhora({
+      'rooms.list': failure('RATE_LIMITED', true),
+      'people.list': failure('BLOCKED'),
+    });
 
-    const rooms = panel('Salas con conversación');
+    const rooms = panel('Salas de chat');
     await waitFor(() => expect(within(rooms).getByText('Espera antes de volver a intentarlo.')).toBeInTheDocument());
     expect(within(rooms).getByText('No se pudo cargar')).toBeInTheDocument();
     expect(within(rooms).getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
     expect(within(rooms).queryByText('Acción no disponible')).not.toBeInTheDocument();
     expect(within(rooms).queryByText('No hay salas abiertas')).not.toBeInTheDocument();
+
+    const roomCalls = () => invoke.mock.calls.filter(([op]) => op === 'rooms.list').length;
+    const before = roomCalls();
+    expect(before).toBeGreaterThan(0);
+    fireEvent.click(within(rooms).getByRole('button', { name: 'Reintentar' }));
+    await waitFor(() => expect(roomCalls()).toBe(before + 1));
   });
 
-  it('presence_panel_is_not_rendered_while_presence_is_uncertified', async () => {
-    await mountAhora({ ok: true, data: summary({ people: populated(page([{ id: 'p1', displayName: 'Alguien', presence: 'online' } as unknown as ProfileVM])) }) });
+  it('presence_indicators_are_not_rendered_while_presence_is_uncertified', async () => {
+    await mountAhora({
+      'people.list': { ok: true, data: page([{ id: 'p1', displayName: 'Alguien', presence: 'online', photo: { kind: 'none' }, canOpenProfile: true } as unknown as ProfileVM]) },
+    });
 
-    // Con `presence.*` sin certificar no se anuncia «Disponibles ahora»: un
-    // «en línea» inventado es justo la promesa que este lanzamiento retira.
     expect(screen.queryByRole('heading', { name: 'Disponibles ahora' })).not.toBeInTheDocument();
-    expect(screen.queryByText('Nadie disponible ahora')).not.toBeInTheDocument();
-    expect(screen.queryByText('Alguien')).not.toBeInTheDocument();
+    expect(screen.queryByText('En línea')).not.toBeInTheDocument();
+    expect(screen.getAllByText('Alguien').length).toBeGreaterThan(0);
   });
 
   it('presence_controls_say_the_service_is_pending_instead_of_a_control_that_cannot_work', async () => {
-    // Sin `presence.*` certificada no se ofrece «Activar presencia»: el control
-    // no haría nada. La sala lo dice y no invoca ninguna operación de presencia.
     const invoke = vi.spyOn(ports, 'invoke').mockResolvedValue(failure('BACKEND_NOT_READY'));
     await renderSettled(<AppProvider><PresenceControls roomId="test-room" /></AppProvider>);
 
@@ -141,39 +136,22 @@ describe('Ahora panels own their resource state', () => {
   });
 
   it('opin_section_is_not_rendered_while_opin_is_hidden', async () => {
-    await mountAhora({ ok: true, data: summary({ opin: populated(page([{ id: 'o1', content: 'test-only' } as unknown as OpinPostVM])) }) });
+    const invoke = await mountAhora({
+      'opin.list': { ok: true, data: page([{ id: 'o1', content: 'test-only' } as unknown as OpinPostVM]) },
+    });
 
+    expect(screen.queryByRole('heading', { name: 'Lo último en OPIN' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'OPIN para ti' })).not.toBeInTheDocument();
     expect(screen.queryByText('test-only')).not.toBeInTheDocument();
-    expect(within(panel('Salas con conversación')).getByText('No hay salas abiertas')).toBeInTheDocument();
+    expect(within(panel('Salas de chat')).getByText('No hay salas abiertas')).toBeInTheDocument();
+    expect(invoke.mock.calls.filter(([op]) => op === 'opin.list')).toHaveLength(0);
   });
 
-  it('summary_failure_is_not_reused_as_each_panel_error_or_emptiness', async () => {
-    const invoke = await mountAhora(failure('SERVICE_ERROR', true));
-    await waitFor(() => expect(screen.getAllByText('Aún no disponible')).toHaveLength(PANELS.length));
-
-    for (const name of PANELS) {
-      const p = panel(name);
-      expect(within(p).getByText('Aún no disponible')).toBeInTheDocument();
-      expect(within(p).queryByText('No se pudo cargar')).not.toBeInTheDocument();
-      expect(within(p).queryByText('No se pudo completar la operación.')).not.toBeInTheDocument();
-    }
-    expect(screen.queryByText('Nadie disponible ahora')).not.toBeInTheDocument();
-    expect(screen.queryByText('Aún no hay OPIN')).not.toBeInTheDocument();
-    expect(screen.queryByText('No hay salas abiertas')).not.toBeInTheDocument();
-
-    // The retry offered by a panel is real: it re-invokes the summary read.
-    const summaryCalls = () => invoke.mock.calls.filter(([op]) => op === 'ahora.getSummary').length;
-    const before = summaryCalls();
-    expect(before).toBeGreaterThan(0);
-    fireEvent.click(within(panel('Salas con conversación')).getByRole('button', { name: 'Reintentar' }));
-    await waitFor(() => expect(summaryCalls()).toBe(before + 1));
-  });
-
-  it('non_retryable_summary_failure_offers_no_retry', async () => {
-    await mountAhora(failure('FORBIDDEN'));
-    await waitFor(() => expect(screen.getAllByText('Aún no disponible')).toHaveLength(PANELS.length));
-    for (const name of PANELS) expect(within(panel(name)).queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument();
+  it('non_retryable_rooms_failure_offers_no_retry', async () => {
+    await mountAhora({ 'rooms.list': failure('FORBIDDEN') });
+    const rooms = panel('Salas de chat');
+    await waitFor(() => expect(within(rooms).getByText('Contenido no disponible')).toBeInTheDocument());
+    expect(within(rooms).queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument();
   });
 });
 
