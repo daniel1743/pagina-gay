@@ -1,4 +1,5 @@
 import type { Failure, Page } from '@/contracts/models';
+import type { PhotoPresentation } from '@/contracts/models';
 import { failure } from '@/contracts/runtime';
 import type { ProposalResult } from '@/v2/proposal';
 import { photoRuntimeAccessToken } from '@/v2/photo-ports';
@@ -19,6 +20,12 @@ export type EssenceAuthor = {
   id: string;
   displayName: string;
   canOpenProfile: boolean;
+  /** Server-projected blurred presentation only; never an original URL. */
+  photo?: PhotoPresentation;
+  /** Server-projected local temporary-avatar variant. */
+  temporaryAvatarVariant?: number;
+  /** Server-computed freshness window; the client does not calculate this. */
+  isNew72h?: boolean;
 };
 
 /** Referencia al origen: un repost nunca convierte al repostador en autor del texto original. */

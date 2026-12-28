@@ -1,7 +1,9 @@
 import type { Result } from '@/contracts/models';
+import type { PhotoPresentation } from '@/contracts/models';
 import { failure } from '@/contracts/runtime';
 import { decodeJwtPayload } from '@/shared/runtime-environment';
 import type { SupabaseRest } from '@/v2/supabase-rest';
+import { TEMPORARY_AVATAR_VARIANTS } from '@/v2/temporary-avatar';
 import type {
   EssenceDTO,
   EssenceFilter,
@@ -25,6 +27,32 @@ function stringOf(value: unknown): string | null {
 
 function booleanOf(value: unknown): boolean | null {
   return typeof value === 'boolean' ? value : null;
+}
+
+function safePhotoOf(value: unknown, fallbackAlt: string): PhotoPresentation | null {
+  const photo = recordOf(value);
+  if (photo === null) return null;
+  if (photo['kind'] === 'none') return null;
+  if (photo['kind'] !== 'blurred') return null;
+  const photoVersion = stringOf(photo['photoVersion']);
+  const presentationHandle = stringOf(photo['presentationHandle']);
+  if (photoVersion === null || presentationHandle === null) return null;
+  return {
+    kind: 'blurred',
+    alt: stringOf(photo['alt']) ?? fallbackAlt,
+    photoVersion,
+    presentationHandle,
+    canRequestReveal: false,
+    revealState: 'none',
+    canOpenOriginal: false,
+  };
+}
+
+function temporaryAvatarVariantOf(value: unknown): number | null {
+  const candidate = recordOf(value)?.['variant'] ?? value;
+  return typeof candidate === 'number' && Number.isInteger(candidate) && candidate >= 1 && candidate <= TEMPORARY_AVATAR_VARIANTS
+    ? candidate
+    : null;
 }
 
 function viewerIdOf(token: string): string | null {
@@ -60,11 +88,21 @@ function mapRow(row: unknown, viewerId: string, fallbackAuthor: boolean): Essenc
   const displayName = fallbackAuthor ? 'Tú' : stringOf(value['author_display_name']);
   const canOpenProfile = fallbackAuthor ? false : booleanOf(value['author_can_open_profile']);
   if (displayName === null || canOpenProfile === null) return null;
+  const photo = fallbackAuthor ? null : safePhotoOf(value['author_photo'], displayName);
+  const temporaryAvatarVariant = fallbackAuthor ? null : temporaryAvatarVariantOf(value['author_temporary_avatar']);
+  const isNew72h = !fallbackAuthor && value['author_is_new_72h'] === true;
 
   return {
     id,
     type: 'essence',
-    author: { id: userId, displayName, canOpenProfile },
+    author: {
+      id: userId,
+      displayName,
+      canOpenProfile,
+      ...(photo ? { photo } : {}),
+      ...(temporaryAvatarVariant ? { temporaryAvatarVariant } : {}),
+      ...(isNew72h ? { isNew72h: true } : {}),
+    },
     content: message,
     createdAt,
     likeCount: 0,

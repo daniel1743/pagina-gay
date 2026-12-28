@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { FlagIcon, PlusIcon, XIcon } from 'lucide-react';
-import { essencesPorts, type EssenceDTO, type EssenceFilter, type EssenceReplyDTO, type EssenceType, type EssencesPorts } from '@/proposals/essences';
+import { essencesPorts, type EssenceAuthor, type EssenceDTO, type EssenceFilter, type EssenceReplyDTO, type EssenceType, type EssencesPorts } from '@/proposals/essences';
 import { useProposalMutation, useProposalResource } from '@/v2/proposal';
 import { ResourceView } from './ResourceView';
+import { BlurredAvatar } from './PhotoPresentation';
+import { TemporaryAvatarVisual } from './TemporaryAvatar';
 import { Avatar } from './ui/Avatar';
 import { Badge } from './ui/Badge';
 import { Button } from './ui/Button';
@@ -14,6 +16,12 @@ import { FormAlert } from './layout/FormAlert';
 import { Card } from './views';
 
 const ESSENCE_MAX_LENGTH = 280;
+
+function EssenceAuthorAvatar({ author }: { author: EssenceAuthor }) {
+  if (author.photo) return <BlurredAvatar photo={author.photo} name={author.displayName} />;
+  if (author.temporaryAvatarVariant) return <TemporaryAvatarVisual variant={author.temporaryAvatarVariant} />;
+  return <Avatar name={author.displayName} />;
+}
 
 /**
  * Esencias — superficie de PRESENTACIÓN. La composición de producción usa
@@ -136,7 +144,7 @@ export function EssenceCard({ essence: e, adapter = essencesPorts }: { essence: 
   return (
     <Card className="p-4 sm:p-5">
       <div className="flex items-center gap-3">
-        <Avatar name={e.author.displayName} />
+        <EssenceAuthorAvatar author={e.author} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             {e.author.canOpenProfile ? (
@@ -145,6 +153,7 @@ export function EssenceCard({ essence: e, adapter = essencesPorts }: { essence: 
               <span className="truncate font-semibold text-fg">{e.author.displayName}</span>
             )}
             {e.type === 'topic' && <Badge tone="brand">Tema Esencia</Badge>}
+            {e.author.isNew72h === true && <Badge tone="accent">Nuevo</Badge>}
           </div>
           <p className="text-[13px] text-fg-muted">{date}</p>
         </div>

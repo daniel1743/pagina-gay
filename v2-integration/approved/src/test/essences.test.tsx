@@ -31,6 +31,10 @@ describe('Esencias presentation (isolated harness adapter)', () => {
     await renderSettled(<AppProvider><EssenceCard essence={{ ...base, type: 'topic' }} /></AppProvider>);
     expect(screen.getByText('Tema Esencia')).toBeInTheDocument();
   });
+  it('renders the server-authorized Nuevo badge without opening advanced actions', async () => {
+    await renderSettled(<AppProvider><EssenceCard essence={{ ...base, author: { ...base.author, isNew72h: true } }} /></AppProvider>);
+    expect(screen.getByText('Nuevo')).toBeInTheDocument();
+  });
   it('advanced_actions_remain_closed_in_the_mvp', async () => {
     await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
     expect(screen.queryByRole('button', { name: '3' })).not.toBeInTheDocument();
