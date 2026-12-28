@@ -24,6 +24,8 @@ export type PeopleListDeps = Readonly<{
   serviceRoleKey: string;
   fetchImpl?: typeof fetch;
   log?: (event: Record<string, unknown>) => void;
+  /** Injectable only for deterministic tests; production uses the server clock. */
+  now?: () => number;
 }>;
 
 type AuthUser = Readonly<{ id: string; is_anonymous?: boolean }>;
@@ -32,6 +34,7 @@ type Row = Record<string, unknown>;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const DEFAULT_LIMIT_MAX = 20;
 const HARD_LIMIT_MAX = 100;
+const NEW_PROFILE_WINDOW_MS = 72 * 60 * 60 * 1000;
 
 const MESSAGES = {
   AUTH_REQUIRED: 'Inicia sesión para continuar.',
@@ -59,6 +62,14 @@ function stringOf(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
+function isNewWithin72Hours(value: unknown, nowMs: number): boolean {
+  if (typeof value !== 'string') return false;
+  const createdAt = Date.parse(value);
+  if (!Number.isFinite(createdAt)) return false;
+  const age = nowMs - createdAt;
+  return age >= 0 && age < NEW_PROFILE_WINDOW_MS;
+}
+
 /** Cursor keyset `created_at|id`; ambos componentes se validan. */
 function parseCursor(value: string | null): { createdAt: string; id: string } | null | 'invalid' {
   if (value === null || value.length === 0) return null;
@@ -76,6 +87,7 @@ function parseCursor(value: string | null): { createdAt: string; id: string } | 
 export function createPeopleListEndpoint(deps: PeopleListDeps) {
   const doFetch = deps.fetchImpl ?? globalThis.fetch;
   const log = deps.log ?? (() => {});
+  const now = deps.now ?? Date.now;
 
   const sr = (path: string, init: RequestInit = {}) =>
     doFetch(`${deps.supabaseUrl}${path}`, {
@@ -156,7 +168,9 @@ export function createPeopleListEndpoint(deps: PeopleListDeps) {
         log({ event: 'people_list_card_failed', profileId: row['id'] });
         return fail('SERVICE_ERROR', 500);
       }
-      items.push(card);
+      const cardRecord = recordOf(card);
+      if (cardRecord === null) return fail('SERVICE_ERROR', 500);
+      items.push({ ...cardRecord, isNew: isNewWithin72Hours(row['created_at'], now()) });
     }
 
     log({ event: 'people_list_ready', count: items.length, next: nextCursor !== null });

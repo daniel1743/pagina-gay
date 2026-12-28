@@ -109,6 +109,8 @@ export function mapPersonCard(value: unknown): ProfileVM | null {
   if (photo === null) return null;
   const roleBadge = card['roleBadge'];
   if (roleBadge !== null && roleBadge !== undefined && (typeof roleBadge !== 'string' || roleBadge.length > 40)) return null;
+  const isNew = card['isNew'];
+  if (isNew !== null && isNew !== undefined && typeof isNew !== 'boolean') return null;
 
   const flags = ['canOpenProfile', 'canRequestPrivateChat', 'canStartPrivateChat', 'canBlock', 'canReport'] as const;
   const values: Record<string, boolean> = {};
@@ -129,6 +131,7 @@ export function mapPersonCard(value: unknown): ProfileVM | null {
     canStartPrivateChat: values['canStartPrivateChat']!,
     canBlock: values['canBlock']!,
     canReport: values['canReport']!,
+    ...(typeof isNew === 'boolean' ? { isNew } : {}),
     roleBadge: typeof roleBadge === 'string' ? roleBadge : null,
   };
 }

@@ -237,6 +237,19 @@ describe('PEOPLE — proyección autorizada', () => {
     expect(call?.url).toContain('city=Madrid');
   });
 
+  it('PEOPLE_PORTS_PROPAGATES_NEW_BADGE transporta el booleano server-side a PersonVM', async () => {
+    const h = harness({ people: { items: [card(B, { isNew: true })], nextCursor: null } });
+    const result = await h.ports.invoke(
+      'people.list',
+      { cursor: null, limit: 20 },
+      { scopeRevision: 's1' },
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.items[0]?.isNew).toBe(true);
+  });
+
   it('PEOPLE_PRIVATE_DATA_NOT_EXPOSED no acepta una tarjeta con campos privados ni una página inválida', async () => {
     const h = harness({ people: { items: [{ ...card(B), email: 'b@example.com' }], nextCursor: null } });
     const result = await h.ports.invoke(
@@ -288,6 +301,44 @@ describe('PEOPLE — proyección autorizada', () => {
     expect(page.items.map((item) => item.id)).not.toContain(C);
     expect(page.items.map((item) => item.id)).not.toContain(D);
     expect(JSON.stringify(page)).not.toContain('email');
+  });
+
+  it('PEOPLE_NEW_BADGE calcula isNew desde profiles.created_at en una ventana de 72 horas', async () => {
+    const now = Date.parse('2026-11-05T12:00:00.000Z');
+    const endpoint = createPeopleListEndpoint({
+      supabaseUrl: PROD_URL,
+      anonKey: ANON,
+      serviceRoleKey: jwt({ role: 'service_role', ref: PRODUCTION_REF }),
+      now: () => now,
+      fetchImpl: (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const body = typeof init?.body === 'string' ? (JSON.parse(init.body) as Record<string, unknown>) : null;
+        if (url.endsWith('/auth/v1/user')) return json({ id: A });
+        if (url.includes('/rpc/is_eligible')) return json(true);
+        if (url.includes('/rest/v1/product_rules')) return json([{ page_limit_max: 20 }]);
+        if (url.includes('/rest/v1/profiles?')) {
+          return json([
+            { id: B, created_at: '2026-11-04T12:00:00.000Z' },
+            { id: C, created_at: '2026-11-02T12:00:00.000Z' },
+            { id: D, created_at: '2026-11-05T12:00:01.000Z' },
+          ]);
+        }
+        if (url.includes('/rest/v1/profile_privacy') || url.includes('/rest/v1/blocks')) return json([]);
+        if (url.includes('/rpc/person_card')) return json(card(String(body?.['p_profile_id'])));
+        return json({ message: 'NOT_FOUND' }, 404);
+      }) as typeof fetch,
+    });
+
+    const response = await endpoint(new Request('https://app.test/api/people/list?limit=20', {
+      headers: { authorization: `Bearer ${ACCESS}` },
+    }));
+    expect(response?.status).toBe(200);
+    const page = (await response!.json()) as { items: Array<{ id: string; isNew?: boolean }> };
+    expect(page.items.map((item) => [item.id, item.isNew])).toEqual([
+      [B, true],
+      [C, false],
+      [D, false],
+    ]);
   });
 
   it('PEOPLE_LIST_ELIGIBLE niega a un observador sin elegibilidad', async () => {

@@ -8,6 +8,8 @@ import { ResourceView } from '@/components/v2/ResourceView';
 import { BlurredAvatar } from '@/components/v2/PhotoPresentation';
 import { EssenceCard, EssenceComposerSection } from '@/components/v2/Essences';
 import { OpinCard, PhotoAvatar, WithRules } from '@/components/v2/views';
+import { Avatar } from '@/components/v2/ui/Avatar';
+import { Badge } from '@/components/v2/ui/Badge';
 import { essencesPorts, type EssenceDTO } from '@/proposals/essences';
 import { useProposalResource } from '@/v2/proposal';
 import { displayComunaName } from '@/v2/comunas-chile';
@@ -20,10 +22,15 @@ export const Route = createFileRoute('/_app/ahora')({
 
 const reviewFull = devReviewActive();
 
-function PersonMark({ photo, name, online }: { photo: PhotoPresentation; name: string; online?: boolean }) {
+function PersonMark({ photo, name, online, isNew }: { photo: PhotoPresentation; name: string; online?: boolean; isNew?: boolean }) {
+  const fallback = <Avatar name={name} size="lg" />;
+  const avatar = photo.kind === 'blurred'
+    ? <BlurredAvatar photo={photo} name={name} size="lg" fallback={fallback} />
+    : fallback;
   return (
     <span className="relative inline-flex shrink-0">
-      <BlurredAvatar photo={photo} name={name} size="lg" />
+      {avatar}
+      {isNew && <Badge tone="accent" className="absolute -right-3 -top-2 z-10 px-1.5 text-[10px]">Nuevo</Badge>}
       {online && (
         <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-success ring-2 ring-surface">
           <span className="sr-only">En línea</span>
@@ -65,7 +72,7 @@ function PeopleStrip({ resource, presenceCertified }: { resource: Resource<{ ite
           const online = presenceCertified && p.presence === 'online';
           const content = (
             <>
-              <PersonMark photo={p.photo} name={p.displayName} online={online} />
+              <PersonMark photo={p.photo} name={p.displayName} online={online} isNew={p.isNew} />
               <span className="w-full truncate text-center text-[13px] font-medium text-fg">
                 {p.displayName}
               </span>

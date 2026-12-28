@@ -38,7 +38,7 @@ const RULES: ProductRules = {
 const ELIGIBLE = { status: 'eligible', ownProfileId: 'me', scopeRevision: 'server-1', onboarding: null };
 
 const PEOPLE: PersonVM[] = [
-  { id: 'p1', displayName: 'Mateo', city: 'Providencia', photo: { kind: 'none' }, presence: 'online', canOpenProfile: true } as unknown as PersonVM,
+  { id: 'p1', displayName: 'Mateo', city: 'Providencia', photo: { kind: 'none' }, presence: 'online', canOpenProfile: true, isNew: true } as unknown as PersonVM,
 ];
 
 const ROOMS: RoomVM[] = [
@@ -109,6 +109,7 @@ describe('CHACTIVO_AHORA_ESENCIAS_INTEGRATION', () => {
     expect(await screen.findByText('Buscando buena conversa en Santiago hoy.')).toBeInTheDocument();
     expect(screen.getByText('Principal')).toBeInTheDocument();
     expect(screen.getAllByText('Mateo').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText('Nuevo')).toBeInTheDocument();
     expect(screen.queryByText('En línea')).not.toBeInTheDocument();
 
     // Report button is available; likes/reposts/saves/replies remain closed

@@ -102,6 +102,8 @@ export type ProfileVM = {
   photo: PhotoPresentation; presence: 'online' | 'offline' | 'hidden' | 'unknown';
   canOpenProfile: boolean; canRequestPrivateChat: boolean;
   canStartPrivateChat: boolean; canBlock: boolean; canReport: boolean;
+  /** Server-computed freshness window from profiles.created_at; absent outside people discovery. */
+  isNew?: boolean;
   /** Server-authorized badge only; null means no explicit sharing consent. */
   roleBadge?: string | null;
 };
