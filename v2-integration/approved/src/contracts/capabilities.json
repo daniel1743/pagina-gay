@@ -182,6 +182,39 @@
       "phase": "R7"
     },
     {
+      "operation": "essences.list",
+      "group": "essences",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_MVP_ESENCIAS_RUNTIME_QA Gate 3d: Preview-only activation of the certified list_esencias_mvp RPC; runtime QA pending.",
+      "physicalSubstrate": "RPC list_esencias_mvp() through the certified Esencias MVP adapter",
+      "missing": null,
+      "phase": "MVP/3d"
+    },
+    {
+      "operation": "essences.create",
+      "group": "essences",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_MVP_ESENCIAS_RUNTIME_QA Gate 3d: Preview-only activation of the certified create_esencia_mvp RPC; runtime QA pending.",
+      "physicalSubstrate": "RPC create_esencia_mvp() through the certified Esencias MVP adapter",
+      "missing": null,
+      "phase": "MVP/3d"
+    },
+    {
+      "operation": "essences.report",
+      "group": "essences",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_MVP_ESENCIAS_RUNTIME_QA Gate 3d: Preview-only activation of the certified report_esencia_mvp RPC; runtime QA pending.",
+      "physicalSubstrate": "RPC report_esencia_mvp() through the certified Esencias MVP adapter",
+      "missing": null,
+      "phase": "MVP/3d"
+    },
+    {
       "operation": "opin.list",
       "group": "opinLive",
       "classification": "AVAILABLE_AFTER_BOUNDED_FIX",

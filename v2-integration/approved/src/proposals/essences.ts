@@ -1,6 +1,9 @@
 import type { Failure, Page } from '@/contracts/models';
 import { failure } from '@/contracts/runtime';
 import type { ProposalResult } from '@/v2/proposal';
+import { photoRuntimeAccessToken } from '@/v2/photo-ports';
+import { createSupabaseRest } from '@/v2/supabase-rest';
+import { createEssencesMvpPorts } from '@/v2/essences-ports';
 
 /**
  * PROPUESTA DE PRESENTACIÓN — Esencias.
@@ -100,5 +103,15 @@ export function createUnavailableEssencesPorts(): EssencesPorts {
   };
 }
 
-/** Production remains closed until the capability gate is explicitly enabled. */
-export const essencesPorts: EssencesPorts = createUnavailableEssencesPorts();
+/** Gate 3d: only list/create/report are wired; all advanced methods remain unsupported. */
+const authEnv = {
+  target: import.meta.env.VITE_RUNTIME_TARGET,
+  qaAllowedRef: import.meta.env.VITE_QA_ALLOWED_REF,
+  url: import.meta.env.VITE_SUPABASE_URL,
+  anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+} as const;
+
+export const essencesPorts: EssencesPorts = createEssencesMvpPorts({
+  rest: createSupabaseRest({ env: authEnv }),
+  accessToken: photoRuntimeAccessToken,
+});

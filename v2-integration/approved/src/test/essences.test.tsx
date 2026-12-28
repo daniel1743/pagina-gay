@@ -43,9 +43,9 @@ describe('Esencias presentation (isolated harness adapter)', () => {
     expect(screen.getByLabelText('Comparte una Esencia')).toHaveAttribute('maxlength', '280');
     expect(screen.getByText('Máximo 280 caracteres')).toBeInTheDocument();
   });
-  it('production_has_no_fixture_feed', async () => {
+  it('production_has_no_fixture_feed_and_fails_closed_without_session', async () => {
     await renderSettled(<AppProvider><EssenceFeed limit={10} /></AppProvider>);
-    expect(await screen.findByText('Esto todavía no está listo.')).toBeInTheDocument();
+    expect(await screen.findByText('Necesitas una cuenta para entrar.')).toBeInTheDocument();
     expect(screen.queryByText('Texto de prueba de la esencia')).not.toBeInTheDocument();
   });
   it('composer preserves the draft on failure and reports honestly', async () => {
