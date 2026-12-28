@@ -74,14 +74,12 @@ describe('Esencias MVP adapter contract', () => {
   });
 
   it('maps only the server-projected blurred photo and the server-computed Nuevo badge', async () => {
-    const safePhoto = {
-      kind: 'blurred',
-      alt: 'Daniel',
+    const safePhotoRef = {
       photoVersion: 'photo-version-1',
       presentationHandle: 'presentation-handle-1',
     };
     const { ports } = harness({
-      list_esencias_mvp: [row({ author_photo: safePhoto, author_is_new_72h: true })],
+      list_esencias_mvp: [row({ author_avatar_kind: 'profile-blurred', author_avatar_ref: safePhotoRef, author_avatar_url: 'ignored', is_new: true })],
     });
     const result = await ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
 
@@ -101,7 +99,7 @@ describe('Esencias MVP adapter contract', () => {
 
   it('uses a bounded temporary-avatar variant and rejects original-photo payloads', async () => {
     const temporary = harness({
-      list_esencias_mvp: [row({ author_temporary_avatar: { variant: 7 } })],
+      list_esencias_mvp: [row({ author_avatar_kind: 'temporary-avatar', author_avatar_ref: { variant: 7 } })],
     });
     const temporaryResult = await temporary.ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
     expect(temporaryResult.ok).toBe(true);
@@ -109,23 +107,25 @@ describe('Esencias MVP adapter contract', () => {
     expect(temporaryResult.data.items[0]?.author.temporaryAvatarVariant).toBe(7);
 
     const original = harness({
-      list_esencias_mvp: [row({ author_photo: { kind: 'original', url: 'https://private.invalid/photo' } })],
+      list_esencias_mvp: [row({ author_avatar_kind: 'profile-original', author_avatar_ref: 'profile-original/private.png', author_avatar_url: 'https://private.invalid/photo' })],
     });
     const originalResult = await original.ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
     expect(originalResult.ok).toBe(true);
     if (!originalResult.ok) return;
     expect(originalResult.data.items[0]?.author.photo).toBeUndefined();
+    expect(JSON.stringify(originalResult.data)).not.toContain('private.invalid');
+    expect(JSON.stringify(originalResult.data)).not.toContain('profile-original');
   });
 
-  it('falls back from an explicit empty photo projection to the temporary avatar', async () => {
+  it('falls back to initials when no permitted avatar kind exists', async () => {
     const { ports } = harness({
-      list_esencias_mvp: [row({ author_photo: { kind: 'none' }, author_temporary_avatar: { variant: 9 } })],
+      list_esencias_mvp: [row({ author_avatar_kind: 'unknown', author_avatar_ref: 'anything' })],
     });
     const result = await ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.data.items[0]?.author.photo).toBeUndefined();
-    expect(result.data.items[0]?.author.temporaryAvatarVariant).toBe(9);
+    expect(result.data.items[0]?.author.temporaryAvatarVariant).toBeUndefined();
   });
 
   it('uses the exact create RPC and accepts PostgREST table-array responses', async () => {

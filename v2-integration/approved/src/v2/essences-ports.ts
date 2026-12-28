@@ -29,19 +29,39 @@ function booleanOf(value: unknown): boolean | null {
   return typeof value === 'boolean' ? value : null;
 }
 
-function safePhotoOf(value: unknown, fallbackAlt: string): PhotoPresentation | null {
-  const photo = recordOf(value);
-  if (photo === null) return null;
-  if (photo['kind'] === 'none') return null;
-  if (photo['kind'] !== 'blurred') return null;
-  const photoVersion = stringOf(photo['photoVersion']);
-  const presentationHandle = stringOf(photo['presentationHandle']);
-  if (photoVersion === null || presentationHandle === null) return null;
+function forbiddenAvatarReference(value: string): boolean {
+  return /profile-original|original_bucket|original_path|storage\/v1|signedurl|supabase\.co/i.test(value);
+}
+
+function safeBlurredPhotoOf(refValue: unknown, fallbackAlt: string): PhotoPresentation | null {
+  const ref = recordOf(refValue);
+  const photoVersion = stringOf(ref?.['photoVersion']);
+  const presentationHandle = stringOf(ref?.['presentationHandle']);
+  if (photoVersion !== null && presentationHandle !== null) {
+    if (forbiddenAvatarReference(photoVersion) || forbiddenAvatarReference(presentationHandle)) return null;
+    return {
+      kind: 'blurred',
+      alt: stringOf(ref?.['alt']) ?? fallbackAlt,
+      photoVersion,
+      presentationHandle,
+      canRequestReveal: false,
+      revealState: 'none',
+      canOpenOriginal: false,
+    };
+  }
+
+  const opaqueRef = stringOf(refValue);
+  if (opaqueRef === null || forbiddenAvatarReference(opaqueRef)) return null;
+  // The Zeus contract exposes one opaque safe reference for this projection.
+  // It is passed only to the existing photo.readBlurred operation; no URL is
+  // accepted or emitted from this adapter.
+  const photoVersionFromRef = opaqueRef;
+  const presentationHandleFromRef = opaqueRef;
   return {
     kind: 'blurred',
-    alt: stringOf(photo['alt']) ?? fallbackAlt,
-    photoVersion,
-    presentationHandle,
+    alt: fallbackAlt,
+    photoVersion: photoVersionFromRef,
+    presentationHandle: presentationHandleFromRef,
     canRequestReveal: false,
     revealState: 'none',
     canOpenOriginal: false,
@@ -49,9 +69,14 @@ function safePhotoOf(value: unknown, fallbackAlt: string): PhotoPresentation | n
 }
 
 function temporaryAvatarVariantOf(value: unknown): number | null {
-  const candidate = recordOf(value)?.['variant'] ?? value;
-  return typeof candidate === 'number' && Number.isInteger(candidate) && candidate >= 1 && candidate <= TEMPORARY_AVATAR_VARIANTS
-    ? candidate
+  const record = recordOf(value);
+  const candidate = record?.['variant'] ?? value;
+  const fromNamedRef = typeof candidate === 'string' ? /^avatar-temporal-(\d{1,3})$/i.exec(candidate)?.[1] : null;
+  const normalized = fromNamedRef ?? candidate;
+  return typeof normalized === 'number' && Number.isInteger(normalized) && normalized >= 1 && normalized <= TEMPORARY_AVATAR_VARIANTS
+    ? normalized
+    : typeof normalized === 'string' && /^\d+$/.test(normalized) && Number(normalized) >= 1 && Number(normalized) <= TEMPORARY_AVATAR_VARIANTS
+      ? Number(normalized)
     : null;
 }
 
@@ -88,9 +113,11 @@ function mapRow(row: unknown, viewerId: string, fallbackAuthor: boolean): Essenc
   const displayName = fallbackAuthor ? 'Tú' : stringOf(value['author_display_name']);
   const canOpenProfile = fallbackAuthor ? false : booleanOf(value['author_can_open_profile']);
   if (displayName === null || canOpenProfile === null) return null;
-  const photo = fallbackAuthor ? null : safePhotoOf(value['author_photo'], displayName);
-  const temporaryAvatarVariant = fallbackAuthor ? null : temporaryAvatarVariantOf(value['author_temporary_avatar']);
-  const isNew72h = !fallbackAuthor && value['author_is_new_72h'] === true;
+  const avatarKind = fallbackAuthor ? null : stringOf(value['author_avatar_kind']);
+  const avatarRef = fallbackAuthor ? null : value['author_avatar_ref'];
+  const photo = avatarKind === 'profile-blurred' ? safeBlurredPhotoOf(avatarRef, displayName) : null;
+  const temporaryAvatarVariant = avatarKind === 'temporary-avatar' ? temporaryAvatarVariantOf(avatarRef) : null;
+  const isNew72h = !fallbackAuthor && value['is_new'] === true;
 
   return {
     id,

@@ -35,6 +35,11 @@ describe('Esencias presentation (isolated harness adapter)', () => {
     await renderSettled(<AppProvider><EssenceCard essence={{ ...base, author: { ...base.author, isNew72h: true } }} /></AppProvider>);
     expect(screen.getByText('Nuevo')).toBeInTheDocument();
   });
+  it('renders the permitted temporary avatar in the EssenceCard', async () => {
+    await renderSettled(<AppProvider><EssenceCard essence={{ ...base, author: { ...base.author, temporaryAvatarVariant: 7 } }} /></AppProvider>);
+    expect(screen.getByRole('img', { name: 'Avatar temporal temp-07' })).toBeInTheDocument();
+    expect(screen.queryByText('https://private.invalid/photo')).not.toBeInTheDocument();
+  });
   it('advanced_actions_remain_closed_in_the_mvp', async () => {
     await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
     expect(screen.queryByRole('button', { name: '3' })).not.toBeInTheDocument();
