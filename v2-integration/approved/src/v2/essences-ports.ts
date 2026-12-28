@@ -33,12 +33,34 @@ function forbiddenAvatarReference(value: string): boolean {
   return /profile-original|original_bucket|original_path|storage\/v1|signedurl|supabase\.co/i.test(value);
 }
 
+const SAFE_BLUR_REFERENCE_BASE = 'https://chactivo.invalid';
+const SAFE_BLUR_PATH = '/api/photo/blur';
+
+function safeBlurReferenceOf(value: unknown): { photoVersion: string; presentationHandle: string } | null {
+  const ref = stringOf(value);
+  if (ref === null || forbiddenAvatarReference(ref)) return null;
+
+  // Zeus projects a relative, already-formed blur URL. Parse it into the
+  // existing photo port contract instead of sending the whole URL as both h/v.
+  try {
+    const parsed = new URL(ref, SAFE_BLUR_REFERENCE_BASE);
+    if (parsed.origin !== SAFE_BLUR_REFERENCE_BASE || parsed.pathname !== SAFE_BLUR_PATH) return null;
+    const handle = parsed.searchParams.get('h');
+    const version = parsed.searchParams.get('v');
+    if (handle === null || version === null || !/^pv:[0-9a-f-]+$/i.test(handle) || !UUID.test(version)) return null;
+    if (handle.slice(3).toLowerCase() !== version.toLowerCase()) return null;
+    return { photoVersion: version, presentationHandle: handle };
+  } catch {
+    return null;
+  }
+}
+
 function safeBlurredPhotoOf(refValue: unknown, fallbackAlt: string): PhotoPresentation | null {
   const ref = recordOf(refValue);
   const photoVersion = stringOf(ref?.['photoVersion']);
   const presentationHandle = stringOf(ref?.['presentationHandle']);
-  if (photoVersion !== null && presentationHandle !== null) {
-    if (forbiddenAvatarReference(photoVersion) || forbiddenAvatarReference(presentationHandle)) return null;
+  if (photoVersion !== null && presentationHandle !== null && UUID.test(photoVersion) && /^pv:[0-9a-f-]+$/i.test(presentationHandle)) {
+    if (presentationHandle.slice(3).toLowerCase() !== photoVersion.toLowerCase()) return null;
     return {
       kind: 'blurred',
       alt: stringOf(ref?.['alt']) ?? fallbackAlt,
@@ -50,18 +72,13 @@ function safeBlurredPhotoOf(refValue: unknown, fallbackAlt: string): PhotoPresen
     };
   }
 
-  const opaqueRef = stringOf(refValue);
-  if (opaqueRef === null || forbiddenAvatarReference(opaqueRef)) return null;
-  // The Zeus contract exposes one opaque safe reference for this projection.
-  // It is passed only to the existing photo.readBlurred operation; no URL is
-  // accepted or emitted from this adapter.
-  const photoVersionFromRef = opaqueRef;
-  const presentationHandleFromRef = opaqueRef;
+  const parsed = safeBlurReferenceOf(refValue);
+  if (parsed === null) return null;
   return {
     kind: 'blurred',
     alt: fallbackAlt,
-    photoVersion: photoVersionFromRef,
-    presentationHandle: presentationHandleFromRef,
+    photoVersion: parsed.photoVersion,
+    presentationHandle: parsed.presentationHandle,
     canRequestReveal: false,
     revealState: 'none',
     canOpenOriginal: false,
@@ -114,7 +131,7 @@ function mapRow(row: unknown, viewerId: string, fallbackAuthor: boolean): Essenc
   const canOpenProfile = fallbackAuthor ? false : booleanOf(value['author_can_open_profile']);
   if (displayName === null || canOpenProfile === null) return null;
   const avatarKind = fallbackAuthor ? null : stringOf(value['author_avatar_kind']);
-  const avatarRef = fallbackAuthor ? null : value['author_avatar_ref'];
+  const avatarRef = fallbackAuthor ? null : value['author_avatar_ref'] ?? value['author_avatar_url'];
   const photo = avatarKind === 'profile-blurred' ? safeBlurredPhotoOf(avatarRef, displayName) : null;
   const temporaryAvatarVariant = avatarKind === 'temporary-avatar' ? temporaryAvatarVariantOf(avatarRef) : null;
   const isNew72h = !fallbackAuthor && value['is_new'] === true;

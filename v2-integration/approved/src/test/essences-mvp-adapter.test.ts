@@ -6,6 +6,8 @@ const USER_ID = '11111111-1111-4111-8111-111111111111';
 const ESSENCE_ID = '22222222-2222-4222-8222-222222222222';
 const REPORT_ID = '33333333-3333-4333-8333-333333333333';
 const CLIENT_MUTATION_ID = 'mutation-esencia-001';
+const PHOTO_VERSION = '44444444-4444-4444-8444-444444444444';
+const SAFE_PHOTO_REF = `/api/photo/blur?h=pv:${PHOTO_VERSION}&v=${PHOTO_VERSION}`;
 
 function jwt(payload: Record<string, unknown>): string {
   const encoded = btoa(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -74,12 +76,8 @@ describe('Esencias MVP adapter contract', () => {
   });
 
   it('maps only the server-projected blurred photo and the server-computed Nuevo badge', async () => {
-    const safePhotoRef = {
-      photoVersion: 'photo-version-1',
-      presentationHandle: 'presentation-handle-1',
-    };
     const { ports } = harness({
-      list_esencias_mvp: [row({ author_avatar_kind: 'profile-blurred', author_avatar_ref: safePhotoRef, author_avatar_url: 'ignored', is_new: true })],
+      list_esencias_mvp: [row({ author_avatar_kind: 'profile-blurred', author_avatar_ref: SAFE_PHOTO_REF, author_avatar_url: 'ignored', is_new: true })],
     });
     const result = await ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
 
@@ -88,13 +86,23 @@ describe('Esencias MVP adapter contract', () => {
     expect(result.data.items[0]?.author).toMatchObject({
       photo: {
         kind: 'blurred',
-        photoVersion: 'photo-version-1',
-        presentationHandle: 'presentation-handle-1',
+        photoVersion: PHOTO_VERSION,
+        presentationHandle: `pv:${PHOTO_VERSION}`,
         canRequestReveal: false,
         canOpenOriginal: false,
       },
       isNew72h: true,
     });
+  });
+
+  it('rejects malformed or external blur references instead of creating a photo read', async () => {
+    const malformed = harness({
+      list_esencias_mvp: [row({ author_avatar_kind: 'profile-blurred', author_avatar_ref: 'https://evil.invalid/api/photo/blur?h=pv:44444444-4444-4444-8444-444444444444&v=44444444-4444-4444-8444-444444444444' })],
+    });
+    const result = await malformed.ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.items[0]?.author.photo).toBeUndefined();
   });
 
   it('uses a bounded temporary-avatar variant and rejects original-photo payloads', async () => {

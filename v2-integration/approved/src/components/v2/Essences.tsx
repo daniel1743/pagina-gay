@@ -18,7 +18,7 @@ import { Card } from './views';
 const ESSENCE_MAX_LENGTH = 280;
 
 function EssenceAuthorAvatar({ author }: { author: EssenceAuthor }) {
-  if (author.photo) return <BlurredAvatar photo={author.photo} name={author.displayName} />;
+  if (author.photo) return <BlurredAvatar photo={author.photo} name={author.displayName} fallback={<Avatar name={author.displayName} />} />;
   if (author.temporaryAvatarVariant) return <TemporaryAvatarVisual variant={author.temporaryAvatarVariant} />;
   return <Avatar name={author.displayName} />;
 }

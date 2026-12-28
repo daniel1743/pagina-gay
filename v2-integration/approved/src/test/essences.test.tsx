@@ -1,13 +1,13 @@
 import { renderSettled } from './render-settled';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { AppProvider } from '@/v2/runtime';
+import { AppProvider, ports } from '@/v2/runtime';
 import { EssenceCard, EssenceComposer, EssenceFeed } from '@/components/v2/Essences';
 import { createUnavailableEssencesPorts, type EssenceDTO, type EssencesPorts } from '@/proposals/essences';
 import { failure } from '@/contracts/runtime';
 
 vi.mock('@tanstack/react-router', () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>, useNavigate: () => vi.fn() }));
-afterEach(async () => { await act(async () => {}); cleanup(); });
+afterEach(async () => { await act(async () => {}); cleanup(); vi.restoreAllMocks(); });
 
 const base: EssenceDTO = {
   id: 'e1', type: 'essence', content: 'Texto de prueba de la esencia', createdAt: '2026-10-20T12:00:00Z',
@@ -39,6 +39,18 @@ describe('Esencias presentation (isolated harness adapter)', () => {
     await renderSettled(<AppProvider><EssenceCard essence={{ ...base, author: { ...base.author, temporaryAvatarVariant: 7 } }} /></AppProvider>);
     expect(screen.getByRole('img', { name: 'Avatar temporal temp-07' })).toBeInTheDocument();
     expect(screen.queryByText('https://private.invalid/photo')).not.toBeInTheDocument();
+  });
+  it('falls back to author initials when the safe blur cannot be read', async () => {
+    vi.spyOn(ports, 'invoke').mockResolvedValue(failure('FORBIDDEN') as never);
+    await renderSettled(<AppProvider><EssenceCard essence={{ ...base, author: {
+      ...base.author,
+      photo: {
+        kind: 'blurred', alt: 'Foto de Autora Test', photoVersion: '44444444-4444-4444-8444-444444444444',
+        presentationHandle: 'pv:44444444-4444-4444-8444-444444444444', canRequestReveal: false,
+        revealState: 'none', canOpenOriginal: false,
+      },
+    } }} /></AppProvider>);
+    expect(await screen.findByText('AT')).toBeInTheDocument();
   });
   it('advanced_actions_remain_closed_in_the_mvp', async () => {
     await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
