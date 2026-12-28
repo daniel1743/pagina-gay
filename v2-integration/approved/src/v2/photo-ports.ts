@@ -202,32 +202,66 @@ function encodeObjectPath(path: string): string {
 }
 
 /**
- * Inicia el único procesador server-side después de `photo_activate`.
- * Es deliberadamente best-effort: la activación ya quedó confirmada por
- * Supabase y el estado `processing` sigue siendo recuperable. Tres intentos
- * cortos cubren un arranque frío sin bloquear onboarding ni mostrar secretos.
+ * Inicia el único procesador server-side después de `photo_activate` o en un
+ * reintento explícito del usuario. Propaga fallos reales (`503`, `4xx`, error
+ * definitivo de Sharp o red tras reintento breve) para que la UI no quede
+ * atrapada en `processing` sin diagnóstico.
  */
 async function triggerPhotoProcessing(
   baseUrl: string,
   operationId: string,
   token: string,
   doFetch: typeof fetch,
-): Promise<void> {
-  if (baseUrl.length === 0) return;
+): Promise<Result<{ triggered: boolean }>> {
+  if (baseUrl.length === 0) return { ok: true, data: { triggered: false } };
   const url = `${baseUrl.replace(/\/+$/, '')}/api/photo/process`;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  let lastFailure: Failure = failure('SERVICE_ERROR', true);
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const response = await doFetch(url, {
         method: 'POST',
         headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
         body: JSON.stringify({ operationId }),
       });
-      if (response.ok || (response.status >= 400 && response.status < 500)) return;
+      const parsed = (await response.json().catch(() => null)) as {
+        ok?: unknown;
+        code?: unknown;
+        retryable?: unknown;
+        outcome?: unknown;
+      } | null;
+
+      if (response.ok && parsed?.ok !== false) {
+        return { ok: true, data: { triggered: true } };
+      }
+
+      const code = typeof parsed?.code === 'string' ? parsed.code : '';
+      const retryable = typeof parsed?.retryable === 'boolean' ? parsed.retryable : response.status >= 500;
+
+      if (code === 'BACKEND_NOT_READY' || (response.status === 503 && !retryable)) {
+        return failure('BACKEND_NOT_READY', false);
+      }
+      if (response.status === 401 || code === 'AUTH_REQUIRED') {
+        return failure('AUTH_REQUIRED', false);
+      }
+      if (response.status === 403 || code === 'FORBIDDEN') {
+        return failure('FORBIDDEN', false);
+      }
+      if (response.status === 400 || code === 'INVALID_INPUT') {
+        return failure('INVALID_INPUT', false);
+      }
+      if (parsed?.outcome === 'failed' || !retryable) {
+        return failure('SERVICE_ERROR', false);
+      }
+
+      lastFailure = failure('SERVICE_ERROR', true);
     } catch {
-      // La operación permanece en processing y el siguiente intento es seguro.
+      lastFailure = failure('SERVICE_ERROR', true);
     }
-    if (attempt < 2) await new Promise<void>((resolve) => setTimeout(resolve, attempt === 0 ? 250 : 1000));
+    if (attempt < 1) await new Promise<void>((resolve) => setTimeout(resolve, 400));
   }
+
+  return lastFailure;
 }
 
 export function attachPhotoRuntimePorts(base: Ports, options: PhotoRuntimePortsOptions): Ports {
@@ -438,8 +472,20 @@ export function attachPhotoRuntimePorts(base: Ports, options: PhotoRuntimePortsO
         }
         const mapped = mapOperation(result.data);
         if (mapped === null) return failure('NOT_CONFIRMED');
-        if (operation === 'photo.activate' && mapped.state === 'processing') {
-          void triggerPhotoProcessing(baseUrl, mapped.operationId, token, doFetch);
+        const shouldTriggerProcess =
+          mapped.state === 'processing' &&
+          (operation === 'photo.activate' ||
+            (operation === 'photo.getOperation' && (input as { retryProcess?: unknown })?.retryProcess === true));
+        if (shouldTriggerProcess) {
+          const processed = await triggerPhotoProcessing(baseUrl, mapped.operationId, token, doFetch);
+          if (!processed.ok) return processed;
+          if (processed.data.triggered) {
+            const refreshed = await rpc('photo_get_operation', { p_operation_id: mapped.operationId }, token);
+            if (refreshed.ok) {
+              const latest = mapOperation(refreshed.data);
+              if (latest !== null) return { ok: true, data: latest } as Result<never>;
+            }
+          }
         }
         return { ok: true, data: mapped } as Result<never>;
       }

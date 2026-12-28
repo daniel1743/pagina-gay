@@ -32,6 +32,15 @@ function formatsLabel(mimeTypes: string[]) {
 
 type Step = 'empty' | 'selected' | 'uploading' | 'processing' | 'ready' | 'failed';
 
+/**
+ * Intervalos de verificación durante el procesamiento server-side.
+ * Suma total: 22.3 s (dentro del techo de 20–25 s) para responder rápido si
+ * Sharp terminó y evitar esperas prolongadas sin diagnóstico.
+ */
+export const PHOTO_PROCESSING_POLL_DELAYS_MS = [
+  800, 1500, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000,
+] as const;
+
 async function readImageDimensions(file: File): Promise<{ width: number; height: number } | null> {
   if (typeof createImageBitmap === 'function') {
     try {
@@ -151,6 +160,8 @@ function Pipeline({
   const [validation, setValidation] = useState<{ title: string; body: string } | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [processingTimedOut, setProcessingTimedOut] = useState(false);
+  const [processingFailed, setProcessingFailed] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   const temporary = temporaryAvatarOf(onboarding);
   const [tempVariant, setTempVariant] = useState<number | null>(temporary?.variant ?? null);
@@ -186,48 +197,84 @@ function Pipeline({
   }, [file]);
 
   const inspectInFlight = useRef(false);
-  const inspect = useCallback(async () => {
-    if (!id || !canInspect || inspectInFlight.current) return;
-    inspectInFlight.current = true;
+  const explicitRetryInFlight = useRef(false);
+  const inspect = useCallback(async (options?: { retryProcess?: boolean }) => {
+    const isExplicitRetry = options?.retryProcess === true;
+    if (!id || !canInspect) return;
+    if (isExplicitRetry ? explicitRetryInFlight.current : (inspectInFlight.current || explicitRetryInFlight.current)) return;
+    if (isExplicitRetry) {
+      explicitRetryInFlight.current = true;
+      setChecking(true);
+      setProcessingTimedOut(false);
+      setProcessingFailed(false);
+      setFail(null);
+    } else {
+      inspectInFlight.current = true;
+    }
     try {
-      const r = await ports.invoke('photo.getOperation', { operationId: id }, { scopeRevision });
-      if (r.ok) { setOperation(r.data); setProcessingTimedOut(false); setFail(null); }
-      else setFail(r);
+      const payload = isExplicitRetry ? ({ operationId: id, retryProcess: true } as never) : { operationId: id };
+      const r = await ports.invoke('photo.getOperation', payload, { scopeRevision });
+      if (r.ok) {
+        setOperation(r.data);
+        if (isExplicitRetry || r.data.state === 'ready') {
+          setProcessingTimedOut(false);
+          setProcessingFailed(false);
+          setFail(null);
+        }
+      } else {
+        setFail(r);
+        if (isExplicitRetry) setProcessingFailed(true);
+      }
     } finally {
-      inspectInFlight.current = false;
+      if (isExplicitRetry) {
+        explicitRetryInFlight.current = false;
+        setChecking(false);
+      } else {
+        inspectInFlight.current = false;
+      }
     }
   }, [canInspect, id, scopeRevision]);
   useEffect(() => { if (existingId) void inspect(); }, [existingId]);
   useEffect(() => {
-    if (operation?.state !== 'processing' || !id || !canInspect || processingTimedOut) return;
+    if (operation?.state !== 'processing' || !id || !canInspect || processingTimedOut || processingFailed) return;
     let active = true;
     let checks = 0;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleNext = (delayMs: number) => {
+      timer = setTimeout(poll, delayMs);
+    };
     const poll = async () => {
       if (!active) return;
       if (document.visibilityState === 'hidden') {
-        timer = setTimeout(poll, 3000);
+        scheduleNext(2000);
         return;
       }
       checks += 1;
       await inspect();
       if (!active) return;
-      if (checks >= 30) {
+      if (checks >= PHOTO_PROCESSING_POLL_DELAYS_MS.length) {
         setProcessingTimedOut(true);
         setFail(failure('PHOTO_PROCESSING', true));
         return;
       }
-      timer = setTimeout(poll, 3000);
+      scheduleNext(PHOTO_PROCESSING_POLL_DELAYS_MS[checks] ?? 2000);
     };
-    timer = setTimeout(poll, 2500);
+    scheduleNext(PHOTO_PROCESSING_POLL_DELAYS_MS[0]);
     return () => {
       active = false;
       if (timer !== null) clearTimeout(timer);
     };
-  }, [canInspect, id, inspect, operation?.state, processingTimedOut]);
+  }, [canInspect, id, inspect, operation?.state, processingFailed, processingTimedOut]);
 
   const setResult = (r: Awaited<ReturnType<typeof begin.run>>) => {
-    if (r.ok) { setOperation(r.data); setProcessingTimedOut(false); setFail(null); } else setFail(r);
+    if (r.ok) {
+      setOperation(r.data);
+      setProcessingTimedOut(false);
+      setProcessingFailed(false);
+      setFail(null);
+    } else {
+      setFail(r);
+    }
   };
 
   const uploadAndActivate = async (opId: string) => {
@@ -236,13 +283,25 @@ function Pipeline({
     setResult(uploaded);
     if (!uploaded.ok) return null;
     const activated = await activate.run({ operationId: uploaded.data.operationId, expectedPhotoVersion });
-    setResult(activated);
+    if (activated.ok) {
+      setResult(activated);
+    } else {
+      setFail(activated);
+      setProcessingFailed(true);
+    }
     return activated;
+  };
+
+  const retryProcessing = async () => {
+    if (!id || !canInspect) return;
+    await inspect({ retryProcess: true });
   };
 
   const send = async () => {
     if (!file || !canUpload || !canBegin) return;
     setValidation(null);
+    setProcessingFailed(false);
+    setProcessingTimedOut(false);
     if (operation?.state === 'pending_upload') { await uploadAndActivate(operation.operationId); return; }
     const r = await begin.run({ byteSize: file.size, mimeType: file.type });
     setResult(r);
@@ -250,7 +309,7 @@ function Pipeline({
   };
 
   const select = async (selected: File | null) => {
-    setFile(null); setValidation(null); setFail(null); setProcessingTimedOut(false);
+    setFile(null); setValidation(null); setFail(null); setProcessingTimedOut(false); setProcessingFailed(false);
     if (!selected) return;
     if (!rules.mimeTypes.includes(selected.type) || selected.size > rules.maxBytes) {
       setValidation({ title: 'Ese archivo no sirve.', body: `Usa una imagen ${formatsLabel(rules.mimeTypes)} de hasta ${mbLabel(rules.maxBytes)}.` });
@@ -299,15 +358,21 @@ function Pipeline({
     void navigate({ to: '/chat/salas' });
   };
 
-  const busy = begin.pending || upload.pending || activate.pending || cancel.pending;
+  const continueWhileChanging = () => {
+    if (!changing) return;
+    bumpScope();
+    void navigate({ to: '/perfil' });
+  };
+
+  const busy = begin.pending || upload.pending || activate.pending || cancel.pending || checking;
   const step: Step =
     begin.pending || upload.pending || activate.pending ? 'uploading'
-      : operation?.state === 'processing' && !processingTimedOut ? 'processing'
-        : processingTimedOut ? 'failed'
-        : operation?.state === 'ready' ? 'ready'
-          : operation?.state === 'failed' ? 'failed'
-            : file ? 'selected'
-              : 'empty';
+      : processingFailed || processingTimedOut ? 'failed'
+        : operation?.state === 'processing' ? 'processing'
+          : operation?.state === 'ready' ? 'ready'
+            : operation?.state === 'failed' ? 'failed'
+              : file ? 'selected'
+                : 'empty';
 
   const copy = (changing ? CHANGE_COPY[step] : undefined) ?? STEP_COPY[step];
   const canPick = canBegin && canUpload && !busy && step !== 'processing' && step !== 'ready';
@@ -498,13 +563,25 @@ function Pipeline({
                   </Button>
                 </div>
               )}
+              {changing && !canContinueWithTemporary && (
+                <div className="space-y-2 rounded-xl border border-brand/25 bg-brand-soft/50 p-3" role="status">
+                  <p className="text-[13px] leading-relaxed text-fg">
+                    Tu foto anterior sigue visible mientras preparamos la nueva. Puedes seguir en Chactivo sin esperar aquí.
+                  </p>
+                  <Button fullWidth variant="primary" onClick={continueWhileChanging}>
+                    Seguir en Chactivo
+                    <ArrowRightIcon className="ml-1.5 h-4 w-4" aria-hidden />
+                  </Button>
+                </div>
+              )}
               <OperationalButton
                 operation="photo.getOperation"
                 fullWidth
-                variant={canContinueWithTemporary ? 'secondary' : 'primary'}
+                variant={canContinueWithTemporary || changing ? 'secondary' : 'primary'}
                 disabled={busy}
+                loading={checking}
                 aria-describedby={describedBy}
-                onClick={inspect}
+                onClick={() => void retryProcessing()}
               >
                 <RefreshCwIcon className="mr-1.5 h-4 w-4" aria-hidden />
                 Verificar estado
@@ -547,6 +624,18 @@ function Pipeline({
                   Continuar con avatar temporal
                   <ArrowRightIcon className="ml-1.5 h-4 w-4" aria-hidden />
                 </Button>
+              ) : (processingTimedOut || processingFailed) && id && canInspect ? (
+                <OperationalButton
+                  operation="photo.getOperation"
+                  fullWidth
+                  variant="primary"
+                  disabled={busy}
+                  loading={checking}
+                  onClick={() => void retryProcessing()}
+                >
+                  <RefreshCwIcon className="mr-1.5 h-4 w-4" aria-hidden />
+                  Reintentar procesamiento
+                </OperationalButton>
               ) : canRetry && file ? (
                 <OperationalButton
                   operation="photo.beginUpload"
@@ -569,7 +658,13 @@ function Pipeline({
                   Elegir otra fotografía
                 </OperationalButton>
               )}
-              {canRetry && file && (
+              {changing && !canContinueWithTemporary && (
+                <Button fullWidth variant="secondary" onClick={continueWhileChanging}>
+                  Seguir en Chactivo
+                  <ArrowRightIcon className="ml-1.5 h-4 w-4" aria-hidden />
+                </Button>
+              )}
+              {((canRetry && file) || ((processingTimedOut || processingFailed) && id)) && (
                 <button
                   type="button"
                   disabled={!canPick}
