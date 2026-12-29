@@ -589,6 +589,28 @@
       "phase": "R2/R7"
     },
     {
+      "operation": "systemMessages.list",
+      "group": "inbox",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "Contrato Zeus Inbox MVP y Etapa 2 sha256 a085c85b9022128a9745b9be65f66a46423c6845fc3a6f382d8b027c7ae06e7e; candidato local únicamente",
+      "physicalSubstrate": "RPC list_system_messages_mvp(target_limit)",
+      "missing": null,
+      "phase": "MVP local"
+    },
+    {
+      "operation": "systemMessages.markRead",
+      "group": "inbox",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "Contrato Zeus Inbox MVP y Etapa 2 sha256 a085c85b9022128a9745b9be65f66a46423c6845fc3a6f382d8b027c7ae06e7e; candidato local únicamente",
+      "physicalSubstrate": "RPC mark_system_message_read_mvp(target_message_id)",
+      "missing": null,
+      "phase": "MVP local"
+    },
+    {
       "operation": "preferences.get",
       "group": "preferences",
       "classification": "AVAILABLE_AFTER_BOUNDED_FIX",

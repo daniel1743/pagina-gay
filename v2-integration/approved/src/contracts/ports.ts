@@ -64,6 +64,8 @@ export interface Operations {
   'notifications.list': Op<M.PageInput, M.Page<M.NotificationVM>>;
   'notifications.markRead': Op<M.Mutation & { ids: M.ID[] }, M.NotificationVM[]>;
   'notifications.markAllRead': Op<M.Mutation & { before: M.UTC }, { updatedCount: number; readAt: M.UTC }>;
+  'systemMessages.list': Op<M.PageInput, M.Page<M.InboxItem>>;
+  'systemMessages.markRead': Op<{ id: M.ID }, { id: M.ID; isRead: true }>;
   'preferences.get': Op<void, M.PreferencesVM>;
   'preferences.updatePrivacy': Op<M.Mutation & { patch: Pick<M.PreferencesVM, 'hiddenFromDiscovery' | 'showOnlineStatus' | 'allowPrivateRequests'> }, M.PreferencesVM>;
   'preferences.updateTheme': Op<M.Mutation & { theme: M.PreferencesVM['theme'] }, M.PreferencesVM>;

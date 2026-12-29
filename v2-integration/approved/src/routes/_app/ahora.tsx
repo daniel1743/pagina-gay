@@ -14,6 +14,7 @@ import { essencesPorts, type EssenceDTO } from '@/proposals/essences';
 import { useProposalResource } from '@/v2/proposal';
 import { displayComunaName } from '@/v2/comunas-chile';
 import { devReviewActive, ReviewNowExtras } from 'virtual:chactivo-review';
+import { UnreadMessagesCard as SystemUnreadMessagesCard } from '@/components/v2/UnreadMessagesCard';
 
 export const Route = createFileRoute('/_app/ahora')({
   head: () => ({ meta: [{ title: 'Ahora · Chactivo' }] }),
@@ -363,6 +364,7 @@ function AhoraBody({ rules }: { rules: ProductRules }) {
   const presenceCertified = useCapability('presence.join').allowed;
   const opinCertified = useCapability('opin.list').allowed;
   const privateChatCertified = useCapability('privateChat.list').allowed || useCapability('requests.list').allowed;
+  const systemMessagesCertified = useCapability('systemMessages.list').allowed && useCapability('systemMessages.markRead').allowed;
 
   const own = useOp('profile.getOwn', undefined as never);
   const people = useOp('people.list', { cursor: null, limit: rules.pageLimitMax });
@@ -394,6 +396,7 @@ function AhoraBody({ rules }: { rules: ProductRules }) {
         </div>
 
         <div className="flex flex-col gap-6">
+          {systemMessagesCertified && <SystemUnreadMessagesCard />}
           {privateChatCertified && <UnreadMessagesCard limit={rules.pageLimitMax} />}
           <RoomsCard resource={rooms} />
           <PeopleCompactCard resource={people} />

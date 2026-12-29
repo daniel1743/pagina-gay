@@ -16,6 +16,7 @@ import { attachProfilePeopleSafetyPorts } from './profile-people-safety-ports';
 import { attachRoomsPorts } from './rooms-ports';
 import { attachOpinPorts } from './opin-ports';
 import { attachSupabaseRealtimePorts } from './supabase-realtime';
+import { attachSystemMessagesPorts } from './system-messages-ports';
 import { bootstrapOwnProfile } from './profile-bootstrap';
 
 /**
@@ -67,25 +68,28 @@ const photoSupabase =
     : undefined;
 
 const productionPorts: Ports = gatePorts(
-  attachSupabaseRealtimePorts(
-    attachOpinPorts(
-      attachRoomsPorts(
-        attachProfilePeopleSafetyPorts(
-          attachOnboardingPorts(
-            attachPhotoRuntimePorts(attachAuthSessionPorts(createUnavailablePorts(), authSession), {
-              accessToken: photoRuntimeAccessToken,
-              baseUrl: typeof window === 'undefined' ? '' : window.location.origin,
-              supabase: photoSupabase,
-            }),
+  attachSystemMessagesPorts(
+    attachSupabaseRealtimePorts(
+      attachOpinPorts(
+        attachRoomsPorts(
+          attachProfilePeopleSafetyPorts(
+            attachOnboardingPorts(
+              attachPhotoRuntimePorts(attachAuthSessionPorts(createUnavailablePorts(), authSession), {
+                accessToken: photoRuntimeAccessToken,
+                baseUrl: typeof window === 'undefined' ? '' : window.location.origin,
+                supabase: photoSupabase,
+              }),
+              { rest, accessToken: authSession.getAccessToken },
+            ),
             { rest, accessToken: authSession.getAccessToken },
           ),
           { rest, accessToken: authSession.getAccessToken },
         ),
         { rest, accessToken: authSession.getAccessToken },
       ),
-      { rest, accessToken: authSession.getAccessToken },
+      { env: authEnv, accessToken: authSession.getAccessToken },
     ),
-    { env: authEnv, accessToken: authSession.getAccessToken },
+    { rest, accessToken: authSession.getAccessToken },
   ),
 );
 

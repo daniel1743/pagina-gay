@@ -198,6 +198,19 @@ export type NotificationVM = {
   event: NotificationEventName; category: NotificationCategory | null;
   intent: NotificationIntent; canMarkRead: boolean; canRemove: boolean;
 };
+export type InboxItem = {
+  id: ID;
+  source: 'system' | 'user';
+  kind: 'official' | 'like' | 'reply' | 'visit' | 'request';
+  title: string;
+  preview: string;
+  body?: string;
+  ctaLabel?: string | null;
+  ctaPath?: string | null;
+  actor?: { id: ID; displayName: string; avatar?: unknown } | null;
+  createdAt: UTC;
+  isRead: boolean;
+};
 /** Per-category preference. In-app and push are independent: disabling push never hides the center. */
 export type NotificationCategoryPreference = { inApp: boolean; push: boolean };
 export type NotificationPreferencesVM = {

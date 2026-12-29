@@ -102,7 +102,7 @@ describe('UnreadMessagesCard (Inbox MVP)', () => {
 
     const firstMount = await renderSettled(<UnreadMessagesCard />);
 
-    expect(screen.getByText('3 mensajes no leídos')).toBeInTheDocument();
+    expect(screen.getByText('3 sin leer')).toBeInTheDocument();
     expect(screen.getByText('Bienvenido a Chactivo')).toBeInTheDocument();
     expect(screen.getByText('Normas de la comunidad')).toBeInTheDocument();
     expect(screen.getByText('Privacidad y consejos de uso')).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('UnreadMessagesCard (Inbox MVP)', () => {
     });
 
     // Counter decreases from 3 to 2
-    expect(await screen.findByText('2 mensajes no leídos')).toBeInTheDocument();
+    expect(await screen.findByText('2 sin leer')).toBeInTheDocument();
 
     // Modal displays full body and CTA pointing to /legal/normas
     const ctaLink = screen.getByRole('link', { name: /Leer normas de la comunidad/i });
@@ -125,7 +125,7 @@ describe('UnreadMessagesCard (Inbox MVP)', () => {
     firstMount.unmount();
     await renderSettled(<UnreadMessagesCard />);
 
-    expect(screen.getByText('2 mensajes no leídos')).toBeInTheDocument();
+    expect(screen.getByText('2 sin leer')).toBeInTheDocument();
     expect(screen.getAllByLabelText('No leído')).toHaveLength(2);
   });
 });
