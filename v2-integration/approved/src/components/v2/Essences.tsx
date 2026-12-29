@@ -19,9 +19,24 @@ const ESSENCE_MAX_LENGTH = 280;
 
 function EssenceAuthorAvatar({ author }: { author: EssenceAuthor }) {
   const frameClass = 'flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full sm:h-16 sm:w-16';
-  if (author.photo) return <span className={frameClass}><BlurredAvatar photo={author.photo} name={author.displayName} size="lg" fallback={<Avatar name={author.displayName} size="lg" />} /></span>;
-  if (author.temporaryAvatarVariant) return <span className={frameClass}><TemporaryAvatarVisual variant={author.temporaryAvatarVariant} size="lg" /></span>;
-  return <span className={frameClass}><Avatar name={author.displayName} size="lg" /></span>;
+  const visual = author.photo
+    ? <BlurredAvatar photo={author.photo} name={author.displayName} size="lg" fallback={<Avatar name={author.displayName} size="lg" />} />
+    : author.temporaryAvatarVariant
+      ? <TemporaryAvatarVisual variant={author.temporaryAvatarVariant} size="lg" />
+      : <Avatar name={author.displayName} size="lg" />;
+  if (author.canOpenProfile) {
+    return (
+      <Link
+        to="/u/$personId"
+        params={{ personId: author.id }}
+        aria-label={`Ver perfil de ${author.displayName}`}
+        className={`${frameClass} transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface`}
+      >
+        {visual}
+      </Link>
+    );
+  }
+  return <span className={frameClass}>{visual}</span>;
 }
 
 /**

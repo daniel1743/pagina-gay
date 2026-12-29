@@ -6,7 +6,13 @@ import { EssenceCard, EssenceComposer, EssenceFeed } from '@/components/v2/Essen
 import { createUnavailableEssencesPorts, type EssenceDTO, type EssencesPorts } from '@/proposals/essences';
 import { failure } from '@/contracts/runtime';
 
-vi.mock('@tanstack/react-router', () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>, useNavigate: () => vi.fn() }));
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({ children, to, params, 'aria-label': ariaLabel, className }: { children: React.ReactNode; to?: string; params?: Record<string, string>; 'aria-label'?: string; className?: string }) => {
+    const href = to && params ? Object.entries(params).reduce((acc, [k, v]) => acc.replace(`$${k}`, v), to) : (to ?? '#');
+    return <a href={href} aria-label={ariaLabel} className={className}>{children}</a>;
+  },
+  useNavigate: () => vi.fn(),
+}));
 afterEach(async () => { await act(async () => {}); cleanup(); vi.restoreAllMocks(); });
 
 const base: EssenceDTO = {
@@ -59,6 +65,18 @@ describe('Esencias presentation (isolated harness adapter)', () => {
     expect(screen.queryByRole('button', { name: /compartir/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/respuestas/)).not.toBeInTheDocument();
   });
+  it('links the author avatar to the public profile only when canOpenProfile is true', async () => {
+    await renderSettled(
+      <AppProvider>
+        <EssenceCard essence={{ ...base, author: { ...base.author, id: 'u-open', displayName: 'Mateo', canOpenProfile: true } }} />
+        <EssenceCard essence={{ ...base, id: 'e-closed', author: { ...base.author, id: 'u-closed', displayName: 'Privado', canOpenProfile: false } }} />
+      </AppProvider>,
+    );
+    const openAvatarLink = screen.getByRole('link', { name: 'Ver perfil de Mateo' });
+    expect(openAvatarLink).toHaveAttribute('href', '/u/u-open');
+    expect(screen.queryByRole('link', { name: 'Ver perfil de Privado' })).toBeNull();
+  });
+
   it('keeps the card compact, reportable, and without a closed detail link', async () => {
     await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
     const card = screen.getByText('Texto de prueba de la esencia').closest('section');
