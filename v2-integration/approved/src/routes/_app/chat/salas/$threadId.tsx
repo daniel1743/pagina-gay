@@ -1,8 +1,8 @@
 import { useCapability } from '@/v2/capability';
 import { effectiveAvailability } from '@/v2/availability';
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { CameraIcon, ScrollTextIcon, UsersIcon } from 'lucide-react';
+import { ScrollTextIcon, UsersIcon } from 'lucide-react';
 import { ResourceView } from '@/components/v2/ResourceView';
 import { Composer, JumpToLatest, MessageList, ThreadHeader } from '@/components/v2/ChatParts';
 import { ChatShell } from '@/components/v2/ChatShell';
@@ -19,10 +19,9 @@ import { EntryProfileForm } from '@/components/v2/EntryProfileForm';
 import { useChatScroll } from '@/components/v2/chat-scroll';
 import { replyFor, selectReply, type ReplySelection } from '@/components/v2/chat-reply-selection';
 import { privateHead } from '@/v2/seo';
-import { participationOf } from '@/v2/temporary-avatar';
+import { chatPhotoGateOf, participationOf } from '@/v2/temporary-avatar';
 import { evaluateTemporaryAvatarVisit } from '@/v2/temporary-avatar-visit';
 import { useEntryProfile } from '@/v2/entry-profile';
-import { ReadOnlyNotice } from '@/components/v2/TemporaryAvatar';
 import { devReviewActive, loadReviewRoom, ReviewRoomThread } from 'virtual:chactivo-review';
 
 export const Route = createFileRoute('/_app/chat/salas/$threadId')({ head: () => privateHead('Sala'), component: RoomThread });
@@ -199,7 +198,8 @@ function ProductionRoomThread() {
   const participation = participationOf(onboarding.data);
   const visitGate = evaluateTemporaryAvatarVisit(ownProfileId, onboarding.data);
   const blockedByVisit = !visitGate.allowed;
-  const canParticipateNow = canSend && !participation.participationBlocked && !blockedByVisit && !needsEntryProfile;
+  const photoGate = chatPhotoGateOf(onboarding.data, visitGate.allowed);
+  const canParticipateNow = canSend && !participation.participationBlocked && !blockedByVisit && !photoGate.blocked && !needsEntryProfile;
 
   const [selection, setSelection] = useState<ReplySelection | null>(null);
   const [sendSignal, setSendSignal] = useState(0);
@@ -283,29 +283,11 @@ function ProductionRoomThread() {
                     />
                   )}
                 </WithRules>
-                <ReadOnlyNotice state={onboarding.data} />
-                {blockedByVisit && (
-                  <div className="shrink-0 border-t border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-fg">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="min-w-0 flex-1 text-[13px] leading-snug">
-                        {visitGate.reason === 'new_session'
-                          ? 'Tu avatar temporal era válido solo durante tu primera visita. Sube tu foto personal para seguir participando.'
-                          : 'El plazo de 24 horas de tu avatar temporal venció. Sube tu foto personal para seguir participando.'}
-                      </p>
-                      <Link
-                        to="/incorporacion/foto"
-                        className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-xs font-semibold text-white hover:bg-brand-strong"
-                      >
-                        <CameraIcon className="h-3.5 w-3.5" aria-hidden />
-                        Subir foto personal
-                      </Link>
-                    </div>
-                  </div>
-                )}
                 <RoomComposer
                   roomId={threadId}
                   certified={canParticipateNow}
                   disabled={!canParticipateNow}
+                  photoRequiredNotice={photoGate.notice}
                   key={`${scopeRevision}:${threadId}`}
                   reply={reply}
                   onCancelReply={() => setSelection(null)}
@@ -315,6 +297,8 @@ function ProductionRoomThread() {
                       setConfirmedMessages((current) => mergeMessages(current, [r.data]));
                       setRoomMessages((current) => mergeMessages(current, [r.data]));
                       setSendSignal((n) => n + 1);
+                    } else if (r.code === 'ONBOARDING_REQUIRED') {
+                      onboarding.retry();
                     }
                     return r.ok ? null : r;
                   }}

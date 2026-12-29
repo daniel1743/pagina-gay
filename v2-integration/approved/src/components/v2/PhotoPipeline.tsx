@@ -112,10 +112,13 @@ const CHANGE_COPY: Partial<Record<Step, { title: string; body?: string; progress
 export function PhotoPipeline() {
   const rules = useOp('photo.getRules', undefined as never);
   const onboarding = useOp('onboarding.getState', undefined as never);
+  const temporaryState = temporaryAvatarOf(onboarding.data)?.photoRequirementState;
   return (
     <div className="space-y-4">
       <TemporaryAvatarStatus state={onboarding.data} hideUploadLink />
-      <ReadOnlyNotice state={onboarding.data} hideUploadLink />
+      {temporaryState !== 'TEMPORARY_AVATAR_EXPIRED' && (
+        <ReadOnlyNotice state={onboarding.data} hideUploadLink />
+      )}
       <ResourceView resource={rules} empty={{ title: 'Reglas de foto no disponibles' }}>
         {(r) => (
           <ResourceView resource={onboarding} empty={{ title: 'Estado no disponible' }}>

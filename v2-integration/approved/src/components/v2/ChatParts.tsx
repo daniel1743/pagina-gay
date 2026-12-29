@@ -3,6 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import {
   ArrowDownIcon,
   ArrowLeftIcon,
+  CameraIcon,
   CheckIcon,
   CopyIcon,
   FlagIcon,
@@ -15,6 +16,7 @@ import {
   XIcon,
 } from 'lucide-react';
 import type { AuthorVM, Failure, MessageVM, PhotoPresentation } from '@/contracts/models';
+import { isPhotoRequiredFailure, PHOTO_REQUIRED_NOTICE, type PhotoRequiredNoticeContent } from '@/v2/temporary-avatar';
 import { newMutationId, useOp } from '@/v2/runtime';
 import { cn } from '@/lib/utils';
 import { authorNameTone, formatClock } from './chat-format';
@@ -523,15 +525,26 @@ export function JumpToLatest({ count, onJump }: { count: number; onJump: () => v
  * retry. Enter envía y Mayús+Enter abre una línea: es la UX aprobada, y la
  * acción sigue siendo exactamente una llamada a la operación real del hilo.
  */
-export function Composer({ onSend, disabled, reply, onCancelReply, placeholder = 'Mensaje', stickerPicker }: { onSend: (input: { content: string; clientId: string; clientMutationId: string; replyToMessageId: string | null }) => Promise<Failure | null>; disabled?: boolean; reply?: MessageVM | null; onCancelReply?: () => void; placeholder?: string; stickerPicker?: ReactNode }) {
+export function Composer({ onSend, disabled, reply, onCancelReply, placeholder = 'Mensaje', stickerPicker, photoRequiredNotice }: { onSend: (input: { content: string; clientId: string; clientMutationId: string; replyToMessageId: string | null }) => Promise<Failure | null>; disabled?: boolean; reply?: MessageVM | null; onCancelReply?: () => void; placeholder?: string; stickerPicker?: ReactNode; photoRequiredNotice?: PhotoRequiredNoticeContent | null }) {
   const [text, setText] = useState('');
   const [ids, setIds] = useState<{ key: string; clientId: string; clientMutationId: string } | null>(null);
   const [error, setError] = useState<Failure | null>(null);
+  const [blockedAttempt, setBlockedAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
   /** Last caret seen in the textarea: the picker button steals focus before inserting. */
   const caret = useRef<number | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+
+  const activePhotoNotice = photoRequiredNotice ?? (isPhotoRequiredFailure(error) ? PHOTO_REQUIRED_NOTICE : null);
+
+  // Al reactivarse con foto real READY, limpiar automáticamente el aviso y el error previo.
+  useEffect(() => {
+    if (!photoRequiredNotice) {
+      setBlockedAttempt(0);
+      setError((current) => (isPhotoRequiredFailure(current) ? null : current));
+    }
+  }, [photoRequiredNotice]);
 
   // El aviso de notificaciones es `fixed` y no sabe dónde acaba el compositor.
   // Publica aquí su altura MEDIDA (crece con el borrador hasta 120 px) para que
@@ -580,6 +593,10 @@ export function Composer({ onSend, disabled, reply, onCancelReply, placeholder =
   };
 
   const send = async () => {
+    if (activePhotoNotice) {
+      setBlockedAttempt((n) => n + 1);
+      return;
+    }
     const content = text.trim();
     if (!content || busy || disabled) return;
     const replyToMessageId = reply?.id ?? null;
@@ -590,6 +607,7 @@ export function Composer({ onSend, disabled, reply, onCancelReply, placeholder =
     const f = await onSend({ content, clientId: current.clientId, clientMutationId: current.clientMutationId, replyToMessageId });
     setBusy(false);
     setError(f);
+    if (isPhotoRequiredFailure(f)) setBlockedAttempt((n) => n + 1);
     if (!f) { setText(''); setIds(null); caret.current = null; onCancelReply?.(); }
   };
 
@@ -598,11 +616,43 @@ export function Composer({ onSend, disabled, reply, onCancelReply, placeholder =
     void send();
   };
 
+  const handleBlockedInteraction = () => {
+    if (!activePhotoNotice) return;
+    setBlockedAttempt((n) => n + 1);
+  };
+
   const errorId = 'composer-error';
   const hintId = 'composer-hint';
+  const photoNoticeId = 'composer-photo-required';
+  const isDisabled = Boolean(disabled || activePhotoNotice);
   return (
     <form ref={formRef} data-chat-composer onSubmit={submit} className="pb-safe shrink-0 border-t border-line bg-surface">
       <div className="mx-auto max-w-3xl px-2 py-2">
+        {activePhotoNotice && (
+          <div
+            id={photoNoticeId}
+            data-photo-required-notice
+            data-photo-error-code={activePhotoNotice.code}
+            data-blocked-attempts={blockedAttempt}
+            role={blockedAttempt > 0 ? 'alert' : 'status'}
+            className={cn(
+              'mb-2 flex flex-col gap-2.5 rounded-2xl border border-brand/30 bg-brand-soft px-3.5 py-3 text-fg sm:flex-row sm:items-center sm:justify-between',
+              blockedAttempt > 0 && 'ring-2 ring-brand/40',
+            )}
+          >
+            <div className="min-w-0 flex-1">
+              <p className="text-[13.5px] font-bold leading-snug text-fg">{activePhotoNotice.title}</p>
+              <p className="mt-0.5 text-[12.5px] leading-relaxed text-fg-muted">{activePhotoNotice.description}</p>
+            </div>
+            <Link
+              to={activePhotoNotice.ctaTo}
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <CameraIcon className="h-3.5 w-3.5" aria-hidden />
+              {activePhotoNotice.ctaLabel}
+            </Link>
+          </div>
+        )}
         {reply && (
           <div className="mb-2 flex items-center gap-2 rounded-xl bg-surface-muted px-3 py-2">
             <div className="min-w-0 flex-1 border-l-2 border-brand pl-2.5 text-[13px]">
@@ -612,31 +662,49 @@ export function Composer({ onSend, disabled, reply, onCancelReply, placeholder =
             <IconButton label="Cancelar respuesta" size="sm" icon={<XIcon className="h-4 w-4" />} onClick={onCancelReply} />
           </div>
         )}
-        {error && (
+        {error && !activePhotoNotice && (
           <p id={errorId} role="alert" className="mb-1.5 px-1 text-[13px] text-danger">
             {error.code === 'BACKEND_NOT_READY' ? 'Enviar aún no está habilitado. Tu mensaje no se envió.' : error.message}
           </p>
         )}
         <div className="flex items-end gap-1.5">
-          <div data-composer-capsule className="flex min-h-[44px] min-w-0 flex-1 items-end rounded-[22px] bg-surface-muted transition-shadow duration-150 focus-within:ring-2 focus-within:ring-brand/30">
-          <EmojiPicker onPick={insertEmoji} disabled={disabled} align="start" />
+          <div
+            data-composer-capsule
+            onClick={handleBlockedInteraction}
+            className="flex min-h-[44px] min-w-0 flex-1 items-end rounded-[22px] bg-surface-muted transition-shadow duration-150 focus-within:ring-2 focus-within:ring-brand/30"
+          >
+          <EmojiPicker onPick={insertEmoji} disabled={isDisabled} align="start" />
           {stickerPicker}
           {/* Media upload has no certified operation: the control is visibly disabled
               and explains itself, rather than pretending to attach anything. */}
           <label htmlFor="composer" className="sr-only">Mensaje</label>
           <textarea id="composer" ref={area} rows={1} value={text}
-            onChange={(e) => { caret.current = e.target.selectionStart ?? e.target.value.length; setText(e.target.value); }}
+            onChange={(e) => {
+              if (activePhotoNotice) {
+                handleBlockedInteraction();
+                return;
+              }
+              caret.current = e.target.selectionStart ?? e.target.value.length;
+              setText(e.target.value);
+            }}
             onSelect={(e) => { caret.current = e.currentTarget.selectionStart; }}
             onKeyDown={(e) => {
+              if (activePhotoNotice) {
+                if (e.key !== 'Tab') {
+                  e.preventDefault();
+                  handleBlockedInteraction();
+                }
+                return;
+              }
               // Enter envía; Mayús+Enter abre línea. Nunca mientras el IME compone.
               if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 void send();
               }
             }}
-            disabled={disabled} placeholder={placeholder}
+            disabled={isDisabled} placeholder={placeholder}
             aria-invalid={error ? true : undefined}
-            aria-describedby={[error ? errorId : null, hintId].filter(Boolean).join(' ')}
+            aria-describedby={[activePhotoNotice ? photoNoticeId : null, error && !activePhotoNotice ? errorId : null, hintId].filter(Boolean).join(' ')}
             className="max-h-[120px] min-h-11 flex-1 resize-none min-w-0 bg-transparent py-[11px] text-[16px] leading-[22px] text-fg placeholder:text-fg-muted focus:outline-none disabled:opacity-60" />
           <span id={hintId} className="sr-only">Pulsa Enter para enviar y Mayús más Enter para escribir una línea nueva.</span>
           <span title="Adjuntar imágenes no está disponible todavía." className="shrink-0">
@@ -644,7 +712,15 @@ export function Composer({ onSend, disabled, reply, onCancelReply, placeholder =
           </span>
           <span id="composer-attach-hint" className="sr-only">Adjuntar imágenes no está disponible todavía.</span>
           </div>
-          <button type="submit" aria-label="Enviar" disabled={busy || !text.trim() || disabled} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-primary-foreground transition-colors active:scale-90 disabled:bg-surface-muted disabled:text-fg-subtle"><SendHorizontalIcon className="h-5 w-5" aria-hidden /></button>
+          <button
+            type="submit"
+            aria-label="Enviar"
+            disabled={busy || !text.trim() || isDisabled}
+            onClick={activePhotoNotice ? handleBlockedInteraction : undefined}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-primary-foreground transition-colors active:scale-90 disabled:bg-surface-muted disabled:text-fg-subtle"
+          >
+            <SendHorizontalIcon className="h-5 w-5" aria-hidden />
+          </button>
         </div>
       </div>
     </form>
