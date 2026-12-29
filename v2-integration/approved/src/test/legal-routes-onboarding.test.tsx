@@ -1,14 +1,16 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderSettled } from './render-settled';
-import { ports } from '@/v2/runtime';
+import { AppProvider, ports } from '@/v2/runtime';
 import { matchLegacyRoute } from '@/v2/legacy-routes';
 import { preservedLandings } from '@/v2/preserved-content';
 import { v1Norms20260412 } from '@/forensics/v1-norms-2026-04-12';
 import { Route as LegalRoute } from '@/routes/legal/$slug';
 import { Route as LegacyNormsRoute } from '@/routes/normas-comunidad';
+import { LegacyLegalRecovery } from '@/routes/incorporacion/index';
+import type { OnboardingState } from '@/contracts/models';
 
 /**
  * Autoridad única de las rutas legales (D-02 = A) y honestidad del onboarding.
@@ -41,7 +43,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   };
 });
 
-afterEach(async () => { await act(async () => {}); cleanup(); });
+afterEach(async () => { await act(async () => {}); cleanup(); vi.restoreAllMocks(); });
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
@@ -157,14 +159,16 @@ describe('Términos y privacidad sólo muestran datos autorizados', () => {
   });
 });
 
-describe('Registro · aceptación legal server-side sin duplicar onboarding', () => {
+describe('Registro · aceptación legal server-side y recuperación de cuentas antiguas', () => {
   const onboarding = () => read(join(ROOT, 'src/routes/incorporacion/index.tsx'));
 
-  it('el_onboarding_no_vuelve_a_pedir_edad_ni_documentos_legales', () => {
+  it('el_onboarding_solo_ofrece_recuperacion_a_cuentas_antiguas', () => {
     const source = onboarding();
-    expect(source).not.toMatch(/onboarding\.acceptPolicyAge|legal\.acceptDocument/);
-    expect(source).not.toMatch(/Confirmo que tengo 18 años o más|He leído y acepto las normas/);
-    expect(source).toContain('La mayoría de edad y los documentos legales se aceptan una sola vez al crear la cuenta.');
+    expect(source).toContain("useOp('legal.getAcceptanceState'");
+    expect(source).toContain("useMutation('onboarding.acceptPolicyAge'");
+    expect(source).toContain("useMutation('legal.acceptDocument'");
+    expect(source).toContain('Tu cuenta es anterior al registro legal actual');
+    expect(source).not.toContain('localStorage');
   });
 
   it('el_registro_concentra_las_aceptaciones_y_usa_fuente_registration', () => {
@@ -196,5 +200,44 @@ describe('Registro · aceptación legal server-side sin duplicar onboarding', ()
       const result = await ports.invoke(operation, {} as never, context);
       expect(result.ok, `${operation} aceptó sin backend certificado`).toBe(false);
     }
+  });
+
+  it('recupera una cuenta antigua con recibos server_side sin cerrar sesión', async () => {
+    const onboarding: OnboardingState = {
+      stage: 'age_policy',
+      requirements: [
+        { key: 'age', satisfied: false, requiredVersion: 'age-1' },
+        { key: 'policy', satisfied: false, requiredVersion: 'policy-1' },
+      ],
+      photoOperationId: null, photoVersion: null, canRetry: true, canComplete: false, error: null,
+    };
+    const calls: string[] = [];
+    vi.spyOn(ports, 'invoke').mockImplementation(async (operation) => {
+      calls.push(operation);
+      if (operation === 'auth.getState') return { ok: false, code: 'AUTH_REQUIRED', message: '', retryable: false } as never;
+      if (operation === 'legal.getAcceptanceState') return { ok: true, data: {
+        complete: false,
+        documents: [
+          { documentType: 'terms', required: true, currentVersion: '1.0', declared: false, accepted: false },
+          { documentType: 'privacy', required: true, currentVersion: '1.0', declared: false, accepted: false },
+          { documentType: 'community_policy', required: true, currentVersion: '1.0', declared: false, accepted: false },
+        ],
+      } } as never;
+      if (operation === 'onboarding.acceptPolicyAge') return { ok: true, data: onboarding } as never;
+      if (operation === 'legal.acceptDocument') return { ok: true, data: {
+        acceptanceId: 'receipt-1', documentType: 'terms', documentVersion: '1.0', acceptedAt: '2026-12-28T00:00:00Z',
+      } } as never;
+      return { ok: false, code: 'NOT_CONFIRMED', message: '', retryable: false } as never;
+    });
+    const refresh = vi.fn();
+    await renderSettled(<AppProvider><LegacyLegalRecovery state={onboarding} refresh={refresh} /></AppProvider>);
+    expect(await screen.findByText('Completa las aceptaciones pendientes')).toBeInTheDocument();
+    for (const checkbox of screen.getAllByRole('checkbox')) fireEvent.click(checkbox);
+    fireEvent.click(screen.getByRole('button', { name: 'Aceptar y continuar' }));
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(calls).toEqual(expect.arrayContaining(['legal.getAcceptanceState', 'onboarding.acceptPolicyAge', 'legal.acceptDocument']));
+    expect(calls.filter((operation) => operation === 'legal.acceptDocument')).toHaveLength(3);
+    expect(localStorage.length).toBe(0);
+    expect(sessionStorage.length).toBe(0);
   });
 });

@@ -9,10 +9,13 @@ import { temporaryAvatarOf } from '@/v2/temporary-avatar';
 import { EligibilityGate } from '@/components/v2/EligibilityGate';
 import { TemporaryAvatarChoicePanel, TemporaryAvatarVisual } from '@/components/v2/TemporaryAvatar';
 import { OperationalButton } from '@/components/v2/ui/OperationalButton';
+import { Button } from '@/components/v2/ui/Button';
+import { Checkbox } from '@/components/v2/ui/FormControls';
 import { FormAlert } from '@/components/v2/layout/FormAlert';
 import { HelpExit, OnboardingSessionControls } from '@/components/v2/HelpExit';
 import { privateHead } from '@/v2/seo';
 import { PhotoAvatar } from '@/components/v2/views';
+import type { LegalAcceptanceDocumentState, LegalDocumentType } from '@/contracts/models';
 
 export const Route = createFileRoute('/incorporacion/')({
   validateSearch: (search: Record<string, unknown>) => ({ motivo: search.motivo === 'foto' ? ('foto' as const) : undefined }),
@@ -103,12 +106,7 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
     )}
     {state.stage === 'auth_confirmation' && <p className="text-sm text-fg-muted">Confirma tu correo para continuar.</p>}
     {state.stage === 'blocked' && <FormAlert tone="error" title="Incorporación bloqueada" />}
-    {state.stage === 'age_policy' && (
-      <FormAlert tone="info" title="Completa la aceptación durante el registro">
-        La mayoría de edad y los documentos legales se aceptan una sola vez al crear la cuenta. Puedes consultar las normas vigentes en{' '}
-        <Link to="/legal/$slug" params={{ slug: 'normas' }} className="font-semibold text-brand hover:underline">Normas de la comunidad</Link>.
-      </FormAlert>
-    )}
+    {state.stage === 'age_policy' && <LegacyLegalRecovery state={state} refresh={refresh} />}
     {state.stage === 'processing' && <p role="status" className="text-sm text-fg-muted">Tu foto se está procesando.</p>}
     {state.canComplete && state.photoVersion && <OperationalButton operation="onboarding.complete" loading={complete.pending} onClick={async () => { if (!state.photoVersion) return; const r = await complete.run({ expectedPhotoVersion: state.photoVersion }); if (r.ok && r.data.stage === 'complete') { bumpScope(); void navigate({ to: '/chat/salas' }); } else if (r.ok) refresh(); }}>Continuar a Principal <ArrowRightIcon className="ml-1.5 h-4 w-4" aria-hidden /></OperationalButton>}
     {state.stage === 'complete' && (
@@ -128,4 +126,93 @@ function Requirements({ state, refresh }: { state: OnboardingState; refresh: () 
     )}
     {(complete.error || state.error) && <FormAlert tone="error" title={(complete.error ?? state.error)?.message ?? 'No se pudo continuar'} />}
   </div>;
+}
+
+const LEGAL_RECOVERY_DOCUMENTS: ReadonlyArray<{ type: LegalDocumentType; label: string; slug: 'terminos' | 'privacidad' | 'normas' }> = [
+  { type: 'terms', label: 'Términos y condiciones', slug: 'terminos' },
+  { type: 'privacy', label: 'Política de privacidad', slug: 'privacidad' },
+  { type: 'community_policy', label: 'Normas de la comunidad', slug: 'normas' },
+];
+
+function acceptedDocument(state: LegalAcceptanceDocumentState[] | null, type: LegalDocumentType) {
+  return state?.find((document) => document.documentType === type)?.accepted === true;
+}
+
+/** Recovery path only for accounts predating the registration legal gate. */
+export function LegacyLegalRecovery({ state, refresh }: { state: OnboardingState; refresh: () => void }) {
+  const legal = useOp('legal.getAcceptanceState', undefined as never);
+  const acceptAge = useMutation('onboarding.acceptPolicyAge');
+  const acceptDocument = useMutation('legal.acceptDocument');
+  const [adult, setAdult] = useState(false);
+  const [selected, setSelected] = useState<Partial<Record<LegalDocumentType, boolean>>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const age = state.requirements.find((requirement) => requirement.key === 'age');
+  const policy = state.requirements.find((requirement) => requirement.key === 'policy');
+  const missingDocuments = LEGAL_RECOVERY_DOCUMENTS.filter(({ type }) => !acceptedDocument(legal.data?.documents ?? null, type));
+  const ageReady = age?.satisfied === true || adult;
+  const documentsReady = missingDocuments.every(({ type }) => selected[type] === true);
+  const ready = legal.status === 'populated' && ageReady && documentsReady;
+  const busy = acceptAge.pending || acceptDocument.pending;
+
+  const submit = async () => {
+    setSubmitError(null);
+    if (!ready || !policy?.requiredVersion || !age?.requiredVersion) return;
+    if (age.satisfied !== true) {
+      const ageResult = await acceptAge.run({
+        policyVersion: policy.requiredVersion,
+        ageRuleVersion: age.requiredVersion,
+        ageAttestation: true,
+      });
+      if (!ageResult.ok) { setSubmitError(ageResult.message); return; }
+    }
+    for (const { type } of missingDocuments) {
+      const documentResult = await acceptDocument.run({ documentType: type, acceptanceSource: 'onboarding' });
+      if (!documentResult.ok) { setSubmitError(documentResult.message); return; }
+    }
+    await legal.retry();
+    refresh();
+  };
+
+  if (legal.status === 'loading' || legal.status === 'idle') {
+    return <p role="status" className="text-sm text-fg-muted">Comprobando las aceptaciones pendientes…</p>;
+  }
+  if (legal.status === 'error' || legal.data === null) {
+    return <FormAlert tone="error" title="No pudimos comprobar tus aceptaciones">Inténtalo de nuevo sin cerrar sesión.</FormAlert>;
+  }
+
+  return (
+    <section aria-labelledby="legacy-legal-recovery-title" className="space-y-4 rounded-2xl border border-brand/25 bg-brand-soft/40 p-4">
+      <div>
+        <h2 id="legacy-legal-recovery-title" className="text-base font-bold text-fg">Completa las aceptaciones pendientes</h2>
+        <p className="mt-1 text-sm leading-relaxed text-fg-muted">
+          Tu cuenta es anterior al registro legal actual. Puedes completar edad y documentos aquí, sin cerrar sesión; los recibos se guardan únicamente en el servidor.
+        </p>
+      </div>
+      {age?.satisfied !== true && (
+        <Checkbox checked={adult} onChange={setAdult} error={submitError !== null && !adult}>
+          Confirmo que tengo 18 años o más.
+        </Checkbox>
+      )}
+      <fieldset className="space-y-2 rounded-xl border border-line bg-surface/70 p-3">
+        <legend className="px-1 text-sm font-semibold text-fg">Documentos legales · versión 1.0</legend>
+        {LEGAL_RECOVERY_DOCUMENTS.map(({ type, label, slug }) => {
+          const accepted = acceptedDocument(legal.data?.documents ?? null, type);
+          return (
+            <Checkbox
+              key={type}
+              checked={accepted || selected[type] === true}
+              disabled={accepted || busy}
+              onChange={(checked) => setSelected((previous) => ({ ...previous, [type]: checked }))}
+            >
+              {accepted ? <>{label} <span className="text-fg-muted">(aceptado)</span></> : <>Acepto los <Link to="/legal/$slug" params={{ slug }} className="font-semibold text-brand hover:underline">{label}</Link>.</>}
+            </Checkbox>
+          );
+        })}
+      </fieldset>
+      {submitError && <FormAlert tone="error" title="No pudimos guardar las aceptaciones">{submitError}</FormAlert>}
+      <Button loading={busy} disabled={!ready || busy} onClick={() => void submit()}>
+        Aceptar y continuar
+      </Button>
+    </section>
+  );
 }
