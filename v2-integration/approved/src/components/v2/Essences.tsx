@@ -18,9 +18,10 @@ import { Card } from './views';
 const ESSENCE_MAX_LENGTH = 280;
 
 function EssenceAuthorAvatar({ author }: { author: EssenceAuthor }) {
-  if (author.photo) return <BlurredAvatar photo={author.photo} name={author.displayName} fallback={<Avatar name={author.displayName} />} />;
-  if (author.temporaryAvatarVariant) return <TemporaryAvatarVisual variant={author.temporaryAvatarVariant} />;
-  return <Avatar name={author.displayName} />;
+  const frameClass = 'flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full sm:h-16 sm:w-16';
+  if (author.photo) return <span className={frameClass}><BlurredAvatar photo={author.photo} name={author.displayName} size="lg" fallback={<Avatar name={author.displayName} size="lg" />} /></span>;
+  if (author.temporaryAvatarVariant) return <span className={frameClass}><TemporaryAvatarVisual variant={author.temporaryAvatarVariant} size="lg" /></span>;
+  return <span className={frameClass}><Avatar name={author.displayName} size="lg" /></span>;
 }
 
 /**
@@ -142,26 +143,25 @@ export function EssenceCard({ essence: e, adapter = essencesPorts }: { essence: 
   const [reportText, setReportText] = useState('');
   const date = new Date(e.createdAt).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
-    <Card className="p-4 sm:p-5">
-      <div className="flex items-center gap-3">
+    <Card className="p-3 sm:p-4">
+      <div className="flex items-start gap-3 sm:gap-4">
         <EssenceAuthorAvatar author={e.author} />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
             {e.author.canOpenProfile ? (
               <Link to="/u/$personId" params={{ personId: e.author.id }} className="truncate font-semibold text-fg hover:underline">{e.author.displayName}</Link>
             ) : (
               <span className="truncate font-semibold text-fg">{e.author.displayName}</span>
             )}
+            <span aria-hidden="true" className="text-fg-muted">•</span>
+            <time dateTime={e.createdAt} className="text-[13px] text-fg-muted">{date}</time>
             {e.type === 'topic' && <Badge tone="brand">Tema Esencia</Badge>}
             {e.author.isNew72h === true && <Badge tone="accent">Nuevo</Badge>}
           </div>
-          <p className="text-[13px] text-fg-muted">{date}</p>
+          <p className="mt-1.5 line-clamp-3 break-words whitespace-pre-line text-[15px] leading-6 text-fg sm:line-clamp-none">{e.content}</p>
+          {e.canReport && <div className="mt-2 flex items-center"><Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-4 w-4" />} onClick={() => setReporting(true)}>Reportar</Button></div>}
         </div>
       </div>
-      <Link to="/esencias/$essenceId" params={{ essenceId: e.id }} className="mt-3 block whitespace-pre-line text-[15px] leading-relaxed text-fg hover:text-fg-muted">
-        {e.content}
-      </Link>
-      {e.canReport && <div className="mt-3 flex items-center"><Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-4 w-4" />} onClick={() => setReporting(true)}>Reportar</Button></div>}
       <Modal open={reporting} onClose={() => setReporting(false)} title="Reportar Esencia">
         <div className="space-y-3">
           <Textarea label="Describe el motivo" value={reportText} onChange={(ev) => setReportText(ev.target.value)} />
