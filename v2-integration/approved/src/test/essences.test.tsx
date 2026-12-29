@@ -80,7 +80,7 @@ describe('Esencias presentation (isolated harness adapter)', () => {
   it('keeps the card compact, reportable, and without a closed detail link', async () => {
     await renderSettled(<AppProvider><EssenceCard essence={base} /></AppProvider>);
     const card = screen.getByText('Texto de prueba de la esencia').closest('section');
-    expect(card).toHaveClass('p-3', 'sm:p-4', 'h-full', 'flex-col');
+    expect(card).toHaveClass('p-2.5', 'sm:p-3', 'min-h-[104px]', 'h-full', 'flex-col');
     expect(card?.querySelector('time')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /reportar/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Texto de prueba de la esencia' })).not.toBeInTheDocument();

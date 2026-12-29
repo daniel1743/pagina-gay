@@ -18,12 +18,12 @@ import { Card } from './views';
 const ESSENCE_MAX_LENGTH = 280;
 
 function EssenceAuthorAvatar({ author }: { author: EssenceAuthor }) {
-  const frameClass = 'flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full sm:h-16 sm:w-16';
+  const frameClass = 'flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full sm:h-12 sm:w-12';
   const visual = author.photo
-    ? <BlurredAvatar photo={author.photo} name={author.displayName} size="lg" fallback={<Avatar name={author.displayName} size="lg" />} />
+    ? <BlurredAvatar photo={author.photo} name={author.displayName} size="md" fallback={<Avatar name={author.displayName} size="md" />} />
     : author.temporaryAvatarVariant
-      ? <TemporaryAvatarVisual variant={author.temporaryAvatarVariant} size="lg" />
-      : <Avatar name={author.displayName} size="lg" />;
+      ? <TemporaryAvatarVisual variant={author.temporaryAvatarVariant} size="md" />
+      : <Avatar name={author.displayName} size="md" />;
   if (author.canOpenProfile) {
     return (
       <Link
@@ -175,33 +175,34 @@ export function EssenceCard({
   const [reportText, setReportText] = useState('');
   const date = new Date(e.createdAt).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
-    <Card className="flex h-full min-h-[148px] flex-col p-3 sm:p-4">
-      <div className="flex items-start gap-3">
+    <Card className="flex h-full min-h-[104px] flex-col p-2.5 sm:p-3">
+      <div className="flex flex-1 items-start gap-3">
         <EssenceAuthorAvatar author={e.author} />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 min-w-0 text-sm">
+        <div className="flex min-w-0 flex-1 flex-col self-stretch">
+          <div className="flex min-w-0 items-center gap-1.5 text-sm">
             {e.author.canOpenProfile ? (
               <Link to="/u/$personId" params={{ personId: e.author.id }} className="min-w-0 truncate font-semibold text-fg hover:underline">{e.author.displayName}</Link>
             ) : (
               <span className="min-w-0 truncate font-semibold text-fg">{e.author.displayName}</span>
             )}
+            <span aria-hidden="true" className="shrink-0 text-fg-muted">•</span>
+            <time dateTime={e.createdAt} className="shrink-0 whitespace-nowrap text-[12px] text-fg-muted">{date}</time>
             {e.type === 'topic' && <Badge tone="brand">Tema Esencia</Badge>}
             {e.author.isNew72h === true && <Badge tone="accent">Nuevo</Badge>}
           </div>
-          <time dateTime={e.createdAt} className="mt-0.5 block whitespace-nowrap text-[12.5px] text-fg-muted">{date}</time>
+          <p className={compact
+            ? 'mt-1 flex-1 line-clamp-2 break-words whitespace-pre-line text-[14px] leading-snug text-fg'
+            : 'mt-1 flex-1 line-clamp-2 break-words whitespace-pre-line text-[14.5px] leading-snug text-fg'}>
+            {e.content}
+          </p>
+          <div className="mt-auto flex min-h-[28px] items-center justify-end pt-1.5">
+            {e.canReport && (
+              <Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-3.5 w-3.5" />} onClick={() => setReporting(true)}>
+                Reportar
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
-      <p className={compact
-        ? 'mt-3 flex-1 line-clamp-3 break-words whitespace-pre-line text-[14.5px] leading-relaxed text-fg'
-        : 'mt-3 flex-1 break-words whitespace-pre-line text-[15px] leading-relaxed text-fg'}>
-        {e.content}
-      </p>
-      <div className="mt-auto flex min-h-[32px] items-center justify-end pt-3">
-        {e.canReport && (
-          <Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-4 w-4" />} onClick={() => setReporting(true)}>
-            Reportar
-          </Button>
-        )}
       </div>
       <Modal open={reporting} onClose={() => setReporting(false)} title="Reportar Esencia">
         <div className="space-y-3">
