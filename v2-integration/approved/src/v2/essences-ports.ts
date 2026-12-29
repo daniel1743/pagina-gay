@@ -88,7 +88,9 @@ function safeBlurredPhotoOf(refValue: unknown, fallbackAlt: string): PhotoPresen
 function temporaryAvatarVariantOf(value: unknown): number | null {
   const record = recordOf(value);
   const candidate = record?.['variant'] ?? value;
-  const fromNamedRef = typeof candidate === 'string' ? /^avatar-temporal-(\d{1,3})$/i.exec(candidate)?.[1] : null;
+  const fromNamedRef = typeof candidate === 'string'
+    ? /^(?:\/temporary-avatars\/)?avatar-temporal-(\d{1,3})(?:\.webp)?$/i.exec(candidate.trim())?.[1]
+    : null;
   const normalized = fromNamedRef ?? candidate;
   return typeof normalized === 'number' && Number.isInteger(normalized) && normalized >= 1 && normalized <= TEMPORARY_AVATAR_VARIANTS
     ? normalized

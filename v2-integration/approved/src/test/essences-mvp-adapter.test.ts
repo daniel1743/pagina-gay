@@ -105,14 +105,18 @@ describe('Esencias MVP adapter contract', () => {
     expect(result.data.items[0]?.author.photo).toBeUndefined();
   });
 
-  it('uses a bounded temporary-avatar variant and rejects original-photo payloads', async () => {
+  it('uses a bounded temporary-avatar variant (object or SQL webp path) and rejects original-photo payloads', async () => {
     const temporary = harness({
-      list_esencias_mvp: [row({ author_avatar_kind: 'temporary-avatar', author_avatar_ref: { variant: 7 } })],
+      list_esencias_mvp: [
+        row({ author_avatar_kind: 'temporary-avatar', author_avatar_ref: { variant: 7 } }),
+        row({ id: '99999999-9999-4999-8999-999999999999', author_avatar_kind: 'temporary-avatar', author_avatar_ref: '/temporary-avatars/avatar-temporal-012.webp' }),
+      ],
     });
     const temporaryResult = await temporary.ports.listEssences({ filter: 'all', cursor: null, limit: 20 });
     expect(temporaryResult.ok).toBe(true);
     if (!temporaryResult.ok) return;
     expect(temporaryResult.data.items[0]?.author.temporaryAvatarVariant).toBe(7);
+    expect(temporaryResult.data.items[1]?.author.temporaryAvatarVariant).toBe(12);
 
     const original = harness({
       list_esencias_mvp: [row({ author_avatar_kind: 'profile-original', author_avatar_ref: 'profile-original/private.png', author_avatar_url: 'https://private.invalid/photo' })],
