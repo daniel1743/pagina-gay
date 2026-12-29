@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { UserXIcon } from 'lucide-react';
 import type { Presence } from './types';
 import { cn } from '@/lib/utils';
@@ -37,20 +38,22 @@ const presenceText: Record<Presence, string> = {
 };
 
 export function Avatar({ src, name, size = 'md', presence, deleted, className }: AvatarProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const initials = name.
   split(' ').
   map((p) => p[0]).
   slice(0, 2).
   join('').
   toUpperCase();
+  const showImage = Boolean(src) && failedSrc !== src;
 
   return (
     <span className={cn('relative inline-flex shrink-0', className)}>
       <span className={cn('inline-flex items-center justify-center overflow-hidden rounded-full bg-surface-muted font-semibold text-fg-muted', sizes[size])}>
         {deleted ?
         <UserXIcon className="h-1/2 w-1/2" aria-label="Cuenta eliminada" /> :
-        src ?
-        <img src={src} alt="" className="h-full w-full object-cover" /> :
+        showImage ?
+        <img src={src} alt="" onError={() => setFailedSrc(src ?? null)} className="h-full w-full object-cover" /> :
 
         initials
         }

@@ -119,35 +119,37 @@ function EssencesNowSection() {
 
   return (
     <section aria-labelledby="ahora-esencias-heading">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="ahora-esencias-heading" className="flex items-center gap-2 text-xl font-bold text-fg">
-          <SparklesIcon className="h-5 w-5 text-accent" aria-hidden />
-          Esencias
-        </h2>
-        <Link
-          to="/esencias"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-brand hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-        >
-          Ver todo
-          <ArrowRightIcon className="h-4 w-4" aria-hidden />
-        </Link>
-      </div>
-      <div className="mt-4">
-        <EssenceComposerSection onPublished={() => setRevision((n) => n + 1)} />
-        <ResourceView
-          compact
-          resource={essences}
-          empty={{ title: 'Aún no hay Esencias', description: 'Comparte una Esencia breve para empezar la conversación.' }}
-        >
-          {(page) => (
-            <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-              {page.items.slice(0, 4).map((e: EssenceDTO) => (
-                <EssenceCard key={e.id} essence={e} />
-              ))}
-            </div>
-          )}
-        </ResourceView>
-      </div>
+      <EssenceComposerSection
+        onPublished={() => setRevision((n) => n + 1)}
+        header={
+          <div className="flex items-center gap-3">
+            <h2 id="ahora-esencias-heading" className="flex items-center gap-2 text-xl font-bold text-fg">
+              <SparklesIcon className="h-5 w-5 text-accent" aria-hidden />
+              Esencias
+            </h2>
+            <Link
+              to="/esencias"
+              className="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm font-semibold text-brand hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              Ver todo
+              <ArrowRightIcon className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        }
+      />
+      <ResourceView
+        compact
+        resource={essences}
+        empty={{ title: 'Aún no hay Esencias', description: 'Comparte una Esencia breve para empezar la conversación.' }}
+      >
+        {(page) => (
+          <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-5">
+            {page.items.slice(0, 4).map((e: EssenceDTO) => (
+              <EssenceCard key={e.id} essence={e} compact />
+            ))}
+          </div>
+        )}
+      </ResourceView>
     </section>
   );
 }
