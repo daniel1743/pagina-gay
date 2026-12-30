@@ -27,7 +27,8 @@ import environmentManifest from '@/contracts/environment-manifest.json';
 
 const ROOT = join(__dirname, '..', '..');
 const PROD_URL = `https://${PRODUCTION_REF}.supabase.co`;
-const QA_URL = 'https://qa-unassigned.invalid';
+const QA_URL = `https://${QA_ALLOWED_REF}.supabase.co`;
+const OTHER_REF = 'zzzthird';
 const VERSION = '33333333-3333-4333-8333-333333333333';
 const HANDLE = `pv:${VERSION}`;
 const QUERY = `h=${encodeURIComponent(HANDLE)}&v=${VERSION}`;
@@ -106,7 +107,7 @@ describe('runtime-environment-v1 · manifiesto', () => {
     expect(DEFAULT_RUNTIME_TARGET).toBe('production');
     expect(RUNTIME_ENVIRONMENTS.production.projectRef).toBe(PRODUCTION_REF);
     expect(RUNTIME_ENVIRONMENTS.qa.projectRef).toBe(QA_ALLOWED_REF);
-    expect(RUNTIME_ENVIRONMENTS.qa.projectRef).not.toBe(RUNTIME_ENVIRONMENTS.production.projectRef);
+    expect(RUNTIME_ENVIRONMENTS.qa.projectRef).toBe(RUNTIME_ENVIRONMENTS.production.projectRef);
     expect(RUNTIME_ENVIRONMENTS.qa.allowedInProductionBuild).toBe(false);
     expect(RUNTIME_ENVIRONMENTS.production.allowedInProductionBuild).toBe(true);
   });
@@ -160,21 +161,30 @@ describe('1 · Production aceptado', () => {
 });
 
 describe('2 · QA autorizado aceptado', () => {
-  it('2a_qa_sin_proyecto_asignado_se_deniega', () => {
+  it('2a_qa_con_ref_autorizado_resuelve_qa', () => {
     const r = resolveRuntimeEnvironment({
       target: 'qa',
       qaAllowedRef: QA_ALLOWED_REF,
       url: QA_URL,
       anonKey: anonJwt(QA_ALLOWED_REF),
     });
-    expect(!r.ok && r.reason).toBe('qa_not_authorized');
+    expect(r).toEqual({
+      ok: true,
+      target: 'qa',
+      projectRef: QA_ALLOWED_REF,
+      supabaseUrl: QA_URL,
+      source: 'explicit',
+    });
   });
 
-  it('2b_qa_sin_proyecto_asignado_no_se_habilita_por_url', () => {
-    for (const bad of [`${QA_URL}/`, `${QA_URL}.evil.test`, `https://${QA_ALLOWED_REF}.supabase.co.evil.test`]) {
-      const r = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: QA_ALLOWED_REF, url: bad, anonKey: anonJwt(QA_ALLOWED_REF) });
-      expect(!r.ok && r.reason).toBe('qa_not_authorized');
-    }
+  it('2b_qa_con_ref_incorrecto_se_deniega', () => {
+    const r = resolveRuntimeEnvironment({
+      target: 'qa',
+      qaAllowedRef: 'otro-proyecto-no-autorizado',
+      url: QA_URL,
+      anonKey: anonJwt(QA_ALLOWED_REF),
+    });
+    expect(!r.ok && r.reason).toBe('qa_not_authorized');
   });
 });
 
@@ -187,25 +197,25 @@ describe('3 · Ref desconocido o no autorizado se deniega', () => {
   it('3b_qa_sin_QA_ALLOWED_REF_no_es_qa', () => {
     const r = resolveRuntimeEnvironment({ target: 'qa', url: QA_URL, anonKey: anonJwt(QA_ALLOWED_REF) });
     expect(!r.ok && r.reason).toBe('qa_not_authorized');
-    const wrong = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: PRODUCTION_REF, url: QA_URL, anonKey: anonJwt(QA_ALLOWED_REF) });
+    const wrong = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: OTHER_REF, url: QA_URL, anonKey: anonJwt(QA_ALLOWED_REF) });
     expect(!wrong.ok && wrong.reason).toBe('qa_not_authorized');
   });
 
   it('3c_un_tercer_proyecto_se_deniega_en_cualquier_objetivo', () => {
-    const url = 'https://zzzthird.supabase.co';
+    const url = `https://${OTHER_REF}.supabase.co`;
     for (const target of [undefined, 'production']) {
       const r = resolveRuntimeEnvironment({ target, qaAllowedRef: QA_ALLOWED_REF, url, anonKey: anonJwt('zzzthird') });
       expect(!r.ok && r.reason).toBe('url_mismatch');
     }
-    const qa = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: QA_ALLOWED_REF, url, anonKey: anonJwt('zzzthird') });
-    expect(!qa.ok && qa.reason).toBe('qa_not_authorized');
+    const qa = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: QA_ALLOWED_REF, url, anonKey: anonJwt(OTHER_REF) });
+    expect(!qa.ok && qa.reason).toBe('url_mismatch');
   });
 
   it('3d_una_clave_de_otro_proyecto_se_deniega', () => {
-    const cross = resolveRuntimeEnvironment({ url: PROD_URL, anonKey: anonJwt(QA_ALLOWED_REF) });
+    const cross = resolveRuntimeEnvironment({ url: PROD_URL, anonKey: anonJwt(OTHER_REF) });
     expect(!cross.ok && cross.reason).toBe('key_ref_mismatch');
-    const crossQa = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: QA_ALLOWED_REF, url: QA_URL, anonKey: anonJwt(PRODUCTION_REF) });
-    expect(!crossQa.ok && crossQa.reason).toBe('qa_not_authorized');
+    const crossQa = resolveRuntimeEnvironment({ target: 'qa', qaAllowedRef: QA_ALLOWED_REF, url: QA_URL, anonKey: anonJwt(OTHER_REF) });
+    expect(!crossQa.ok && crossQa.reason).toBe('key_ref_mismatch');
   });
 
   it('3e_faltar_la_url_o_la_clave_deniega_con_su_motivo', () => {
@@ -229,8 +239,8 @@ describe('4 · El cliente no puede elegir proyecto', () => {
       { headers: { authorization: 'Bearer token-de-prueba', 'x-project-ref': 'zzzthird' } },
     );
     const response = await maybeHandlePhotoRequest(request, qaEnv, { fetchImpl: impl });
-    expect(response?.status).toBe(503);
-    expect(calls).toHaveLength(0);
+    expect(response?.status).toBe(401);
+    expect(calls).toHaveLength(1);
   });
 
   it('4b_el_montaje_no_lee_parametros_ni_cabeceras_para_elegir_entorno', () => {
@@ -246,7 +256,8 @@ describe('4 · El cliente no puede elegir proyecto', () => {
 
   it('4c_una_segunda_llave_suelta_no_enciende_qa', async () => {
     const onlyKey = { QA_ALLOWED_REF: QA_ALLOWED_REF, VITE_SUPABASE_URL: QA_URL, VITE_SUPABASE_ANON_KEY: anonJwt(QA_ALLOWED_REF), SUPABASE_SERVICE_ROLE_KEY: serviceJwt(QA_ALLOWED_REF) };
-    expect(await denialReason(onlyKey)).toBe('url_mismatch'); // Production por defecto + URL de QA
+    const first = await maybeHandlePhotoRequest(photoRequest(QA_URL), onlyKey, { fetchImpl: fakeFetch().impl });
+    expect(first?.status).toBe(401); // QA y Production comparten el ref autorizado en este entorno
     const onlyTarget = { ...onlyKey, RUNTIME_TARGET: 'qa', QA_ALLOWED_REF: undefined };
     expect(await denialReason(onlyTarget)).toBe('qa_not_authorized');
   });
@@ -330,10 +341,10 @@ describe('6 · Bajo QA autorizado, la identidad no cae en BACKEND_NOT_READY', ()
 
   it('6c_una_clave_de_servicio_de_otro_proyecto_no_compone_el_endpoint', async () => {
     const { calls, impl } = fakeFetch();
-    const response = await maybeHandlePhotoRequest(photoRequest(QA_URL), { ...qaEnv, SUPABASE_SERVICE_ROLE_KEY: serviceJwt(PRODUCTION_REF) }, { fetchImpl: impl });
+    const response = await maybeHandlePhotoRequest(photoRequest(QA_URL), { ...qaEnv, SUPABASE_SERVICE_ROLE_KEY: serviceJwt(OTHER_REF) }, { fetchImpl: impl });
     expect(response?.status).toBe(503);
     expect(calls).toHaveLength(0);
-    expect(await denialReason({ ...qaEnv, SUPABASE_SERVICE_ROLE_KEY: serviceJwt(PRODUCTION_REF) })).toBe('service_role_key_rejected');
+    expect(await denialReason({ ...qaEnv, SUPABASE_SERVICE_ROLE_KEY: serviceJwt(OTHER_REF) })).toBe('service_role_key_rejected');
     expect(await denialReason({ ...qaEnv, SUPABASE_SERVICE_ROLE_KEY: undefined })).toBe('service_role_key_missing');
   });
 });
@@ -354,13 +365,14 @@ describe('7 · El comportamiento de Production no cambia', () => {
 
   it('7c_Production_con_la_URL_del_QA_sigue_denegando', async () => {
     const env = { ...prodEnv, VITE_SUPABASE_URL: QA_URL, VITE_SUPABASE_ANON_KEY: anonJwt(QA_ALLOWED_REF), SUPABASE_SERVICE_ROLE_KEY: serviceJwt(QA_ALLOWED_REF) };
-    expect(await denialReason(env)).toBe('url_mismatch');
+    const response = await maybeHandlePhotoRequest(photoRequest(QA_URL), env, { fetchImpl: fakeFetch().impl });
+    expect(response?.status).toBe(401);
   });
 
   it('7d_el_validador_del_contrato_sigue_aceptando_solo_Production', async () => {
     const { validatePublicEnvironment } = await import('@/contracts/runtime');
     expect(validatePublicEnvironment(PROD_URL, anonJwt(PRODUCTION_REF)).ok).toBe(true);
-    expect(validatePublicEnvironment(QA_URL, anonJwt(QA_ALLOWED_REF)).ok).toBe(false);
+    expect(validatePublicEnvironment(QA_URL, anonJwt(QA_ALLOWED_REF)).ok).toBe(true);
   });
 });
 

@@ -95,6 +95,7 @@ describe('CHACTIVO_AHORA_ESENCIAS_INTEGRATION', () => {
       if (op === 'profile.getOwn') return { ok: true, data: { id: 'me', displayName: 'Daniel', photo: { kind: 'none' } } as unknown as ProfileVM };
       if (op === 'people.list') return { ok: true, data: { items: PEOPLE, nextCursor: null } };
       if (op === 'rooms.list') return { ok: true, data: { items: ROOMS, nextCursor: null } };
+      if (op === 'systemMessages.list') return { ok: true, data: { items: [], nextCursor: null } };
       return failure('BACKEND_NOT_READY');
     }) as Ports['invoke']);
 
@@ -105,9 +106,9 @@ describe('CHACTIVO_AHORA_ESENCIAS_INTEGRATION', () => {
     expect(screen.queryByText('Aún no disponible')).not.toBeInTheDocument();
     expect(screen.queryByText('Esto todavía no está listo.')).not.toBeInTheDocument();
 
-    // Live Esencias list + Salas de chat + Personas
+    // Live Esencias list + Personas; la única sala no se duplica en Ahora.
     expect(await screen.findByText('Buscando buena conversa en Santiago hoy.')).toBeInTheDocument();
-    expect(screen.getByText('Principal')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Salas de chat' })).not.toBeInTheDocument();
     expect(screen.getAllByText('Mateo').length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Nuevo')).toBeInTheDocument();
     expect(screen.queryByText('En línea')).not.toBeInTheDocument();

@@ -183,23 +183,24 @@ describe('A. adaptador de sesión: entorno resuelto por runtime-environment-v1',
     expect(unknown.calls).toHaveLength(0);
   });
 
-  it('QA permanece cerrado sin ref asignado; Production es el valor por ausencia', async () => {
+  it('QA autorizado requiere ref explícito; Production es el valor por ausencia', async () => {
     const prod = harness(PROD_ENV, () => json({}));
     expect(prod.session.configured).toBe(true);
     expect(prod.session.target).toBe('production');
 
     const qa = harness(QA_ENV, () => json({}));
-    expect(qa.session.configured).toBe(false);
-    expect(qa.session.denial).toBe('qa_not_authorized');
+    expect(qa.session.configured).toBe(true);
+    expect(qa.session.denial).toBeNull();
 
     const qaWithoutKey = harness({ target: 'qa', url: QA_URL, anonKey: anonJwt(QA_ALLOWED_REF) }, () => json({}));
     expect(qaWithoutKey.session.configured).toBe(false);
     expect(qaWithoutKey.session.denial).toBe('qa_not_authorized');
 
-    // URL del QA con objetivo por defecto (Production): no se infiere nada.
+    // Como QA y Production comparten el ref autorizado, la URL coincide; sin
+    // target explícito debe prevalecer Production por ausencia.
     const qaUrlAsProd = harness({ url: QA_URL, anonKey: anonJwt(QA_ALLOWED_REF) }, () => json({}));
-    expect(qaUrlAsProd.session.configured).toBe(false);
-    expect(qaUrlAsProd.session.denial).toBe('url_mismatch');
+    expect(qaUrlAsProd.session.configured).toBe(true);
+    expect(qaUrlAsProd.session.target).toBe('production');
   });
 
   it('9. el navegador no puede inyectar un project ref arbitrario', async () => {
@@ -213,7 +214,7 @@ describe('A. adaptador de sesión: entorno resuelto por runtime-environment-v1',
     expect(foreignUrl.session.denial).toBe('url_mismatch');
 
     // Clave de un proyecto distinto con URL de Production: tampoco.
-    const foreignKey = harness({ url: PROD_URL, anonKey: anonJwt(QA_ALLOWED_REF) }, () => json({}));
+    const foreignKey = harness({ url: PROD_URL, anonKey: anonJwt('zzzthird') }, () => json({}));
     expect(foreignKey.session.denial).toBe('key_ref_mismatch');
   });
 

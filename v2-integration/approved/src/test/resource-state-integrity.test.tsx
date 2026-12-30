@@ -96,6 +96,16 @@ describe('useProposalResource can represent empty', () => {
 });
 
 describe('Ahora panels own their resource state', () => {
+  it('hides_the_now_rooms_card_when_only_one_room_exists', async () => {
+    stubPorts({
+      'rooms.list': { ok: true, data: page([{ id: 'principal', title: 'Principal', description: 'Sala abierta' }]) },
+    });
+    await renderSettled(<AppProvider><AhoraPage /></AppProvider>);
+
+    await screen.findByRole('heading', { name: 'Esencias' });
+    expect(screen.queryByRole('heading', { name: 'Salas de chat' })).not.toBeInTheDocument();
+  });
+
   it('rooms_error_stays_inside_the_rooms_panel', async () => {
     const invoke = await mountAhora({
       'rooms.list': failure('RATE_LIMITED', true),

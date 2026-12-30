@@ -264,6 +264,9 @@ function UnreadMessagesCard({ limit }: { limit: number }) {
 
 /** Tarjeta lateral «Salas de chat» — copia fiel de Magic Patterns `Home.tsx`, conectada a `rooms.list` real. */
 function RoomsCard({ resource }: { resource: Resource<{ items: RoomVM[] }> }) {
+  const singleRoom = resource.status === 'populated' && resource.data?.items.length === 1;
+  if (singleRoom) return null;
+
   return (
     <section aria-labelledby="rooms-heading" className="rounded-[20px] border border-line bg-surface p-2">
       <div className="flex items-center justify-between px-3 pb-1 pt-2">

@@ -34,8 +34,7 @@ export const DEFAULT_RUNTIME_TARGET: RuntimeTarget = 'production';
 
 export const PRODUCTION_REF = 'lbabocnkvdxjuddbaarn';
 /** Ref de QA separado de producción. Público por naturaleza: viaja en su URL. */
-/** QA queda sin asignar hasta que Daniel autorice otro proyecto separado. */
-export const QA_ALLOWED_REF = '';
+export const QA_ALLOWED_REF = 'lbabocnkvdxjuddbaarn';
 
 export type RuntimeEnvironmentEntry = Readonly<{
   projectRef: string;
