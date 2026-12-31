@@ -604,12 +604,14 @@ export function MessageList({
   receivedIds,
   listRef,
   now,
+  trailingItems,
 }: {
   messages: MessageVM[];
   onReply?: (message: MessageVM) => void;
   receivedIds?: string[];
   listRef?: Ref<HTMLUListElement>;
   now?: Date;
+  trailingItems?: ReactNode;
 }) {
   const groups = groupMessages(messages, now);
   const [profileAuthor, setProfileAuthor] = useState<AuthorVM | null>(null);
@@ -635,6 +637,7 @@ export function MessageList({
             </Fragment>
           );
         })}
+        {trailingItems}
       </ul>
       <ChatQuickProfile author={profileAuthor} onClose={() => setProfileAuthor(null)} />
     </>

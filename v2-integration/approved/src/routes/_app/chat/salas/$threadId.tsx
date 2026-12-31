@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { ScrollTextIcon, UsersIcon } from 'lucide-react';
 import { ResourceView } from '@/components/v2/ResourceView';
 import { Composer, JumpToLatest, MessageList, ThreadHeader } from '@/components/v2/ChatParts';
+import { ChatStickerPicker, LocalStickerBubble, type ChatStickerEntry } from '@/components/v2/ChatStickerPicker';
 import { ChatShell } from '@/components/v2/ChatShell';
 import { RoomMark } from '@/components/v2/chat-room-mark';
 import { WithRules } from '@/components/v2/views';
@@ -45,6 +46,7 @@ function RoomBody({
   onReply,
   onMessagesChange,
   extraMessages = [],
+  localStickers = [],
   sendSignal,
 }: {
   roomId: string;
@@ -53,6 +55,7 @@ function RoomBody({
   onReply: (m: MessageVM) => void;
   onMessagesChange?: (messages: readonly MessageVM[]) => void;
   extraMessages?: readonly MessageVM[];
+  localStickers?: readonly { id: string; sticker: ChatStickerEntry; createdAt: string }[];
   sendSignal: number;
 }) {
   const { scopeRevision } = useApp();
@@ -81,8 +84,8 @@ function RoomBody({
   useEffect(() => {
     if (items && onMessagesChange) onMessagesChange(visibleItems);
   }, [items, onMessagesChange, visibleItems]);
-  const count = msgs.data ? visibleItems.length : 0;
-  const newestKey = visibleItems.at(-1)?.id ?? null;
+  const count = msgs.data ? visibleItems.length + localStickers.length : 0;
+  const newestKey = localStickers.at(-1)?.id ?? visibleItems.at(-1)?.id ?? null;
   const { scroller, following, unseen, onScroll, jumpToLatest } = useChatScroll({
     count,
     newestKey,
@@ -148,7 +151,15 @@ function RoomBody({
           </div>
         )}
         <ResourceView resource={msgs} empty={{ title: 'La sala está tranquila ahora', description: 'Rompe el hielo: cuenta qué te trae por aquí.' }}>
-          {() => <MessageList messages={visibleItems} onReply={canReply && entityCanSend ? onReply : undefined} />}
+          {() => (
+            <MessageList
+              messages={visibleItems}
+              onReply={canReply && entityCanSend ? onReply : undefined}
+              trailingItems={localStickers.map((item) => (
+                <LocalStickerBubble key={item.id} sticker={item.sticker} createdAt={item.createdAt} />
+              ))}
+            />
+          )}
         </ResourceView>
       </div>
       {/* Persistent live region: new messages are announced once, without
@@ -206,9 +217,11 @@ function ProductionRoomThread() {
   const [peopleOpen, setPeopleOpen] = useState(false);
   const [roomMessages, setRoomMessages] = useState<readonly MessageVM[]>([]);
   const [confirmedMessages, setConfirmedMessages] = useState<readonly MessageVM[]>([]);
+  const [localStickers, setLocalStickers] = useState<readonly { id: string; sticker: ChatStickerEntry; createdAt: string }[]>([]);
   useEffect(() => {
     setConfirmedMessages([]);
     setRoomMessages([]);
+    setLocalStickers([]);
   }, [threadId, scopeRevision]);
   const reply = replyFor(selection, scopeRevision, threadId);
   const presenceError = useStream({ kind: 'presence', roomId: threadId }, () => {});
@@ -278,6 +291,7 @@ function ProductionRoomThread() {
                       canReply={canParticipateNow}
                       onMessagesChange={onMessagesChange}
                       extraMessages={confirmedMessages}
+                      localStickers={localStickers}
                       sendSignal={sendSignal}
                       onReply={(message) => setSelection(selectReply(message, scopeRevision, threadId))}
                     />
@@ -288,6 +302,18 @@ function ProductionRoomThread() {
                   certified={canParticipateNow}
                   disabled={!canParticipateNow}
                   photoRequiredNotice={photoGate.notice}
+                  stickerPicker={
+                    <ChatStickerPicker
+                      disabled={!canParticipateNow}
+                      onPickSticker={(sticker) => {
+                        setLocalStickers((prev) => [
+                          ...prev,
+                          { id: `local-sticker-${Date.now()}-${prev.length}`, sticker, createdAt: new Date().toISOString() },
+                        ]);
+                        setSendSignal((n) => n + 1);
+                      }}
+                    />
+                  }
                   key={`${scopeRevision}:${threadId}`}
                   reply={reply}
                   onCancelReply={() => setSelection(null)}
