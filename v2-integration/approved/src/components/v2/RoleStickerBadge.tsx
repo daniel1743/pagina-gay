@@ -64,10 +64,12 @@ const ROLE_LOOKUP: Readonly<Record<string, CanonicalRoleStickerKey>> = Object.fr
   versatil: 'versatil',
   'versatil activo': 'versatil_activo',
   'versatil act': 'versatil_activo',
+  'vers activo': 'versatil_activo',
   versatil_activo: 'versatil_activo',
   'versatil-activo': 'versatil_activo',
   'versatil pasivo': 'versatil_pasivo',
   'versatil pas': 'versatil_pasivo',
+  'vers pasivo': 'versatil_pasivo',
   versatil_pasivo: 'versatil_pasivo',
   'versatil-pasivo': 'versatil_pasivo',
 });
@@ -77,6 +79,7 @@ export function resolveRoleSticker(rawRole: string | null | undefined): RoleStic
   const normalized = rawRole
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\./g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase();

@@ -41,7 +41,9 @@ describe('CHACTIVO_ROLE_STICKERS_PROFILE_PLACEMENT_R3 · Stickers de rol en enca
       ['pasivo', '/stickers/v1/roles/role-pasivo.png', 'Pasivo'],
       ['versatil', '/stickers/v1/roles/role-versatil.png', 'Versátil'],
       ['versatil_activo', '/stickers/v1/roles/role-versatil-activo.png', 'Versátil activo'],
+      ['Vers. activo', '/stickers/v1/roles/role-versatil-activo.png', 'Versátil activo'],
       ['versatil_pasivo', '/stickers/v1/roles/role-versatil-pasivo.png', 'Versátil pasivo'],
+      ['Vers. pasivo', '/stickers/v1/roles/role-versatil-pasivo.png', 'Versátil pasivo'],
     ];
 
     expect(Object.keys(ROLE_STICKERS)).toHaveLength(5);
