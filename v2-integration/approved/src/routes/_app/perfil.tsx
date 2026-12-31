@@ -11,7 +11,7 @@ import { useOp } from '@/v2/runtime';
 import { privateHead } from '@/v2/seo';
 import { displayComunaName } from '@/v2/comunas-chile';
 import { ProfileEditor } from '@/components/v2/ProfileEditor';
-import { ProfileDetailsSections, ProfileDiscreteTags } from '@/components/v2/ProfileDetailsSections';
+import { ProfileDetailsSections } from '@/components/v2/ProfileDetailsSections';
 import { RoleStickerBadge } from '@/components/v2/RoleStickerBadge';
 import { TemporaryAvatarVisual } from '@/components/v2/TemporaryAvatar';
 import { temporaryAvatarOf } from '@/v2/temporary-avatar';
@@ -99,7 +99,6 @@ function Header({ p, refresh, temporary }: { p: OwnProfileVM; refresh: () => voi
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-fg-muted">
             {comuna && <span className="inline-flex items-center gap-1"><MapPinIcon className="h-4 w-4" aria-hidden />{comuna}</span>}
           </p>
-          <ProfileDiscreteTags presence={p.presence} isNew={p.isNew} entryProfile={p.entryProfile} />
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -205,7 +204,14 @@ function OwnProfileReal() {
             {(p) => (
               <div className="space-y-6">
                 <Header p={p} refresh={me.retry} temporary={temporary} />
-                <ProfileDetailsSections bio={p.bio} entryProfile={p.entryProfile} isOwnProfile />
+                <ProfileDetailsSections
+                  bio={p.bio}
+                  city={p.city}
+                  presence={p.presence}
+                  isNew={p.isNew}
+                  entryProfile={p.entryProfile}
+                  isOwnProfile
+                />
                 <ProfileTabs tab={tab} setTab={setTab} />
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                   <div className="max-w-[240px]">

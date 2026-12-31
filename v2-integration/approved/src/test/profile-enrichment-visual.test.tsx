@@ -1,12 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import type { EntryProfileVM, ProfileVM } from '@/contracts/models';
 import { renderSettled } from './render-settled';
 import { ProfileHeader } from '@/components/v2/ProfileHeader';
 import {
+  COMING_SOON_MESSAGE,
+  COMING_SOON_TITLE,
   ProfileDetailsSections,
-  ProfileDiscreteTags,
+  ProfilePublicActions,
   resolvePreferenceLabels,
+  resolveProfileTags,
 } from '@/components/v2/ProfileDetailsSections';
 
 vi.mock('@/components/v2/views', () => ({
@@ -37,8 +40,8 @@ function makeProfile(overrides: Partial<ProfileVM> = {}): ProfileVM {
   };
 }
 
-describe('CHACTIVO_PROFILE_ENRICHMENT_VISUAL_R1 · Enriquecimiento visual del perfil', () => {
-  it('muestra Sobre mí y Preferencias solo con datos reales existentes y preserva el sticker aprobado', async () => {
+describe('CHACTIVO_PROFILE_PUBLIC_PRESENTATION_R2 · Presentación de perfil propio y público', () => {
+  it('muestra Sobre mí, Preferencias y Etiquetas solo con datos reales y preserva el sticker aprobado', async () => {
     const entryProfile: EntryProfileVM = {
       role: 'versatil_pasivo',
       practices: ['solo_penetracion', 'conversacion_previa', 'valor_desconocido'],
@@ -50,7 +53,14 @@ describe('CHACTIVO_PROFILE_ENRICHMENT_VISUAL_R1 · Enriquecimiento visual del pe
     const { container } = await renderSettled(
       <div>
         <ProfileHeader p={makeProfile()} />
-        <ProfileDetailsSections bio="Amante del café y buenas conversaciones." entryProfile={entryProfile} isOwnProfile />
+        <ProfileDetailsSections
+          bio="Amante del café y buenas conversaciones."
+          city="Providencia (CUT 13123)"
+          presence="online"
+          isNew
+          entryProfile={entryProfile}
+          isOwnProfile
+        />
       </div>,
     );
 
@@ -62,56 +72,85 @@ describe('CHACTIVO_PROFILE_ENRICHMENT_VISUAL_R1 · Enriquecimiento visual del pe
     expect(img.className).toContain('sm:h-9');
 
     // Comuna limpia sin CUT ni dirección exacta
-    expect(screen.getByText('Providencia')).toBeInTheDocument();
+    expect(screen.getAllByText('Providencia').length).toBeGreaterThanOrEqual(1);
     expect(container.textContent).not.toContain('CUT 13123');
 
-    // Sección Sobre mí y Preferencias reales
+    // Secciones Sobre mí, Preferencias y Etiquetas
     expect(screen.getByRole('heading', { name: 'Sobre mí' })).toBeInTheDocument();
     expect(screen.getByText('Amante del café y buenas conversaciones.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Preferencias' })).toBeInTheDocument();
     expect(screen.getByText('Solo penetración')).toBeInTheDocument();
     expect(screen.getByText('Conversación previa')).toBeInTheDocument();
     expect(container.textContent).not.toContain('valor_desconocido');
-
-    // Sin botones de Fase 2 (amistad, me gusta, enviar mensaje)
-    expect(screen.queryByText(/solicitar amistad/i)).toBeNull();
-    expect(screen.queryByText(/me gusta/i)).toBeNull();
-    expect(screen.queryByText(/enviar un mensaje/i)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Etiquetas' })).toBeInTheDocument();
+    expect(screen.getByText('En línea')).toBeInTheDocument();
+    expect(screen.getByText('Nuevo')).toBeInTheDocument();
+    expect(screen.getByText('Gay')).toBeInTheDocument();
+    expect(screen.getByText('Hombre cis')).toBeInTheDocument();
   });
 
-  it('muestra estados vacíos limpios en perfil propio cuando no existen bio ni preferencias', async () => {
+  it('muestra los 5 botones en perfil ajeno (3 principales + 2 de seguridad en menú) con aviso "Disponible próximamente"', async () => {
+    await renderSettled(<ProfileHeader p={makeProfile()} actions={<ProfilePublicActions />} />);
+
+    // Acciones principales
+    const inboxBtn = screen.getByRole('button', { name: 'Enviar al Inbox' });
+    const favBtn = screen.getByRole('button', { name: 'Agregar a favoritos' });
+    const friendBtn = screen.getByRole('button', { name: 'Solicitar amistad' });
+    expect(inboxBtn).toHaveAttribute('aria-disabled', 'true');
+    expect(favBtn).toHaveAttribute('aria-disabled', 'true');
+    expect(friendBtn).toHaveAttribute('aria-disabled', 'true');
+
+    // Al pulsar acción primaria muestra aviso elegante sin errores técnicos
+    fireEvent.click(inboxBtn);
+    const notice = screen.getByRole('status');
+    expect(notice.textContent).toContain(COMING_SOON_TITLE);
+    expect(notice.textContent).toContain(COMING_SOON_MESSAGE);
+    expect(notice.textContent).toContain('Enviar al Inbox');
+
+    // Menú secundario de seguridad contiene Reportar y Bloquear
+    const menuTrigger = screen.getByRole('button', { name: 'Más opciones de seguridad' });
+    fireEvent.click(menuTrigger);
+    const reportItem = screen.getByRole('menuitem', { name: 'Reportar' });
+    const blockItem = screen.getByRole('menuitem', { name: 'Bloquear' });
+    expect(reportItem).toBeInTheDocument();
+    expect(blockItem).toBeInTheDocument();
+
+    fireEvent.click(blockItem);
+    expect(screen.getByRole('status').textContent).toContain(COMING_SOON_TITLE);
+    expect(screen.getByRole('status').textContent).toContain('Bloquear');
+  });
+
+  it('muestra estados vacíos elegantes en perfil propio cuando faltan datos', async () => {
     await renderSettled(<ProfileDetailsSections bio={null} entryProfile={null} isOwnProfile />);
 
     expect(screen.getByRole('heading', { name: 'Sobre mí' })).toBeInTheDocument();
     expect(screen.getByText(/Aún no has agregado una descripción/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Preferencias' })).toBeInTheDocument();
     expect(screen.getByText(/Aún no has indicado preferencias/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Etiquetas' })).toBeInTheDocument();
   });
 
-  it('oculta secciones vacías en "Ver como otros" para no inventar datos inexistentes', async () => {
-    const { container } = await renderSettled(<ProfileDetailsSections bio="   " entryProfile={null} isOwnProfile={false} />);
+  it('oculta secciones vacías en perfil ajeno para no inventar datos inexistentes ni dejar espacios vacíos', async () => {
+    const { container } = await renderSettled(
+      <ProfileDetailsSections bio="   " city={null} presence="offline" isNew={false} entryProfile={null} isOwnProfile={false} />,
+    );
     expect(container.querySelector('[data-profile-details-sections]')).toBeNull();
   });
 
-  it('renderiza etiquetas visuales discretas solo para valores existentes y omite "Prefiero no indicar"', async () => {
-    const { container } = await renderSettled(
-      <ProfileDiscreteTags
-        presence="online"
-        isNew
-        entryProfile={{
-          role: 'versatil_pasivo',
-          practices: [],
-          orientation: 'Gay',
-          genderIdentity: 'Prefiero no indicar',
-          shareRoleBadge: true,
-        }}
-      />,
-    );
-
-    expect(screen.getByText('En línea')).toBeInTheDocument();
-    expect(screen.getByText('Nuevo')).toBeInTheDocument();
-    expect(screen.getByText('Gay')).toBeInTheDocument();
-    expect(container.textContent).not.toContain('Prefiero no indicar');
+  it('omite "Prefiero no indicar" y evita etiquetas duplicadas', () => {
+    const tags = resolveProfileTags({
+      presence: 'online',
+      isNew: false,
+      city: 'Providencia (CUT 13123)',
+      entryProfile: {
+        role: 'versatil_pasivo',
+        practices: [],
+        orientation: 'Gay',
+        genderIdentity: 'Prefiero no indicar',
+        shareRoleBadge: true,
+      },
+    });
+    expect(tags.map((t) => t.label)).toEqual(['En línea', 'Gay', 'Providencia']);
     expect(resolvePreferenceLabels(['besos_caricias', 'besos_caricias'])).toEqual(['Besos y caricias']);
   });
 });
