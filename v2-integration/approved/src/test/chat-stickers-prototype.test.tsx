@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { renderSettled } from './render-settled';
 import {
   ChatStickerPicker,
@@ -99,5 +101,34 @@ describe('ChatStickerPicker · Prototipo visual local', () => {
     expect(wrapper?.className).toContain('sm:h-32');
     expect(wrapper?.className).toContain('sm:w-32');
     expect(container.textContent).toContain('Vista previa local');
+  });
+
+  it('reconcilia el catálogo real chat-stickers-manifest.json: 122 activos (57 free + 65 plus), 0 eliminados referenciados y paridad 1:1 con archivos físicos', () => {
+    const stickersDir = join(process.cwd(), 'public', 'stickers', 'v1', 'chat');
+    const manifestPath = join(stickersDir, 'chat-stickers-manifest.json');
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as ChatStickerEntry[];
+    const physicalPngs = readdirSync(stickersDir).filter((f) => /\.png$/i.test(f)).sort();
+
+    expect(manifest).toHaveLength(122);
+    expect(physicalPngs).toHaveLength(122);
+    expect(manifest.filter((e) => e.tier === 'free')).toHaveLength(57);
+    expect(manifest.filter((e) => e.tier === 'plus')).toHaveLength(65);
+
+    const ids = new Set(manifest.map((e) => e.id));
+    expect(ids.has('chat_neutro_049')).toBe(false);
+    expect(ids.has('chat_neutro_050')).toBe(false);
+    expect(ids.has('chat_neutro_051')).toBe(false);
+
+    const manifestFiles = new Set<string>();
+    for (const entry of manifest) {
+      expect(entry.tier === 'free' || entry.tier === 'plus').toBe(true);
+      const file = basename(entry.assetPath);
+      manifestFiles.add(file);
+      expect(existsSync(join(stickersDir, file))).toBe(true);
+    }
+    expect(manifestFiles.size).toBe(122);
+    for (const png of physicalPngs) {
+      expect(manifestFiles.has(png)).toBe(true);
+    }
   });
 });
