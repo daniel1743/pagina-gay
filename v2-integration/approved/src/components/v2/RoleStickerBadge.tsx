@@ -109,9 +109,10 @@ export function RoleStickerBadge({
 
   return (
     <span
+      tabIndex={0}
       data-role-sticker-badge={sticker.key}
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 bg-transparent align-middle',
+        'group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-transparent align-middle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
         className,
       )}
     >
@@ -126,7 +127,7 @@ export function RoleStickerBadge({
         draggable={false}
         data-role-sticker={sticker.key}
         onError={() => setFailedSrc(sticker.assetPath)}
-        className="inline-block h-8 w-8 shrink-0 select-none border-0 bg-transparent object-contain sm:h-9 sm:w-9"
+        className="inline-block h-8 w-8 shrink-0 origin-center select-none border-0 bg-transparent object-contain transition-transform duration-150 ease-out will-change-transform group-hover:scale-[1.4] group-focus:scale-[1.4] group-active:scale-[1.4] sm:h-9 sm:w-9"
       />
       <span
         data-role-sticker-label

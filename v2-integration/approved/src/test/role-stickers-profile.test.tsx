@@ -75,6 +75,9 @@ describe('CHACTIVO_ROLE_STICKERS_PROFILE_PLACEMENT_R3 · Stickers de rol en enca
     expect(img.className).toContain('sm:w-9');
     expect(img.className).toContain('bg-transparent');
     expect(img.className).toContain('border-0');
+    expect(img.className).toContain('group-hover:scale-[1.4]');
+    expect(img.className).toContain('group-active:scale-[1.4]');
+    expect(img.className).toContain('group-focus:scale-[1.4]');
 
     // Etiqueta textual discreta junto al sticker
     const label = container.querySelector('[data-role-sticker-label]');
