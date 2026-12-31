@@ -11,6 +11,7 @@ import { useOp } from '@/v2/runtime';
 import { privateHead } from '@/v2/seo';
 import { displayComunaName } from '@/v2/comunas-chile';
 import { ProfileEditor } from '@/components/v2/ProfileEditor';
+import { RoleStickerBadge } from '@/components/v2/RoleStickerBadge';
 import { TemporaryAvatarVisual } from '@/components/v2/TemporaryAvatar';
 import { temporaryAvatarOf } from '@/v2/temporary-avatar';
 import { cn } from '@/lib/utils';
@@ -71,13 +72,14 @@ function BlurredFill({ photo, name }: { photo: Extract<PhotoPresentation, { kind
 
 function Header({ p, refresh, temporary }: { p: OwnProfileVM; refresh: () => void; temporary: TemporaryAvatarVM | null }) {
   const comuna = displayComunaName(p.city);
+  const roleStickerValue = p.roleBadge ?? (p.entryProfile?.shareRoleBadge ? p.entryProfile.role : null);
   const showTemporary = p.photo.kind === 'none' && temporary !== null
     && temporary.photoRequirementState !== 'REAL_PHOTO'
     && temporary.photoRequirementState !== 'LEGACY_UNOWNED';
   return (
     <div className="space-y-5 rounded-2xl border border-line bg-surface p-5 shadow-e1 sm:p-6">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-        <div className="relative shrink-0 self-center sm:self-start">
+        <div className="relative shrink-0 self-center sm:self-start" data-profile-avatar-slot>
           {showTemporary
             ? <TemporaryAvatarVisual variant={temporary?.variant} size="xl" />
             : <PhotoAvatar photo={p.photo} name={p.displayName} size="xl" />}
@@ -89,8 +91,9 @@ function Header({ p, refresh, temporary }: { p: OwnProfileVM; refresh: () => voi
           {p.presence === 'online' && <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface bg-success" aria-label="En línea" />}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2" data-profile-name-row>
             <h1 className="text-[28px] font-extrabold leading-9 tracking-[-0.7px] text-fg sm:text-[30px]">{p.displayName}</h1>
+            <RoleStickerBadge role={roleStickerValue} />
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-fg-muted">
             {comuna && <span className="inline-flex items-center gap-1"><MapPinIcon className="h-4 w-4" aria-hidden />{comuna}</span>}

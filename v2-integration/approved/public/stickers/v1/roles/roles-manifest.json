@@ -1,0 +1,7 @@
+[
+  { "id": "role_activo", "slug": "activo", "displayName": "Activo", "category": "role", "assetPath": "/stickers/v1/roles/role-activo.png", "version": "v1", "status": "approved", "altText": "Insignia de rol Activo" },
+  { "id": "role_pasivo", "slug": "pasivo", "displayName": "Pasivo", "category": "role", "assetPath": "/stickers/v1/roles/role-pasivo.png", "version": "v1", "status": "approved", "altText": "Insignia de rol Pasivo" },
+  { "id": "role_versatil", "slug": "versatil", "displayName": "Versátil", "category": "role", "assetPath": "/stickers/v1/roles/role-versatil.png", "version": "v1", "status": "approved", "altText": "Insignia de rol Versátil" },
+  { "id": "role_versatil_activo", "slug": "versatil-activo", "displayName": "Versátil activo", "category": "role", "assetPath": "/stickers/v1/roles/role-versatil-activo.png", "version": "v1", "status": "approved", "altText": "Insignia de rol Versátil activo" },
+  { "id": "role_versatil_pasivo", "slug": "versatil-pasivo", "displayName": "Versátil pasivo", "category": "role", "assetPath": "/stickers/v1/roles/role-versatil-pasivo.png", "version": "v1", "status": "approved", "altText": "Insignia de rol Versátil pasivo" }
+]
