@@ -37,7 +37,8 @@
 
 ## 2. Inventario exacto de archivos
 
-### Archivos modificados (5)
+### Archivos modificados (6)
+- `v2-integration/approved/src/components/v2/ChatParts.tsx` *(solo `ChatQuickProfile` — Vista rápida con sticker de rol +50% más grande `54px`/`48px` y resumen real desde `profile.get`)*
 - `v2-integration/approved/src/components/v2/EntryProfileForm.tsx`
 - `v2-integration/approved/src/components/v2/ProfileHeader.tsx`
 - `v2-integration/approved/src/routes/_app/perfil.tsx`
@@ -96,6 +97,8 @@ Los 5 PNG separados previamente por Codex fueron copiados bit-a-bit sin reproces
     - Principales: `Enviar al Inbox` (primario azul), `Agregar a favoritos`, `Solicitar amistad`.
     - Seguridad (menú secundario `Más opciones de seguridad`): `Reportar`, `Bloquear`.
     - Todos sin ejecutar acciones ni persistencia simulada; muestran aviso elegante **`Disponible próximamente`** — *"Estamos preparando esta función para activarla muy pronto."*
+- **Vista rápida desde el Chat Principal (`ChatQuickProfile` en `ChatParts.tsx`):**
+  - Al tocar el avatar de un usuario en la sala, consulta `profile.get` y muestra avatar difuminado, nombre, comuna, **sticker de rol +50% más grande (`54px` desktop / `48px` móvil)** en un bloque destacado para asociación inmediata de rol, extracto de **Sobre mí** (máx. 2 líneas), hasta **2 preferencias** y **2 etiquetas** reales cuando existan, y el botón **`Ver perfil completo`** hacia `/u/$personId`.
 
 ---
 
@@ -106,7 +109,7 @@ Los 5 PNG separados previamente por Codex fueron copiados bit-a-bit sin reproces
 | **URL localhost** | `http://127.0.0.1:4205` (`/perfil` y `/u/<userId>`) |
 | **Validación desktop** | `PASS` — revisada visualmente en vivo por Daniel en `http://127.0.0.1:4205/perfil` y «Ver como otros» (sticker 36px, +40% hover, sin tooltip, Sobre mí editorial serif, 5 botones en perfil público). |
 | **Validación móvil** | `PASS` — diseño responsive verificado (sticker 32px, toque +40%, sin tooltip, botones apilados a ancho completo en móvil, modal plegable sin scrolls internos largos). |
-| **Tests focalizados** | `PASS` — `npx vitest run src/test/role-stickers-profile.test.tsx src/test/profile-enrichment-visual.test.tsx` → **8/8 PASS** (2 archivos). |
+| **Tests focalizados** | `PASS` — `npx vitest run src/test/role-stickers-profile.test.tsx src/test/profile-enrichment-visual.test.tsx` → **9/9 PASS** (2 archivos). |
 | **Typecheck** | `PASS` — `npx tsgo --noEmit` → **0 errores**. |
 | **git diff --check** | `PASS` — **0 errores**. |
 

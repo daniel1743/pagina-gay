@@ -10,14 +10,21 @@ import {
   ImageOffIcon,
   ImagePlusIcon,
   InfoIcon,
+  MapPinIcon,
   MoreHorizontalIcon,
   ReplyIcon,
   SendHorizontalIcon,
+  StarIcon,
+  TagIcon,
   XIcon,
 } from 'lucide-react';
-import type { AuthorVM, Failure, MessageVM, PhotoPresentation } from '@/contracts/models';
+import type { AuthorVM, Failure, MessageVM, PhotoPresentation, ProfileVM } from '@/contracts/models';
 import { isPhotoRequiredFailure, PHOTO_REQUIRED_NOTICE, type PhotoRequiredNoticeContent } from '@/v2/temporary-avatar';
-import { newMutationId, useOp } from '@/v2/runtime';
+import { newMutationId, ports, useApp, useOp } from '@/v2/runtime';
+import { displayComunaName } from '@/v2/comunas-chile';
+import { useEntryProfile } from '@/v2/entry-profile';
+import { RoleStickerBadge } from './RoleStickerBadge';
+import { resolvePreferenceLabels, resolveProfileTags } from './ProfileDetailsSections';
 import { cn } from '@/lib/utils';
 import { authorNameTone, formatClock } from './chat-format';
 import { groupMessages } from './chat-grouping';
@@ -217,29 +224,167 @@ function useChatBlobUrl(blob: Blob | null, identity: string) {
 }
 
 /**
- * Context-only profile surface. It deliberately consumes the author fragment
- * already present in the message payload; no profile read, intention, presence,
- * age or OPIN data is invented here. The parent thread stays mounted because
- * Modal renders through a portal and owns only the overlay lifecycle.
+ * Vista rápida de perfil desde la conversación.
+ * Consume el fragmento del autor y enriquece en vivo con `profile.get` cuando
+ * el drawer se abre, mostrando el sticker de rol +50% más grande (54px desktop /
+ * 48px móvil), comuna, extracto de Sobre mí y hasta 2 preferencias / 2 etiquetas
+ * reales sin inventar datos.
  */
 export function ChatQuickProfile({ author, onClose }: { author: AuthorVM | null; onClose: () => void }) {
-  const profileId = author?.authorProfileId;
+  const profileId = author?.authorProfileId ?? null;
   const canOpen = Boolean(author?.canOpenAuthorProfile && profileId);
+  const { scopeRevision } = useApp();
+  const [loaded, setLoaded] = useState<{ profileId: string; data: ProfileVM } | null>(null);
+  const [ownId, setOwnId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!author || !profileId || !canOpen) {
+      setLoaded(null);
+      return;
+    }
+    const controller = new AbortController();
+    let cancelled = false;
+    void ports.invoke('profile.get', { profileId }, { scopeRevision, signal: controller.signal }).then((res) => {
+      if (!cancelled && res.ok) setLoaded({ profileId, data: res.data });
+    });
+    void ports.invoke('profile.getOwn', undefined as never, { scopeRevision, signal: controller.signal }).then((res) => {
+      if (!cancelled && res.ok) setOwnId(res.data.id);
+    });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [author, profileId, canOpen, scopeRevision]);
+
+  const detail = loaded && loaded.profileId === profileId ? loaded.data : null;
+  const isSelf = Boolean(profileId && ownId && ownId === profileId);
+  const localEntry = useEntryProfile(isSelf ? profileId : null);
+
+  const displayName = detail?.displayName ?? author?.authorDisplayName ?? '';
+  const photo = detail?.photo ?? author?.authorAvatarPresentation ?? { kind: 'none' as const, alt: displayName, photoVersion: null };
+  const resolvedRole = detail?.roleBadge ?? author?.roleBadge ?? (localEntry?.shareRoleBadge ? localEntry.role : null);
+  const comuna = displayComunaName(detail?.city);
+  const cleanBio = typeof detail?.bio === 'string' ? detail.bio.trim() : '';
+  const allPreferences = resolvePreferenceLabels(localEntry?.practices);
+  const previewPreferences = allPreferences.slice(0, 2);
+  const allTags = resolveProfileTags({
+    presence: detail?.presence,
+    isNew: detail?.isNew,
+    city: detail?.city,
+    selectedTags: localEntry?.tags,
+    entryProfile: localEntry
+      ? {
+          role: localEntry.role,
+          practices: [...localEntry.practices],
+          orientation: localEntry.orientation,
+          genderIdentity: localEntry.genderIdentity,
+          shareRoleBadge: localEntry.shareRoleBadge,
+        }
+      : null,
+  });
+  const previewTags = allTags.slice(0, 2);
+  const hasSummary = Boolean(cleanBio || previewPreferences.length > 0 || previewTags.length > 0);
+
   return (
     <Modal open={Boolean(author)} onClose={onClose} title="Vista rápida" variant="drawer">
       {author && (
-        <div data-chat-quick-profile data-profile-id={profileId ?? undefined} className="space-y-5 pb-2">
-          <div className="flex items-center gap-3">
-            <ChatAvatar photo={author.authorAvatarPresentation} name={author.authorDisplayName} size="md" />
-            <div className="min-w-0">
-              <p className="truncate text-[20px] font-extrabold text-fg">{author.authorDisplayName}</p>
-              <p className="mt-1 text-[13px] text-fg-muted">Perfil desde esta conversación</p>
+        <div data-chat-quick-profile data-profile-id={profileId ?? undefined} className="space-y-4 pb-2">
+          <div className="flex items-center gap-3.5">
+            <div className="relative shrink-0">
+              <ChatAvatar photo={photo} name={displayName} size="md" />
+              {detail?.presence === 'online' && (
+                <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface bg-success" aria-label="En línea" />
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[20px] font-extrabold leading-tight text-fg">{displayName}</p>
+              {comuna ? (
+                <p className="mt-1 flex items-center gap-1 text-[13px] text-fg-muted">
+                  <MapPinIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  <span className="truncate">{comuna}</span>
+                </p>
+              ) : (
+                <p className="mt-1 text-[13px] text-fg-muted">Perfil desde esta conversación</p>
+              )}
             </div>
           </div>
-          <div className="rounded-2xl border border-line bg-surface-muted px-3.5 py-3 text-sm text-fg-muted">
-            La información adicional se muestra en el perfil completo cuando está disponible.
-          </div>
-          {canOpen && <Link to="/u/$personId" params={{ personId: profileId! }} className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Ver perfil completo</Link>}
+
+          {resolvedRole && (
+            <div
+              data-quick-profile-role-card
+              className="flex items-center justify-between rounded-2xl border border-line bg-surface-muted/45 px-4 py-3"
+            >
+              <RoleStickerBadge role={resolvedRole} size="quickView" />
+            </div>
+          )}
+
+          {cleanBio && (
+            <blockquote
+              data-quick-profile-bio
+              className="line-clamp-2 rounded-r-xl border-l-[3px] border-brand/55 bg-brand-soft/25 px-3.5 py-2.5 font-serif text-[15px] italic leading-relaxed text-fg"
+            >
+              {cleanBio}
+            </blockquote>
+          )}
+
+          {previewPreferences.length > 0 && (
+            <div className="space-y-1.5" data-quick-profile-preferences>
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-fg-muted">
+                <StarIcon className="h-3.5 w-3.5" aria-hidden />
+                Preferencias
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {previewPreferences.map((label) => (
+                  <li key={label} className="inline-flex items-center rounded-full border border-brand/15 bg-brand-soft/75 px-2.5 py-0.5 text-xs font-medium text-fg">
+                    {label}
+                  </li>
+                ))}
+                {allPreferences.length > 2 && (
+                  <li className="inline-flex items-center rounded-full border border-line bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-fg-muted">
+                    +{allPreferences.length - 2}
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+
+          {previewTags.length > 0 && (
+            <div className="space-y-1.5" data-quick-profile-tags>
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-fg-muted">
+                <TagIcon className="h-3.5 w-3.5" aria-hidden />
+                Etiquetas
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {previewTags.map((tag) => (
+                  <li key={tag.key} className="inline-flex items-center rounded-full border border-brand/15 bg-brand-soft/65 px-2.5 py-0.5 text-xs font-medium text-fg">
+                    {tag.label}
+                  </li>
+                ))}
+                {allTags.length > 2 && (
+                  <li className="inline-flex items-center rounded-full border border-line bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-fg-muted">
+                    +{allTags.length - 2}
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+
+          {!hasSummary && (
+            <div className="rounded-2xl border border-line bg-surface-muted px-3.5 py-3 text-sm text-fg-muted">
+              La información adicional se muestra en el perfil completo cuando está disponible.
+            </div>
+          )}
+
+          {canOpen && (
+            <Link
+              to="/u/$personId"
+              params={{ personId: profileId! }}
+              onClick={onClose}
+              className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              Ver perfil completo
+            </Link>
+          )}
         </div>
       )}
     </Modal>

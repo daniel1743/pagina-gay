@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import type { EntryProfileVM, ProfileVM } from '@/contracts/models';
 import { renderSettled } from './render-settled';
 import { ProfileHeader } from '@/components/v2/ProfileHeader';
+import { RoleStickerBadge } from '@/components/v2/RoleStickerBadge';
 import {
   COMING_SOON_MESSAGE,
   COMING_SOON_TITLE,
@@ -163,5 +164,18 @@ describe('CHACTIVO_PROFILE_PUBLIC_PRESENTATION_R2 · Presentación de perfil pro
     expect(
       resolvePreferenceLabels(['besos_caricias', 'besos_caricias', 'amigos_con_derecho', 'sexo_mas_seguro', 'a_pelo', 'juego_de_roles']),
     ).toEqual(['Besos y caricias', 'Amigos con derecho', 'Sexo más seguro', 'A pelo', 'Juego de roles']);
+  });
+
+  it('renderiza RoleStickerBadge en modo quickView 50% más grande (54px desktop / 48px móvil) sin tooltip', async () => {
+    const { container } = await renderSettled(<RoleStickerBadge role="Vers. activo" size="quickView" />);
+    const img = screen.getByRole('img', { name: 'Insignia de rol Versátil activo' });
+    expect(img).toHaveAttribute('width', '54');
+    expect(img).toHaveAttribute('height', '54');
+    expect(img).not.toHaveAttribute('title');
+    expect(img.className).toContain('h-12');
+    expect(img.className).toContain('w-12');
+    expect(img.className).toContain('sm:h-[54px]');
+    expect(img.className).toContain('sm:w-[54px]');
+    expect(container.querySelector('[data-role-sticker-size="quickView"]')).not.toBeNull();
   });
 });

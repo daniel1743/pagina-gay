@@ -98,40 +98,57 @@ export function resolveRoleSticker(rawRole: string | null | undefined): RoleStic
  */
 export function RoleStickerBadge({
   role,
+  size = 'default',
   className,
 }: {
   role: string | null | undefined;
+  size?: 'default' | 'quickView';
   className?: string;
 }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const sticker = resolveRoleSticker(role);
   if (!sticker || failedSrc === sticker.assetPath) return null;
 
+  const isQuickView = size === 'quickView';
+  const dim = isQuickView ? 54 : 36;
+
   return (
     <span
       tabIndex={0}
       aria-label={sticker.altText}
       data-role-sticker-badge={sticker.key}
+      data-role-sticker-size={size}
       className={cn(
-        'group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-transparent align-middle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
+        'group inline-flex shrink-0 cursor-pointer items-center rounded-md bg-transparent align-middle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
+        isQuickView ? 'gap-2.5' : 'gap-1.5',
         className,
       )}
     >
       <img
         src={sticker.assetPath}
         alt={sticker.altText}
-        width={36}
-        height={36}
+        width={dim}
+        height={dim}
         loading="lazy"
         decoding="async"
         draggable={false}
         data-role-sticker={sticker.key}
         onError={() => setFailedSrc(sticker.assetPath)}
-        className="inline-block h-8 w-8 shrink-0 origin-center select-none border-0 bg-transparent object-contain transition-transform duration-150 ease-out will-change-transform group-hover:scale-[1.4] group-focus:scale-[1.4] group-active:scale-[1.4] sm:h-9 sm:w-9"
+        className={cn(
+          'inline-block shrink-0 origin-center select-none border-0 bg-transparent object-contain transition-transform duration-150 ease-out will-change-transform',
+          isQuickView
+            ? 'h-12 w-12 group-hover:scale-[1.15] group-focus:scale-[1.15] group-active:scale-[1.15] sm:h-[54px] sm:w-[54px]'
+            : 'h-8 w-8 group-hover:scale-[1.4] group-focus:scale-[1.4] group-active:scale-[1.4] sm:h-9 sm:w-9',
+        )}
       />
       <span
         data-role-sticker-label
-        className="whitespace-nowrap text-[12.5px] font-medium leading-none text-fg-muted sm:text-[13px]"
+        className={cn(
+          'whitespace-nowrap leading-none',
+          isQuickView
+            ? 'text-[14.5px] font-bold text-fg'
+            : 'text-[12.5px] font-medium text-fg-muted sm:text-[13px]',
+        )}
       >
         {sticker.displayName}
       </span>
