@@ -163,6 +163,58 @@ export const GENDER_IDENTITY_OPTIONS: readonly string[] = [
   'Prefiero no indicar',
 ];
 
+export const ETHNICITY_OPTIONS: readonly string[] = [
+  'Latino',
+  'Blanco / Caucásico',
+  'Negro / Afrodescendiente',
+  'Mestizo / Mixto',
+  'Asiático',
+  'Asiático del Sur / Indio',
+  'Árabe / Medio Oriente',
+  'Indígena / Pueblos originarios',
+  'Isleño del Pacífico',
+  'Otro',
+  'Prefiero no indicar',
+];
+
+export const BODY_TYPE_OPTIONS: readonly string[] = [
+  'Delgado',
+  'Atlético / En forma',
+  'Promedio',
+  'Musculoso',
+  'Corpulento / Grande',
+  'Rellenito / Con curvas',
+  'Oso / Peludo',
+  'Prefiero no indicar',
+];
+
+export const RELATIONSHIP_STATUS_OPTIONS: readonly string[] = [
+  'Soltero',
+  'En pareja',
+  'Relación abierta',
+  'Casado',
+  'Comprometido',
+  'Poliamoroso',
+  'Saliendo con alguien',
+  'Prefiero no indicar',
+];
+
+export const MEETING_PLACE_OPTIONS: readonly string[] = [
+  'Mi lugar',
+  'Tu lugar',
+  'Mi lugar o tu lugar',
+  'Hotel / Motel',
+  'Prefiero no indicar',
+];
+
+export const HIV_STATUS_OPTIONS: readonly string[] = [
+  'Negativo',
+  'Negativo, en PrEP',
+  'Positivo',
+  'Positivo, indetectable',
+  'Prefiero no indicar',
+];
+
 export type EntryProfileData = Readonly<{
   comunaCut: string;
   comunaNombre: string;
@@ -171,6 +223,15 @@ export type EntryProfileData = Readonly<{
   tags: readonly ProfileTag[];
   orientation: string | null;
   genderIdentity: string | null;
+  age?: number | null;
+  heightCm?: number | null;
+  weightKg?: number | null;
+  ethnicity?: string | null;
+  bodyType?: string | null;
+  relationshipStatus?: string | null;
+  meetingPlace?: string | null;
+  hivStatus?: string | null;
+  lastHivTestDate?: string | null;
   shareRoleBadge: boolean;
   updatedAt: string;
 }>;
@@ -205,6 +266,20 @@ function parseStored(raw: string | null): EntryProfileData | null {
       : [];
     const orientation = typeof parsed.orientation === 'string' && parsed.orientation.trim() ? parsed.orientation.trim().slice(0, 60) : null;
     const genderIdentity = typeof parsed.genderIdentity === 'string' && parsed.genderIdentity.trim() ? parsed.genderIdentity.trim().slice(0, 60) : null;
+    const cleanOpt = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 60) : null);
+    const cleanNum = (v: unknown, min: number, max: number) =>
+      typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max ? Math.round(v) : null;
+    const age = cleanNum(parsed.age, 18, 99);
+    const heightCm = cleanNum(parsed.heightCm, 120, 230);
+    const weightKg = cleanNum(parsed.weightKg, 35, 250);
+    const ethnicity = cleanOpt(parsed.ethnicity);
+    const bodyType = cleanOpt(parsed.bodyType);
+    const relationshipStatus = cleanOpt(parsed.relationshipStatus);
+    const meetingPlace = cleanOpt(parsed.meetingPlace);
+    const hivStatus = cleanOpt(parsed.hivStatus);
+    const lastHivTestDate = typeof parsed.lastHivTestDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.lastHivTestDate)
+      ? parsed.lastHivTestDate
+      : null;
     const shareRoleBadge = parsed.shareRoleBadge === true;
     const updatedAt = typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString();
     return {
@@ -215,6 +290,15 @@ function parseStored(raw: string | null): EntryProfileData | null {
       tags,
       orientation,
       genderIdentity,
+      age,
+      heightCm,
+      weightKg,
+      ethnicity,
+      bodyType,
+      relationshipStatus,
+      meetingPlace,
+      hivStatus,
+      lastHivTestDate,
       shareRoleBadge,
       updatedAt,
     };

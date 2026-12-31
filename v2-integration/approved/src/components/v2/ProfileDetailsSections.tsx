@@ -13,7 +13,7 @@ import {
   XIcon,
 } from 'lucide-react';
 import type { EntryProfileVM, ProfileVM } from '@/contracts/models';
-import { PRACTICE_PREFERENCES, PROFILE_TAGS } from '@/v2/entry-profile';
+import { PRACTICE_PREFERENCES, PROFILE_TAGS, type EntryProfileData } from '@/v2/entry-profile';
 import { displayComunaName } from '@/v2/comunas-chile';
 import { cn } from '@/lib/utils';
 
@@ -264,6 +264,7 @@ export function ProfileDetailsSections({
   entryProfile,
   extraPractices,
   selectedTags,
+  profileDetails,
   isOwnProfile = false,
 }: {
   bio: string | null | undefined;
@@ -273,6 +274,7 @@ export function ProfileDetailsSections({
   entryProfile?: EntryProfileVM | null;
   extraPractices?: readonly string[] | null;
   selectedTags?: readonly string[] | null;
+  profileDetails?: Partial<Pick<EntryProfileData, 'age' | 'heightCm' | 'weightKg' | 'ethnicity' | 'bodyType' | 'relationshipStatus' | 'meetingPlace' | 'hivStatus' | 'lastHivTestDate'>> | null;
   isOwnProfile?: boolean;
 }) {
   const cleanBio = typeof bio === 'string' ? bio.trim() : '';
@@ -283,7 +285,26 @@ export function ProfileDetailsSections({
   const preferences = resolvePreferenceLabels(mergedPractices);
   const tags = resolveProfileTags({ presence, isNew, city, entryProfile, selectedTags });
 
-  const showAbout = cleanBio.length > 0 || isOwnProfile;
+  const cleanText = (v: string | null | undefined) =>
+    typeof v === 'string' && v.trim() && v.trim() !== 'Prefiero no indicar' ? v.trim() : null;
+
+  const attributeChips: Array<{ label: string; value: string }> = [];
+  if (typeof profileDetails?.age === 'number') attributeChips.push({ label: 'Edad', value: `${profileDetails.age} años` });
+  if (typeof profileDetails?.heightCm === 'number') attributeChips.push({ label: 'Altura', value: `${profileDetails.heightCm} cm` });
+  if (typeof profileDetails?.weightKg === 'number') attributeChips.push({ label: 'Peso', value: `${profileDetails.weightKg} kg` });
+  const eth = cleanText(profileDetails?.ethnicity);
+  if (eth) attributeChips.push({ label: 'Etnia', value: eth });
+  const body = cleanText(profileDetails?.bodyType);
+  if (body) attributeChips.push({ label: 'Cuerpo', value: body });
+  const rel = cleanText(profileDetails?.relationshipStatus);
+  if (rel) attributeChips.push({ label: 'Relación', value: rel });
+  const place = cleanText(profileDetails?.meetingPlace);
+  if (place) attributeChips.push({ label: 'Encuentro', value: place });
+  const hiv = cleanText(profileDetails?.hivStatus);
+  if (hiv) attributeChips.push({ label: 'VIH', value: hiv });
+  if (profileDetails?.lastHivTestDate) attributeChips.push({ label: 'Última prueba', value: profileDetails.lastHivTestDate });
+
+  const showAbout = cleanBio.length > 0 || attributeChips.length > 0 || isOwnProfile;
   const showPreferences = preferences.length > 0 || isOwnProfile;
   const showTags = tags.length > 0 || isOwnProfile;
 
@@ -308,10 +329,23 @@ export function ProfileDetailsSections({
             <p className="mt-2.5 whitespace-pre-line break-words text-[14.5px] leading-relaxed text-fg">
               {cleanBio}
             </p>
-          ) : (
+          ) : attributeChips.length === 0 ? (
             <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">
               Aún no has agregado una descripción. Puedes completarla desde Editar perfil.
             </p>
+          ) : null}
+          {attributeChips.length > 0 && (
+            <dl className="mt-3 flex flex-wrap gap-2" aria-label="Detalles del perfil">
+              {attributeChips.map((item) => (
+                <div
+                  key={item.label}
+                  className="inline-flex items-center gap-1 rounded-full border border-line bg-surface-muted/70 px-3 py-1 text-[12.5px]"
+                >
+                  <dt className="font-medium text-fg-muted">{item.label}:</dt>
+                  <dd className="font-semibold text-fg">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
         </section>
       )}

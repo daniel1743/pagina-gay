@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react';
-import { CheckIcon, MapPinIcon, SearchIcon, ShieldCheckIcon } from 'lucide-react';
+import { CheckIcon, ChevronDownIcon, MapPinIcon, SearchIcon, ShieldCheckIcon } from 'lucide-react';
 import type { EntryProfileVM, ProfilePatch } from '@/contracts/models';
 import {
   formatComunaCity,
@@ -8,10 +8,15 @@ import {
   type ComunaChile,
 } from '@/v2/comunas-chile';
 import {
+  BODY_TYPE_OPTIONS,
+  ETHNICITY_OPTIONS,
   GENDER_IDENTITY_OPTIONS,
+  HIV_STATUS_OPTIONS,
+  MEETING_PLACE_OPTIONS,
   ORIENTATION_EXAMPLES,
   PRACTICE_PREFERENCES,
   PROFILE_TAGS,
+  RELATIONSHIP_STATUS_OPTIONS,
   SERVER_PRACTICE_VALUES,
   SEXUAL_ROLES,
   readEntryProfile,
@@ -57,6 +62,19 @@ export function EntryProfileForm({
   const [tags, setTags] = useState<ProfileTag[]>(existing?.tags ? [...existing.tags] : []);
   const [orientation, setOrientation] = useState(existing?.orientation ?? serverValues?.orientation ?? '');
   const [genderIdentity, setGenderIdentity] = useState(existing?.genderIdentity ?? serverValues?.genderIdentity ?? '');
+  const [age, setAge] = useState(existing?.age ? String(existing.age) : '');
+  const [heightCm, setHeightCm] = useState(existing?.heightCm ? String(existing.heightCm) : '');
+  const [weightKg, setWeightKg] = useState(existing?.weightKg ? String(existing.weightKg) : '');
+  const [ethnicity, setEthnicity] = useState(existing?.ethnicity ?? '');
+  const [bodyType, setBodyType] = useState(existing?.bodyType ?? '');
+  const [relationshipStatus, setRelationshipStatus] = useState(existing?.relationshipStatus ?? '');
+  const [meetingPlace, setMeetingPlace] = useState(existing?.meetingPlace ?? '');
+  const [hivStatus, setHivStatus] = useState(existing?.hivStatus ?? '');
+  const [lastHivTestDate, setLastHivTestDate] = useState(existing?.lastHivTestDate ?? '');
+  const [practicesOpen, setPracticesOpen] = useState(false);
+  const [tagsOpen, setTagsOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [healthOpen, setHealthOpen] = useState(false);
   const [shareRoleBadge, setShareRoleBadge] = useState(existing?.shareRoleBadge ?? serverValues?.shareRoleBadge ?? false);
   const [touched, setTouched] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -103,6 +121,11 @@ export function EntryProfileForm({
       return;
     }
 
+    const parseIntRange = (raw: string, min: number, max: number) => {
+      const n = Number.parseInt(raw.trim(), 10);
+      return Number.isFinite(n) && n >= min && n <= max ? n : null;
+    };
+
     writeEntryProfile(profileId, {
       comunaCut: selectedComuna.cut,
       comunaNombre: selectedComuna.nombre,
@@ -111,6 +134,15 @@ export function EntryProfileForm({
       tags,
       orientation: orientation.trim() || null,
       genderIdentity: genderIdentity.trim() || null,
+      age: parseIntRange(age, 18, 99),
+      heightCm: parseIntRange(heightCm, 120, 230),
+      weightKg: parseIntRange(weightKg, 35, 250),
+      ethnicity: ethnicity.trim() || null,
+      bodyType: bodyType.trim() || null,
+      relationshipStatus: relationshipStatus.trim() || null,
+      meetingPlace: meetingPlace.trim() || null,
+      hivStatus: hivStatus.trim() || null,
+      lastHivTestDate: /^\d{4}-\d{2}-\d{2}$/.test(lastHivTestDate) ? lastHivTestDate : null,
       shareRoleBadge,
     });
     // Profile cards, navbar, chat authors and Personas share the scoped
@@ -226,19 +258,16 @@ export function EntryProfileForm({
         <p className="text-[12.5px] text-fg-muted">Puedes dejarlo sin indicar y editarlo después desde tu perfil.</p>
       </fieldset>
 
-      {/* 3. Prácticas / preferencias editables (separadas del rol y de la orientación) */}
+      {/* 3. Prácticas / preferencias editables: solo 3 visibles + desplegable */}
       <fieldset className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <legend className="text-sm font-semibold text-fg">Prácticas y preferencias (opcional, editable)</legend>
+          <legend className="text-sm font-semibold text-fg">Prácticas y preferencias (opcional)</legend>
           {practices.length > 0 && (
             <span className="text-xs font-medium text-brand">{practices.length} seleccionadas</span>
           )}
         </div>
-        <p className="text-[12.5px] text-fg-muted">
-          Lo que te gusta hacer, dinámicas y preferencias de encuentro. Aparecerán en «Preferencias».
-        </p>
-        <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto rounded-xl border border-line/70 bg-surface-muted/30 p-2.5">
-          {PRACTICE_PREFERENCES.map((item) => {
+        <div className="flex flex-wrap gap-2">
+          {(practicesOpen ? PRACTICE_PREFERENCES : PRACTICE_PREFERENCES.slice(0, 3)).map((item) => {
             const active = practices.includes(item.value);
             return (
               <button
@@ -256,21 +285,27 @@ export function EntryProfileForm({
             );
           })}
         </div>
+        <button
+          type="button"
+          aria-expanded={practicesOpen}
+          onClick={() => setPracticesOpen((prev) => !prev)}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        >
+          <ChevronDownIcon className={cn('h-4 w-4 transition-transform duration-150', practicesOpen && 'rotate-180')} aria-hidden />
+          {practicesOpen ? 'Mostrar menos opciones' : `Ver más opciones (${PRACTICE_PREFERENCES.length - 3})`}
+        </button>
       </fieldset>
 
-      {/* 3b. Etiquetas del perfil (estilo, actitud, disponibilidad y estética) */}
+      {/* 3b. Etiquetas del perfil: solo 3 visibles + desplegable */}
       <fieldset className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <legend className="text-sm font-semibold text-fg">Etiquetas (opcional, editable)</legend>
+          <legend className="text-sm font-semibold text-fg">Etiquetas (opcional)</legend>
           {tags.length > 0 && (
             <span className="text-xs font-medium text-brand">{tags.length} seleccionadas</span>
           )}
         </div>
-        <p className="text-[12.5px] text-fg-muted">
-          Cómo te defines, tu estilo o disponibilidad. Aparecerán en la sección «Etiquetas» de tu perfil.
-        </p>
-        <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto rounded-xl border border-line/70 bg-surface-muted/30 p-2.5">
-          {PROFILE_TAGS.map((item) => {
+        <div className="flex flex-wrap gap-2">
+          {(tagsOpen ? PROFILE_TAGS : PROFILE_TAGS.slice(0, 3)).map((item) => {
             const active = tags.includes(item.value);
             return (
               <button
@@ -288,60 +323,198 @@ export function EntryProfileForm({
             );
           })}
         </div>
+        <button
+          type="button"
+          aria-expanded={tagsOpen}
+          onClick={() => setTagsOpen((prev) => !prev)}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        >
+          <ChevronDownIcon className={cn('h-4 w-4 transition-transform duration-150', tagsOpen && 'rotate-180')} aria-hidden />
+          {tagsOpen ? 'Mostrar menos etiquetas' : `Ver más etiquetas (${PROFILE_TAGS.length - 3})`}
+        </button>
       </fieldset>
 
-      {/* 4. Orientación opcional con ejemplos */}
-      <div className="space-y-1.5">
-        <label htmlFor="entry-orientation" className="block text-sm font-semibold text-fg">
-          Orientación sexual (opcional)
-        </label>
-        <input
-          id="entry-orientation"
-          type="text"
-          value={orientation}
-          onChange={(e) => setOrientation(e.target.value)}
-          placeholder="Ej. Gay, Bisexual, Pansexual, Queer, Curioso…"
-          className="h-10 w-full rounded-xl border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-brand"
-        />
-        <div className="flex flex-wrap gap-1.5">
-          {ORIENTATION_EXAMPLES.map((example) => (
-            <button
-              key={example}
-              type="button"
-              onClick={() => setOrientation(example)}
-              className="rounded-full bg-surface-muted px-2.5 py-1 text-[11.5px] font-medium text-fg-muted hover:text-fg"
-            >
-              {example}
-            </button>
-          ))}
-        </div>
+      {/* 4. Detalles físicos, relación y encuentro (plegable para mantener el modal corto) */}
+      <div className="overflow-hidden rounded-xl border border-line bg-surface-muted/30">
+        <button
+          type="button"
+          aria-expanded={detailsOpen}
+          onClick={() => setDetailsOpen((prev) => !prev)}
+          className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm font-semibold text-fg transition-colors hover:bg-surface-muted/60"
+        >
+          <span>Detalles físicos, relación y encuentro (opcional)</span>
+          <ChevronDownIcon className={cn('h-4 w-4 shrink-0 text-fg-muted transition-transform duration-150', detailsOpen && 'rotate-180')} aria-hidden />
+        </button>
+        {detailsOpen && (
+          <div className="space-y-3 border-t border-line p-3.5">
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="space-y-1">
+                <label htmlFor="entry-age" className="block text-xs font-semibold text-fg">Edad</label>
+                <input
+                  id="entry-age"
+                  type="number"
+                  min={18}
+                  max={99}
+                  inputMode="numeric"
+                  value={age}
+                  onChange={(e) => setAge(e.target.value)}
+                  placeholder="Ej. 28"
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-brand"
+                />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="entry-height" className="block text-xs font-semibold text-fg">Altura (cm)</label>
+                <input
+                  id="entry-height"
+                  type="number"
+                  min={120}
+                  max={230}
+                  inputMode="numeric"
+                  value={heightCm}
+                  onChange={(e) => setHeightCm(e.target.value)}
+                  placeholder="Ej. 176"
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-brand"
+                />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="entry-weight" className="block text-xs font-semibold text-fg">Peso (kg)</label>
+                <input
+                  id="entry-weight"
+                  type="number"
+                  min={35}
+                  max={250}
+                  inputMode="numeric"
+                  value={weightKg}
+                  onChange={(e) => setWeightKg(e.target.value)}
+                  placeholder="Ej. 74"
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-brand"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="space-y-1">
+                <label htmlFor="entry-ethnicity" className="block text-xs font-semibold text-fg">Etnia</label>
+                <select
+                  id="entry-ethnicity"
+                  value={ethnicity}
+                  onChange={(e) => setEthnicity(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                  <option value="">Sin indicar</option>
+                  {ETHNICITY_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="entry-body-type" className="block text-xs font-semibold text-fg">Tipo de cuerpo</label>
+                <select
+                  id="entry-body-type"
+                  value={bodyType}
+                  onChange={(e) => setBodyType(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                  <option value="">Sin indicar</option>
+                  {BODY_TYPE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="entry-relationship" className="block text-xs font-semibold text-fg">Estado de relación</label>
+                <select
+                  id="entry-relationship"
+                  value={relationshipStatus}
+                  onChange={(e) => setRelationshipStatus(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                  <option value="">Sin indicar</option>
+                  {RELATIONSHIP_STATUS_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="entry-meeting-place" className="block text-xs font-semibold text-fg">Sitio de encuentro</label>
+                <select
+                  id="entry-meeting-place"
+                  value={meetingPlace}
+                  onChange={(e) => setMeetingPlace(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                  <option value="">Sin indicar</option>
+                  {MEETING_PLACE_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="space-y-1">
+                <label htmlFor="entry-orientation" className="block text-xs font-semibold text-fg">Orientación sexual</label>
+                <select
+                  id="entry-orientation"
+                  value={orientation}
+                  onChange={(e) => setOrientation(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                  <option value="">Sin indicar</option>
+                  {ORIENTATION_EXAMPLES.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="entry-gender-identity" className="block text-xs font-semibold text-fg">Identidad de género</label>
+                <select
+                  id="entry-gender-identity"
+                  value={genderIdentity}
+                  onChange={(e) => setGenderIdentity(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+                >
+                  <option value="">Sin indicar</option>
+                  {GENDER_IDENTITY_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* 5. Identidad de género opcional e independiente */}
-      <div className="space-y-1.5">
-        <label htmlFor="entry-gender-identity" className="block text-sm font-semibold text-fg">
-          Identidad de género (opcional e independiente)
-        </label>
-        <input
-          id="entry-gender-identity"
-          type="text"
-          value={genderIdentity}
-          onChange={(e) => setGenderIdentity(e.target.value)}
-          placeholder="Ej. Hombre cis, Hombre trans, No binario, Género fluido…"
-          className="h-10 w-full rounded-xl border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-brand"
-        />
-        <div className="flex flex-wrap gap-1.5">
-          {GENDER_IDENTITY_OPTIONS.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => setGenderIdentity(option)}
-              className="rounded-full bg-surface-muted px-2.5 py-1 text-[11.5px] font-medium text-fg-muted hover:text-fg"
-            >
-              {option}
-            </button>
-          ))}
-        </div>
+      {/* 5. Salud sexual (opcional y plegable) */}
+      <div className="overflow-hidden rounded-xl border border-line bg-surface-muted/30">
+        <button
+          type="button"
+          aria-expanded={healthOpen}
+          onClick={() => setHealthOpen((prev) => !prev)}
+          className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm font-semibold text-fg transition-colors hover:bg-surface-muted/60"
+        >
+          <span>Estado de VIH y última prueba (opcional)</span>
+          <ChevronDownIcon className={cn('h-4 w-4 shrink-0 text-fg-muted transition-transform duration-150', healthOpen && 'rotate-180')} aria-hidden />
+        </button>
+        {healthOpen && (
+          <div className="grid grid-cols-1 gap-2.5 border-t border-line p-3.5 sm:grid-cols-2">
+            <div className="space-y-1">
+              <label htmlFor="entry-hiv-status" className="block text-xs font-semibold text-fg">Estado de VIH</label>
+              <select
+                id="entry-hiv-status"
+                value={hivStatus}
+                onChange={(e) => setHivStatus(e.target.value)}
+                className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+              >
+                <option value="">Sin indicar</option>
+                {HIV_STATUS_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label htmlFor="entry-hiv-date" className="block text-xs font-semibold text-fg">Fecha de última prueba</label>
+              <input
+                id="entry-hiv-date"
+                type="date"
+                value={lastHivTestDate}
+                onChange={(e) => setLastHivTestDate(e.target.value)}
+                className="h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-brand"
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 6. Consentimiento explícito para mostrar badges íntimos */}

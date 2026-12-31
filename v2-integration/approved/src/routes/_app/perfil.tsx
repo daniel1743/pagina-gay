@@ -214,6 +214,7 @@ function OwnProfileReal() {
                   entryProfile={p.entryProfile}
                   extraPractices={localEntry?.practices}
                   selectedTags={localEntry?.tags}
+                  profileDetails={localEntry}
                   isOwnProfile
                 />
                 <ProfileTabs tab={tab} setTab={setTab} />
