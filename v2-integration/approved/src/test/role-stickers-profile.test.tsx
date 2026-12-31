@@ -68,7 +68,10 @@ describe('CHACTIVO_ROLE_STICKERS_PROFILE_PLACEMENT_R3 · Stickers de rol en enca
 
     const img = screen.getByRole('img', { name: 'Insignia de rol Versátil activo' });
     expect(img).toHaveAttribute('src', '/stickers/v1/roles/role-versatil-activo.png');
-    expect(img).toHaveAttribute('title', 'Versátil activo');
+    expect(img).not.toHaveAttribute('title');
+    const badge = container.querySelector('[data-role-sticker-badge="versatil_activo"]');
+    expect(badge).toHaveAttribute('aria-label', 'Insignia de rol Versátil activo');
+    expect(badge).not.toHaveAttribute('title');
     expect(img.className).toContain('h-8');
     expect(img.className).toContain('w-8');
     expect(img.className).toContain('sm:h-9');

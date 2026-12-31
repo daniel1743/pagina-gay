@@ -110,6 +110,7 @@ export function RoleStickerBadge({
   return (
     <span
       tabIndex={0}
+      aria-label={sticker.altText}
       data-role-sticker-badge={sticker.key}
       className={cn(
         'group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-transparent align-middle focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
@@ -119,7 +120,6 @@ export function RoleStickerBadge({
       <img
         src={sticker.assetPath}
         alt={sticker.altText}
-        title={sticker.displayName}
         width={36}
         height={36}
         loading="lazy"
