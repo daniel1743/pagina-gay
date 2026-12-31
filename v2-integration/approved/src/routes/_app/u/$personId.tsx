@@ -5,12 +5,18 @@ import { ProfileDetailsSections, ProfilePublicActions } from '@/components/v2/Pr
 import { PageContainer } from '@/components/v2/views';
 import { useOp } from '@/v2/runtime';
 import { privateHead } from '@/v2/seo';
+import { useEntryProfile } from '@/v2/entry-profile';
 
 export const Route = createFileRoute('/_app/u/$personId')({ head: () => privateHead('Perfil'), component: PublicProfile });
 
 function PublicProfile() {
   const { personId } = Route.useParams();
   const profile = useOp('profile.get', { profileId: personId }, [personId]);
+  const me = useOp('profile.getOwn', undefined as never);
+  const isViewingSelf = Boolean(me.data?.id && me.data.id === personId);
+  const localEntry = useEntryProfile(isViewingSelf ? personId : null);
+  const ownEntryProfile = isViewingSelf ? me.data?.entryProfile : null;
+
   return (
     <PageContainer className="max-w-4xl">
       <ResourceView resource={profile} empty={{ title: 'Perfil no disponible' }}>
@@ -24,6 +30,10 @@ function PublicProfile() {
               city={p.city}
               presence={p.presence}
               isNew={p.isNew}
+              entryProfile={ownEntryProfile}
+              extraPractices={localEntry?.practices}
+              selectedTags={localEntry?.tags}
+              profileDetails={localEntry}
             />
           </div>
         )}
