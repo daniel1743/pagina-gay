@@ -13,12 +13,16 @@ import {
   XIcon,
 } from 'lucide-react';
 import type { EntryProfileVM, ProfileVM } from '@/contracts/models';
-import { PRACTICE_PREFERENCES } from '@/v2/entry-profile';
+import { PRACTICE_PREFERENCES, PROFILE_TAGS } from '@/v2/entry-profile';
 import { displayComunaName } from '@/v2/comunas-chile';
 import { cn } from '@/lib/utils';
 
 const PRACTICE_LABEL_BY_VALUE: Readonly<Record<string, string>> = Object.freeze(
   Object.fromEntries(PRACTICE_PREFERENCES.map((item) => [item.value, item.label])),
+);
+
+const TAG_LABEL_BY_VALUE: Readonly<Record<string, string>> = Object.freeze(
+  Object.fromEntries(PROFILE_TAGS.map((item) => [item.value, item.label])),
 );
 
 export const COMING_SOON_TITLE = 'Disponible próximamente';
@@ -45,11 +49,13 @@ export function resolveProfileTags({
   isNew,
   city,
   entryProfile,
+  selectedTags,
 }: {
   presence?: ProfileVM['presence'];
   isNew?: boolean;
   city?: string | null;
   entryProfile?: EntryProfileVM | null;
+  selectedTags?: readonly string[] | null;
 }): Array<{ key: string; label: string; tone: 'online' | 'new' | 'neutral' }> {
   const tags: Array<{ key: string; label: string; tone: 'online' | 'new' | 'neutral' }> = [];
   const seenLabels = new Set<string>();
@@ -68,6 +74,13 @@ export function resolveProfileTags({
   }
   if (isNew === true) {
     pushTag('new', 'Nuevo', 'new');
+  }
+  if (Array.isArray(selectedTags)) {
+    for (const raw of selectedTags) {
+      if (typeof raw !== 'string') continue;
+      const label = TAG_LABEL_BY_VALUE[raw.trim()];
+      if (label) pushTag(`tag:${raw.trim()}`, label, 'neutral');
+    }
   }
   if (typeof entryProfile?.orientation === 'string' && entryProfile.orientation.trim()) {
     pushTag(`orientation:${entryProfile.orientation.trim()}`, entryProfile.orientation.trim(), 'neutral');
@@ -249,6 +262,8 @@ export function ProfileDetailsSections({
   presence,
   isNew,
   entryProfile,
+  extraPractices,
+  selectedTags,
   isOwnProfile = false,
 }: {
   bio: string | null | undefined;
@@ -256,11 +271,17 @@ export function ProfileDetailsSections({
   presence?: ProfileVM['presence'];
   isNew?: boolean;
   entryProfile?: EntryProfileVM | null;
+  extraPractices?: readonly string[] | null;
+  selectedTags?: readonly string[] | null;
   isOwnProfile?: boolean;
 }) {
   const cleanBio = typeof bio === 'string' ? bio.trim() : '';
-  const preferences = resolvePreferenceLabels(entryProfile?.practices);
-  const tags = resolveProfileTags({ presence, isNew, city, entryProfile });
+  const mergedPractices = [
+    ...(entryProfile?.practices ?? []),
+    ...(extraPractices ?? []),
+  ];
+  const preferences = resolvePreferenceLabels(mergedPractices);
+  const tags = resolveProfileTags({ presence, isNew, city, entryProfile, selectedTags });
 
   const showAbout = cleanBio.length > 0 || isOwnProfile;
   const showPreferences = preferences.length > 0 || isOwnProfile;

@@ -23,7 +23,42 @@ export type PracticePreference =
   | 'solo_penetracion'
   | 'besos_caricias'
   | 'conversacion_previa'
-  | 'solo_chat_por_ahora';
+  | 'solo_chat_por_ahora'
+  | 'amigos_con_derecho'
+  | 'solo_sexo'
+  | 'sexo_mas_seguro'
+  | 'condones'
+  | 'a_pelo'
+  | 'oral'
+  | 'besos'
+  | 'juego_previo'
+  | 'beso_negro'
+  | 'dedos'
+  | 'garganta_profunda'
+  | 'fisting'
+  | 'aspero'
+  | 'bondage'
+  | 'fetiche'
+  | 'juego_de_roles'
+  | 'juguetes'
+  | 'lucha'
+  | 'nalgadas'
+  | 'escupitajo'
+  | 'lluvia_dorada'
+  | 'grabando'
+  | 'trio'
+  | 'orgias'
+  | 'cuckold'
+  | 'masturbador';
+
+/** Prácticas actualmente aceptadas por el allowlist de /api/profile/update en servidor. */
+export const SERVER_PRACTICE_VALUES: ReadonlySet<string> = new Set([
+  'solo_sexo_oral',
+  'solo_penetracion',
+  'besos_caricias',
+  'conversacion_previa',
+  'solo_chat_por_ahora',
+]);
 
 export const PRACTICE_PREFERENCES: readonly Readonly<{ value: PracticePreference; label: string }>[] = [
   { value: 'solo_sexo_oral', label: 'Solo sexo oral' },
@@ -31,6 +66,85 @@ export const PRACTICE_PREFERENCES: readonly Readonly<{ value: PracticePreference
   { value: 'besos_caricias', label: 'Besos y caricias' },
   { value: 'conversacion_previa', label: 'Conversación previa' },
   { value: 'solo_chat_por_ahora', label: 'Solo chat por ahora' },
+  { value: 'amigos_con_derecho', label: 'Amigos con derecho' },
+  { value: 'solo_sexo', label: 'Solo sexo' },
+  { value: 'sexo_mas_seguro', label: 'Sexo más seguro' },
+  { value: 'condones', label: 'Condones' },
+  { value: 'a_pelo', label: 'A pelo' },
+  { value: 'oral', label: 'Oral' },
+  { value: 'besos', label: 'Besos' },
+  { value: 'juego_previo', label: 'Juego previo' },
+  { value: 'beso_negro', label: 'Beso negro' },
+  { value: 'dedos', label: 'Dedos' },
+  { value: 'garganta_profunda', label: 'Garganta profunda' },
+  { value: 'fisting', label: 'Fisting' },
+  { value: 'aspero', label: 'Áspero' },
+  { value: 'bondage', label: 'Bondage' },
+  { value: 'fetiche', label: 'Fetiche' },
+  { value: 'juego_de_roles', label: 'Juego de roles' },
+  { value: 'juguetes', label: 'Juguetes' },
+  { value: 'lucha', label: 'Lucha' },
+  { value: 'nalgadas', label: 'Nalgadas' },
+  { value: 'escupitajo', label: 'Escupitajo' },
+  { value: 'lluvia_dorada', label: 'Lluvia dorada' },
+  { value: 'grabando', label: 'Grabando' },
+  { value: 'trio', label: 'Trío' },
+  { value: 'orgias', label: 'Orgías' },
+  { value: 'cuckold', label: 'Cuckold' },
+  { value: 'masturbador', label: 'Masturbador' },
+];
+
+export type ProfileTag =
+  | 'anfitrion'
+  | 'visitante'
+  | 'buscando'
+  | 'discreto'
+  | 'anonimo'
+  | 'casado'
+  | 'poliamoroso'
+  | 'dominante'
+  | 'sumiso'
+  | 'flexible'
+  | 'macho'
+  | 'femboy'
+  | 'bato'
+  | 'dotado'
+  | 'circuncision'
+  | 'gamer'
+  | 'exhibicionista'
+  | 'voyerista'
+  | 'cerdo'
+  | 'puerco'
+  | 'cuero'
+  | 'latex'
+  | 'lenceria'
+  | 'calcetines';
+
+export const PROFILE_TAGS: readonly Readonly<{ value: ProfileTag; label: string }>[] = [
+  { value: 'anfitrion', label: 'Anfitrión' },
+  { value: 'visitante', label: 'Visitante' },
+  { value: 'buscando', label: 'Buscando' },
+  { value: 'discreto', label: 'Discreto' },
+  { value: 'anonimo', label: 'Anónimo' },
+  { value: 'casado', label: 'Casado' },
+  { value: 'poliamoroso', label: 'Poliamoroso' },
+  { value: 'dominante', label: 'Dominante' },
+  { value: 'sumiso', label: 'Sumiso' },
+  { value: 'flexible', label: 'Flexible' },
+  { value: 'macho', label: 'Macho' },
+  { value: 'femboy', label: 'Femboy' },
+  { value: 'bato', label: 'Bato' },
+  { value: 'dotado', label: 'Dotado' },
+  { value: 'circuncision', label: 'Circuncisión' },
+  { value: 'gamer', label: 'Gamer' },
+  { value: 'exhibicionista', label: 'Exhibicionista' },
+  { value: 'voyerista', label: 'Voyerista' },
+  { value: 'cerdo', label: 'Cerdo' },
+  { value: 'puerco', label: 'Puerco' },
+  { value: 'cuero', label: 'Cuero' },
+  { value: 'latex', label: 'Látex' },
+  { value: 'lenceria', label: 'Lencería' },
+  { value: 'calcetines', label: 'Calcetines' },
 ];
 
 export const ORIENTATION_EXAMPLES: readonly string[] = [
@@ -54,6 +168,7 @@ export type EntryProfileData = Readonly<{
   comunaNombre: string;
   role: SexualRole | null;
   practices: readonly PracticePreference[];
+  tags: readonly ProfileTag[];
   orientation: string | null;
   genderIdentity: string | null;
   shareRoleBadge: boolean;
@@ -65,6 +180,7 @@ const CHANGE_EVENT = 'chactivo:entry-profile-changed';
 
 const VALID_ROLES = new Set<string>(SEXUAL_ROLES.map((r) => r.value));
 const VALID_PRACTICES = new Set<string>(PRACTICE_PREFERENCES.map((p) => p.value));
+const VALID_TAGS = new Set<string>(PROFILE_TAGS.map((t) => t.value));
 
 const cache = new Map<string, EntryProfileData | null>();
 
@@ -84,6 +200,9 @@ function parseStored(raw: string | null): EntryProfileData | null {
     const practices = Array.isArray(parsed.practices)
       ? parsed.practices.filter((item): item is PracticePreference => typeof item === 'string' && VALID_PRACTICES.has(item))
       : [];
+    const tags = Array.isArray(parsed.tags)
+      ? parsed.tags.filter((item): item is ProfileTag => typeof item === 'string' && VALID_TAGS.has(item))
+      : [];
     const orientation = typeof parsed.orientation === 'string' && parsed.orientation.trim() ? parsed.orientation.trim().slice(0, 60) : null;
     const genderIdentity = typeof parsed.genderIdentity === 'string' && parsed.genderIdentity.trim() ? parsed.genderIdentity.trim().slice(0, 60) : null;
     const shareRoleBadge = parsed.shareRoleBadge === true;
@@ -93,6 +212,7 @@ function parseStored(raw: string | null): EntryProfileData | null {
       comunaNombre: comuna.nombre,
       role,
       practices,
+      tags,
       orientation,
       genderIdentity,
       shareRoleBadge,

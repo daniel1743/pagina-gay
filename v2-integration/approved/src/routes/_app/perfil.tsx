@@ -10,6 +10,7 @@ import { Menu } from '@/components/v2/ui/Menu';
 import { useOp } from '@/v2/runtime';
 import { privateHead } from '@/v2/seo';
 import { displayComunaName } from '@/v2/comunas-chile';
+import { useEntryProfile } from '@/v2/entry-profile';
 import { ProfileEditor } from '@/components/v2/ProfileEditor';
 import { ProfileDetailsSections } from '@/components/v2/ProfileDetailsSections';
 import { RoleStickerBadge } from '@/components/v2/RoleStickerBadge';
@@ -195,6 +196,7 @@ function OwnProfileReal() {
   const me = useOp('profile.getOwn', undefined as never);
   const onboarding = useOp('onboarding.getState', undefined as never);
   const temporary = temporaryAvatarOf(onboarding.data);
+  const localEntry = useEntryProfile(me.data?.id);
   const [tab, setTab] = useState<Tab>('fotos');
   return (
     <PageContainer className="max-w-6xl">
@@ -210,6 +212,8 @@ function OwnProfileReal() {
                   presence={p.presence}
                   isNew={p.isNew}
                   entryProfile={p.entryProfile}
+                  extraPractices={localEntry?.practices}
+                  selectedTags={localEntry?.tags}
                   isOwnProfile
                 />
                 <ProfileTabs tab={tab} setTab={setTab} />

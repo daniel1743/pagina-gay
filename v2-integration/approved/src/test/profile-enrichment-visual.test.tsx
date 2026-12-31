@@ -137,11 +137,12 @@ describe('CHACTIVO_PROFILE_PUBLIC_PRESENTATION_R2 · Presentación de perfil pro
     expect(container.querySelector('[data-profile-details-sections]')).toBeNull();
   });
 
-  it('omite "Prefiero no indicar" y evita etiquetas duplicadas', () => {
+  it('omite "Prefiero no indicar", resuelve preferencias ampliadas y etiquetas seleccionadas sin duplicar', () => {
     const tags = resolveProfileTags({
       presence: 'online',
       isNew: false,
       city: 'Providencia (CUT 13123)',
+      selectedTags: ['anfitrion', 'discreto', 'gamer', 'cuero'],
       entryProfile: {
         role: 'versatil_pasivo',
         practices: [],
@@ -150,7 +151,17 @@ describe('CHACTIVO_PROFILE_PUBLIC_PRESENTATION_R2 · Presentación de perfil pro
         shareRoleBadge: true,
       },
     });
-    expect(tags.map((t) => t.label)).toEqual(['En línea', 'Gay', 'Providencia']);
-    expect(resolvePreferenceLabels(['besos_caricias', 'besos_caricias'])).toEqual(['Besos y caricias']);
+    expect(tags.map((t) => t.label)).toEqual([
+      'En línea',
+      'Anfitrión',
+      'Discreto',
+      'Gamer',
+      'Cuero',
+      'Gay',
+      'Providencia',
+    ]);
+    expect(
+      resolvePreferenceLabels(['besos_caricias', 'besos_caricias', 'amigos_con_derecho', 'sexo_mas_seguro', 'a_pelo', 'juego_de_roles']),
+    ).toEqual(['Besos y caricias', 'Amigos con derecho', 'Sexo más seguro', 'A pelo', 'Juego de roles']);
   });
 });

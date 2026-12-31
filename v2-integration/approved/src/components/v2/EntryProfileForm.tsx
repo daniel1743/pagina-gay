@@ -11,10 +11,13 @@ import {
   GENDER_IDENTITY_OPTIONS,
   ORIENTATION_EXAMPLES,
   PRACTICE_PREFERENCES,
+  PROFILE_TAGS,
+  SERVER_PRACTICE_VALUES,
   SEXUAL_ROLES,
   readEntryProfile,
   writeEntryProfile,
   type PracticePreference,
+  type ProfileTag,
   type SexualRole,
 } from '@/v2/entry-profile';
 import { useApp, useMutation } from '@/v2/runtime';
@@ -51,6 +54,7 @@ export function EntryProfileForm({
   const [showList, setShowList] = useState(false);
   const [role, setRole] = useState<SexualRole | ''>((existing?.role ?? serverValues?.role ?? '') as SexualRole | '');
   const [practices, setPractices] = useState<PracticePreference[]>(existing ? [...existing.practices] : ((serverValues?.practices ?? []) as PracticePreference[]));
+  const [tags, setTags] = useState<ProfileTag[]>(existing?.tags ? [...existing.tags] : []);
   const [orientation, setOrientation] = useState(existing?.orientation ?? serverValues?.orientation ?? '');
   const [genderIdentity, setGenderIdentity] = useState(existing?.genderIdentity ?? serverValues?.genderIdentity ?? '');
   const [shareRoleBadge, setShareRoleBadge] = useState(existing?.shareRoleBadge ?? serverValues?.shareRoleBadge ?? false);
@@ -66,6 +70,10 @@ export function EntryProfileForm({
     setPractices((prev) => (prev.includes(pref) ? prev.filter((item) => item !== pref) : [...prev, pref]));
   };
 
+  const toggleTag = (tag: ProfileTag) => {
+    setTags((prev) => (prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag]));
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
@@ -75,9 +83,13 @@ export function EntryProfileForm({
       return;
     }
     const cityValue = formatComunaCity(selectedComuna);
+    // El endpoint /api/profile/update actualmente acepta las 5 prácticas base.
+    // Filtramos el payload de red para no romper el guardado mientras se autoriza
+    // la migración SQL de prácticas ampliadas y etiquetas.
+    const serverPractices = practices.filter((item) => SERVER_PRACTICE_VALUES.has(item));
     const patch: ProfilePatch = {
       city: cityValue,
-      practices,
+      practices: serverPractices,
       orientation: orientation.trim() || null,
       genderIdentity: genderIdentity.trim() || null,
       shareRoleBadge,
@@ -96,6 +108,7 @@ export function EntryProfileForm({
       comunaNombre: selectedComuna.nombre,
       role: role || null,
       practices,
+      tags,
       orientation: orientation.trim() || null,
       genderIdentity: genderIdentity.trim() || null,
       shareRoleBadge,
@@ -215,11 +228,16 @@ export function EntryProfileForm({
 
       {/* 3. Prácticas / preferencias editables (separadas del rol y de la orientación) */}
       <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold text-fg">Prácticas y preferencias (opcional, editable)</legend>
+        <div className="flex items-center justify-between gap-2">
+          <legend className="text-sm font-semibold text-fg">Prácticas y preferencias (opcional, editable)</legend>
+          {practices.length > 0 && (
+            <span className="text-xs font-medium text-brand">{practices.length} seleccionadas</span>
+          )}
+        </div>
         <p className="text-[12.5px] text-fg-muted">
-          Independiente de tu rol y orientación. Puedes elegir una o varias.
+          Lo que te gusta hacer, dinámicas y preferencias de encuentro. Aparecerán en «Preferencias».
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto rounded-xl border border-line/70 bg-surface-muted/30 p-2.5">
           {PRACTICE_PREFERENCES.map((item) => {
             const active = practices.includes(item.value);
             return (
@@ -228,6 +246,38 @@ export function EntryProfileForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => togglePractice(item.value)}
+                className={cn(
+                  'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                  active ? 'border-brand bg-brand-soft text-fg' : 'border-line bg-surface text-fg-muted hover:bg-surface-muted',
+                )}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      {/* 3b. Etiquetas del perfil (estilo, actitud, disponibilidad y estética) */}
+      <fieldset className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <legend className="text-sm font-semibold text-fg">Etiquetas (opcional, editable)</legend>
+          {tags.length > 0 && (
+            <span className="text-xs font-medium text-brand">{tags.length} seleccionadas</span>
+          )}
+        </div>
+        <p className="text-[12.5px] text-fg-muted">
+          Cómo te defines, tu estilo o disponibilidad. Aparecerán en la sección «Etiquetas» de tu perfil.
+        </p>
+        <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto rounded-xl border border-line/70 bg-surface-muted/30 p-2.5">
+          {PROFILE_TAGS.map((item) => {
+            const active = tags.includes(item.value);
+            return (
+              <button
+                key={item.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => toggleTag(item.value)}
                 className={cn(
                   'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                   active ? 'border-brand bg-brand-soft text-fg' : 'border-line bg-surface text-fg-muted hover:bg-surface-muted',
