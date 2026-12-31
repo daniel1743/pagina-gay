@@ -61,7 +61,7 @@ describe('CHACTIVO_ROLE_STICKERS_PROFILE_PLACEMENT_R3 · Stickers de rol en enca
     expect(resolveRoleSticker(null)).toBeNull();
   });
 
-  it('coloca el sticker junto al nombre en ProfileHeader ("Ver como otros") con 24px desktop / 22px móvil, 8px gap, transparencia y sin tapar el avatar', async () => {
+  it('coloca el sticker junto al nombre en ProfileHeader ("Ver como otros") con 36px desktop / 32px móvil, etiqueta discreta, transparencia y sin tapar el avatar', async () => {
     const { container } = await renderSettled(
       <ProfileHeader p={makeProfile({ roleBadge: 'Versátil activo' })} />,
     );
@@ -69,18 +69,23 @@ describe('CHACTIVO_ROLE_STICKERS_PROFILE_PLACEMENT_R3 · Stickers de rol en enca
     const img = screen.getByRole('img', { name: 'Insignia de rol Versátil activo' });
     expect(img).toHaveAttribute('src', '/stickers/v1/roles/role-versatil-activo.png');
     expect(img).toHaveAttribute('title', 'Versátil activo');
-    expect(img.className).toContain('h-[22px]');
-    expect(img.className).toContain('w-[22px]');
-    expect(img.className).toContain('sm:h-6');
-    expect(img.className).toContain('sm:w-6');
+    expect(img.className).toContain('h-8');
+    expect(img.className).toContain('w-8');
+    expect(img.className).toContain('sm:h-9');
+    expect(img.className).toContain('sm:w-9');
     expect(img.className).toContain('bg-transparent');
     expect(img.className).toContain('border-0');
+
+    // Etiqueta textual discreta junto al sticker
+    const label = container.querySelector('[data-role-sticker-label]');
+    expect(label?.textContent).toBe('Versátil activo');
 
     // Ubicado junto al nombre (gap-2 = 8px, flex-wrap para fallback debajo en móvil), NO dentro del avatar
     const nameRow = container.querySelector('[data-profile-name-row]');
     expect(nameRow?.className).toContain('gap-2');
     expect(nameRow?.className).toContain('flex-wrap');
     expect(nameRow?.contains(img)).toBe(true);
+    expect(nameRow?.contains(label as Node)).toBe(true);
     expect(screen.getByTestId('mock-blurred-avatar').contains(img)).toBe(false);
   });
 

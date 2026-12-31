@@ -89,9 +89,10 @@ export function resolveRoleSticker(rawRole: string | null | undefined): RoleStic
 }
 
 /**
- * Distintivo visual pequeño de rol para encabezados de perfil (propio y "Ver como otros").
- * - Desktop: 24px (sm:h-6 sm:w-6) inmediatamente a la derecha del nombre (gap 8px).
- * - Móvil: 22px (h-[22px] w-[22px]) a la derecha del nombre o debajo si no hay espacio.
+ * Distintivo visual de rol para encabezados de perfil (propio y "Ver como otros").
+ * - Desktop: 36px (sm:h-9 sm:w-9) inmediatamente a la derecha del nombre (gap 8px).
+ * - Móvil: 32px (h-8 w-8) a la derecha del nombre o debajo si no hay espacio.
+ * - Incluye etiqueta textual discreta junto al sticker (Activo, Pasivo, Versátil, Versátil activo, Versátil pasivo).
  * - Transparencia pura: sin fondo blanco ni marco cuadrado.
  * - Si no existe rol autorizado, no renderiza nada.
  */
@@ -107,21 +108,32 @@ export function RoleStickerBadge({
   if (!sticker || failedSrc === sticker.assetPath) return null;
 
   return (
-    <img
-      src={sticker.assetPath}
-      alt={sticker.altText}
-      title={sticker.displayName}
-      width={24}
-      height={24}
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-      data-role-sticker={sticker.key}
-      onError={() => setFailedSrc(sticker.assetPath)}
+    <span
+      data-role-sticker-badge={sticker.key}
       className={cn(
-        'inline-block h-[22px] w-[22px] shrink-0 select-none border-0 bg-transparent object-contain align-middle sm:h-6 sm:w-6',
+        'inline-flex shrink-0 items-center gap-1.5 bg-transparent align-middle',
         className,
       )}
-    />
+    >
+      <img
+        src={sticker.assetPath}
+        alt={sticker.altText}
+        title={sticker.displayName}
+        width={36}
+        height={36}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        data-role-sticker={sticker.key}
+        onError={() => setFailedSrc(sticker.assetPath)}
+        className="inline-block h-8 w-8 shrink-0 select-none border-0 bg-transparent object-contain sm:h-9 sm:w-9"
+      />
+      <span
+        data-role-sticker-label
+        className="whitespace-nowrap text-[12.5px] font-medium leading-none text-fg-muted sm:text-[13px]"
+      >
+        {sticker.displayName}
+      </span>
+    </span>
   );
 }
