@@ -159,8 +159,8 @@ describe('CHACTIVO_PROFILE_PUBLIC_PRESENTATION_R2 · Presentación de perfil pro
       'Gamer',
       'Cuero',
       'Gay',
-      'Providencia',
     ]);
+    expect(tags.map((t) => t.label)).not.toContain('Providencia');
     expect(
       resolvePreferenceLabels(['besos_caricias', 'besos_caricias', 'amigos_con_derecho', 'sexo_mas_seguro', 'a_pelo', 'juego_de_roles']),
     ).toEqual(['Besos y caricias', 'Amigos con derecho', 'Sexo más seguro', 'A pelo', 'Juego de roles']);

@@ -283,7 +283,6 @@ export function ChatQuickProfile({ author, onClose }: { author: AuthorVM | null;
       : null,
   });
   const previewTags = allTags.slice(0, 2);
-  const hasSummary = Boolean(cleanBio || previewPreferences.length > 0 || previewTags.length > 0);
 
   return (
     <Modal open={Boolean(author)} onClose={onClose} title="Vista rápida" variant="drawer">
@@ -366,12 +365,6 @@ export function ChatQuickProfile({ author, onClose }: { author: AuthorVM | null;
                   </li>
                 )}
               </ul>
-            </div>
-          )}
-
-          {!hasSummary && (
-            <div className="rounded-2xl border border-line bg-surface-muted px-3.5 py-3 text-sm text-fg-muted">
-              La información adicional se muestra en el perfil completo cuando está disponible.
             </div>
           )}
 

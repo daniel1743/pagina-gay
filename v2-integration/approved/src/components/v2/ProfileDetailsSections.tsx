@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import type { EntryProfileVM, ProfileVM } from '@/contracts/models';
 import { PRACTICE_PREFERENCES, PROFILE_TAGS, type EntryProfileData } from '@/v2/entry-profile';
-import { displayComunaName } from '@/v2/comunas-chile';
 import { cn } from '@/lib/utils';
 
 const PRACTICE_LABEL_BY_VALUE: Readonly<Record<string, string>> = Object.freeze(
@@ -91,10 +90,6 @@ export function resolveProfileTags({
     && entryProfile.genderIdentity.trim() !== 'Prefiero no indicar'
   ) {
     pushTag(`gender:${entryProfile.genderIdentity.trim()}`, entryProfile.genderIdentity.trim(), 'neutral');
-  }
-  const comuna = displayComunaName(city);
-  if (comuna) {
-    pushTag(`comuna:${comuna}`, comuna, 'neutral');
   }
 
   return tags;
@@ -411,7 +406,7 @@ export function ProfileDetailsSections({
             </ul>
           ) : (
             <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">
-              Tus etiquetas aparecerán aquí cuando completes tu comuna, orientación o identidad en Editar perfil.
+              Tus etiquetas aparecerán aquí cuando las selecciones en Editar perfil.
             </p>
           )}
         </section>
