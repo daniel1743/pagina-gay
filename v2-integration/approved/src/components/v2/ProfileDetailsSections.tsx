@@ -326,16 +326,19 @@ export function ProfileDetailsSections({
             Sobre mí
           </h2>
           {cleanBio ? (
-            <p className="mt-2.5 whitespace-pre-line break-words text-[14.5px] leading-relaxed text-fg">
+            <blockquote
+              data-profile-bio
+              className="mt-3 rounded-r-xl border-l-[3px] border-brand/55 bg-brand-soft/25 px-4 py-3 font-serif text-[16.5px] italic leading-[1.65] tracking-[0.01em] text-fg whitespace-pre-line break-words sm:text-[17.5px]"
+            >
               {cleanBio}
-            </p>
+            </blockquote>
           ) : attributeChips.length === 0 ? (
             <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">
               Aún no has agregado una descripción. Puedes completarla desde Editar perfil.
             </p>
           ) : null}
           {attributeChips.length > 0 && (
-            <dl className="mt-3 flex flex-wrap gap-2" aria-label="Detalles del perfil">
+            <dl className="mt-4 flex flex-wrap gap-2" aria-label="Detalles del perfil">
               {attributeChips.map((item) => (
                 <div
                   key={item.label}
