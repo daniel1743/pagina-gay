@@ -10,16 +10,30 @@ import {
   MessageSquareQuoteIcon,
   MoreHorizontalIcon,
   PlusIcon,
-  SparklesIcon,
 } from 'lucide-react';
 import type { OpinPostVM } from '@/contracts/models';
 import { cn } from '@/lib/utils';
+import { BrandFire } from './brand/BrandFire';
 import { BlurredAvatar } from './PhotoPresentation';
 import { TemporaryAvatarVisual } from './TemporaryAvatar';
 import type { OpinSocialHandlers, OpinSocialPostMeta } from './OpinSocial';
 
 const TRUNCATE_LIMIT = 180;
 export const OPIN_VISUAL_PAGE_SIZE = 20;
+
+/**
+ * Catálogo visual de 5 reacciones (Opción A) mapeado 1-a-1 a las 5 claves
+ * aceptadas por `public.product_rules.reactions` en QA (`like`, `love`, `laugh`, `wow`, `sad`).
+ */
+export const OPIN_REACTION_OPTIONS = [
+  { key: 'wow', emoji: '🔥', label: 'Fuego' },
+  { key: 'sad', emoji: '😈', label: 'Diablo' },
+  { key: 'love', emoji: '❤️', label: 'Corazón' },
+  { key: 'laugh', emoji: '😂', label: 'Risa' },
+  { key: 'like', emoji: '👍', label: 'Pulgar arriba' },
+] as const;
+
+export type OpinReactionKey = (typeof OPIN_REACTION_OPTIONS)[number]['key'];
 
 function formatShortDate(iso: string): string {
   const parsed = new Date(iso);
@@ -152,7 +166,7 @@ function ProfileBlurredMediaPane({
   return (
     <div
       data-opin-media-pane="profile-blurred"
-      className="relative min-h-[140px] w-full overflow-hidden border-t border-line/60 bg-surface-muted sm:min-h-[180px] sm:self-stretch sm:border-l sm:border-t-0"
+      className="relative min-h-[140px] w-full overflow-hidden rounded-b-2xl border-t border-line/60 bg-surface-muted sm:min-h-[180px] sm:self-stretch sm:rounded-b-none sm:rounded-r-2xl sm:border-l sm:border-t-0"
     >
       {post.authorAvatarPresentation.kind === 'blurred' ? (
         <div className="h-full w-full [&_span]:h-full [&_span]:w-full [&_span]:rounded-none">
@@ -199,6 +213,7 @@ function PostMediaFuturePlaceholderPane() {
 function CardTextColumn({
   post,
   currentUserId,
+  activeReactions,
   onToggleReaction,
   onOpenComments,
   onToggleInbox,
@@ -206,23 +221,30 @@ function CardTextColumn({
 }: {
   post: OpinPostVM;
   currentUserId?: string | null;
-  onToggleReaction?: (postId: string) => void;
+  activeReactions?: ReadonlySet<string>;
+  onToggleReaction?: (postId: string, reaction: OpinReactionKey) => void;
   onOpenComments?: (postId: string) => void;
   onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [reactionsOpen, setReactionsOpen] = useState(false);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const reactionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !reactionsOpen) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+      if (menuOpen && menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+      if (reactionsOpen && reactionsRef.current && !reactionsRef.current.contains(e.target as Node)) setReactionsOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setReactionsOpen(false);
+      }
     };
     document.addEventListener('mousedown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -230,12 +252,17 @@ function CardTextColumn({
       document.removeEventListener('mousedown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, reactionsOpen]);
 
   const isLong = post.content.length > TRUNCATE_LIMIT;
   const isOwn = Boolean(currentUserId && post.authorProfileId && currentUserId === post.authorProfileId);
   const canOpenProfile = post.attribution !== 'historical_snapshot' && post.canOpenAuthorProfile && Boolean(post.authorProfileId);
+  const reactionCounts = new Map(post.reactionSummary.map((item) => [item.reaction, item.currentCount || 0]));
   const totalReactions = post.reactionSummary.reduce((acc, item) => acc + (item.currentCount || 0), 0);
+  const topEmojis = OPIN_REACTION_OPTIONS.filter((opt) => (reactionCounts.get(opt.key) ?? 0) > 0)
+    .slice(0, 3)
+    .map((opt) => opt.emoji)
+    .join('');
 
   const handleVisualOrCallback = (label: string, callback?: (id: string) => void) => {
     if (callback) {
@@ -337,16 +364,70 @@ function CardTextColumn({
         data-opin-card-footer
         className="mt-5 flex flex-wrap items-center gap-2 border-t border-line/70 pt-3.5"
       >
-        <button
-          type="button"
-          onClick={() => handleVisualOrCallback('Reacciones', onToggleReaction)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-xs font-semibold text-fg transition-colors hover:bg-surface-muted"
-        >
-          <SparklesIcon className="h-3.5 w-3.5 text-brand" aria-hidden />
-          <span className="tabular-nums">
-            {totalReactions > 0 ? `Reacciones (${totalReactions})` : 'Reacciones'}
-          </span>
-        </button>
+        <div ref={reactionsRef} className="relative">
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={reactionsOpen}
+            onClick={() => setReactionsOpen((prev) => !prev)}
+            className={cn(
+              'inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors',
+              activeReactions && activeReactions.size > 0
+                ? 'border-brand/40 bg-brand-soft/60 text-brand'
+                : 'border-line bg-surface text-fg hover:bg-surface-muted',
+            )}
+          >
+            <BrandFire size={13} className="shrink-0" />
+            <span className="tabular-nums">
+              {totalReactions > 0
+                ? `Reacciones ${topEmojis ? `${topEmojis} ` : ''}(${totalReactions})`
+                : 'Reacciones'}
+            </span>
+          </button>
+
+          {reactionsOpen && (
+            <div
+              role="menu"
+              aria-label="Elegir reacción"
+              data-opin-reaction-picker
+              className="absolute bottom-full left-0 z-30 mb-2 flex items-center gap-1 rounded-2xl border border-line bg-surface p-1.5 shadow-e2"
+            >
+              {OPIN_REACTION_OPTIONS.map((opt) => {
+                const count = reactionCounts.get(opt.key) ?? 0;
+                const isActive = Boolean(activeReactions?.has(opt.key));
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    role="menuitem"
+                    aria-label={`${opt.label}${count > 0 ? ` (${count})` : ''}`}
+                    aria-pressed={isActive}
+                    title={opt.label}
+                    onClick={() => {
+                      setReactionsOpen(false);
+                      if (onToggleReaction) {
+                        onToggleReaction(post.id, opt.key);
+                      } else {
+                        setActionNotice(`${opt.emoji} ${opt.label} · Vista previa visual local (sin persistencia)`);
+                      }
+                    }}
+                    className={cn(
+                      'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-xl px-2 text-base transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                      isActive
+                        ? 'bg-brand-soft ring-1 ring-brand/40'
+                        : 'hover:bg-surface-muted',
+                    )}
+                  >
+                    <span aria-hidden="true">{opt.emoji}</span>
+                    {count > 0 && (
+                      <span className="text-[11px] font-bold tabular-nums text-fg-muted">{count}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
         <button
           type="button"
@@ -384,6 +465,83 @@ function CardTextColumn({
 }
 
 /**
+ * Variante compacta fiel al diseño 75/25 (`OPIN_PROFILE_BLURRED_CARD`)
+ * exclusiva para la sección «Lo último en OPIN» del tablero `/ahora`.
+ */
+export function OpinCompactDashboardCard({ post }: { post: OpinPostVM }) {
+  const reactionCounts = new Map(post.reactionSummary.map((item) => [item.reaction, item.currentCount || 0]));
+  const totalReactions = post.reactionSummary.reduce((acc, item) => acc + (item.currentCount || 0), 0);
+  const topEmojis = OPIN_REACTION_OPTIONS.filter((opt) => (reactionCounts.get(opt.key) ?? 0) > 0)
+    .slice(0, 3)
+    .map((opt) => opt.emoji)
+    .join('');
+  const fallback = (
+    <div
+      aria-hidden="true"
+      className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-soft via-surface-muted to-surface text-lg font-extrabold tracking-tight text-brand/70 select-none"
+    >
+      {initialsOf(post.authorDisplayName)}
+    </div>
+  );
+
+  return (
+    <Link
+      to="/opin"
+      aria-label={`Abrir publicación OPIN de ${post.authorDisplayName}`}
+      className="group grid min-w-0 grid-cols-[minmax(0,3fr)_minmax(88px,1fr)] overflow-hidden rounded-2xl border border-line bg-surface shadow-e1 transition-shadow hover:shadow-e2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+    >
+      <div className="flex min-w-0 flex-col justify-between p-3.5">
+        <div className="min-w-0">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="truncate text-sm font-bold text-fg group-hover:text-brand transition-colors">
+              {post.authorDisplayName}
+            </p>
+            <time dateTime={post.createdAt} className="shrink-0 text-[11px] text-fg-muted">
+              {formatShortDate(post.createdAt)}
+            </time>
+          </div>
+          <p className="mt-1.5 line-clamp-3 whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-fg">
+            {post.content}
+          </p>
+        </div>
+
+        <footer className="mt-3 flex items-center gap-3 border-t border-line/60 pt-2 text-[11.5px] font-semibold text-fg-muted">
+          <span className="inline-flex items-center gap-1 tabular-nums">
+            <BrandFire size={12} className="shrink-0" />
+            <span>{topEmojis ? `${topEmojis} ${totalReactions}` : totalReactions}</span>
+          </span>
+          <span className="inline-flex items-center gap-1 tabular-nums">
+            <MessageCircleIcon className="h-3.5 w-3.5 text-brand" aria-hidden />
+            <span>{post.commentSummary.visibleCount}</span>
+          </span>
+        </footer>
+      </div>
+
+      <div
+        data-opin-media-pane="profile-blurred"
+        className="relative min-h-[116px] w-full overflow-hidden border-l border-line/60 bg-surface-muted self-stretch"
+      >
+        {post.authorAvatarPresentation.kind === 'blurred' ? (
+          <div className="h-full w-full [&_span]:h-full [&_span]:w-full [&_span]:rounded-none">
+            <BlurredAvatar
+              photo={post.authorAvatarPresentation}
+              name={post.authorDisplayName}
+              size="lg"
+              fallback={fallback}
+            />
+          </div>
+        ) : (
+          fallback
+        )}
+        <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-slate-950/65 px-1.5 py-0.5 text-[9px] font-semibold text-white backdrop-blur-xs">
+          Blur seguro
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+/**
  * PROTOTIPO A — OPIN_PROFILE_BLURRED_CARD
  * Proporción 75% texto / 25% imagen (`profile-blurred`), amplia horizontalmente,
  * sin altura fija para textos largos, footer único (Reacciones, Respuestas, Enviar al Inbox)
@@ -393,6 +551,7 @@ export function OpinProfileBlurredCard({
   post,
   meta,
   currentUserId,
+  activeReactions,
   onToggleReaction,
   onOpenComments,
   onToggleInbox,
@@ -401,7 +560,8 @@ export function OpinProfileBlurredCard({
   post: OpinPostVM;
   meta?: OpinSocialPostMeta;
   currentUserId?: string | null;
-  onToggleReaction?: (postId: string) => void;
+  activeReactions?: ReadonlySet<string>;
+  onToggleReaction?: (postId: string, reaction: OpinReactionKey) => void;
   onOpenComments?: (postId: string) => void;
   onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
@@ -410,11 +570,12 @@ export function OpinProfileBlurredCard({
     <article
       data-opin-prototype="OPIN_PROFILE_BLURRED_CARD"
       aria-label={`Publicación OPIN de ${post.authorDisplayName}`}
-      className="grid min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-e1 transition-shadow hover:shadow-e2 sm:grid-cols-[minmax(0,3fr)_minmax(140px,1fr)]"
+      className="grid min-w-0 grid-cols-1 overflow-visible rounded-2xl border border-line bg-surface shadow-e1 transition-shadow hover:shadow-e2 sm:grid-cols-[minmax(0,3fr)_minmax(140px,1fr)]"
     >
       <CardTextColumn
         post={post}
         currentUserId={currentUserId}
+        activeReactions={activeReactions}
         onToggleReaction={onToggleReaction}
         onOpenComments={onOpenComments}
         onToggleInbox={onToggleInbox}
@@ -431,6 +592,7 @@ export function OpinProfileBlurredCard({
 export function OpinPostMediaFutureCard({
   post,
   currentUserId,
+  activeReactions,
   onToggleReaction,
   onOpenComments,
   onToggleInbox,
@@ -438,7 +600,8 @@ export function OpinPostMediaFutureCard({
 }: {
   post: OpinPostVM;
   currentUserId?: string | null;
-  onToggleReaction?: (postId: string) => void;
+  activeReactions?: ReadonlySet<string>;
+  onToggleReaction?: (postId: string, reaction: OpinReactionKey) => void;
   onOpenComments?: (postId: string) => void;
   onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
@@ -447,11 +610,12 @@ export function OpinPostMediaFutureCard({
     <article
       data-opin-prototype="OPIN_POST_MEDIA_FUTURE"
       aria-label={`Publicación OPIN de ${post.authorDisplayName}`}
-      className="grid min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-e1 transition-shadow hover:shadow-e2 sm:grid-cols-[minmax(0,3fr)_minmax(140px,1fr)]"
+      className="grid min-w-0 grid-cols-1 overflow-visible rounded-2xl border border-line bg-surface shadow-e1 transition-shadow hover:shadow-e2 sm:grid-cols-[minmax(0,3fr)_minmax(140px,1fr)]"
     >
       <CardTextColumn
         post={post}
         currentUserId={currentUserId}
+        activeReactions={activeReactions}
         onToggleReaction={onToggleReaction}
         onOpenComments={onOpenComments}
         onToggleInbox={onToggleInbox}
@@ -550,18 +714,26 @@ export function OpinVisualMediaExploration({
   initialVariant = 'OPIN_PROFILE_BLURRED_CARD',
   postMetaById,
   currentUserId,
+  activeReactionsByPost,
   pageSize = OPIN_VISUAL_PAGE_SIZE,
   qaVisualMode = false,
   onOpenComposer,
+  onToggleReaction,
+  onOpenComments,
+  onToggleInbox,
   onReportPost,
 }: {
   posts: readonly OpinPostVM[];
   initialVariant?: OpinPrototypeVariant;
   postMetaById?: OpinSocialHandlers['postMetaById'];
   currentUserId?: string | null;
+  activeReactionsByPost?: Readonly<Record<string, ReadonlySet<string>>>;
   pageSize?: number;
   qaVisualMode?: boolean;
   onOpenComposer?: () => void;
+  onToggleReaction?: (postId: string, reaction: OpinReactionKey) => void;
+  onOpenComments?: (postId: string) => void;
+  onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
 }) {
   const [variant] = useState<OpinPrototypeVariant>(initialVariant);
@@ -627,6 +799,10 @@ export function OpinVisualMediaExploration({
                     post={post}
                     meta={postMetaById?.[post.id]}
                     currentUserId={currentUserId}
+                    activeReactions={activeReactionsByPost?.[post.id]}
+                    onToggleReaction={onToggleReaction}
+                    onOpenComments={onOpenComments}
+                    onToggleInbox={onToggleInbox}
                     onReportPost={onReportPost}
                   />
                 ) : (

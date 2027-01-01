@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRightIcon, Clock3Icon, HashIcon, SendIcon, SparklesIcon } from 'lucide-react';
 import type { ConversationVM, OpinPostVM, PersonVM, PhotoPresentation, PrivateRequestVM, ProductRules, Resource, RoomVM } from '@/contracts/models';
@@ -7,7 +7,8 @@ import { useOp } from '@/v2/runtime';
 import { ResourceView } from '@/components/v2/ResourceView';
 import { BlurredAvatar } from '@/components/v2/PhotoPresentation';
 import { EssenceCard, EssenceComposerSection } from '@/components/v2/Essences';
-import { OpinCard, PhotoAvatar, WithRules } from '@/components/v2/views';
+import { OpinCompactDashboardCard } from '@/components/v2/OpinVisualExploration';
+import { PhotoAvatar, WithRules } from '@/components/v2/views';
 import { Avatar } from '@/components/v2/ui/Avatar';
 import { Badge } from '@/components/v2/ui/Badge';
 import { essencesPorts, type EssenceDTO } from '@/proposals/essences';
@@ -158,6 +159,24 @@ function EssencesNowSection() {
 /** Columna principal adicional cuando `opin.list` está certificada. */
 function OpinLatestSection({ limit }: { limit: number }) {
   const opin = useOp('opin.list', { cursor: null, limit: Math.min(limit, 4), mode: 'live' });
+
+  // Revalidación silenciosa para reflejar actividad reciente de OPIN sin publicar
+  // tablas privadas en Realtime (refresca al entrar, al volver foco y cada 15s visible).
+  useEffect(() => {
+    void opin.retry();
+    const refreshIfVisible = () => {
+      if (document.visibilityState === 'visible') void opin.retry();
+    };
+    window.addEventListener('focus', refreshIfVisible);
+    document.addEventListener('visibilitychange', refreshIfVisible);
+    const intervalId = window.setInterval(refreshIfVisible, 15_000);
+    return () => {
+      window.removeEventListener('focus', refreshIfVisible);
+      document.removeEventListener('visibilitychange', refreshIfVisible);
+      window.clearInterval(intervalId);
+    };
+  }, [opin.retry]);
+
   return (
     <section aria-labelledby="latest-heading">
       <div className="flex items-center justify-between">
@@ -175,13 +194,13 @@ function OpinLatestSection({ limit }: { limit: number }) {
       <div className="mt-4">
         <ResourceView
           compact
-          resource={opin}
+          resource={{ ...opin, streamError: null }}
           empty={{ title: 'Todavía no hay publicaciones en OPIN', description: 'Cuando la comunidad publique, aparecerá aquí.' }}
         >
           {(page) => (
-            <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               {page.items.slice(0, 4).map((post: OpinPostVM) => (
-                <OpinCard key={post.id} post={post} />
+                <OpinCompactDashboardCard key={post.id} post={post} />
               ))}
             </div>
           )}

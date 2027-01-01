@@ -41,7 +41,8 @@ export interface Operations {
   'opin.reply': Op<M.Mutation & Post & { parentCommentId: M.ID; content: string }, M.OpinCommentVM>;
   'opin.removeComment': Op<M.Mutation & { commentId: M.ID }, M.Confirmed>;
   'opin.setLike': Op<M.Mutation & Post & { desired: boolean }, M.OpinPostVM>;
-  'opin.setReaction': Op<M.Mutation & Post & { reaction: string; desired: boolean }, M.OpinPostVM>;
+  'opin.setReaction': Op<M.Mutation & Post & { reaction: string; desired: boolean }, M.OpinReactionReceipt>;
+  'opin.sendInboxMessage': Op<M.Mutation & { recipientUserId: M.ID; postId: M.ID; content: string }, M.OpinInboxMessageReceipt>;
   'opin.setFavorite': Op<M.Mutation & Post & { desired: boolean }, M.OpinPostVM>;
   'opin.listFavorites': Op<M.PageInput, M.Page<M.OpinPostVM>>;
   'opin.shareIntent': Op<Post, { postId: M.ID; internalRoute: string }>;
@@ -62,7 +63,7 @@ export interface Operations {
   'presence.heartbeat': Op<M.Mutation & { leaseId: M.ID }, { expiresAt: M.UTC }>;
   'presence.leave': Op<M.Mutation & { leaseId: M.ID }, M.Confirmed>;
   'notifications.list': Op<M.PageInput, M.Page<M.NotificationVM>>;
-  'notifications.markRead': Op<M.Mutation & { ids: M.ID[] }, M.NotificationVM[]>;
+  'notifications.markRead': Op<M.Mutation & { ids: M.ID[] }, M.NotificationMarkReadReceipt>;
   'notifications.markAllRead': Op<M.Mutation & { before: M.UTC }, { updatedCount: number; readAt: M.UTC }>;
   'systemMessages.list': Op<M.PageInput, M.Page<M.InboxItem>>;
   'systemMessages.markRead': Op<{ id: M.ID }, { id: M.ID; isRead: true }>;

@@ -61,11 +61,11 @@ function NavItem({ item, active, desktop = false, reviewOnlyInteractive = false 
       active ? 'text-white' : 'text-white/65 hover:text-white',
     );
     if (item.disabled && !reviewOnlyInteractive) return <span aria-disabled="true" title="OPIN estará disponible cuando el servicio esté certificado" className={cn(className, 'cursor-not-allowed text-white/45 hover:text-white/45')}><item.icon className="relative h-[18px] w-[18px]" aria-hidden /><span className="relative">{item.label}</span></span>;
-    return <Link to={item.to} aria-current={active ? 'page' : undefined} title={item.disabled ? 'Abrir OPIN en modo revisión local' : undefined} className={className}>{active && <motion.span layoutId="topnav-active" className="absolute inset-0 rounded-xl bg-white/10" transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }} />}<item.icon className="relative h-[18px] w-[18px]" aria-hidden /><span className="relative">{item.label}</span>{item.id === 'chat' && <ChatNavBadge />}</Link>;
+    return <Link to={item.to} aria-current={active ? 'page' : undefined} title={undefined} className={className}>{active && <motion.span layoutId="topnav-active" className="absolute inset-0 rounded-xl bg-white/10" transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }} />}<item.icon className="relative h-[18px] w-[18px]" aria-hidden /><span className="relative">{item.label}</span>{item.id === 'chat' && <ChatNavBadge />}</Link>;
   }
   const className = cn('relative flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors duration-150', active ? 'text-brand' : 'text-fg-muted');
   if (item.disabled && !reviewOnlyInteractive) return <li><span aria-disabled="true" title="OPIN estará disponible cuando el servicio esté certificado" className={cn(className, 'cursor-not-allowed text-fg-subtle')}><item.icon className="h-[22px] w-[22px]" aria-hidden /><span>{item.label}</span></span></li>;
-  return <li><Link to={item.to} aria-current={active ? 'page' : undefined} title={item.disabled ? 'Abrir OPIN en modo revisión local' : undefined} className={className}>{active && <motion.span layoutId="bottomnav-active" className="absolute top-0 h-0.5 w-8 rounded-full bg-brand" transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }} />}<item.icon className="h-[22px] w-[22px]" aria-hidden /><span>{item.label}</span>{item.id === 'chat' && <ChatNavBadge />}</Link></li>;
+  return <li><Link to={item.to} aria-current={active ? 'page' : undefined} title={undefined} className={className}>{active && <motion.span layoutId="bottomnav-active" className="absolute top-0 h-0.5 w-8 rounded-full bg-brand" transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }} />}<item.icon className="h-[22px] w-[22px]" aria-hidden /><span>{item.label}</span>{item.id === 'chat' && <ChatNavBadge />}</Link></li>;
 }
 
 export function AppShell() {
@@ -112,7 +112,8 @@ export function AppShell() {
   }, [onboarding.data?.photoOperationId, onboarding.data?.stage, onboarding.retry]);
 
   const qa = useLocalVisualQa();
-  const reviewOnlyInteractive = qa.active || devReviewActive();
+  const canOpin = useCapability('opin.list').allowed;
+  const reviewOnlyInteractive = qa.active || devReviewActive() || canOpin;
   const canSignOut = useCapability('auth.signOut').allowed || qa.active;
   const signOut = async () => {
     // LOCAL VISUAL QA: there is no real session to close — only the local flag.

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { LocalOpinMinimumSimulator } from '@/v2/opin-minimum-simulation';
 import { OpinMinimumFeed } from '@/components/v2/OpinMinimumFeed';
 import { handleOpinCreateRequest, maybeHandleOpinCreateRequest } from '@/server/opin/route';
-import { attachOpinPorts, deterministicPostId } from '@/v2/opin-ports';
+import { attachOpinPorts, deterministicPostId, mapSafeOpinAvatar } from '@/v2/opin-ports';
 import { createUnavailablePorts } from '@/contracts/runtime';
 import type { SupabaseRest } from '@/v2/supabase-rest';
 
@@ -176,31 +176,56 @@ describe('GAP-020 · Endpoint atómico (/api/opin/create): escritura autorizada,
   });
 
   it('adaptador opin-ports lee vía RLS, deriva postId determinista para reintentos y nunca escribe directo a /rest/v1/opin_posts', async () => {
-    const restRequestSpy = vi.fn().mockImplementation(async (spec: { method: string; path: string }) => {
-      if (spec.method === 'GET' && spec.path.startsWith('/rest/v1/opin_posts')) {
+    const restRpcSpy = vi.fn().mockImplementation(async (name: string) => {
+      if (name === 'opin_list') {
         return {
           ok: true,
-          data: [{ id: POST_UUID, author_id: USER_A, content: 'Hola desde RLS', created_at: '2026-12-24T22:55:00Z', updated_at: '2026-12-24T22:55:00Z' }],
+          data: [
+            {
+              id: POST_UUID,
+              author_id: USER_A,
+              content: 'Hola desde RPC',
+              created_at: '2026-12-24T22:55:00Z',
+              updated_at: '2026-12-24T22:55:00Z',
+              author_avatar_presentation: {
+                kind: 'blurred',
+                photoVersion: 'pv-1',
+                presentationHandle: 'opaque-handle-1',
+              },
+            },
+          ],
         };
       }
+      if (name === 'opin_create') {
+        return {
+          ok: true,
+          data: [
+            {
+              id: deterministicPostId('retry-key-001'),
+              author_id: USER_A,
+              content: 'Texto seguro',
+              created_at: '2026-12-24T22:56:00Z',
+              author_display_name: 'Matías',
+              author_avatar_presentation: { kind: 'none' },
+            },
+          ],
+        };
+      }
+      return { ok: true, data: [] };
+    });
+
+    const restRequestSpy = vi.fn().mockImplementation(async (spec: { method: string; path: string }) => {
       if (spec.method === 'GET' && spec.path.startsWith('/rest/v1/profiles')) {
         return { ok: true, data: [{ id: USER_A, display_name: 'Matías' }] };
       }
       return { ok: true, data: [] };
     });
 
-    const fakeRest = { request: restRequestSpy } as unknown as SupabaseRest;
-    const fetchSpy = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({ ok: true, post: { id: deterministicPostId('retry-key-001'), author_id: USER_A, content: 'Texto seguro', created_at: '2026-12-24T22:56:00Z' } }),
-        { status: 201, headers: { 'content-type': 'application/json' } },
-      ),
-    );
+    const fakeRest = { request: restRequestSpy, rpc: restRpcSpy } as unknown as SupabaseRest;
 
     const ports = attachOpinPorts(createUnavailablePorts(), {
       rest: fakeRest,
       accessToken: () => 'bearer-token',
-      fetchImpl: fetchSpy as unknown as typeof fetch,
     });
 
     const listed = await ports.invoke('opin.list', { cursor: null, limit: 20, mode: 'live' }, { scopeRevision: 's1' });
@@ -208,7 +233,17 @@ describe('GAP-020 · Endpoint atómico (/api/opin/create): escritura autorizada,
     if (listed.ok) {
       expect(listed.data.items).toHaveLength(1);
       expect(listed.data.items[0]?.authorDisplayName).toBe('Matías');
+      expect(listed.data.items[0]?.authorAvatarPresentation.kind).toBe('blurred');
     }
+    expect(restRpcSpy).toHaveBeenCalledWith('opin_list', { p_limit: 20, p_before: null }, 'bearer-token', undefined);
+    expect(restRequestSpy.mock.calls.some((c) => String((c[0] as { path: string }).path).includes('opin_posts'))).toBe(false);
+
+    // Privacidad: nunca expone profile-original
+    const unsafeAvatar = mapSafeOpinAvatar(
+      { author_avatar_presentation: { kind: 'original', photoVersion: 'pv-1', presentationHandle: 'h-1' } },
+      'Matías',
+    );
+    expect(unsafeAvatar.kind).toBe('none');
 
     const id1 = deterministicPostId('retry-key-001');
     const id2 = deterministicPostId('retry-key-001');
@@ -216,8 +251,12 @@ describe('GAP-020 · Endpoint atómico (/api/opin/create): escritura autorizada,
 
     const created = await ports.invoke('opin.create', { clientMutationId: 'retry-key-001', content: 'Texto seguro' }, { scopeRevision: 's1' });
     expect(created.ok).toBe(true);
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(String(fetchSpy.mock.calls[0]?.[0])).toBe('/api/opin/create');
+    expect(restRpcSpy).toHaveBeenCalledWith(
+      'opin_create',
+      { p_content: 'Texto seguro', p_request_id: id1 },
+      'bearer-token',
+      undefined,
+    );
     expect(restRequestSpy.mock.calls.some((c) => (c[0] as { method: string }).method === 'POST')).toBe(false);
   });
 });
@@ -257,14 +296,23 @@ describe('GAP-020 · OpinMinimumFeed UI, fail-closed y cero Firebase', () => {
     expect(onReport).toHaveBeenCalledWith(created.data.id);
   });
 
-  it('mantiene capabilities.json fail-closed y cero dependencias Firebase', () => {
+  it('mantiene capabilities.json acotado a R8 certificado (resto fail-closed) y cero dependencias Firebase', () => {
     const cap = JSON.parse(readFileSync(join(ROOT, 'src/contracts/capabilities.json'), 'utf8')) as {
       features: Array<{ operation: string; available: boolean }>;
     };
+    const certifiedR8 = new Set([
+      'opin.list',
+      'opin.create',
+      'opin.listComments',
+      'opin.addComment',
+      'opin.reply',
+      'opin.setReaction',
+      'opin.sendInboxMessage',
+    ]);
     const opinFeatures = cap.features.filter((f) => f.operation.startsWith('opin.'));
     expect(opinFeatures.length).toBeGreaterThan(0);
     for (const f of opinFeatures) {
-      expect(f.available, `${f.operation} debe seguir fail-closed`).toBe(false);
+      expect(f.available, `${f.operation} debe coincidir con certificación R8`).toBe(certifiedR8.has(f.operation));
     }
 
     for (const rel of [

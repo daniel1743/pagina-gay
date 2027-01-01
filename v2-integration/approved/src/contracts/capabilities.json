@@ -217,13 +217,13 @@
     {
       "operation": "opin.list",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 + 20270101222156 opin_qa_schema_r8_regex_fix verified on lbabocnkvdxjuddbaarn (RPC-only, direct opin_posts SELECT revoked, safe profile-blurred projection)",
+      "physicalSubstrate": "RPC public.opin_list(integer,timestamptz); safe projection without image_url",
+      "missing": null,
+      "phase": "R8_QA"
     },
     {
       "operation": "opin.get",
@@ -239,13 +239,13 @@
     {
       "operation": "opin.create",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 + 20270101222156 opin_qa_schema_r8_regex_fix verified on lbabocnkvdxjuddbaarn (server moderation, eligibility, rate limit, UUID idempotency)",
+      "physicalSubstrate": "RPC public.opin_create(text,uuid)",
+      "missing": null,
+      "phase": "R8_QA"
     },
     {
       "operation": "opin.update",
@@ -283,35 +283,35 @@
     {
       "operation": "opin.listComments",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 verified on lbabocnkvdxjuddbaarn (RPC-only, bilateral block filter, safe avatar projection)",
+      "physicalSubstrate": "RPC public.opin_list_comments(uuid,integer,timestamptz)",
+      "missing": null,
+      "phase": "R8_QA"
     },
     {
       "operation": "opin.addComment",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 + 20270101222156 opin_qa_schema_r8_regex_fix verified on lbabocnkvdxjuddbaarn",
+      "physicalSubstrate": "RPC public.opin_add_comment(uuid,text,uuid)",
+      "missing": null,
+      "phase": "R8_QA"
     },
     {
       "operation": "opin.reply",
       "group": "opinReplies",
-      "classification": "NOT_IMPLEMENTED_YET",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_comments has no reply parent",
-      "missing": "Same-post parent/FK, safe preview, authorization absent",
-      "phase": "R6"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 + 20270101222156 opin_qa_schema_r8_regex_fix verified on lbabocnkvdxjuddbaarn (parent_comment_id FK, moderation, idempotency)",
+      "physicalSubstrate": "RPC public.opin_reply(uuid,text,uuid)",
+      "missing": null,
+      "phase": "R8_QA"
     },
     {
       "operation": "opin.removeComment",
@@ -338,13 +338,24 @@
     {
       "operation": "opin.setReaction",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 verified on lbabocnkvdxjuddbaarn (product_rules catalog, rate limit, idempotency)",
+      "physicalSubstrate": "RPC public.opin_set_reaction(uuid,text,boolean,uuid)",
+      "missing": null,
+      "phase": "R8_QA"
+    },
+    {
+      "operation": "opin.sendInboxMessage",
+      "group": "opinInbox",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "QA_R8: 20270101221658 opin_qa_schema_r8 + 20270101222156 opin_qa_schema_r8_regex_fix verified on lbabocnkvdxjuddbaarn (no self-message, recipient/post binding, moderation, notification_emit)",
+      "physicalSubstrate": "RPC public.opin_send_inbox_message(uuid,uuid,text,uuid)",
+      "missing": null,
+      "phase": "R8_QA"
     },
     {
       "operation": "opin.setFavorite",

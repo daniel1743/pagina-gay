@@ -267,6 +267,9 @@ export type PhotoRules = {
   minWidth: number; minHeight: number; maxPixels: number;
 };
 export type ReportReceipt = { id: ID; createdAt: UTC; status: 'received' | 'reviewing' | 'closed' };
+export type OpinReactionReceipt = { postId: ID; reaction: string; active: boolean };
+export type OpinInboxMessageReceipt = { id: ID; recipientUserId: ID; postId: ID; createdAt: UTC };
+export type NotificationMarkReadReceipt = { updatedCount: number; ids: ID[] };
 export type AhoraSummary = {
   opin: Resource<Page<OpinPostVM>>; rooms: Resource<Page<RoomVM>>;
   people: Resource<Page<PersonVM>>; unreadNotifications: Resource<number>;

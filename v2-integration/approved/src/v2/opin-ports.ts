@@ -1,15 +1,28 @@
 /**
- * Adaptadores cliente de OPIN mínimo (`opin.list` y `opin.create`).
+ * Adaptadores cliente de OPIN Social R9 (recuperado sobre baseline aprobado).
  *
- * Reglas de seguridad:
- * - `opin.list` lee únicamente filas autorizadas por RLS (activas, no borradas,
- *   sin autores bloqueados) y proyecta `OpinPostVM` sin inventar contadores.
- * - `opin.create` NUNCA escribe directamente en `/rest/v1/opin_posts`: toda
- *   creación pasa por `POST /api/opin/create` (moderación server-side + lease
- *   atómico + idempotencia por `postId` UUID).
+ * Reglas de seguridad y privacidad:
+ * - Traduce los puertos frontend a las RPC certificadas de Zeus (`opin_list`,
+ *   `opin_list_comments`, `opin_add_comment`, `opin_reply`, `opin_set_reaction`,
+ *   `opin_send_inbox_message`, `notifications_list`, `notifications_mark_read`)
+ *   y `POST /api/opin/create` para creación moderada.
+ * - NUNCA lee directamente `/rest/v1/opin_posts` (revocado en R7).
+ * - NUNCA proyecta `profile-original` ni URLs crudas de Storage; sólo acepta
+ *   presentación `blurred` segura (`photoVersion` + `presentationHandle`) o `none`.
  * - Vive POR DEBAJO de `gatePorts` (`capabilities.json` controla activación).
  */
-import type { OpinPostVM, Page, Result } from '@/contracts/models';
+import type {
+  NotificationEventName,
+  NotificationMarkReadReceipt,
+  NotificationVM,
+  OpinCommentVM,
+  OpinInboxMessageReceipt,
+  OpinPostVM,
+  OpinReactionReceipt,
+  Page,
+  PhotoPresentation,
+  Result,
+} from '@/contracts/models';
 import type { Operation, Ports, RequestContext } from '@/contracts/ports';
 import { failure } from '@/contracts/runtime';
 import { OPIN_CREATE_PATH } from '@/shared/opin-create-path';
@@ -30,51 +43,134 @@ function recordOf(value: unknown): Record<string, unknown> | null {
     : null;
 }
 
-/**
- * Deriva un UUID v4-compatible determinista a partir de `clientMutationId` si
- * éste no es ya un UUID, garantizando idempotencia en reintentos del mismo envío.
- */
-export function deterministicPostId(clientMutationId: string): string {
-  if (UUID.test(clientMutationId)) return clientMutationId.toLowerCase();
-  const hex = new Uint8Array(16);
-  for (let i = 0; i < clientMutationId.length; i += 1) {
-    hex[i % 16] = (hex[i % 16]! * 31 + clientMutationId.charCodeAt(i)) & 0xff;
-  }
-  hex[6] = (hex[6]! & 0x0f) | 0x40;
-  hex[8] = (hex[8]! & 0x3f) | 0x80;
-  const h = [...hex].map((b) => b.toString(16).padStart(2, '0')).join('');
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+function stringOrNull(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() !== '' ? value : null;
 }
 
-function mapOpinRow(raw: unknown, authorNames: ReadonlyMap<string, string>): OpinPostVM | null {
-  const row = recordOf(raw);
+function numberOrZero(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function arrayOfRecords(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value)
+    ? value.map(recordOf).filter((row): row is Record<string, unknown> => row !== null)
+    : [];
+}
+
+function payloadRecord(value: unknown): Record<string, unknown> | null {
+  const first = Array.isArray(value) ? value[0] : value;
+  const row = recordOf(first);
   if (!row) return null;
-  const id = typeof row.id === 'string' ? row.id : null;
-  const authorId = typeof row.author_id === 'string' ? row.author_id : null;
-  const content = typeof row.content === 'string' ? row.content : null;
-  const createdAt = typeof row.created_at === 'string' ? row.created_at : null;
+  return recordOf(row.post) ?? recordOf(row.comment) ?? recordOf(row.notification) ?? row;
+}
+
+function deterministicRequestId(value: string): string {
+  if (UUID.test(value)) return value.toLowerCase();
+  const bytes = new Uint8Array(16);
+  for (let index = 0; index < value.length; index += 1) {
+    bytes[index % 16] = (bytes[index % 16]! * 31 + value.charCodeAt(index)) & 0xff;
+  }
+  bytes[6] = (bytes[6]! & 0x0f) | 0x40;
+  bytes[8] = (bytes[8]! & 0x3f) | 0x80;
+  const hex = [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+/**
+ * Conservado para compatibilidad con tests OPIN mínimos; deriva un UUID
+ * determinista para idempotencia de reintentos.
+ */
+export const deterministicPostId = deterministicRequestId;
+
+/**
+ * Proyección segura de avatar en OPIN:
+ * - Acepta ÚNICAMENTE `kind === 'blurred'` con `photoVersion` y `presentationHandle`
+ *   opacos entregados por el servidor (`profile-blurred`).
+ * - Jamás expone `profile-original`, URLs directas de Storage ni permisos inventados.
+ */
+export function mapSafeOpinAvatar(raw: unknown, displayName: string): PhotoPresentation {
+  const row = recordOf(raw);
+  const photo = recordOf(row?.author_avatar_presentation) ?? recordOf(row?.authorAvatarPresentation);
+  if (photo && photo.kind === 'blurred') {
+    const photoVersion = stringOrNull(photo.photoVersion) ?? stringOrNull(photo.photo_version);
+    const presentationHandle = stringOrNull(photo.presentationHandle) ?? stringOrNull(photo.presentation_handle);
+    if (photoVersion && presentationHandle) {
+      return {
+        kind: 'blurred',
+        alt: displayName,
+        photoVersion,
+        presentationHandle,
+        canRequestReveal: false,
+        revealState: 'none',
+        canOpenOriginal: false,
+      };
+    }
+  }
+  return { kind: 'none', alt: displayName, photoVersion: null };
+}
+
+async function resolveAuthorNames(
+  rest: SupabaseRest,
+  token: string,
+  ids: readonly string[],
+  signal?: AbortSignal,
+): Promise<ReadonlyMap<string, string>> {
+  const validIds = [...new Set(ids.filter((id) => UUID.test(id)))];
+  if (validIds.length === 0) return new Map();
+  const result = await rest.request<unknown[]>({
+    method: 'GET',
+    path: `/rest/v1/profiles?id=in.(${validIds.join(',')})&select=id,display_name`,
+    accessToken: token,
+    signal,
+  });
+  const names = new Map<string, string>();
+  if (result.ok && Array.isArray(result.data)) {
+    for (const profile of result.data) {
+      const row = recordOf(profile);
+      const id = stringOrNull(row?.id);
+      const name = stringOrNull(row?.display_name);
+      if (id && name) names.set(id, name.trim());
+    }
+  }
+  return names;
+}
+
+function mapOpinRow(raw: unknown, names: ReadonlyMap<string, string>): OpinPostVM | null {
+  const row = recordOf(raw);
+  const id = stringOrNull(row?.id) ?? stringOrNull(row?.post_id);
+  const authorId = stringOrNull(row?.author_id);
+  const content = stringOrNull(row?.content);
+  const createdAt = stringOrNull(row?.created_at);
   if (!id || !authorId || content === null || !createdAt) return null;
 
-  const displayName = authorNames.get(authorId) ?? 'Miembro';
+  const displayName = stringOrNull(row?.author_display_name) ?? names.get(authorId) ?? 'Miembro';
+  const counts = recordOf(row?.reaction_counts);
+  const reactionSummary = counts
+    ? Object.entries(counts).flatMap(([reaction, count]) =>
+        typeof count === 'number' && count >= 0
+          ? [{ reaction, currentCount: count, historicalCount: null, historicalCountVerified: false }]
+          : [],
+      )
+    : [];
 
   return {
     id,
     attribution: 'canonical',
     authorProfileId: authorId,
     authorDisplayName: displayName,
-    authorAvatarPresentation: { kind: 'none', alt: displayName, photoVersion: null },
+    authorAvatarPresentation: mapSafeOpinAvatar(row, displayName),
     canOpenAuthorProfile: true,
     canRequestPrivateChat: false,
     canStartPrivateChat: false,
     content,
     createdAt,
-    editedAt: null,
+    editedAt: stringOrNull(row?.updated_at),
     isHistorical: false,
     displayState: 'live',
-    discussionState: 'open',
+    discussionState: row?.status === 'closed' ? 'closed' : 'open',
     discussionActivityAt: null,
-    canComment: false,
-    canReact: false,
+    canComment: true,
+    canReact: true,
     canLike: false,
     canFavorite: false,
     canShare: false,
@@ -85,73 +181,119 @@ function mapOpinRow(raw: unknown, authorNames: ReadonlyMap<string, string>): Opi
     myLike: false,
     myReactions: [],
     likeSummary: { currentCount: 0, historicalCount: null, historicalCountVerified: false },
-    reactionSummary: [],
-    commentSummary: { visibleCount: 0, hasMore: false },
+    reactionSummary,
+    commentSummary: { visibleCount: numberOrZero(row?.comment_count), hasMore: false },
+  };
+}
+
+function mapCommentRow(
+  raw: unknown,
+  names: ReadonlyMap<string, string>,
+  fallbackPostId: string,
+): OpinCommentVM | null {
+  const row = recordOf(raw);
+  const id = stringOrNull(row?.id) ?? stringOrNull(row?.comment_id);
+  const postId = stringOrNull(row?.post_id) ?? fallbackPostId;
+  const authorId = stringOrNull(row?.author_id);
+  const content = stringOrNull(row?.content);
+  const createdAt = stringOrNull(row?.created_at);
+  if (!id || !postId || !authorId || content === null || !createdAt) return null;
+
+  const displayName = stringOrNull(row?.author_display_name) ?? names.get(authorId) ?? 'Miembro';
+  return {
+    id,
+    postId,
+    attribution: 'canonical',
+    authorProfileId: authorId,
+    authorDisplayName: displayName,
+    authorAvatarPresentation: mapSafeOpinAvatar(row, displayName),
+    canOpenAuthorProfile: true,
+    canRequestPrivateChat: false,
+    canStartPrivateChat: false,
+    content,
+    createdAt,
+    editedAt: stringOrNull(row?.updated_at),
+    isHistorical: false,
+    replyToCommentId: stringOrNull(row?.parent_comment_id),
+    canReply: true,
+    canRemove: false,
+    canReport: true,
+  };
+}
+
+function notificationMeta(value: unknown): { event: NotificationEventName; title: string } | null {
+  switch (value) {
+    case 'opin_comment':
+      return { event: 'opin_comment', title: 'Nuevo comentario en OPIN' };
+    case 'opin_reply':
+      return { event: 'opin_reply', title: 'Nueva respuesta en OPIN' };
+    case 'opin_reaction':
+      return { event: 'opin_reaction', title: 'Nueva reacción en OPIN' };
+    case 'private_message':
+      return { event: 'private_message', title: 'Nuevo mensaje' };
+    default:
+      return null;
+  }
+}
+
+function mapNotification(raw: unknown): NotificationVM | null {
+  const row = recordOf(raw);
+  const id = stringOrNull(row?.id);
+  const createdAt = stringOrNull(row?.created_at);
+  const meta = notificationMeta(row?.notification_type);
+  if (!id || !createdAt || !meta) return null;
+
+  const postId = stringOrNull(row?.opin_post_id);
+  const commentId = stringOrNull(row?.opin_comment_id);
+  return {
+    id,
+    title: meta.title,
+    body: typeof row?.content === 'string' ? row.content : '',
+    createdAt,
+    isRead: row?.read_at !== null && row?.read_at !== undefined,
+    event: meta.event,
+    category: meta.event === 'private_message' ? 'messages' : 'opin',
+    intent: postId ? { kind: 'opin', postId, commentId } : { kind: 'none' },
+    canMarkRead: row?.read_at === null || row?.read_at === undefined,
+    canRemove: false,
   };
 }
 
 export function attachOpinPorts(inner: Ports, options: OpinPortsOptions): Ports {
-  const fetchImpl = options.fetchImpl ?? globalThis.fetch;
-  const baseUrl = (options.baseUrl ?? '').replace(/\/$/, '');
+  const tokenOrFailure = (): Result<string> => {
+    const token = options.accessToken();
+    return token ? { ok: true, data: token } : failure('AUTH_REQUIRED');
+  };
 
   async function listOpin(
     input: { cursor: string | null; limit: number; mode: 'all' | 'live' | 'historical' },
     ctx: RequestContext,
   ): Promise<Result<Page<OpinPostVM>>> {
     if (ctx.signal?.aborted) return failure('SESSION_CHANGED');
-    const token = options.accessToken();
-    if (!token) return failure('AUTH_REQUIRED');
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
 
-    const limit = Math.max(1, Math.min(50, input.limit || 20));
-    const params = new URLSearchParams({
-      select: 'id,author_id,content,status,is_active,created_at',
-      deleted_at: 'is.null',
-      is_active: 'eq.true',
-      order: 'created_at.desc',
-      limit: String(limit + 1),
-    });
-    if (input.cursor) {
-      params.set('created_at', `lt.${input.cursor}`);
-    }
+    const limit = Math.max(1, Math.min(20, input.limit || 20));
+    const result = await options.rest.rpc<unknown[]>(
+      'opin_list',
+      { p_limit: limit, p_before: input.cursor },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
 
-    const res = await options.rest.request<unknown[]>({
-      method: 'GET',
-      path: `/rest/v1/opin_posts?${params.toString()}`,
-      accessToken: token,
-      signal: ctx.signal,
-    });
-    if (!res.ok) return res;
-    if (!Array.isArray(res.data)) return failure('SERVICE_ERROR');
-
-    const hasMore = res.data.length > limit;
-    const slice = hasMore ? res.data.slice(0, limit) : res.data;
-
-    // Resolver nombres visibles desde public.profiles para los autores presentes
-    const authorIds = [...new Set(slice.map((r) => recordOf(r)?.author_id).filter((id): id is string => typeof id === 'string' && UUID.test(id)))];
-    const authorNames = new Map<string, string>();
-    if (authorIds.length > 0) {
-      const profilesRes = await options.rest.request<unknown[]>({
-        method: 'GET',
-        path: `/rest/v1/profiles?id=in.(${authorIds.join(',')})&select=id,display_name`,
-        accessToken: token,
-        signal: ctx.signal,
-      });
-      if (profilesRes.ok && Array.isArray(profilesRes.data)) {
-        for (const p of profilesRes.data) {
-          const rec = recordOf(p);
-          if (typeof rec?.id === 'string' && typeof rec?.display_name === 'string' && rec.display_name.trim()) {
-            authorNames.set(rec.id, rec.display_name.trim());
-          }
-        }
-      }
-    }
-
-    const items = slice
-      .map((row) => mapOpinRow(row, authorNames))
-      .filter((item): item is OpinPostVM => item !== null);
-    const nextCursor = hasMore ? items.at(-1)?.createdAt ?? null : null;
-
-    return { ok: true, data: { items, nextCursor } };
+    const rows = arrayOfRecords(result.data);
+    const hasMore = rows.length >= limit;
+    const missingNameIds = rows
+      .filter((row) => !stringOrNull(row.author_display_name))
+      .map((row) => stringOrNull(row.author_id))
+      .filter((id): id is string => id !== null);
+    const names =
+      missingNameIds.length > 0
+        ? await resolveAuthorNames(options.rest, token.data, missingNameIds, ctx.signal)
+        : new Map<string, string>();
+    const items = rows.map((row) => mapOpinRow(row, names)).filter((item): item is OpinPostVM => item !== null);
+    return { ok: true, data: { items, nextCursor: hasMore ? items.at(-1)?.createdAt ?? null : null } };
   }
 
   async function createOpin(
@@ -159,42 +301,186 @@ export function attachOpinPorts(inner: Ports, options: OpinPortsOptions): Ports 
     ctx: RequestContext,
   ): Promise<Result<OpinPostVM>> {
     if (ctx.signal?.aborted) return failure('SESSION_CHANGED');
-    const token = options.accessToken();
-    if (!token) return failure('AUTH_REQUIRED');
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
 
-    const postId = deterministicPostId(input.clientMutationId);
-    try {
-      const response = await fetchImpl(`${baseUrl}${OPIN_CREATE_PATH}`, {
-        method: 'POST',
-        headers: {
-          authorization: `Bearer ${token}`,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
-          postId,
-          content: input.content,
-          clientMutationId: input.clientMutationId,
-        }),
-        signal: ctx.signal,
-      });
+    const requestId = deterministicRequestId(input.clientMutationId);
+    const result = await options.rest.rpc<unknown>(
+      'opin_create',
+      { p_content: input.content, p_request_id: requestId },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
 
-      const body = recordOf(await response.json().catch(() => null));
-      if (!response.ok || body?.ok !== true) {
-        const msg = typeof body?.message === 'string' ? body.message : 'No pudimos publicar en OPIN.';
-        if (response.status === 401) return { ...failure('AUTH_REQUIRED', false), message: msg };
-        if (response.status === 403) return { ...failure('FORBIDDEN', false), message: msg };
-        if (response.status === 422 || response.status === 400) return { ...failure('INVALID_INPUT', false), message: msg };
-        if (response.status === 429) return { ...failure('RATE_LIMITED', true), message: msg };
-        if (response.status === 409) return { ...failure('CONFLICT', true), message: msg };
-        return { ...failure('SERVICE_ERROR', true), message: msg };
-      }
+    const item = mapOpinRow(payloadRecord(result.data), new Map());
+    return item ? { ok: true, data: item } : failure('NOT_CONFIRMED');
+  }
 
-      const mapped = mapOpinRow(body.post, new Map());
-      if (!mapped) return failure('NOT_CONFIRMED', false);
-      return { ok: true, data: mapped };
-    } catch {
-      return failure('SERVICE_ERROR', true);
+  async function listComments(
+    input: { postId: string; cursor: string | null; limit: number },
+    ctx: RequestContext,
+  ): Promise<Result<Page<OpinCommentVM>>> {
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.postId)) return failure('INVALID_INPUT');
+
+    const limit = Math.max(1, Math.min(20, input.limit || 20));
+    const result = await options.rest.rpc<unknown[]>(
+      'opin_list_comments',
+      { p_post_id: input.postId, p_limit: limit, p_before: input.cursor },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+
+    const rows = arrayOfRecords(result.data);
+    const hasMore = rows.length >= limit;
+    const missingNameIds = rows
+      .filter((row) => !stringOrNull(row.author_display_name))
+      .map((row) => stringOrNull(row.author_id))
+      .filter((id): id is string => id !== null);
+    const names =
+      missingNameIds.length > 0
+        ? await resolveAuthorNames(options.rest, token.data, missingNameIds, ctx.signal)
+        : new Map<string, string>();
+    const items = rows
+      .map((row) => mapCommentRow(row, names, input.postId))
+      .filter((item): item is OpinCommentVM => item !== null);
+    return { ok: true, data: { items, nextCursor: hasMore ? items.at(-1)?.createdAt ?? null : null } };
+  }
+
+  async function writeComment(
+    name: 'opin_add_comment' | 'opin_reply',
+    input: { postId: string; content: string; clientMutationId: string; parentCommentId?: string },
+    ctx: RequestContext,
+  ): Promise<Result<OpinCommentVM>> {
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.postId) || (input.parentCommentId && !UUID.test(input.parentCommentId))) {
+      return failure('INVALID_INPUT');
     }
+
+    const body =
+      name === 'opin_reply'
+        ? {
+            p_parent_comment_id: input.parentCommentId,
+            p_content: input.content,
+            p_request_id: deterministicRequestId(input.clientMutationId),
+          }
+        : {
+            p_post_id: input.postId,
+            p_content: input.content,
+            p_request_id: deterministicRequestId(input.clientMutationId),
+          };
+
+    const result = await options.rest.rpc<unknown>(name, body, token.data, ctx.signal);
+    if (!result.ok) return result;
+
+    const item = mapCommentRow(payloadRecord(result.data), new Map(), input.postId);
+    return item ? { ok: true, data: item } : failure('NOT_CONFIRMED');
+  }
+
+  async function setReaction(
+    input: { clientMutationId: string; postId: string; reaction: string; desired: boolean },
+    ctx: RequestContext,
+  ): Promise<Result<OpinReactionReceipt>> {
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.postId) || input.reaction.trim() === '') return failure('INVALID_INPUT');
+
+    const result = await options.rest.rpc<unknown>(
+      'opin_set_reaction',
+      {
+        p_post_id: input.postId,
+        p_reaction: input.reaction,
+        p_desired: input.desired,
+        p_request_id: deterministicRequestId(input.clientMutationId),
+      },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+
+    const row = payloadRecord(result.data);
+    const postId = stringOrNull(row?.post_id);
+    const reaction = stringOrNull(row?.reaction);
+    if (!postId || !reaction || typeof row?.active !== 'boolean') return failure('NOT_CONFIRMED');
+    return { ok: true, data: { postId, reaction, active: row.active } };
+  }
+
+  async function sendInboxMessage(
+    input: { clientMutationId: string; recipientUserId: string; postId: string; content: string },
+    ctx: RequestContext,
+  ): Promise<Result<OpinInboxMessageReceipt>> {
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.recipientUserId) || !UUID.test(input.postId)) return failure('INVALID_INPUT');
+
+    const result = await options.rest.rpc<unknown>(
+      'opin_send_inbox_message',
+      {
+        p_recipient_user_id: input.recipientUserId,
+        p_post_id: input.postId,
+        p_content: input.content,
+        p_request_id: deterministicRequestId(input.clientMutationId),
+      },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+
+    const row = payloadRecord(result.data);
+    const id = stringOrNull(row?.id);
+    const createdAt = stringOrNull(row?.created_at);
+    if (!id || !createdAt) return failure('NOT_CONFIRMED');
+    return { ok: true, data: { id, recipientUserId: input.recipientUserId, postId: input.postId, createdAt } };
+  }
+
+  async function listNotifications(
+    input: { cursor: string | null; limit: number },
+    ctx: RequestContext,
+  ): Promise<Result<Page<NotificationVM>>> {
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    const limit = Math.max(1, Math.min(50, input.limit || 20));
+    const result = await options.rest.rpc<unknown[]>(
+      'notifications_list',
+      { p_limit: limit + 1, p_before: input.cursor },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+
+    const rows = arrayOfRecords(result.data);
+    const hasMore = rows.length > limit;
+    const items = (hasMore ? rows.slice(0, limit) : rows)
+      .map(mapNotification)
+      .filter((item): item is NotificationVM => item !== null);
+    return { ok: true, data: { items, nextCursor: hasMore ? items.at(-1)?.createdAt ?? null : null } };
+  }
+
+  async function markNotificationsRead(
+    input: { clientMutationId: string; ids: string[] },
+    ctx: RequestContext,
+  ): Promise<Result<NotificationMarkReadReceipt>> {
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (input.ids.some((id) => !UUID.test(id))) return failure('INVALID_INPUT');
+
+    const result = await options.rest.rpc<unknown>(
+      'notifications_mark_read',
+      { p_ids: input.ids, p_request_id: deterministicRequestId(input.clientMutationId) },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+
+    const row = payloadRecord(result.data);
+    const ids = Array.isArray(row?.ids)
+      ? row.ids.filter((id): id is string => typeof id === 'string' && UUID.test(id))
+      : input.ids;
+    return { ok: true, data: { updatedCount: numberOrZero(row?.updated_count), ids } };
   }
 
   return {
@@ -202,6 +488,11 @@ export function attachOpinPorts(inner: Ports, options: OpinPortsOptions): Ports 
     invoke: (op: Operation, input: never, ctx: RequestContext) => {
       if (op === 'opin.list') return listOpin(input, ctx) as Promise<Result<never>>;
       if (op === 'opin.create') return createOpin(input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.listComments') return listComments(input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.addComment') return writeComment('opin_add_comment', input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.reply') return writeComment('opin_reply', input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.setReaction') return setReaction(input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.sendInboxMessage') return sendInboxMessage(input, ctx) as Promise<Result<never>>;
       return inner.invoke(op, input, ctx);
     },
   } as Ports;
