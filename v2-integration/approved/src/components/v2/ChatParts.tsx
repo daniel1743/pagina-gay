@@ -14,6 +14,7 @@ import {
   MoreHorizontalIcon,
   ReplyIcon,
   SendHorizontalIcon,
+  SmilePlusIcon,
   StarIcon,
   TagIcon,
   XIcon,
@@ -25,6 +26,11 @@ import { displayComunaName } from '@/v2/comunas-chile';
 import { useEntryProfile } from '@/v2/entry-profile';
 import { RoleStickerBadge } from './RoleStickerBadge';
 import { resolvePreferenceLabels, resolveProfileTags } from './ProfileDetailsSections';
+import {
+  ReactionBarPopover,
+  ReactionPills,
+  type ChatReactionEmoji,
+} from './ChatMessageReactions';
 import { cn } from '@/lib/utils';
 import { authorNameTone, formatClock } from './chat-format';
 import { groupMessages } from './chat-grouping';
@@ -415,11 +421,66 @@ export function MessageBubble({
   const scope: 'room' | 'private' = m.roomId ? 'room' : 'private';
   const [reportOpen, setReportOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [reactionBarOpen, setReactionBarOpen] = useState(false);
+  const [myReaction, setMyReaction] = useState<ChatReactionEmoji | null>(null);
+  const longPressTimer = useRef<number | null>(null);
+  const touchStartPos = useRef<{ x: number; y: number } | null>(null);
   const swipe = useSwipeReply({
     enabled: Boolean(onReply),
     direction: 1,
     onTrigger: () => onReply?.(m),
   });
+
+  const cancelLongPress = () => {
+    if (longPressTimer.current !== null) {
+      window.clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+    touchStartPos.current = null;
+  };
+
+  useEffect(() => () => cancelLongPress(), []);
+
+  const toggleReaction = (emoji: ChatReactionEmoji) => {
+    setMyReaction((prev) => (prev === emoji ? null : emoji));
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLLIElement>) => {
+    swipe.onTouchStart(e);
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0]!;
+    touchStartPos.current = { x: t.clientX, y: t.clientY };
+    cancelLongPress();
+    longPressTimer.current = window.setTimeout(() => {
+      setReactionBarOpen(true);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(12); } catch { /* noop */ }
+      }
+      longPressTimer.current = null;
+    }, 360);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLLIElement>) => {
+    swipe.onTouchMove(e);
+    if (!touchStartPos.current || e.touches.length !== 1) {
+      cancelLongPress();
+      return;
+    }
+    const t = e.touches[0]!;
+    if (Math.abs(t.clientX - touchStartPos.current.x) > 10 || Math.abs(t.clientY - touchStartPos.current.y) > 10) {
+      cancelLongPress();
+    }
+  };
+
+  const handleTouchEnd = () => {
+    cancelLongPress();
+    swipe.onTouchEnd();
+  };
+
+  const handleTouchCancel = () => {
+    cancelLongPress();
+    swipe.onTouchCancel();
+  };
 
   const canCopy =
     Boolean(m.content) &&
@@ -459,10 +520,10 @@ export function MessageBubble({
       data-own={m.isOwn ? 'true' : 'false'}
       data-scope={m.roomId ? 'room' : 'private'}
       tabIndex={-1}
-      onTouchStart={swipe.onTouchStart}
-      onTouchMove={swipe.onTouchMove}
-      onTouchEnd={swipe.onTouchEnd}
-      onTouchCancel={swipe.onTouchCancel}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
       style={{ touchAction: 'pan-y' }}
       className={cn(
         'group relative flex gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand',
@@ -487,16 +548,25 @@ export function MessageBubble({
       )}
 
       <div className={cn('relative flex min-w-0 flex-col', m.isOwn ? 'max-w-[86%] items-end sm:max-w-[72%]' : 'max-w-[calc(86%_-_46px)] items-start sm:max-w-[calc(72%_-_46px)]')}>
-        <div
-          data-chat-bubble
-          style={{ transform: swipe.offset ? `translateX(${swipe.offset}px)` : undefined, transition }}
-          className={cn(
-            'relative min-w-[72px] max-w-full overflow-hidden rounded-[18px] text-[15px] leading-[1.38]',
-            m.isOwn ? 'rounded-br-[6px] bg-brand text-primary-foreground' : 'rounded-bl-[6px] bg-surface text-fg shadow-e1',
-            !groupStart && (m.isOwn ? 'rounded-tr-[6px]' : 'rounded-tl-[6px]'),
-            !m.content && 'pb-2',
-          )}
-        >
+        <div className="relative inline-flex max-w-full items-center">
+          <ReactionBarPopover
+            open={reactionBarOpen}
+            align={m.isOwn ? 'end' : 'start'}
+            activeReaction={myReaction}
+            onSelect={toggleReaction}
+            onClose={() => setReactionBarOpen(false)}
+          />
+          <div
+            data-chat-bubble
+            style={{ transform: swipe.offset ? `translateX(${swipe.offset}px)` : undefined, transition }}
+            className={cn(
+              'relative min-w-[72px] max-w-full overflow-hidden rounded-[18px] text-[15px] leading-[1.38] transition-shadow',
+              m.isOwn ? 'rounded-br-[6px] bg-brand text-primary-foreground' : 'rounded-bl-[6px] bg-surface text-fg shadow-e1',
+              !groupStart && (m.isOwn ? 'rounded-tr-[6px]' : 'rounded-tl-[6px]'),
+              !m.content && 'pb-2',
+              reactionBarOpen && 'ring-2 ring-brand/45',
+            )}
+          >
           {showAuthor && scope === 'room' && (() => {
             const roleBadge = m.author.roleBadge ?? null;
             if (m.isOwn) {
@@ -543,13 +613,27 @@ export function MessageBubble({
           </div>}
         </div>
 
-        {(onReply || items.length > 0) && (
-          <div className={cn('flex items-center gap-1 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0', m.isOwn ? 'absolute right-0 top-0 -translate-x-full' : 'absolute left-0 top-0 -translate-y-full')}>
+          <div
+            data-chat-bubble-actions
+            className={cn(
+              'absolute top-1/2 z-20 flex -translate-y-1/2 items-center gap-0.5 rounded-full border border-line/80 bg-surface/95 px-1 py-0.5 shadow-e1 backdrop-blur-xs transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:none)]:hidden',
+              reactionBarOpen && '[@media(hover:hover)]:opacity-100',
+              m.isOwn ? 'right-full mr-1.5' : 'left-full ml-1.5',
+            )}
+          >
+            <IconButton
+              label="Reaccionar al mensaje"
+              size="sm"
+              className="h-7 w-7"
+              aria-expanded={reactionBarOpen}
+              icon={<SmilePlusIcon className="h-4 w-4" />}
+              onClick={() => setReactionBarOpen((prev) => !prev)}
+            />
             {onReply && (
               <IconButton
                 label="Responder al mensaje"
                 size="sm"
-                className="h-8 w-8"
+                className="h-7 w-7"
                 icon={<ReplyIcon className="h-4 w-4" />}
                 onClick={() => onReply(m)}
               />
@@ -563,7 +647,7 @@ export function MessageBubble({
                   <IconButton
                     label="Acciones del mensaje"
                     size="sm"
-                    className="h-8 w-8"
+                    className="h-7 w-7"
                     aria-haspopup="menu"
                     aria-expanded={expanded}
                     icon={<MoreHorizontalIcon className="h-4 w-4" />}
@@ -573,7 +657,13 @@ export function MessageBubble({
               />
             )}
           </div>
-        )}
+        </div>
+
+        <ReactionPills
+          reaction={myReaction}
+          align={m.isOwn ? 'end' : 'start'}
+          onToggle={toggleReaction}
+        />
 
         {m.isOwn && scope === 'private' && (
           <p className="mt-1 flex items-center gap-1 px-1 text-[11px] text-fg-muted">
