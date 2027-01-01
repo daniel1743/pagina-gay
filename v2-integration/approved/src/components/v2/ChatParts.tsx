@@ -567,16 +567,8 @@ export function MessageBubble({
               reactionBarOpen && 'ring-2 ring-brand/45',
             )}
           >
-          {showAuthor && scope === 'room' && (() => {
+          {showAuthor && scope === 'room' && !m.isOwn && (() => {
             const roleBadge = m.author.roleBadge ?? null;
-            if (m.isOwn) {
-              return roleBadge ? (
-                <p className="flex items-center gap-1.5 px-3 pt-1.5 text-[12px] font-semibold text-primary-foreground/90">
-                  <span>{m.author.authorDisplayName}</span>
-                  <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10.5px] font-semibold">{roleBadge}</span>
-                </p>
-              ) : null;
-            }
             const nameContent = (
               <span className="inline-flex flex-wrap items-center gap-1.5">
                 <span className="break-words">{m.author.authorDisplayName}</span>
