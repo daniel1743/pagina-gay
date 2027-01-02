@@ -215,6 +215,17 @@
       "phase": "MVP/3d"
     },
     {
+      "operation": "essences.remove",
+      "group": "essences",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_CONTROL_AUTOR_QA_R1 (author_control_qa_r1_esencia_delete_fix SHA-256 2A29BFC7...) aplicada y verificada en QA lbabocnkvdxjuddbaarn: delete_esencia_mvp(uuid) aplica soft-delete (deleted_at) solo al autor; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.delete_esencia_mvp(uuid) sobre public.esencias",
+      "missing": null,
+      "phase": "CONTROL_AUTOR_QA"
+    },
+    {
       "operation": "opin.list",
       "group": "opinLive",
       "classification": "CERTIFIED_AVAILABLE",
@@ -250,13 +261,13 @@
     {
       "operation": "opin.update",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_CONTROL_AUTOR_QA_R1 (author_control_qa_r1 SHA-256 8351718D...) aplicada y verificada en QA lbabocnkvdxjuddbaarn: opin_update(uuid,text,uuid) valida autoría estricta, moderación y devuelve proyección segura; anon 401/42501, ajeno FORBIDDEN.",
+      "physicalSubstrate": "RPC public.opin_update(uuid,text,uuid)",
+      "missing": null,
+      "phase": "CONTROL_AUTOR_QA"
     },
     {
       "operation": "opin.setState",
@@ -272,13 +283,13 @@
     {
       "operation": "opin.remove",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_CONTROL_AUTOR_QA_R1 (author_control_qa_r1 SHA-256 8351718D...) aplicada y verificada en QA lbabocnkvdxjuddbaarn: opin_remove(uuid,uuid) aplica soft-delete idempotente solo al autor; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.opin_remove(uuid,uuid)",
+      "missing": null,
+      "phase": "CONTROL_AUTOR_QA"
     },
     {
       "operation": "opin.listComments",
@@ -316,13 +327,13 @@
     {
       "operation": "opin.removeComment",
       "group": "opinLive",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "opin_posts/comments/likes/reactions/saves; existing PKs and counters",
-      "missing": "DTO/body, server author, grants/RLS, moderation, eligibility, photo and rules need repair",
-      "phase": "R6/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_CONTROL_AUTOR_QA_R1 (author_control_qa_r1 SHA-256 8351718D...) aplicada y verificada en QA lbabocnkvdxjuddbaarn: opin_remove_comment(uuid,uuid) aplica soft-delete solo al autor; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.opin_remove_comment(uuid,uuid)",
+      "missing": null,
+      "phase": "CONTROL_AUTOR_QA"
     },
     {
       "operation": "opin.setLike",
@@ -532,6 +543,17 @@
       "physicalSubstrate": "public.messages INSERT con author_id=auth.uid() + RLS messages_insert_author; PK id=clientId para idempotencia",
       "missing": null,
       "phase": "R2/R7"
+    },
+    {
+      "operation": "rooms.deleteMessage",
+      "group": "rooms",
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_CONTROL_AUTOR_QA_R1 (author_control_qa_r1 SHA-256 8351718D...) aplicada y verificada en QA lbabocnkvdxjuddbaarn: room_delete_message(uuid) aplica soft-delete (deleted_at) solo al autor; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.room_delete_message(uuid) sobre public.messages",
+      "missing": null,
+      "phase": "CONTROL_AUTOR_QA"
     },
     {
       "operation": "presence.join",

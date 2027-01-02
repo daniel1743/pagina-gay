@@ -59,6 +59,7 @@ export interface Operations {
   'rooms.list': Op<M.PageInput, M.Page<M.RoomVM>>;
   'rooms.listMessages': Op<M.PageInput & Room, M.Page<M.MessageVM>>;
   'rooms.send': Op<MessageInput & Room, M.MessageVM>;
+  'rooms.deleteMessage': Op<M.Mutation & { messageId: M.ID }, M.Confirmed>;
   'presence.join': Op<M.Mutation & Room, { leaseId: M.ID; expiresAt: M.UTC }>;
   'presence.heartbeat': Op<M.Mutation & { leaseId: M.ID }, { expiresAt: M.UTC }>;
   'presence.leave': Op<M.Mutation & { leaseId: M.ID }, M.Confirmed>;

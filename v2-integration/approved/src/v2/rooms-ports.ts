@@ -517,13 +517,37 @@ export function attachRoomsPorts(base: Ports, options: RoomsPortsOptions): Ports
     return message === null ? failure('NOT_CONFIRMED') : { ok: true, data: message };
   }
 
+  async function deleteMessage(
+    token: string,
+    input: unknown,
+    signal?: AbortSignal,
+  ): Promise<Result<{ confirmed: true }>> {
+    const raw = recordOf(input);
+    const messageId = stringOrNull(raw?.['messageId']);
+    if (messageId === null || !UUID.test(messageId)) return failure('INVALID_INPUT');
+
+    const result = await rest.rpc<unknown>(
+      'room_delete_message',
+      { p_message_id: messageId },
+      token,
+      signal,
+    );
+    if (!result.ok) return result;
+    return { ok: true, data: { confirmed: true } };
+  }
+
   return {
     subscribe: base.subscribe,
     async invoke(operation: Operation, input: never, context: RequestContext) {
-      // El adaptador sólo es dueño de las tres operaciones de sala. Cualquier
-      // otra se delega intacta: exigir bearer aquí cortaría `auth.signIn` y
+      // El adaptador sólo es dueño de las operaciones de sala. Cualquier otra
+      // se delega intacta: exigir bearer aquí cortaría `auth.signIn` y
       // `auth.signUp`, que precisamente existen para obtenerlo.
-      if (operation !== 'rooms.list' && operation !== 'rooms.listMessages' && operation !== 'rooms.send') {
+      if (
+        operation !== 'rooms.list' &&
+        operation !== 'rooms.listMessages' &&
+        operation !== 'rooms.send' &&
+        operation !== 'rooms.deleteMessage'
+      ) {
         return base.invoke(operation, input, context);
       }
       if (context?.signal?.aborted) return failure('SESSION_CHANGED');
@@ -537,6 +561,8 @@ export function attachRoomsPorts(base: Ports, options: RoomsPortsOptions): Ports
           return listMessages(token, input as PageInput & { roomId?: unknown }, context.signal);
         case 'rooms.send':
           return send(token, input, context.signal);
+        case 'rooms.deleteMessage':
+          return deleteMessage(token, input, context.signal);
       }
     },
   } as Ports;

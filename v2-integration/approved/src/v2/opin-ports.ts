@@ -317,6 +317,75 @@ export function attachOpinPorts(inner: Ports, options: OpinPortsOptions): Ports 
     return item ? { ok: true, data: item } : failure('NOT_CONFIRMED');
   }
 
+  async function updateOpin(
+    input: { clientMutationId: string; postId: string; content: string },
+    ctx: RequestContext,
+  ): Promise<Result<OpinPostVM>> {
+    if (ctx.signal?.aborted) return failure('SESSION_CHANGED');
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.postId)) return failure('INVALID_INPUT');
+
+    const result = await options.rest.rpc<unknown>(
+      'opin_update',
+      {
+        p_post_id: input.postId,
+        p_content: input.content,
+        p_request_id: deterministicRequestId(input.clientMutationId),
+      },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+
+    const item = mapOpinRow(payloadRecord(result.data), new Map());
+    return item ? { ok: true, data: item } : failure('NOT_CONFIRMED');
+  }
+
+  async function removeOpin(
+    input: { clientMutationId: string; postId: string },
+    ctx: RequestContext,
+  ): Promise<Result<{ confirmed: true }>> {
+    if (ctx.signal?.aborted) return failure('SESSION_CHANGED');
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.postId)) return failure('INVALID_INPUT');
+
+    const result = await options.rest.rpc<unknown>(
+      'opin_remove',
+      {
+        p_post_id: input.postId,
+        p_request_id: deterministicRequestId(input.clientMutationId),
+      },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+    return { ok: true, data: { confirmed: true } };
+  }
+
+  async function removeComment(
+    input: { clientMutationId: string; commentId: string },
+    ctx: RequestContext,
+  ): Promise<Result<{ confirmed: true }>> {
+    if (ctx.signal?.aborted) return failure('SESSION_CHANGED');
+    const token = tokenOrFailure();
+    if (!token.ok) return token;
+    if (!UUID.test(input.commentId)) return failure('INVALID_INPUT');
+
+    const result = await options.rest.rpc<unknown>(
+      'opin_remove_comment',
+      {
+        p_comment_id: input.commentId,
+        p_request_id: deterministicRequestId(input.clientMutationId),
+      },
+      token.data,
+      ctx.signal,
+    );
+    if (!result.ok) return result;
+    return { ok: true, data: { confirmed: true } };
+  }
+
   async function listComments(
     input: { postId: string; cursor: string | null; limit: number },
     ctx: RequestContext,
@@ -488,9 +557,12 @@ export function attachOpinPorts(inner: Ports, options: OpinPortsOptions): Ports 
     invoke: (op: Operation, input: never, ctx: RequestContext) => {
       if (op === 'opin.list') return listOpin(input, ctx) as Promise<Result<never>>;
       if (op === 'opin.create') return createOpin(input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.update') return updateOpin(input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.remove') return removeOpin(input, ctx) as Promise<Result<never>>;
       if (op === 'opin.listComments') return listComments(input, ctx) as Promise<Result<never>>;
       if (op === 'opin.addComment') return writeComment('opin_add_comment', input, ctx) as Promise<Result<never>>;
       if (op === 'opin.reply') return writeComment('opin_reply', input, ctx) as Promise<Result<never>>;
+      if (op === 'opin.removeComment') return removeComment(input, ctx) as Promise<Result<never>>;
       if (op === 'opin.setReaction') return setReaction(input, ctx) as Promise<Result<never>>;
       if (op === 'opin.sendInboxMessage') return sendInboxMessage(input, ctx) as Promise<Result<never>>;
       return inner.invoke(op, input, ctx);

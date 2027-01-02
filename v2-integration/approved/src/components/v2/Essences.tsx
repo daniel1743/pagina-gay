@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { FlagIcon, PlusIcon, XIcon } from 'lucide-react';
+import { FlagIcon, PlusIcon, Trash2Icon, XIcon } from 'lucide-react';
 import { essencesPorts, type EssenceAuthor, type EssenceDTO, type EssenceFilter, type EssenceReplyDTO, type EssenceType, type EssencesPorts } from '@/proposals/essences';
 import { useProposalMutation, useProposalResource } from '@/v2/proposal';
 import { ResourceView } from './ResourceView';
@@ -165,13 +165,17 @@ export function EssenceCard({
   essence: e,
   adapter = essencesPorts,
   compact = false,
+  onDeleted,
 }: {
   essence: EssenceDTO;
   adapter?: EssencesPorts;
   compact?: boolean;
+  onDeleted?: () => void;
 }) {
   const report = useProposalMutation(adapter.reportEssence);
+  const remove = useProposalMutation(adapter.deleteOwnEssence);
   const [reporting, setReporting] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [reportText, setReportText] = useState('');
   const date = new Date(e.createdAt).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
@@ -195,7 +199,12 @@ export function EssenceCard({
             : 'mt-1 flex-1 line-clamp-2 break-words whitespace-pre-line text-[14.5px] leading-snug text-fg'}>
             {e.content}
           </p>
-          <div className="mt-auto flex min-h-[28px] items-center justify-end pt-1.5">
+          <div className="mt-auto flex min-h-[28px] items-center justify-end gap-1 pt-1.5">
+            {e.canRemove && (
+              <Button size="sm" variant="ghost" leftIcon={<Trash2Icon className="h-3.5 w-3.5 text-danger" />} onClick={() => setRemoving(true)}>
+                <span className="text-danger">Eliminar</span>
+              </Button>
+            )}
             {e.canReport && (
               <Button size="sm" variant="ghost" leftIcon={<FlagIcon className="h-3.5 w-3.5" />} onClick={() => setReporting(true)}>
                 Reportar
@@ -204,6 +213,28 @@ export function EssenceCard({
           </div>
         </div>
       </div>
+      <Modal open={removing} onClose={() => { if (!remove.pending) setRemoving(false); }} title="Eliminar Esencia">
+        <div className="space-y-4">
+          <p className="text-sm text-fg-muted">Tu Esencia dejará de mostrarse en el muro.</p>
+          {remove.error && <FormAlert tone="error" title={remove.error.message} />}
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" disabled={remove.pending} onClick={() => setRemoving(false)}>Cancelar</Button>
+            <Button
+              variant="danger"
+              loading={remove.pending}
+              onClick={async () => {
+                const r = await remove.run({ essenceId: e.id });
+                if (r.ok) {
+                  setRemoving(false);
+                  onDeleted?.();
+                }
+              }}
+            >
+              Sí, eliminar
+            </Button>
+          </div>
+        </div>
+      </Modal>
       <Modal open={reporting} onClose={() => setReporting(false)} title="Reportar Esencia">
         <div className="space-y-3">
           <Textarea label="Describe el motivo" value={reportText} onChange={(ev) => setReportText(ev.target.value)} />
@@ -228,7 +259,7 @@ export function EssenceFeed({ adapter = essencesPorts, limit, revision = 0 }: { 
       <ResourceView resource={feed} empty={{ title: 'Aún no hay Esencias', description: 'Cuando el servicio esté disponible, aquí verás las publicaciones de la comunidad.' }}>
         {(page) => (
           <ul className="space-y-4">
-            {page.items.map((e) => <li key={e.id}><EssenceCard essence={e} adapter={adapter} /></li>)}
+            {page.items.map((e) => <li key={e.id}><EssenceCard essence={e} adapter={adapter} onDeleted={feed.retry} /></li>)}
           </ul>
         )}
       </ResourceView>

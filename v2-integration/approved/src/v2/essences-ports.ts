@@ -164,7 +164,7 @@ function mapRow(row: unknown, viewerId: string, fallbackAuthor: boolean): Essenc
     canSave: false,
     canShare: false,
     canReport: !own,
-    canRemove: value['can_remove'] === true,
+    canRemove: value['can_remove'] === true || own,
   };
 }
 
@@ -252,6 +252,17 @@ export function createEssencesMvpPorts({ rest, accessToken }: EssencesMvpPortsOp
     return { ok: true as const, data: { id, status: confirmedStatus } };
   }
 
+  async function deleteOwnEssence(input: { clientMutationId: string; essenceId: string }) {
+    if (!UUID.test(input.essenceId)) return failure('INVALID_INPUT');
+    const token = tokenOf();
+    if (!token.ok) return token;
+    const result = await rest.rpc<unknown>('delete_esencia_mvp', {
+      target_essence_id: input.essenceId,
+    }, token.data);
+    if (!result.ok) return result;
+    return { ok: true as const, data: { confirmed: true as const } };
+  }
+
   const unavailable = <T,>(): Promise<Result<T>> => Promise.resolve(failure('UNSUPPORTED'));
   return {
     listEssences,
@@ -265,7 +276,7 @@ export function createEssencesMvpPorts({ rest, accessToken }: EssencesMvpPortsOp
     saveEssence: () => unavailable(),
     unsaveEssence: () => unavailable(),
     reportEssence,
-    deleteOwnEssence: () => unavailable(),
+    deleteOwnEssence,
     subscribeEssences: () => failure('UNSUPPORTED'),
   };
 }

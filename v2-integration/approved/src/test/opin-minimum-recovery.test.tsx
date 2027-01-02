@@ -303,9 +303,12 @@ describe('GAP-020 · OpinMinimumFeed UI, fail-closed y cero Firebase', () => {
     const certifiedR8 = new Set([
       'opin.list',
       'opin.create',
+      'opin.update',
+      'opin.remove',
       'opin.listComments',
       'opin.addComment',
       'opin.reply',
+      'opin.removeComment',
       'opin.setReaction',
       'opin.sendInboxMessage',
     ]);

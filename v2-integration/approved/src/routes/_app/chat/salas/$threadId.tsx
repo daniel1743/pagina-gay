@@ -10,8 +10,10 @@ import { ChatShell } from '@/components/v2/ChatShell';
 import { RoomMark } from '@/components/v2/chat-room-mark';
 import { WithRules } from '@/components/v2/views';
 import type { MessageVM, ProductRules, RoomVM } from '@/contracts/models';
-import { ports, useApp, useOp, useStream, useStreamState } from '@/v2/runtime';
+import { ports, useApp, useMutation, useOp, useStream, useStreamState } from '@/v2/runtime';
 import { FormAlert } from '@/components/v2/layout/FormAlert';
+import { Modal } from '@/components/v2/ui/Modal';
+import { Button } from '@/components/v2/ui/Button';
 import { PresenceControls } from '@/components/v2/PresenceControls';
 import { ParticipantsButton, ParticipantsDrawer } from '@/components/v2/ParticipantsDrawer';
 import { Menu } from '@/components/v2/ui/Menu';
@@ -45,6 +47,7 @@ function RoomBody({
   canReply,
   onReply,
   onMessagesChange,
+  onMessageDeleted,
   extraMessages = [],
   localStickers = [],
   sendSignal,
@@ -54,11 +57,16 @@ function RoomBody({
   canReply: boolean;
   onReply: (m: MessageVM) => void;
   onMessagesChange?: (messages: readonly MessageVM[]) => void;
+  onMessageDeleted?: (messageId: string) => void;
   extraMessages?: readonly MessageVM[];
   localStickers?: readonly { id: string; sticker: ChatStickerEntry; createdAt: string }[];
   sendSignal: number;
 }) {
   const { scopeRevision } = useApp();
+  const canDeleteMessage = useCapability('rooms.deleteMessage').allowed;
+  const deleteMessage = useMutation('rooms.deleteMessage');
+  const [deletingMessage, setDeletingMessage] = useState<MessageVM | null>(null);
+  const [deletedIds, setDeletedIds] = useState<ReadonlySet<string>>(() => new Set());
   const rooms = useOp('rooms.list', { cursor: null, limit: rules.pageLimitMax });
   const entityCanSend = rooms.data?.items.find((room) => room.id === roomId)?.canSend === true;
   const msgs = useOp('rooms.listMessages', { roomId, cursor: null, limit: MESSAGE_PAGE_SIZE }, [roomId]);
@@ -78,8 +86,8 @@ function RoomBody({
     }
   }, [msgs.data, older.items.length, older.cursor]);
   const visibleItems = useMemo(
-    () => mergeMessages(older.items, items ?? [], extraMessages),
-    [older.items, items, extraMessages],
+    () => mergeMessages(older.items, items ?? [], extraMessages).filter((m) => !deletedIds.has(m.id)),
+    [older.items, items, extraMessages, deletedIds],
   );
   useEffect(() => {
     if (items && onMessagesChange) onMessagesChange(visibleItems);
@@ -155,6 +163,7 @@ function RoomBody({
             <MessageList
               messages={visibleItems}
               onReply={canReply && entityCanSend ? onReply : undefined}
+              onDelete={canDeleteMessage ? (message) => setDeletingMessage(message) : undefined}
               trailingItems={localStickers.map((item) => (
                 <LocalStickerBubble key={item.id} sticker={item.sticker} createdAt={item.createdAt} />
               ))}
@@ -162,6 +171,44 @@ function RoomBody({
           )}
         </ResourceView>
       </div>
+      <Modal
+        open={Boolean(deletingMessage)}
+        onClose={() => { if (!deleteMessage.pending) setDeletingMessage(null); }}
+        title="Eliminar mensaje"
+        description="Tu mensaje dejará de mostrarse en la sala."
+      >
+        <div className="space-y-4">
+          {deletingMessage?.content && (
+            <p className="rounded-xl border border-line bg-surface-muted p-3 text-sm text-fg line-clamp-3">
+              {deletingMessage.content}
+            </p>
+          )}
+          {deleteMessage.error && <FormAlert tone="error" title={deleteMessage.error.message} />}
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" disabled={deleteMessage.pending} onClick={() => setDeletingMessage(null)}>
+              Cancelar
+            </Button>
+            <Button
+              variant="danger"
+              loading={deleteMessage.pending}
+              onClick={async () => {
+                if (!deletingMessage) return;
+                const targetId = deletingMessage.id;
+                const res = await deleteMessage.run({ messageId: targetId });
+                if (res.ok) {
+                  setDeletedIds((prev) => new Set(prev).add(targetId));
+                  setOlder((current) => ({ ...current, items: current.items.filter((item) => item.id !== targetId) }));
+                  onMessageDeleted?.(targetId);
+                  setDeletingMessage(null);
+                  void msgs.retry();
+                }
+              }}
+            >
+              Sí, eliminar
+            </Button>
+          </div>
+        </div>
+      </Modal>
       {/* Persistent live region: new messages are announced once, without
           turning the jump button itself into a noisy status widget. */}
       <p className="sr-only" aria-live="polite" aria-atomic="true">
@@ -290,6 +337,10 @@ function ProductionRoomThread() {
                       rules={r}
                       canReply={canParticipateNow}
                       onMessagesChange={onMessagesChange}
+                      onMessageDeleted={(messageId) => {
+                        setConfirmedMessages((current) => current.filter((item) => item.id !== messageId));
+                        setRoomMessages((current) => current.filter((item) => item.id !== messageId));
+                      }}
                       extraMessages={confirmedMessages}
                       localStickers={localStickers}
                       sendSignal={sendSignal}

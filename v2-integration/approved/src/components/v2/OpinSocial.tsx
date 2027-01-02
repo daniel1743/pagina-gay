@@ -8,6 +8,7 @@ import {
   MessageCircleIcon,
   SendHorizontalIcon,
   SparklesIcon,
+  Trash2Icon,
   XIcon,
 } from 'lucide-react';
 import type { OpinCommentVM, OpinPostVM, PhotoPresentation } from '@/contracts/models';
@@ -296,18 +297,22 @@ export function OpinCommentsModal({
   open,
   onClose,
   post,
+  currentUserId,
   onLoadComments,
   onAddComment,
   onReplyComment,
   onReportComment,
+  onRemoveComment,
 }: {
   open: boolean;
   onClose: () => void;
   post: OpinPostVM;
+  currentUserId?: string | null;
   onLoadComments?: (postId: string) => Promise<OpinCommentsLoadResult> | OpinCommentsLoadResult;
   onAddComment?: (input: { postId: string; content: string }) => Promise<OpinActionResult> | OpinActionResult;
   onReplyComment?: (input: { postId: string; parentCommentId: string; content: string }) => Promise<OpinActionResult> | OpinActionResult;
   onReportComment?: (commentId: string) => Promise<OpinActionResult> | OpinActionResult;
+  onRemoveComment?: (commentId: string) => Promise<OpinActionResult> | OpinActionResult;
 }) {
   const commentFieldId = useId();
   const [comments, setComments] = useState<readonly OpinCommentVM[]>([]);
@@ -320,6 +325,8 @@ export function OpinCommentsModal({
   const [reportedCommentIds, setReportedCommentIds] = useState<ReadonlySet<string>>(new Set());
   const [reportingCommentId, setReportingCommentId] = useState<string | null>(null);
   const [reportCommentError, setReportCommentError] = useState<string | null>(null);
+  const [confirmRemoveCommentId, setConfirmRemoveCommentId] = useState<string | null>(null);
+  const [removingCommentId, setRemovingCommentId] = useState<string | null>(null);
 
   const loadThread = async () => {
     if (!onLoadComments) {
@@ -391,6 +398,23 @@ export function OpinCommentsModal({
       }
     } finally {
       setReportingCommentId(null);
+    }
+  };
+
+  const handleRemoveComment = async (commentId: string) => {
+    if (!onRemoveComment || removingCommentId !== null) return;
+    setRemovingCommentId(commentId);
+    setReportCommentError(null);
+    try {
+      const res = await onRemoveComment(commentId);
+      if (res.ok) {
+        setConfirmRemoveCommentId(null);
+        await loadThread();
+      } else {
+        setReportCommentError(res.message || 'No pudimos eliminar tu comentario.');
+      }
+    } finally {
+      setRemovingCommentId(null);
     }
   };
 
@@ -489,6 +513,38 @@ export function OpinCommentsModal({
                             <FlagIcon className="h-3 w-3" aria-hidden />
                             <span>{commentReported ? 'Denunciado' : 'Denunciar'}</span>
                           </button>
+                        )}
+                        {onRemoveComment && (comment.canRemove || (currentUserId && comment.authorProfileId === currentUserId)) && (
+                          confirmRemoveCommentId === comment.id ? (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={removingCommentId !== null}
+                                onClick={() => { void handleRemoveComment(comment.id); }}
+                                className="inline-flex h-7 items-center rounded-lg bg-danger px-2 text-[11px] font-bold text-white hover:opacity-90 disabled:opacity-50"
+                              >
+                                {removingCommentId === comment.id ? 'Eliminando…' : 'Confirmar'}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={removingCommentId !== null}
+                                onClick={() => setConfirmRemoveCommentId(null)}
+                                className="inline-flex h-7 items-center rounded-lg border border-line px-2 text-[11px] font-semibold text-fg-muted hover:bg-surface-muted"
+                              >
+                                Cancelar
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmRemoveCommentId(comment.id)}
+                              aria-label="Eliminar tu comentario"
+                              className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[11.5px] font-semibold text-danger hover:bg-danger/10"
+                            >
+                              <Trash2Icon className="h-3 w-3" aria-hidden />
+                              <span>Eliminar</span>
+                            </button>
+                          )
                         )}
                       </div>
                     </div>

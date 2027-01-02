@@ -9,7 +9,9 @@ import {
   MessageCircleIcon,
   MessageSquareQuoteIcon,
   MoreHorizontalIcon,
+  PencilIcon,
   PlusIcon,
+  Trash2Icon,
 } from 'lucide-react';
 import type { OpinPostVM } from '@/contracts/models';
 import { cn } from '@/lib/utils';
@@ -218,6 +220,8 @@ function CardTextColumn({
   onOpenComments,
   onToggleInbox,
   onReportPost,
+  onEditPost,
+  onRemovePost,
 }: {
   post: OpinPostVM;
   currentUserId?: string | null;
@@ -226,6 +230,8 @@ function CardTextColumn({
   onOpenComments?: (postId: string) => void;
   onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
+  onEditPost?: (postId: string) => void;
+  onRemovePost?: (postId: string) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -301,7 +307,7 @@ function CardTextColumn({
             </time>
           </div>
 
-          {post.canReport && (
+          {(post.canReport || (isOwn && (onEditPost || onRemovePost))) && (
             <div ref={menuRef} className="relative shrink-0">
               <button
                 type="button"
@@ -318,20 +324,50 @@ function CardTextColumn({
                   role="menu"
                   aria-label="Opciones de publicación"
                   data-opin-secondary-menu
-                  className="absolute right-0 z-20 mt-1.5 w-44 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-e2"
+                  className="absolute right-0 z-20 mt-1.5 w-48 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-e2"
                 >
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      handleVisualOrCallback('Denunciar', onReportPost);
-                    }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-fg transition-colors hover:bg-surface-muted"
-                  >
-                    <FlagIcon className="h-3.5 w-3.5 text-fg-muted" aria-hidden />
-                    <span>Denunciar</span>
-                  </button>
+                  {isOwn && onEditPost && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onEditPost(post.id);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-fg transition-colors hover:bg-surface-muted"
+                    >
+                      <PencilIcon className="h-3.5 w-3.5 text-fg-muted" aria-hidden />
+                      <span>Editar publicación</span>
+                    </button>
+                  )}
+                  {isOwn && onRemovePost && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        onRemovePost(post.id);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-danger transition-colors hover:bg-danger/10"
+                    >
+                      <Trash2Icon className="h-3.5 w-3.5" aria-hidden />
+                      <span>Eliminar publicación</span>
+                    </button>
+                  )}
+                  {post.canReport && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        handleVisualOrCallback('Denunciar', onReportPost);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-fg transition-colors hover:bg-surface-muted"
+                    >
+                      <FlagIcon className="h-3.5 w-3.5 text-fg-muted" aria-hidden />
+                      <span>Denunciar</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -556,6 +592,8 @@ export function OpinProfileBlurredCard({
   onOpenComments,
   onToggleInbox,
   onReportPost,
+  onEditPost,
+  onRemovePost,
 }: {
   post: OpinPostVM;
   meta?: OpinSocialPostMeta;
@@ -565,6 +603,8 @@ export function OpinProfileBlurredCard({
   onOpenComments?: (postId: string) => void;
   onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
+  onEditPost?: (postId: string) => void;
+  onRemovePost?: (postId: string) => void;
 }) {
   return (
     <article
@@ -580,6 +620,8 @@ export function OpinProfileBlurredCard({
         onOpenComments={onOpenComments}
         onToggleInbox={onToggleInbox}
         onReportPost={onReportPost}
+        onEditPost={onEditPost}
+        onRemovePost={onRemovePost}
       />
       <ProfileBlurredMediaPane post={post} temporaryAvatarVariant={meta?.temporaryAvatarVariant} />
     </article>
@@ -722,6 +764,8 @@ export function OpinVisualMediaExploration({
   onOpenComments,
   onToggleInbox,
   onReportPost,
+  onEditPost,
+  onRemovePost,
 }: {
   posts: readonly OpinPostVM[];
   initialVariant?: OpinPrototypeVariant;
@@ -735,6 +779,8 @@ export function OpinVisualMediaExploration({
   onOpenComments?: (postId: string) => void;
   onToggleInbox?: (postId: string) => void;
   onReportPost?: (postId: string) => void;
+  onEditPost?: (postId: string) => void;
+  onRemovePost?: (postId: string) => void;
 }) {
   const [variant] = useState<OpinPrototypeVariant>(initialVariant);
   const [currentPage, setCurrentPage] = useState(1);
@@ -804,6 +850,8 @@ export function OpinVisualMediaExploration({
                     onOpenComments={onOpenComments}
                     onToggleInbox={onToggleInbox}
                     onReportPost={onReportPost}
+                    onEditPost={onEditPost}
+                    onRemovePost={onRemovePost}
                   />
                 ) : (
                   <OpinPostMediaFutureCard

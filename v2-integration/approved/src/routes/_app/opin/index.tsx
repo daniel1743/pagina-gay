@@ -41,9 +41,12 @@ function OpinCertifiedGate() {
   const { scopeRevision } = useApp();
   const canList = useCapability('opin.list').allowed;
   const canCreate = useCapability('opin.create').allowed;
+  const canUpdate = useCapability('opin.update').allowed;
+  const canRemove = useCapability('opin.remove').allowed;
   const canListComments = useCapability('opin.listComments').allowed;
   const canAddComment = useCapability('opin.addComment').allowed;
   const canReply = useCapability('opin.reply').allowed;
+  const canRemoveComment = useCapability('opin.removeComment').allowed;
   const canReact = useCapability('opin.setReaction').allowed;
   const canSendInbox = useCapability('opin.sendInboxMessage').allowed;
   const canReport = useCapability('safety.report').allowed;
@@ -53,8 +56,11 @@ function OpinCertifiedGate() {
   const own = useOp('profile.getOwn', undefined as never);
 
   const create = useMutation('opin.create');
+  const updateOpin = useMutation('opin.update');
+  const removeOpin = useMutation('opin.remove');
   const addComment = useMutation('opin.addComment');
   const replyComment = useMutation('opin.reply');
+  const removeComment = useMutation('opin.removeComment');
   const setReaction = useMutation('opin.setReaction');
   const sendInbox = useMutation('opin.sendInboxMessage');
   const report = useMutation('safety.report');
@@ -62,6 +68,11 @@ function OpinCertifiedGate() {
   const [composerOpen, setComposerOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [composerError, setComposerError] = useState<string | null>(null);
+  const [editingPost, setEditingPost] = useState<OpinPostVM | null>(null);
+  const [editDraft, setEditDraft] = useState('');
+  const [editError, setEditError] = useState<string | null>(null);
+  const [removingPost, setRemovingPost] = useState<OpinPostVM | null>(null);
+  const [removeError, setRemoveError] = useState<string | null>(null);
   const [commentsPost, setCommentsPost] = useState<OpinPostVM | null>(null);
   const [inboxPost, setInboxPost] = useState<OpinPostVM | null>(null);
   const [activeReactionsByPost, setActiveReactionsByPost] = useState<Record<string, ReadonlySet<string>>>({});
@@ -94,6 +105,34 @@ function OpinCertifiedGate() {
       void list.retry();
     } else {
       setComposerError(result.message || 'No pudimos publicar en OPIN.');
+    }
+  };
+
+  const handleSaveEdit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!editingPost || updateOpin.pending) return;
+    const content = editDraft.trim();
+    if (!content) return;
+    setEditError(null);
+    const result = await updateOpin.run({ postId: editingPost.id, content });
+    if (result.ok) {
+      setEditingPost(null);
+      setEditDraft('');
+      void list.retry();
+    } else {
+      setEditError(result.message || 'No pudimos guardar los cambios.');
+    }
+  };
+
+  const handleConfirmRemove = async () => {
+    if (!removingPost || removeOpin.pending) return;
+    setRemoveError(null);
+    const result = await removeOpin.run({ postId: removingPost.id });
+    if (result.ok) {
+      setRemovingPost(null);
+      void list.retry();
+    } else {
+      setRemoveError(result.message || 'No pudimos eliminar la publicación.');
     }
   };
 
@@ -166,6 +205,29 @@ function OpinCertifiedGate() {
               }
             : undefined
         }
+        onEditPost={
+          canUpdate
+            ? (postId) => {
+                const target = posts.find((p) => p.id === postId) ?? null;
+                if (target) {
+                  setEditError(null);
+                  setEditDraft(target.content);
+                  setEditingPost(target);
+                }
+              }
+            : undefined
+        }
+        onRemovePost={
+          canRemove
+            ? (postId) => {
+                const target = posts.find((p) => p.id === postId) ?? null;
+                if (target) {
+                  setRemoveError(null);
+                  setRemovingPost(target);
+                }
+              }
+            : undefined
+        }
       />
 
       <Modal
@@ -210,6 +272,7 @@ function OpinCertifiedGate() {
           open
           onClose={() => setCommentsPost(null)}
           post={commentsPost}
+          currentUserId={currentUserId}
           onLoadComments={async (postId) => {
             const res = await ports.invoke(
               'opin.listComments',
@@ -257,7 +320,95 @@ function OpinCertifiedGate() {
                 }
               : undefined
           }
+          onRemoveComment={
+            canRemoveComment
+              ? async (commentId) => {
+                  const res = await removeComment.run({ commentId });
+                  if (res.ok) void list.retry();
+                  return res.ok
+                    ? { ok: true }
+                    : { ok: false, message: res.message || 'No pudimos eliminar tu comentario.' };
+                }
+              : undefined
+          }
         />
+      )}
+
+      {editingPost && (
+        <Modal
+          open
+          onClose={() => { if (!updateOpin.pending) setEditingPost(null); }}
+          title="Editar publicación"
+          description="Actualiza el texto de tu publicación en OPIN."
+        >
+          <form onSubmit={handleSaveEdit} className="space-y-3">
+            {editError && <FormAlert tone="error" title={editError} />}
+            <textarea
+              rows={4}
+              maxLength={maxOpinLength}
+              value={editDraft}
+              disabled={updateOpin.pending}
+              onChange={(e) => setEditDraft(e.target.value)}
+              className="w-full resize-none rounded-xl border border-line bg-surface-muted px-3 py-2.5 text-sm text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-60"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-fg-muted">
+                {editDraft.length}/{maxOpinLength}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={updateOpin.pending}
+                  onClick={() => setEditingPost(null)}
+                  className="inline-flex h-10 items-center rounded-xl border border-line bg-surface px-3.5 text-xs font-semibold text-fg-muted hover:bg-surface-muted"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  disabled={!editDraft.trim() || updateOpin.pending}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white hover:bg-brand-strong disabled:opacity-40"
+                >
+                  <span>{updateOpin.pending ? 'Guardando…' : 'Guardar cambios'}</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      {removingPost && (
+        <Modal
+          open
+          onClose={() => { if (!removeOpin.pending) setRemovingPost(null); }}
+          title="Eliminar publicación"
+          description="Tu publicación dejará de verse en OPIN."
+        >
+          <div className="space-y-4">
+            {removeError && <FormAlert tone="error" title={removeError} />}
+            <p className="rounded-xl border border-line bg-surface-muted p-3 text-sm text-fg line-clamp-3">
+              {removingPost.content}
+            </p>
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                disabled={removeOpin.pending}
+                onClick={() => setRemovingPost(null)}
+                className="inline-flex h-10 items-center rounded-xl border border-line bg-surface px-3.5 text-xs font-semibold text-fg-muted hover:bg-surface-muted"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={removeOpin.pending}
+                onClick={() => { void handleConfirmRemove(); }}
+                className="inline-flex h-10 items-center rounded-xl bg-danger px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50"
+              >
+                {removeOpin.pending ? 'Eliminando…' : 'Sí, eliminar'}
+              </button>
+            </div>
+          </div>
+        </Modal>
       )}
 
       {inboxPost && inboxPost.authorProfileId && (

@@ -147,7 +147,7 @@ function EssencesNowSection() {
         {(page) => (
           <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-5">
             {page.items.slice(0, 4).map((e: EssenceDTO) => (
-              <EssenceCard key={e.id} essence={e} compact />
+              <EssenceCard key={e.id} essence={e} compact onDeleted={() => setRevision((r) => r + 1)} />
             ))}
           </div>
         )}

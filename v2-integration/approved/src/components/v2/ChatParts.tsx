@@ -17,6 +17,7 @@ import {
   SmilePlusIcon,
   StarIcon,
   TagIcon,
+  Trash2Icon,
   XIcon,
 } from 'lucide-react';
 import type { AuthorVM, Failure, MessageVM, PhotoPresentation, ProfileVM } from '@/contracts/models';
@@ -404,6 +405,7 @@ export function MessageBubble({
   m,
   receivedId,
   onReply,
+  onDelete,
   onProfile,
   groupStart = true,
   showAuthor = groupStart,
@@ -411,6 +413,7 @@ export function MessageBubble({
   m: MessageVM;
   receivedId?: string;
   onReply?: (message: MessageVM) => void;
+  onDelete?: (message: MessageVM) => void;
   onProfile?: (author: AuthorVM) => void;
   groupStart?: boolean;
   /** @deprecated groupEnd ya no cambia la forma de la burbuja; se mantiene por compatibilidad de llamadas. */
@@ -505,6 +508,10 @@ export function MessageBubble({
       icon: copied ? CheckIcon : CopyIcon,
       onSelect: () => void copyText(),
     });
+  }
+  if (m.isOwn && onDelete) {
+    if (items.length) items.push('separator');
+    items.push({ label: 'Eliminar mensaje', icon: Trash2Icon, tone: 'danger', onSelect: () => onDelete(m) });
   }
   if (m.canReport) {
     if (items.length) items.push('separator');
@@ -683,6 +690,7 @@ export function MessageBubble({
 export function MessageList({
   messages,
   onReply,
+  onDelete,
   receivedIds,
   listRef,
   now,
@@ -690,6 +698,7 @@ export function MessageList({
 }: {
   messages: MessageVM[];
   onReply?: (message: MessageVM) => void;
+  onDelete?: (message: MessageVM) => void;
   receivedIds?: string[];
   listRef?: Ref<HTMLUListElement>;
   now?: Date;
@@ -713,7 +722,7 @@ export function MessageList({
               {notice === 'unavailable' ? (
                 <SystemNotice kind="unavailable" messageId={m.id} receivedId={receivedId} />
               ) : (
-                <MessageBubble m={m} groupStart={groupStart} onReply={onReply} onProfile={setProfileAuthor} receivedId={receivedId} />
+                <MessageBubble m={m} groupStart={groupStart} onReply={onReply} onDelete={onDelete} onProfile={setProfileAuthor} receivedId={receivedId} />
               )}
               {notice === 'edited' && <SystemNotice kind="edited" />}
             </Fragment>
