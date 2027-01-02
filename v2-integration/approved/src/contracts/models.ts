@@ -115,7 +115,13 @@ export type EntryProfileVM = {
   genderIdentity: string | null;
   shareRoleBadge: boolean;
 };
-export type OwnProfileVM = ProfileVM & { canEdit: boolean; onboarding: OnboardingState; entryProfile?: EntryProfileVM | null };
+export type OwnProfileVM = ProfileVM & {
+  canEdit: boolean;
+  onboarding: OnboardingState;
+  entryProfile?: EntryProfileVM | null;
+  /** Correo de la propia sesión autenticada; jamás expuesto en perfiles ajenos. */
+  email?: string | null;
+};
 export type ProfilePatch = {
   displayName?: string;
   bio?: string | null;

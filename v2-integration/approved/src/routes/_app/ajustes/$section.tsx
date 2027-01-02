@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useCapability } from '@/v2/capability';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import {
@@ -9,7 +9,7 @@ import { ResourceView } from '@/components/v2/ResourceView';
 import { Badge } from '@/components/v2/ui/Badge';
 import { RadioCard, Switch } from '@/components/v2/ui/FormControls';
 import { PageContainer, PersonRow, WithRules } from '@/components/v2/views';
-import { useApp, useMutation, useOp } from '@/v2/runtime';
+import { ports, useApp, useMutation, useOp } from '@/v2/runtime';
 import { privateHead } from '@/v2/seo';
 import { cn } from '@/lib/utils';
 import { BlockAction } from '@/components/v2/SafetyActions';
@@ -143,6 +143,28 @@ function Appearance() {
  * inventar valores ni simular éxito.
  */
 function Security() {
+  const { scopeRevision } = useApp();
+  const own = useOp('profile.getOwn', undefined as never);
+  const canRecover = useCapability('auth.requestRecovery').allowed;
+  const email = own.status === 'populated' && own.data?.email ? own.data.email : null;
+  const [sendingRecovery, setSendingRecovery] = useState(false);
+  const [recoverySent, setRecoverySent] = useState(false);
+  const [recoveryError, setRecoveryError] = useState<string | null>(null);
+
+  const handleRequestPasswordChange = async () => {
+    if (!email || !canRecover || sendingRecovery) return;
+    setSendingRecovery(true);
+    setRecoveryError(null);
+    setRecoverySent(false);
+    const result = await ports.invoke('auth.requestRecovery', { email }, { scopeRevision });
+    setSendingRecovery(false);
+    if (result.ok) {
+      setRecoverySent(true);
+    } else {
+      setRecoveryError(result.message || 'No pudimos enviar el enlace de recuperación.');
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4">
@@ -154,19 +176,56 @@ function Security() {
         <div className="flex shrink-0 items-center gap-2"><Badge>Próximamente</Badge><PendingAction>Verificar</PendingAction></div>
       </div>
 
+      {recoverySent && (
+        <FormAlert tone="info" title="Enlace enviado a tu correo">
+          Revisa tu bandeja de entrada ({email}) para restablecer tu contraseña.
+        </FormAlert>
+      )}
+      {recoveryError && <FormAlert tone="error" title={recoveryError} />}
+
       <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
           <div className="flex min-w-0 items-start gap-3">
             <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-fg-muted" aria-hidden />
-            <div><p className="text-[15px] font-medium text-fg">Correo</p><p className="text-[13px] text-fg-muted">Vinculado a tu cuenta de Chactivo. La edición se habilitará con el servicio de cuenta.</p></div>
+            <div className="min-w-0">
+              <p className="text-[15px] font-medium text-fg">Correo</p>
+              {email ? (
+                <p className="break-all text-[13.5px] font-semibold text-fg" data-account-email>
+                  {email}
+                </p>
+              ) : (
+                <p className="text-[13px] text-fg-muted">
+                  Vinculado a tu cuenta de Chactivo.
+                </p>
+              )}
+              <p className="mt-0.5 text-[12px] text-fg-muted">
+                Correo registrado en tu cuenta. La edición se habilitará con el servicio de cuenta.
+              </p>
+            </div>
           </div>
+          {email && <Badge tone="success">Cuenta activa</Badge>}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
           <div className="flex min-w-0 items-start gap-3">
             <KeyRoundIcon className="mt-0.5 h-5 w-5 shrink-0 text-fg-muted" aria-hidden />
             <div><p className="text-[15px] font-medium text-fg">Contraseña</p><p className="text-[13px] text-fg-muted">Te enviaremos un enlace para cambiarla.</p></div>
           </div>
-          <div className="flex shrink-0 items-center gap-2"><Badge>Próximamente</Badge><PendingAction>Cambiar</PendingAction></div>
+          {canRecover && email ? (
+            <button
+              type="button"
+              disabled={sendingRecovery}
+              onClick={() => { void handleRequestPasswordChange(); }}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 text-sm font-semibold text-fg hover:bg-surface-muted disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              {sendingRecovery ? 'Enviando…' : 'Enviar enlace'}
+            </button>
+          ) : canRecover ? (
+            <Link to="/recuperar" className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 text-sm font-semibold text-fg hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+              Cambiar
+            </Link>
+          ) : (
+            <div className="flex shrink-0 items-center gap-2"><Badge>Próximamente</Badge><PendingAction>Cambiar</PendingAction></div>
+          )}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
           <div className="flex min-w-0 items-start gap-3">

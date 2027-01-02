@@ -22,6 +22,7 @@ import type {
   Page,
   PersonVM,
   PhotoPresentation,
+  PreferencesVM,
   ProfileVM,
   ReportReceipt,
   Result,
@@ -169,6 +170,35 @@ function uidOf(token: string): string | null {
   return typeof sub === 'string' && UUID.test(sub) ? sub : null;
 }
 
+function emailOf(token: string): string | null {
+  const claims = decodeJwtPayload(token) as Record<string, unknown> | null;
+  const raw = claims?.['email'];
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim().toLowerCase();
+  return trimmed.includes('@') && trimmed.length <= 254 ? trimmed : null;
+}
+
+function mapPreferences(raw: unknown): PreferencesVM | null {
+  const row = recordOf(Array.isArray(raw) ? raw[0] : raw);
+  if (!row) return null;
+  const hiddenFromDiscovery = row['hiddenFromDiscovery'] ?? row['hidden_from_discovery'];
+  const showOnlineStatus = row['showOnlineStatus'] ?? row['show_online_status'];
+  const allowPrivateRequests = row['allowPrivateRequests'] ?? row['allow_private_requests'];
+  if (
+    typeof hiddenFromDiscovery !== 'boolean' ||
+    typeof showOnlineStatus !== 'boolean' ||
+    typeof allowPrivateRequests !== 'boolean'
+  ) {
+    return null;
+  }
+  const themeRaw = row['theme'];
+  const theme: PreferencesVM['theme'] =
+    themeRaw === 'light' || themeRaw === 'dark' || themeRaw === 'system' ? themeRaw : 'system';
+  const languageRaw = row['language'] ?? row['locale'];
+  const language = typeof languageRaw === 'string' && languageRaw.trim().length > 0 ? languageRaw.trim() : 'es';
+  return { theme, language, hiddenFromDiscovery, showOnlineStatus, allowPrivateRequests };
+}
+
 function mutationIdOf(value: unknown): string | null {
   return typeof value === 'string' && value.trim().length >= 8 ? value.trim() : null;
 }
@@ -218,7 +248,8 @@ export function attachProfilePeopleSafetyPorts(base: Ports, options: ProfilePeop
     const entryResult = await rest.rpc<unknown>('profile_entry_own', {}, token, signal);
     if (!entryResult.ok && signal?.aborted) return failure('SESSION_CHANGED');
     const entryProfile = entryResult.ok ? mapEntryProfile(entryResult.data) : null;
-    return { ok: true, data: { ...profile, canEdit: true, onboarding, entryProfile } };
+    const email = emailOf(token);
+    return { ok: true, data: { ...profile, canEdit: true, onboarding, entryProfile, email } };
   }
 
   async function peopleList(
@@ -393,6 +424,78 @@ export function attachProfilePeopleSafetyPorts(base: Ports, options: ProfilePeop
           const token = tokenOf(accessToken);
           if (token === null) return failure('AUTH_REQUIRED');
           return peopleList(input, token, context.signal);
+        }
+
+        case 'preferences.get': {
+          const token = tokenOf(accessToken);
+          if (token === null) return failure('AUTH_REQUIRED');
+          const result = await rest.rpc<unknown>('profile_privacy_get', {}, token, context.signal);
+          if (!result.ok) return result as Result<never>;
+          const mapped = mapPreferences(result.data);
+          return mapped ? ({ ok: true, data: mapped } as Result<never>) : failure('NOT_CONFIRMED');
+        }
+
+        case 'preferences.updatePrivacy': {
+          const token = tokenOf(accessToken);
+          if (token === null) return failure('AUTH_REQUIRED');
+          const values = input as {
+            patch?: { hiddenFromDiscovery?: unknown; showOnlineStatus?: unknown; allowPrivateRequests?: unknown };
+            clientMutationId?: unknown;
+          } | undefined;
+          const mutationId = mutationIdOf(values?.clientMutationId);
+          const patch = values?.patch;
+          if (
+            mutationId === null ||
+            !patch ||
+            typeof patch.hiddenFromDiscovery !== 'boolean' ||
+            typeof patch.showOnlineStatus !== 'boolean' ||
+            typeof patch.allowPrivateRequests !== 'boolean'
+          ) {
+            return failure('INVALID_INPUT');
+          }
+          const result = await rest.rpc<unknown>(
+            'profile_privacy_update',
+            {
+              p_hidden_from_discovery: patch.hiddenFromDiscovery,
+              p_show_online_status: patch.showOnlineStatus,
+              p_allow_private_requests: patch.allowPrivateRequests,
+            },
+            token,
+            context.signal,
+          );
+          if (!result.ok) return result as Result<never>;
+          const mapped = mapPreferences(result.data);
+          return mapped ? ({ ok: true, data: mapped } as Result<never>) : failure('NOT_CONFIRMED');
+        }
+
+        case 'safety.listBlocked': {
+          const token = tokenOf(accessToken);
+          if (token === null) return failure('AUTH_REQUIRED');
+          const values = input as { cursor?: unknown; limit?: unknown } | undefined;
+          const limit = typeof values?.limit === 'number' && Number.isSafeInteger(values.limit)
+            ? Math.max(1, Math.min(50, values.limit))
+            : 20;
+          const cursor = typeof values?.cursor === 'string' && values.cursor.length > 0 ? values.cursor : null;
+          const result = await rest.rpc<unknown>(
+            'safety_list_blocked',
+            { p_cursor: cursor, p_limit: limit },
+            token,
+            context.signal,
+          );
+          if (!result.ok) return result as Result<never>;
+          const data = result.data;
+          const pageObj = recordOf(data);
+          const rawItems = Array.isArray(data)
+            ? data
+            : Array.isArray(pageObj?.['items'])
+              ? (pageObj['items'] as unknown[])
+              : null;
+          if (rawItems === null) return failure('NOT_CONFIRMED');
+          const items = rawItems
+            .map((item) => mapPersonCard(item))
+            .filter((item): item is PersonVM => item !== null);
+          const nextCursor = typeof pageObj?.['nextCursor'] === 'string' ? pageObj['nextCursor'] : null;
+          return { ok: true, data: { items, nextCursor } } as Result<never>;
         }
 
         case 'safety.block':

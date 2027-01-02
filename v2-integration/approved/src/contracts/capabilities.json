@@ -624,24 +624,24 @@
     {
       "operation": "preferences.get",
       "group": "preferences",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "user_preferences explicit columns",
-      "missing": "Patch allowlist, confirmed persistence and cross-session enforcement",
-      "phase": "R2/R3/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_FASE1_CUENTA_SEGURIDAD_AUDIT_QA_R1_PROFILE_PRIVACY.sql (SHA-256 e0725060088da38654707d9a54c3119079379fb1265d98829703af0c83f54e13) aplicada y verificada en QA lbabocnkvdxjuddbaarn: profile_privacy_get() devuelve preferencias propias de privacidad; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.profile_privacy_get() sobre public.profile_privacy",
+      "missing": null,
+      "phase": "FASE1_QA"
     },
     {
       "operation": "preferences.updatePrivacy",
       "group": "preferences",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "user_preferences explicit columns",
-      "missing": "Patch allowlist, confirmed persistence and cross-session enforcement",
-      "phase": "R2/R3/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_FASE1_CUENTA_SEGURIDAD_AUDIT_QA_R1_PROFILE_PRIVACY.sql (SHA-256 e0725060088da38654707d9a54c3119079379fb1265d98829703af0c83f54e13) aplicada y verificada en QA lbabocnkvdxjuddbaarn: profile_privacy_update(boolean,boolean,boolean) persiste hidden_from_discovery, show_online_status y allow_private_requests; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.profile_privacy_update(boolean,boolean,boolean) sobre public.profile_privacy",
+      "missing": null,
+      "phase": "FASE1_QA"
     },
     {
       "operation": "preferences.updateTheme",
@@ -701,13 +701,13 @@
     {
       "operation": "safety.listBlocked",
       "group": "safety",
-      "classification": "AVAILABLE_AFTER_BOUNDED_FIX",
-      "available": false,
-      "reasonCode": "BACKEND_NOT_READY",
-      "evidence": null,
-      "physicalSubstrate": "blocks/reports/moderation_actions/audit_events",
-      "missing": "Bilateral atomic effects, typed targets, safe report summaries and no notes exposure",
-      "phase": "R2/R4/R5/R7"
+      "classification": "CERTIFIED_AVAILABLE",
+      "available": true,
+      "reasonCode": null,
+      "evidence": "CHACTIVO_FASE1_CUENTA_SEGURIDAD_AUDIT_QA_R1 verificado en QA lbabocnkvdxjuddbaarn: safety_list_blocked(p_limit,p_cursor) devuelve { items, nextCursor } propios; anon 401/42501, sin JWT AUTH_REQUIRED.",
+      "physicalSubstrate": "RPC public.safety_list_blocked(integer,text) sobre public.blocks",
+      "missing": null,
+      "phase": "FASE1_QA"
     },
     {
       "operation": "safety.report",
